@@ -1,0 +1,14 @@
+/* Dedicated book zoom: stays inside the lower-right corner of the reading area. */
+.za-listening-zoom{position:fixed;z-index:18;display:inline-flex;align-items:center;gap:4px;padding:5px;background:#143c48;border:1px solid #ffffffa8;border-radius:13px;box-shadow:0 4px 16px #102f3c40;box-sizing:border-box;white-space:nowrap;touch-action:manipulation;max-width:calc(100vw - 16px)}
+.za-listening-zoom[hidden]{display:none!important}
+.za-listening-zoom button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #c9e1e2;background:#fff;color:#153e48;border-radius:8px;min-height:38px;min-width:38px;margin:0;padding:5px 9px;line-height:1;font:750 19px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.za-listening-zoom button.za-zoom-reset{min-width:58px;font-size:13px;font-variant-numeric:tabular-nums}
+.za-listening-zoom button:hover{background:#e3f5f3}
+.za-listening-zoom button:focus-visible{outline:3px solid #eab954;outline-offset:2px}
+.za-listening-zoom button:disabled{opacity:.45;cursor:default}
+.za-listening-zoom .za-zoom-label{font:650 11px/1 system-ui,sans-serif;color:#e2f3f5;padding:0 3px}
+#pageWrap{touch-action:pan-x pan-y pinch-zoom}
+.za-studio-zoom{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:1100}
+#work.za-studio-zoomable{padding-bottom:78px}
+@media(max-width:520px){.za-listening-zoom{gap:3px;padding:4px;border-radius:10px}.za-listening-zoom button{min-width:34px;min-height:34px;padding:4px 7px}.za-listening-zoom button.za-zoom-reset{min-width:54px}.za-listening-zoom .za-zoom-label{display:none}}
+@media print{.za-listening-zoom{display:none!important}#work.za-studio-zoomable{padding-bottom:0}}

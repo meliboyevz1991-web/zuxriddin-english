@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speaking Qo'llanma — Multilevel (Part 1 • Part 2 • Part 3)</title>
+    <style>
+        :root {
+            --p1-color: #0d9488;
+            --p1-light: #ccfbf1;
+            --p1-grad: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+
+            --p2-color: #7c3aed;
+            --p2-light: #ede9fe;
+            --p2-grad: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+
+            --p3-color: #ea580c;
+            --p3-light: #ffedd5;
+            --p3-grad: linear-gradient(135deg, #ea580c 0%, #dc2626 100%);
+
+            --active-main: #0d9488;
+            --active-light: #ccfbf1;
+            --active-grad: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+
+            --prep-color: #f59e0b;
+            --speak-color: #10b981;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+        }
+
+        /* Kirish Ekrani */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .login-card {
+            background: #ffffff;
+            padding: 40px 35px;
+            border-radius: 22px;
+            width: 92%;
+            max-width: 520px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .login-pill {
+            display: inline-block;
+            background: linear-gradient(90deg, #0d9488, #7c3aed, #ea580c);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 6px 18px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+
+        .login-card h1 { font-size: 1.8rem; margin-bottom: 10px; color: #0f172a; }
+        .login-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; line-height: 1.55; }
+
+        .login-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        .login-input:focus { border-color: #7c3aed; }
+
+        .btn-start {
+            width: 100%;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* Asosiy Ilova */
+        .app-container { display: flex; flex-direction: column; width: 100vw; height: 100vh; }
+
+        .top-header {
+            height: 70px;
+            background: var(--bg-card);
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 26px;
+            flex-shrink: 0;
+            gap: 12px;
+        }
+
+        .brand-box { display: flex; align-items: center; gap: 12px; }
+
+        .brand-logo {
+            background: var(--active-grad);
+            color: #fff;
+            font-weight: 900;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .brand-title h2 { font-size: 1.2rem; font-weight: 800; }
+        .brand-title span { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+
+        .part-switcher {
+            display: flex;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 14px;
+        }
+
+        .part-btn {
+            border: none;
+            padding: 9px 18px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            background: transparent;
+            color: #475569;
+            transition: all 0.2s;
+        }
+
+        .part-btn.p1.active { background: var(--p1-grad); color: #fff; box-shadow: 0 4px 12px rgba(13,148,136,0.3); }
+        .part-btn.p2.active { background: var(--p2-grad); color: #fff; box-shadow: 0 4px 12px rgba(124,58,237,0.3); }
+        .part-btn.p3.active { background: var(--p3-grad); color: #fff; box-shadow: 0 4px 12px rgba(234,88,12,0.3); }
+
+        .header-right { display: flex; align-items: center; gap: 12px; }
+
+        .student-badge {
+            background: var(--active-light);
+            color: var(--active-main);
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+        }
+
+        .tg-link {
+            text-decoration: none;
+            color: #0088cc;
+            border: 2px solid #0088cc;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        .tg-link:hover { background: #0088cc; color: #ffffff; }
+
+        /* O'rta Ishchi Qism */
+        .workspace { display: flex; flex: 1; overflow: hidden; }
+
+        .topics-sidebar {
+            width: 320px;
+            background: var(--bg-card);
+            border-right: 2px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 14px 18px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: #ffffff;
+            background: var(--active-grad);
+            text-transform: uppercase;
+        }
+
+        .topics-list { flex: 1; overflow-y: auto; padding: 10px; list-style: none; }
+
+        .topic-item {
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.15s;
+        }
+
+        .topic-item:hover { background: #f1f5f9; color: var(--active-main); }
+        .topic-item.active { background: var(--active-light); color: var(--active-main); font-weight: 800; }
+
+        .topic-num {
+            background: #e2e8f0;
+            color: #334155;
+            font-size: 0.75rem;
+            font-weight: 800;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .topic-item.active .topic-num { background: var(--active-main); color: #ffffff; }
+
+        .extra-tag {
+            font-size: 0.68rem;
+            background: #fef3c7;
+            color: #b45309;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: auto;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        /* O'ng Asosiy Maydon */
+        .content-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+            max-width: 1350px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Savol va Namuna Javob Kartochkasi */
+        .question-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .q-meta-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .part-pill {
+            background: var(--active-grad);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
+        .q-title-box {
+            font-size: 1.32rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.5;
+            margin-bottom: 18px;
+            white-space: pre-line;
+        }
+
+        /* Part 3 FOR / AGAINST Jadvali */
+        .for-against-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .fa-box {
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .fa-for {
+            background: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            color: #166534;
+        }
+
+        .fa-against {
+            background: #fef2f2;
+            border: 2px solid #fecaca;
+            color: #991b1b;
+        }
+
+        .fa-box h5 {
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .fa-box ul { padding-left: 18px; }
+
+        /* Namuna Javob (Sample Answer) Qismi */
+        .btn-toggle-sample {
+            width: 100%;
+            background: var(--active-light);
+            color: var(--active-main);
+            border: 2px solid var(--active-main);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.98rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-toggle-sample:hover {
+            background: var(--active-main);
+            color: #ffffff;
+        }
+
+        .sample-answer-box {
+            margin-top: 16px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-left: 6px solid var(--active-main);
+            border-radius: 14px;
+            padding: 20px 22px;
+            font-size: 0.98rem;
+            line-height: 1.75;
+            color: #1e293b;
+            white-space: pre-line;
+        }
+
+        /* O'ng Tomon: Ikki Bosqichli Taymer Card */
+        .timer-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            padding: 26px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            height: fit-content;
+            position: sticky;
+            top: 0;
+        }
+
+        .phase-badge {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            margin-bottom: 12px;
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .phase-badge.prep {
+            background: #fef3c7;
+            color: #b45309;
+            border: 2px solid #f59e0b;
+        }
+
+        .phase-badge.speak {
+            background: #d1fae5;
+            color: #065f46;
+            border: 2px solid #10b981;
+        }
+
+        .timer-circle {
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            border: 10px solid var(--border);
+            margin: 14px auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: border-color 0.3s;
+        }
+
+        .timer-circle.prep-ring { border-color: var(--prep-color); background: #fffbeb; }
+        .timer-circle.speak-ring { border-color: var(--speak-color); background: #ecfdf5; }
+
+        .timer-digits {
+            font-size: 3.1rem;
+            font-weight: 900;
+            font-family: monospace;
+            color: var(--text-dark);
+        }
+
+        .timer-sublabel {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .timer-info-rules {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 0.86rem;
+            color: #334155;
+            margin: 14px 0;
+            line-height: 1.5;
+        }
+
+        .timer-btns-col {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .t-btn {
+            border: none;
+            padding: 13px;
+            border-radius: 11px;
+            font-weight: 800;
+            font-size: 0.96rem;
+            cursor: pointer;
+            color: #ffffff;
+            transition: opacity 0.2s;
+        }
+
+        .t-btn:hover { opacity: 0.92; }
+        .t-btn-Auto { background: var(--active-grad); }
+        .t-btn-SpeakNow { background: var(--speak-color); }
+        .t-btn-Reset { background: #64748b; }
+
+        /* Pastki Footer */
+        .bottom-footer {
+            height: 54px;
+            background: var(--bg-card);
+            border-top: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 26px;
+            flex-shrink: 0;
+        }
+
+        .creator-center { font-weight: 800; color: #334155; font-size: 0.95rem; }
+
+        .nav-step-btn {
+            background: var(--active-main);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .nav-step-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+        @media (max-width: 980px) {
+            html, body { overflow: auto; }
+            .app-container { height: auto; min-height: 100vh; }
+            .workspace { flex-direction: column; }
+            .topics-sidebar { width: 100%; max-height: 260px; }
+            .main-grid { grid-template-columns: 1fr; }
+        }
+
+.za-brand{display:flex;flex-direction:column;align-items:flex-end;border:0;border-radius:12px;background:#eef6ff;padding:8px 12px;line-height:1.25;white-space:nowrap}.za-brand strong{font-size:.85rem;color:#12355a}.za-brand span{font-size:.78rem;color:#0277a8}.za-brand:hover{background:#dceeff}.za-record{margin-top:18px;text-align:left;border:1px solid #cbd5e1;border-radius:14px;padding:14px;background:#f8fafc}.za-record h3{font-size:1rem;margin-bottom:8px}.za-record p,.za-record label{font-size:.83rem;line-height:1.5;color:#475569}.za-record audio{width:100%;margin:10px 0}.za-record button{border:0;border-radius:9px;background:#0f766e;color:#fff;padding:10px;font-weight:700;cursor:pointer}.za-record button:disabled{opacity:.5;cursor:default}.za-record .record-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.za-record select{padding:7px;border:1px solid #cbd5e1;border-radius:7px;background:white}.za-record label{display:block;margin:8px 0}.za-record [hidden]{display:none!important}.za-record a{color:#075985}.za-record #rec-status{overflow-wrap:anywhere;min-height:1.5em}.za-record #rec-send{background:#1d4ed8}
+@media(max-width:1250px){.top-header{height:auto;min-height:70px;padding:10px 14px;flex-wrap:wrap}.part-switcher{order:3;width:100%;justify-content:center}.part-btn{flex:1;padding:9px 6px}.brand-title h2{font-size:1rem}.header-right{margin-left:auto}.student-badge{max-width:160px;overflow:hidden;text-overflow:ellipsis}}@media(max-width:600px){.brand-title span{display:none}.brand-title h2{font-size:.85rem}.header-right{gap:5px}.za-brand strong{font-size:.73rem}.za-brand span{font-size:.7rem}.student-badge{max-width:100px;font-size:.7rem;padding:5px}.brand-logo{padding:7px}.part-btn{font-size:.67rem}.content-area{padding:12px}.question-card,.timer-card{padding:16px}.bottom-footer{height:auto;padding:10px;gap:8px;flex-wrap:wrap}.creator-center{font-size:.75rem}.nav-step-btn{padding:8px 10px}.timer-card{position:static}.topics-sidebar{max-height:200px}}
+    </style>
+</head>
+<body>
+
+    <!-- Kirish Oynasi -->
+    <div class="login-overlay" id="login-overlay">
+        <div class="login-card">
+            <span class="login-pill">MULTILEVEL SPEAKING QO'LLANMA</span>
+            <h1>Speaking Qo'llanma (Part 1 • 2 • 3)</h1>
+            <p>
+                • <strong>Part 1 (34 ta savol):</strong> 5 sek tayyorlanish + 30 sek gapirish<br>
+                • <strong>Part 2 (28 ta mavzu):</strong> 1 daqiqa tayyorlanish + 2 daqiqa gapirish<br>
+                • <strong>Part 3 (23 ta bahs mavzusi):</strong> 1 daqiqa tayyorlanish + 2 daqiqa gapirish<br>
+                Har bir savolda <strong>tayyor namuna javoblar</strong> mavjud!<br><br>
+                Boshlash uchun Familiya va Ismingizni kiriting:
+            </p>
+            <input type="text" id="student-name-input" class="login-input" placeholder="Familiya va Ism..." autocomplete="off">
+            <button type="button" class="btn-start" onclick="enterPlatform()">Qo'llanmani Ochish</button>
+        </div>
+    </div>
+
+    <!-- Asosiy Ilova -->
+    <div class="app-container">
+        <header class="top-header">
+            <div class="brand-box">
+                <div class="brand-logo" id="brand-logo">P1</div>
+                <div class="brand-title">
+                    <h2>SPEAKING QO'LLANMA (MULTILEVEL)</h2>
+                    <span>Taymerli Simulator va Tayyor Namunaviy Javoblar</span>
+                </div>
+            </div>
+
+            <div class="part-switcher">
+                <button type="button" class="part-btn p1 active" id="btn-p1" onclick="selectPart(1)">PART 1 (5s / 30s • 34 Savol)</button>
+                <button type="button" class="part-btn p2" id="btn-p2" onclick="selectPart(2)">PART 2 (1m / 2m • 28 Mavzu)</button>
+                <button type="button" class="part-btn p3" id="btn-p3" onclick="selectPart(3)">PART 3 (1m / 2m • 23 Mavzu)</button>
+            </div>
+
+            <div class="header-right">
+                <div class="student-badge" id="student-name-display">O'quvchi</div>
+                <a href="https://t.me/englishzuxriddin" target="_blank" rel="noopener noreferrer" class="tg-link za-brand"><strong>English Academy | Zuxriddin</strong><span>🔗 @englishzuxriddin</span></a>
+            </div>
+        </header>
+
+        <div class="workspace">
+            <!-- Chap Menyu: Savollar ro'yxati -->
+            <aside class="topics-sidebar">
+                <div class="sidebar-header" id="sidebar-header-text">PART 1 SAVOLLARI (34 TA)</div>
+                <ul class="topics-list" id="topics-list"></ul>
+            </aside>
+
+            <!-- O'ng Kontent: Savol + Namuna Javob + Taymer -->
+            <main class="content-area">
+                <div class="main-grid">
+                    <!-- Chap ustun: Savol va Namuna Javob -->
+                    <div class="question-card">
+                        <div class="q-meta-top">
+                            <span class="part-pill" id="card-part-pill">PART 1 • SAVOL 1</span>
+                            <span id="card-source-tag" hidden style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);"></span>
+                        </div>
+
+                        <div class="q-title-box" id="question-display-text">Savol yuklanmoqda...</div>
+
+                        <!-- Part 3 uchun FOR / AGAINST qutisi -->
+                        <div id="part3-arguments-container" style="display: none;"></div>
+
+                        <button type="button" class="btn-toggle-sample" onclick="toggleSampleAnswer()">
+                            <span id="sample-btn-label">👁 Namuna javobni yashirish / ko'rish</span>
+                        </button>
+
+                        <div class="sample-answer-box" id="sample-answer-box"></div>
+                    </div>
+
+                    <!-- O'ng ustun: Avtomatik Taymer -->
+                    <div class="timer-card">
+                        <div>
+                            <span class="phase-badge" id="timer-phase-badge">TAYYORLANISH VAQTI</span>
+                            <div class="timer-circle prep-ring" id="timer-circle">
+                                <div class="timer-digits" id="timer-digits">00:05</div>
+                                <div class="timer-sublabel" id="timer-sublabel">Tayyorlanish</div>
+                            </div>
+                            <div class="timer-info-rules" id="timer-rules-text">
+                                <strong>Part 1 Reglamenti:</strong><br>
+                                ⏱ Tayyorlanish: <strong>5 soniya</strong><br>
+                                🎙 Gapirish vaqti: <strong>30 soniya</strong>
+                            </div>
+                        </div>
+
+                        <div class="timer-btns-col">
+                            <button type="button" class="t-btn t-btn-Auto" id="main-timer-btn" onclick="startOrPauseTimer()">▶ Taymerni Boshlash (Tayyorlanish + Nutq)</button>
+                            <button type="button" class="t-btn t-btn-SpeakNow" onclick="skipToSpeaking()">🎙 Darhol Gapirishga O'tish</button>
+                            <button type="button" class="t-btn t-btn-Reset" onclick="resetTimer()">🔄 Vaqtni Qayta O'rnatish</button>
+                            <section class="za-record" aria-label="Ovozli javob">
+                              <h3>🎙 Record your answer</h3><p>Record tugmasini bosib gapiring, javobingiz tugagach Stop bosing. Imtihon taymeri ovozni kesmaydi. Bir yozuv 4 daqiqagacha. Yuborishdan avval eshitib ko‘ring.</p>
+                              <label>Sinf: <select id="rec-grade"><option value="9">9-sinf</option><option value="10">10-sinf</option><option value="11">11-sinf</option></select></label>
+                              <div class="record-row"><button type="button" id="rec-start">● Record</button><button type="button" id="rec-stop" disabled>■ Stop</button></div>
+                              <audio id="rec-audio" controls hidden></audio><p id="rec-context"></p><p id="rec-length" aria-live="off"></p><a id="rec-download" hidden download="speaking.webm">Audioni saqlash ↓</a>
+                              <label><input type="checkbox" id="rec-consent"> Ismim, savol va ovozli javobimni o‘qituvchiga Telegram orqali yuborishga roziman.</label>
+                              <button type="button" id="rec-send" disabled>➤ Send to teacher</button><p id="rec-status" role="status" aria-live="polite"></p>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="bottom-footer">
+            <button type="button" class="nav-step-btn" id="prev-q-btn" onclick="moveQuestion(-1)">&#8592; Oldingi savol</button>
+            <div class="creator-center">Tuzuvchi: Meliboyev Zuxriddin</div>
+            <button type="button" class="nav-step-btn" id="next-q-btn" onclick="moveQuestion(1)">Keyingi savol &#8594;</button>
+        </footer>
+    </div>
+
+    <script>
+        // ================= PART 1 DATA: FAYLDAGI 24 TA SAVOL + 10 TA QO'SHIMCHA (JAMI 34 TA) =================
+        const part1Data = [
+            { q: "Which song do you enjoy listening to the most?", extra: false, sample: "At the moment, I’d say my favourite is ‘Believer’ by Imagine Dragons. It has a strong beat, and I like the energy of the song. I often put it on when I’m walking to school or when I need a bit of motivation." },
+            { q: "Are you more interested in news from your own country or from abroad?", extra: false, sample: "I tend to follow local news more closely because it’s relevant to my daily life. For instance, I like to know what’s happening in my town and at schools across Uzbekistan. I still read international headlines from time to time, especially if something important has happened." },
+            { q: "Who helped you learn good manners when you were growing up?", extra: false, sample: "Mostly my parents, although my grandparents played a big part too. My mum always encouraged me to greet people properly and listen when others were speaking. Those little habits have stayed with me, and I think they make everyday conversations much more pleasant." },
+            { q: "How many members are in your closest family?", extra: false, sample: "There are five of us altogether: my parents, my two siblings and me. We’re all quite busy during the day, so dinner is usually when we catch up. I really enjoy that time because we can talk about anything without feeling rushed." },
+            { q: "How do you feel about seeing pictures of yourself?", extra: false, sample: "I quite like looking through old pictures, especially ones from my childhood. It’s funny to see how different I looked a few years ago. I’m not a big fan of taking selfies all the time, though. I prefer photos that capture a genuine moment." },
+            { q: "Do you keep a pet at home?", extra: false, sample: "Yes, we have a cat. She’s quite playful, but she usually spends the afternoon sleeping near the window. I feed her before school, and when I get home, she often comes to greet me. Having her around makes the house feel a little livelier." },
+            { q: "Which activities do you enjoy in your spare time?", extra: false, sample: "I spend quite a lot of my free time reading or practising English. When I’ve been sitting at my desk for too long, I prefer going outside and playing football with friends. It’s a nice way to switch off and get some exercise at the same time." },
+            { q: "Are you interested in art?", extra: false, sample: "Yes, particularly paintings of landscapes and traditional architecture. I’m not very good at drawing myself, but I enjoy seeing how artists use colour and light. When I visit an old building or a gallery, I sometimes spend ages looking at the smallest details." },
+            { q: "Is there any garden space where you live?", extra: false, sample: "Yes, there’s a small garden in our courtyard. We grow a few fruit trees and some flowers, and my family takes care of them together. In the warmer months, I sometimes sit there with a book. It’s much quieter than being indoors with the television on." },
+            { q: "Would you say your eating habits are healthy?", extra: false, sample: "Most of the time, yes. I usually eat meals cooked at home, and I try to include fruit and vegetables in my diet. I do enjoy a burger or some sweets occasionally, but I wouldn’t want to eat them every day. For me, balance is important." },
+            { q: "Which animal do you like best?", extra: false, sample: "I’ve always liked horses. They’re powerful animals, but they can also be surprisingly gentle. I remember seeing horses in the countryside when I was younger, and I was impressed by how gracefully they moved. I’d love to learn to ride one properly someday." },
+            { q: "What sort of adverts appeal to you more: humorous or serious ones?", extra: false, sample: "Funny adverts usually catch my attention more easily. If an advert tells a short, amusing story, I’m more likely to remember it afterwards. Serious adverts can work well for important issues, of course, but for everyday products I prefer something that makes me smile." },
+            { q: "Are there plenty of useful services and facilities near your home?", extra: false, sample: "Yes, there are quite a few. We have a supermarket, a pharmacy and a sports ground within walking distance. There’s also a school nearby, so the area is convenient for families. I’d say the only thing we could do with is a bigger public library." },
+            { q: "What do you most enjoy doing during your holidays?", extra: false, sample: "I like getting away from my usual routine, even if it’s only for a few days. Sometimes my family visits a historic city, and other times we go to the mountains. I also enjoy having a few lazy mornings at home before school starts again." },
+            { q: "What is the area around your home like?", extra: false, sample: "It’s a fairly quiet neighbourhood with lots of trees and familiar faces. People often greet each other in the street, and neighbours are willing to help when someone needs it. It can get a little busy in the mornings, but overall it’s a pleasant place to live." },
+            { q: "Are you usually an early sleeper or a night owl?", extra: false, sample: "During the week I try to get to bed by about eleven because I have to get up early. I don’t always manage it, especially when I have homework to finish. At weekends I sometimes stay up watching a film, since I can sleep a bit longer the next morning." },
+            { q: "Do you save copies of your photos on a computer?", extra: false, sample: "Yes, I keep the important ones on my laptop as well as on my phone. I’ve lost photos before when a phone stopped working, so now I try to back them up regularly. I organise them into folders, which makes it easier to find particular memories later." },
+            { q: "What things is your home country particularly well known for?", extra: false, sample: "Uzbekistan is probably best known for its historic Silk Road cities, especially Samarkand and Bukhara. Visitors often come to see the beautiful architecture and try local food. I also think our hospitality makes a lasting impression on people, because guests are usually treated very warmly." },
+            { q: "Can you remember the most recent present you were given?", extra: false, sample: "Yes, it was on my last birthday. A friend gave me a book I’d mentioned wanting to read. It wasn’t a particularly expensive present, but I liked the fact that they had remembered our conversation. That made it feel much more personal." },
+            { q: "Which of your school teachers did you like the most?", extra: false, sample: "My English teacher was probably my favourite. She had a way of making difficult topics feel quite simple, and she never made us feel embarrassed about mistakes. I became more confident in her lessons, which is one reason I still enjoy learning English today." },
+            { q: "What does the inside of your home look like?", extra: false, sample: "Our home is quite simple and comfortable. We have light walls, a few family photographs and traditional carpets that add some colour. There are also plants near the windows. It isn’t decorated in a particularly modern style, but it feels warm and welcoming to me." },
+            { q: "Have you had the chance to attend a live music performance?", extra: false, sample: "Yes, I went to a concert in a local park with some friends last summer. I wasn’t familiar with every song, but the atmosphere was great. Hearing music live felt completely different from listening through headphones, and we all had a really good evening." },
+            { q: "Would you rather use a printed dictionary or an app on your phone?", extra: false, sample: "I normally use a dictionary app because it’s quick and easy to carry around. I especially like being able to hear a word’s pronunciation. A printed dictionary can be useful when I want to study without distractions, but for everyday use, my phone is more practical." },
+            { q: "At what times of the day do you tend to listen to music?", extra: false, sample: "I often listen to music on my way to school or when I’m walking home. It makes the journey feel shorter and helps me relax after a busy day. I usually avoid music when I’m doing difficult homework, though, because I find it harder to concentrate." },
+            // +10 QO'SHIMCHA PART 1 SAVOLLARI
+            { q: "What is your favourite season of the year?", extra: true, sample: "My favourite season is definitely spring. After the cold winter months, the weather becomes mild and sunny, trees blossom with green leaves, and we celebrate our national holiday Navruz outdoors." },
+            { q: "How do you usually travel to school or work every day?", extra: true, sample: "I usually travel by public bus or metro because it is affordable and helps me avoid rush-hour traffic jams. While sitting on the bus, I often review English vocabulary on my phone." },
+            { q: "Do you prefer studying in the morning or in the evening?", extra: true, sample: "I am an early bird, so I much prefer studying in the morning. After a good night's sleep, my brain is fresh and the house is completely quiet, which helps me concentrate on difficult topics." },
+            { q: "Do you like cooking food at home?", extra: true, sample: "Yes, I enjoy cooking simple meals on weekends. Helping my mother in the kitchen or making breakfast for my family is a relaxing activity, and home-cooked food is much healthier than fast food." },
+            { q: "How often do you use social media?", extra: true, sample: "I use social media, especially Telegram and YouTube, almost every day for about an hour. I mostly use it to follow educational channels, download study materials, and stay in touch with my friends." },
+            { q: "Do you prefer shopping online or in real stores?", extra: true, sample: "For books and electronics, I prefer shopping online because it saves time and I can compare prices easily. However, when buying clothes or shoes, I prefer going to real stores so I can try them on first." },
+            { q: "What kind of movies do you enjoy watching?", extra: true, sample: "I really enjoy watching biographical dramas and adventure movies based on true stories. Seeing how real people overcome big obstacles in life inspires me to work harder toward my own goals." },
+            { q: "Is it easy for you to remember people's names?", extra: true, sample: "To be honest, I sometimes forget names if I only hear them once in a noisy place. To remember a new person's name better, I try to repeat it in conversation and connect it with their face." },
+            { q: "What do you usually do when you have a headache or feel tired?", extra: true, sample: "Whenever I feel tired from studying, I turn off my phone screen, drink a cup of hot green tea with lemon, and go for a twenty-minute walk in the fresh air. That usually helps me feel refreshed." },
+            { q: "What is one important goal you want to achieve this year?", extra: true, sample: "My main goal this year is to pass my Multilevel English exam with a C1 or high B2 certificate. I am practicing all four skills every single day because this certificate will open great doors for my career." }
+        ];
+
+        // ================= PART 2 DATA: FAYLDAGI 18 TA NOYOB MAVZU + 10 TA QO'SHIMCHA (JAMI 28 TA) =================
+        const part2Data = [
+            {
+                title: "1. A Time When Trust Was Important",
+                extra: false,
+                prompt: "Talk about:\n1. An experience where trust played a key role\n2. Your perspective on building and maintaining trust\n3. What factors establish trust in society",
+                sample: `I want to share a story about a time when trust was very important in my life, how it changed my view, and what factors help build trust in our society.\n\n1. An Experience Where Trust Played a Key Role\nTo start with, a few years ago, I had a big exam, and I was studying with my classmate for a group presentation. A day before the presentation, I became very sick and could not go to school. I had to trust my friend completely with all my notes and the final slides. I was very nervous, but my friend did an amazing job and presented everything perfectly. Because we trusted each other, we got the highest grade.\n\n2. My Perspective on Building and Maintaining Trust\nMoving on to the second question, this experience completely changed how I look at trust. I realized that trust is a two-way street. To receive trust, you must be willing to give it first. I also learned that maintaining trust requires continuous communication. Trust is difficult to build but very easy to break, so we must protect it.\n\n3. Factors That Establish Trust in Society\nFinally, what helps create trust between people in society? In my opinion, three main factors matter most:\n• Honesty: People need to speak the truth and be transparent about their intentions.\n• Reliability: Doing what you promise to do.\n• Mutual Respect: Accepting other people's opinions and backgrounds.\n\nConclusion\nIn conclusion, trust is the glue that holds our friendships, families, and society together.`
+            },
+            {
+                title: "2. A Skill You Learned Recently",
+                extra: false,
+                prompt: "Talk about:\n1. A skill you have learned recently\n2. How this skill has been useful to you\n3. What skills are most important to learn today",
+                sample: `Today, I want to talk about a skill I have learned recently, how it helps me, and what skills are important today.\n\n1. A Skill I Have Learned Recently\nTo start with, over the last few months, I have focused on improving my advanced English speaking and writing skills. Although I already knew some English, I wanted to learn how to express my ideas more clearly and professionally. To do this, I watched online lessons every day, practiced advanced vocabulary, and wrote short essays about different social topics.\n\n2. How This Skill Has Been Useful to Me\nMoving on to the benefits, this skill has been incredibly useful in my daily life. First of all, it allows me to find useful teaching materials and books on the internet that are only available in English. It also helped me become more confident when communicating with other teachers and experts.\n\n3. Most Important Skills to Learn Today\nFinally, looking at our modern world, I believe there are two main skills that are essential for everyone:\n• Communication Skills: Knowing how to speak clearly and listen to others helps people work together without problems.\n• Digital Skills: Technology is growing very fast, so everyone needs to know how to use computers and the internet for their jobs.\n\nConclusion\nIn conclusion, improving my English has opened many new doors for my personal and professional life.`
+            },
+            {
+                title: "3. An Important Independent Decision",
+                extra: false,
+                prompt: "Talk about:\n1. An important decision you made by yourself\n2. How you felt after making it\n3. Why independence is important for young adults",
+                sample: `I want to share an important decision I made by myself, how I felt after making it, and why independence is important for young people.\n\n1. My Independent Decision\nThe most important decision I made on my own happened last year when I had to choose which foreign language to study seriously after school. My family and friends suggested a language that everyone else was learning. However, after doing my own research, I realized that a different language fit my personal goals much better. I took responsibility and enrolled in the course that I truly believed in.\n\n2. How I Felt After the Decision\nBefore making the choice, I felt quite nervous because I was afraid of making a mistake. However, the moment I started the classes, I felt an incredible sense of relief and pride. Passing my first big exam proved that my choice was correct.\n\n3. Why Independence is Important for Young Adults\nFinally, learning to be independent is absolutely vital for young people for two main reasons:\n• It builds self-confidence: Young adults learn to trust their own abilities instead of always depending on their parents.\n• It prepares them for the real world: In the future, adults must choose their own careers, manage money, and solve problems alone.\n\nConclusion\nIn conclusion, making independent choices builds our character and helps us create the future we want.`
+            },
+            {
+                title: "4. Your Closest Friend & Character",
+                extra: false,
+                prompt: "Talk about:\n1. Describe your closest friend\n2. How this person influenced your character\n3. How friendships have changed over time",
+                sample: `I want to describe my closest friend, how this person changed my character, and how friendships have changed over time.\n\n1. My Close Friend\nTo start with, my closest friend is my classmate, Ali. We have known each other for more than five years. Ali is a very kind, funny, and helpful person. We spend a lot of time together studying for exams and playing football every weekend. He always listens to me and supports me whenever I have a difficult day.\n\n2. Influence on My Character\nMoving on to the second point, Ali has influenced my character in a very positive way. Before I met him, I gave up easily when homework was difficult. However, Ali is very hardworking and disciplined. By watching him, I learned how to be patient, study harder, and stay positive.\n\n3. Friendships: Past vs. Present\nFinally, I strongly believe that friendships today are very different compared to the past for two main reasons:\n• The Internet and Phones: In the past, friends met face-to-face every day. Today, many teenagers hang out online and talk through video calls.\n• Busy Schedules: Students have many extra courses, so they have less free time to meet in person.\n\nConclusion\nIn conclusion, a true friend is a wonderful treasure in life that makes our daily life much happier.`
+            },
+            {
+                title: "5. A Time Telling the Truth Was Hard",
+                extra: false,
+                prompt: "Talk about:\n1. A time when telling the truth was very hard\n2. How you felt after telling the truth\n3. Are people always honest, and why do people lie?",
+                sample: `I want to talk about a time when telling the truth was very hard, how I felt, and why people lie.\n\n1. The Hard Situation\nLast year, I accidentally broke a window in my school classroom while playing with a ball. No one saw me, and my friends told me to stay quiet. I was very scared because I thought the principal would punish me. But I decided to go to my teacher and tell the truth.\n\n2. How I Felt After\nBefore telling the truth, I felt guilty and stressed. But the moment I confessed, I felt a huge relief. My teacher was a bit angry, but she also praised my honesty. I felt proud of myself because I didn't choose a comfortable lie.\n\n3. Are People Always Honest?\nIn real life, people are not always honest. They usually lie for two reasons:\n• Fear: They are afraid of getting into trouble or disappointing their parents.\n• Kindness: Sometimes they tell small 'white lies' so they do not hurt a friend's feelings.\n\nConclusion\nIn conclusion, telling the truth can be scary, but honesty earns you respect and a clear conscience.`
+            },
+            {
+                title: "6. Experience with Sports & Major Events",
+                extra: false,
+                prompt: "Talk about:\n1. Your experience of playing or watching a sport\n2. How to encourage more people to take up sports\n3. Does hosting major sports events benefit a country?",
+                sample: `I want to talk about my experience with sports, how we can encourage more people to become active, and the benefits of hosting major sports tournaments.\n\n1. My Experience of Playing or Watching a Sport\nTo start with, my favorite sport to both watch and play is football. Every weekend, I love watching matches on TV with my family, and twice a week I play football with my friends. It helps me forget about stress, keeps my body healthy, and teaches teamwork.\n\n2. How to Encourage People to Take Up Sports\nTo encourage a healthier lifestyle, we can do two main things:\n• Build free local sports parks: Creating open-air gym zones and football pitches in every neighborhood so people don't have to pay for expensive gyms.\n• Organize friendly community competitions: Holding weekend tournaments with small prizes to motivate families and youth.\n\n3. Does Hosting Major Sports Events Benefit a Country?\nFinally, hosting events like the Olympics or World Cup brings huge advantages:\n• It boosts tourism and the economy: Millions of fans stay in hotels and support local businesses.\n• It improves infrastructure: The country builds modern transport systems, roads, and stadiums that citizens use for decades.\n\nConclusion\nIn conclusion, sports keep our bodies healthy and bring different cultures together.`
+            },
+            {
+                title: "7. A Daily Responsibility You Have",
+                extra: false,
+                prompt: "Talk about:\n1. A main responsibility you have in your daily life\n2. How you feel about this responsibility\n3. Why some people try to avoid responsibilities",
+                sample: `I want to talk about a main responsibility I have in my daily life, how I feel about it, and why some people try to avoid responsibilities.\n\n1. My Responsibility in Daily Life\nTo start with, my primary daily responsibility is managing my time to study well and prepare for my exams. Every single day, I have to organize my schedule, finish my assignments, and practice foreign languages because my future career depends on how hard I work today.\n\n2. How I Feel About This Responsibility\nMoving on to the second point, I feel very proud of this responsibility, although it can be tiring sometimes. When I work hard and pass a difficult test with an excellent score, I feel amazing. It teaches me how to be strong, organized, and independent.\n\n3. Why Some People Avoid Responsibility\nFinally, some people run away from responsibilities for two reasons:\n• Fear of making mistakes: They are afraid that if they try and fail, others will be disappointed.\n• The love of comfort: Being responsible requires turning off your phone and working hard, whereas some prefer short-term laziness.\n\nConclusion\nIn conclusion, taking responsibility is the most important step in growing up and building a wonderful future.`
+            },
+            {
+                title: "8. A Situation Where You Noticed Inequality",
+                extra: false,
+                prompt: "Talk about:\n1. A time when you noticed inequality\n2. How it affected your understanding of fairness\n3. Why promoting equality is important for a harmonious society",
+                sample: `I want to share a situation where I noticed inequality, how it changed my view of fairness, and why promoting equality is necessary for a peaceful society.\n\n1. A Time When I Noticed Inequality\nI noticed a clear example of inequality during school. Two talented classmates wanted to prepare for a major exam. One came from a wealthy family with private tutors and expensive books, while the other came from a low-income family and had to do physical work after school without extra resources.\n\n2. How It Affected My Understanding of Fairness\nThis changed my understanding of justice. I realized that true fairness is not just treating everyone the same, but giving everyone the same opportunity to succeed by supporting students who lack resources.\n\n3. Why Promoting Equality is Important\nCreating equality is the foundation of a peaceful community for two reasons:\n• It reduces anger and conflicts: Fair systems prevent frustration in society.\n• It unlocks hidden talent: When we give equal education to low-income children, we help future scientists, doctors, and leaders succeed.\n\nConclusion\nIn conclusion, a person's future should be determined by hard work and talent, not by family wealth.`
+            },
+            {
+                title: "9. A Meaningful Friendship & Loyalty",
+                extra: false,
+                prompt: "Talk about:\n1. A meaningful friendship you have had\n2. What qualities you value most in a friend\n3. How friendship has changed in modern society",
+                sample: `I want to talk about a meaningful friendship in my life, the qualities I value most in a friend, and how friendship has changed in modern society.\n\n1. A Meaningful Friendship I Have Had\nA few years ago, I was preparing for a major professional exam while handling a heavy workload. I felt stressed and wanted to give up. My close friend sat down with me every evening, helped me check my materials, and reminded me of my strengths until I passed successfully.\n\n2. What I Value Most in a Friend\nThere are two qualities I value above everything else:\n• Loyalty and Trust: Staying with you during hard times, not just happy times.\n• Honesty: Gently correcting your mistakes so you become a better person.\n\n3. How Friendship Has Changed in Modern Society\nIn the past, people met face-to-face and talked for hours. Today, many people have hundreds of online friends on Instagram, but rarely see them in person. A 'like' on a screen cannot replace a real conversation.\n\nConclusion\nIn conclusion, a real friend is measured by support, trust, and honesty in real life.`
+            },
+            {
+                title: "10. A Trip That Left a Lasting Impression",
+                extra: false,
+                prompt: "Talk about:\n1. A trip that left a lasting impression on you\n2. What makes a trip truly special\n3. How traveling affects our attitude toward life",
+                sample: `I want to share my experience of a trip that left a lasting impression on me, what makes a journey truly special, and how traveling changes our attitude toward life.\n\n1. A Trip That Left a Lasting Impression\nThe trip I will never forget was my visit to the ancient city of Samarkand last year. When I stood in the middle of Registan Square and looked up at the blue-tiled buildings, I felt like stepping into a time machine.\n\n2. What Makes a Trip Truly Special\nI believe a trip becomes special not because of luxury hotels, but because of people and emotions. The warm hospitality of local people serving hot green tea and sharing stories made my journey unforgettable.\n\n3. How Traveling Affects Our Attitude Toward Life\nTraveling has a massive positive impact for two reasons:\n• It opens our minds: Seeing different traditions teaches us to be respectful and open-minded.\n• It teaches gratitude: Leaving our daily routine makes us appreciate our home and return with fresh energy.\n\nConclusion\nIn conclusion, traveling is the best form of education because it teaches us things that books never can.`
+            },
+            {
+                title: "11. A Decision You Later Regretted",
+                extra: false,
+                prompt: "Talk about:\n1. A decision you made that you later regretted\n2. What you learned from this experience\n3. Why some people struggle with regret while others move on",
+                sample: `I want to talk about a decision I made that I later regretted, what I learned from it, and why people handle regret differently.\n\n1. A Decision I Later Regretted\nA few years ago, I decided to stop learning Russian because I felt lazy to memorize grammar. I deeply regretted this later when I started working and doing research, as many useful professional books and resources in our region are in Russian.\n\n2. What I Learned from This Experience\nThis taught me that knowing an extra language is always a huge advantage, and I should never quit studying something just because it feels hard at first.\n\n3. Why People Handle Regret Differently\n• Living in the past: Some people keep blaming themselves and stay sad without changing anything.\n• Learning the lesson: Others accept their mistake, start a new course, and focus on what they can do today to fix the problem.\n\nConclusion\nIn conclusion, making a mistake is normal, as long as we learn the lesson and move forward.`
+            },
+            {
+                title: "12. Overcoming a Personal Fear",
+                extra: false,
+                prompt: "Talk about:\n1. A time you overcame a fear\n2. How this experience helped you\n3. How fear affects people in society",
+                sample: `Today, I want to talk about a fear I faced, how it helped me, and how fear affects people in life.\n\n1. A Time I Overcame a Fear\nI used to have a big fear of public speaking; my hands would shake in front of a crowd. Last year, I had to give a short speech at a meeting. I practiced many times in front of a mirror at home, and when the day came, I delivered it successfully and everyone clapped.\n\n2. How This Experience Helped Me\nI learned that fear is mostly in our heads, and if you prepare well and face your fear directly, it disappears.\n\n3. How Fear Affects People in Society\n• Staying in poor jobs: Many people stay in low-paying jobs because they are afraid of failing at something new.\n• Fear of judgment: People often worry too much about what others will say.\n\nConclusion\nIn conclusion, fear is normal, but facing it makes us stronger and more confident.`
+            },
+            {
+                title: "13. A Situation Where Hope Helped You",
+                extra: false,
+                prompt: "Talk about:\n1. A situation where hope helped you overcome a challenge\n2. How it shaped your attitude toward difficulties\n3. Why hope is essential for individuals and communities",
+                sample: `I want to share a personal experience where hope helped me overcome a big challenge, how it changed my attitude, and why hope is so important for all of us.\n\n1. A Situation Where Hope Helped Me\nLast year, I prepared for a very difficult professional exam. At first, my mock scores were low, and I felt like giving up. However, keeping hope that my effort would pay off gave me the energy to wake up early every day and practice until I passed with an excellent score.\n\n2. How It Shaped My Attitude\nNow, I look at challenges as temporary situations, not permanent walls. A hopeful mindset helps you look for solutions instead of focusing only on problems.\n\n3. Why Hope is Essential\n• For Individuals: Hope is a shield against stress that gives us a reason to try again after failure.\n• For Communities: During crises, hope keeps neighbours united to work for a better future.\n\nConclusion\nIn conclusion, hope is a powerful tool that gives us strength to grow and move forward.`
+            },
+            {
+                title: "14. A Personal Achievement & Success",
+                extra: false,
+                prompt: "Talk about:\n1. Describe an achievement that you consider a personal success\n2. How did this success influence your approach to future goals?\n3. How does the definition of success vary between cultures or individuals?",
+                sample: `1. An Achievement I Consider a Personal Success\nOne of my biggest personal achievements is improving my English to an advanced level while working as a teacher. It required consistent effort, patience, and daily practice. I am proud of this because it helps me communicate better and move closer to my career goals.\n\n2. Influence on Future Goals\nThis success taught me that steady daily effort always leads to results. It boosted my confidence and motivated me to aim higher, such as obtaining a C1 certificate.\n\n3. How the Definition of Success Varies\nFor some individuals, success means earning a lot of money or holding a high-status title. For others, it means having a happy family, helping students, or achieving peace of mind.\n\nConclusion\nIn conclusion, no matter how we define success, it is always the result of dedication, perseverance, and self-improvement.`
+            },
+            {
+                title: "15. A Childhood Tradition (Navruz & Sumalak)",
+                extra: false,
+                prompt: "Talk about:\n1. A tradition you grew up with\n2. How it affected your personality\n3. Advantages and disadvantages of traditions in modern society",
+                sample: `Now, I want to talk about a beautiful tradition I grew up with, how it shaped my personality, and the role of traditions in our modern world.\n\n1. My Childhood Tradition\nGrowing up, one of my favorite traditions was celebrating Navruz with my family and neighbors. Every spring, our neighborhood gathered to cook Sumalak through the whole night, telling stories, singing songs, and laughing together.\n\n2. How It Affected My Personality\nFirst, it taught me the value of community and teamwork. Second, it made me a more sociable and friendly person who communicates well with all generations.\n\n3. Advantages and Disadvantages in Modern Society\n• Advantages: Traditions give us cultural identity, connect us with history, and bring families together.\n• Disadvantages: Some ceremonies can be overly expensive or time-consuming if people compete in spending.\n\nConclusion\nIn conclusion, traditions are an anchor that connects us to our roots, and we should preserve the ones that bring unity and joy.`
+            },
+            {
+                title: "16. Taking on a Leadership Role",
+                extra: false,
+                prompt: "Talk about:\n1. A time you had to take on a leadership role\n2. Qualities of a good leader\n3. How we can develop leadership skills in young people",
+                sample: `I would like to talk about a time I had to lead, the qualities of a good leader, and how we can help young people develop these skills.\n\n1. A Time I Had to Take on a Leadership Role\nLast year during a group project, our team was disorganized and running out of time. I decided to step up: I held a quick meeting, divided tasks according to each member's strengths, and set a clear timeline. As a result, we finished on time and got an excellent grade.\n\n2. Qualities of a Good Leader\n• First, a good leader must be a great listener who understands the team's ideas.\n• Second, they must stay calm and responsible under pressure, inspiring confidence rather than stress.\n\n3. Developing Leadership in Young People\n• At school: Teachers can assign students to lead group projects or organize club events.\n• In daily life: Parents should let teenagers make decisions and solve problems independently.\n\nConclusion\nIn conclusion, leadership is not about being the boss; it is about helping a team succeed together.`
+            },
+            {
+                title: "17. Using Creativity to Solve a Problem",
+                extra: false,
+                prompt: "Talk about:\n1. A time you used creativity to solve a problem\n2. How it changed your view of your own abilities\n3. Why creativity is important for society",
+                sample: `I want to share a story about a time I used creativity to solve a problem, how it changed my view of myself, and why creativity matters for our world.\n\n1. A Time I Used Creativity\nA few months ago, I was helping organize a school event, but our budget was too small to buy decorations. I suggested collecting old newspapers, plastic bottles, and colorful paper from students and recycling them into modern handmade decorations. The hall looked amazing at almost zero cost.\n\n2. Understanding My Creative Abilities\nBefore this, I thought creativity was only for painters or musicians. Afterward, I realized creativity is simply a way of thinking—looking at a tough situation and finding new possibilities.\n\n3. The Role of Creativity in Society\nCreativity is the engine of innovation. Without it, we would not have smartphones, clean energy, or modern medicine. Every great invention began with a creative solution to a problem.`
+            },
+            {
+                title: "18. A Piece of Art That Affected You",
+                extra: false,
+                prompt: "Talk about:\n1. A piece of art that affected you\n2. Why art influences the public\n3. How art contributes to culture and society",
+                sample: `Now, I would like to answer three important questions about art: a piece of art that affected me, why art influences people, and its role in our society.\n\n1. A Piece of Art That Affected Me\nA piece of art that deeply impressed me is the Mona Lisa by Leonardo da Vinci, which I first saw in an art book at school. Her mysterious smile and expressive eyes made me realize that a simple painting can hold deep human emotions.\n\n2. Why Art Influences the Public\n• First, art has no language barriers; anyone can feel the emotion of a painting or melody instantly.\n• Second, art raises awareness about social issues like nature conservation or peace.\n\n3. Art, Culture, and Society\nArt is the soul of culture. Traditional music, crafts, and museums keep our ancestors' history alive and bring communities together.\n\nConclusion\nIn conclusion, art is a powerful tool that connects people, inspires minds, and protects our cultural heritage.`
+            },
+            // +10 QO'SHIMCHA PART 2 MAVZULARI
+            {
+                title: "19. A Teacher Who Inspired Your Life",
+                extra: true,
+                prompt: "Talk about:\n1. A teacher who made a strong impression on you\n2. How this teacher helped you improve\n3. Why good teachers are vital for a country's future",
+                sample: `I would like to talk about a teacher who inspired me, how they helped me grow, and why teachers are the backbone of society.\n\n1. A Teacher Who Inspired Me\nThe teacher who influenced me most was my high school English teacher. Unlike strict teachers who only focused on memorizing rules, she made every lesson interactive and encouraging.\n\n2. How She Helped Me Improve\nAt first, I was shy to speak English in front of others. She invited me to after-school speaking clubs and praised my small steps forward. Her patience gave me the confidence to choose teaching and language study as my own path.\n\n3. Why Good Teachers Are Vital\n• First, teachers shape the character and critical thinking of the next generation.\n• Second, every doctor, engineer, and leader starts their journey in a classroom.\n\nConclusion\nIn conclusion, a dedicated teacher does not just teach a subject; they open doors to a student's future.`
+            },
+            {
+                title: "20. A Book That Changed Your Mindset",
+                extra: true,
+                prompt: "Talk about:\n1. A book you read that influenced you\n2. How you applied its lessons in daily life\n3. Why reading books is still important in the digital age",
+                sample: `Today, I want to talk about a book that changed my mindset, how I used its advice, and why reading remains essential today.\n\n1. A Book That Influenced Me\nLast year, I read the famous self-development book 'Atomic Habits' by James Clear. It explains how tiny daily improvements—just one percent every day—lead to big long-term achievements.\n\n2. Applying Its Lessons\nAfter reading it, I stopped waiting for motivation and built a simple daily habit: learning ten new English collocations every morning and practicing writing for thirty minutes. Within months, my results improved dramatically.\n\n3. Why Reading Matters in the Digital Age\nWhile short social media videos make our attention span shorter, reading books trains deep focus, enriches vocabulary, and develops empathy.\n\nConclusion\nIn conclusion, a good book is like a wise mentor that can transform our daily habits and future.`
+            },
+            {
+                title: "21. A Time You Helped a Stranger or Neighbour",
+                extra: true,
+                prompt: "Talk about:\n1. A situation where you helped someone\n2. How both of you felt afterward\n3. Why kindness and volunteering matter in modern cities",
+                sample: `I want to share a time I helped someone, how it felt, and why mutual help is so important in our communities.\n\n1. A Situation Where I Helped Someone\nA few months ago, on a rainy evening, I saw an elderly neighbour carrying heavy grocery bags from the market. I immediately walked over, carried her bags all the way to her door, and helped her call her family.\n\n2. How We Felt Afterward\nShe smiled warmly and blessed me, which made me feel a deep sense of happiness and peace. Helping someone without expecting anything in return is truly rewarding.\n\n3. Why Kindness Matters in Modern Cities\n• First, small acts of kindness reduce loneliness, especially for elderly citizens.\n• Second, a supportive community where neighbours help each other is safer and happier for everyone.\n\nConclusion\nIn conclusion, kindness costs nothing, but it makes our society a much warmer place to live.`
+            },
+            {
+                title: "22. A Piece of Technology You Use Every Day",
+                extra: true,
+                prompt: "Talk about:\n1. A device or piece of technology you use daily\n2. How it helps you in your studies or work\n3. How to avoid becoming overly dependent on technology",
+                sample: `I would like to talk about a piece of technology I rely on daily, its benefits, and how we can use technology wisely.\n\n1. A Device I Use Daily\nThe device I use every single day is my portable laptop, which I bought two years ago. It is lightweight, fast, and goes with me everywhere.\n\n2. How It Helps My Studies and Work\nI use my laptop to create interactive HTML tests for students, read PDF books, practice writing essays, and attend online training courses. Without it, preparing educational materials would take ten times longer.\n\n3. Avoiding Over-Dependence\nTo prevent screen fatigue and addiction, we should set screen-free hours in the evening, take regular breaks to exercise outdoors, and never let gadgets replace face-to-face family conversations.\n\nConclusion\nIn conclusion, technology is a wonderful servant when we control it with discipline.`
+            },
+            {
+                title: "23. A Time You Worked in a Team",
+                extra: true,
+                prompt: "Talk about:\n1. A successful team project you participated in\n2. What challenges your team faced and solved\n3. Why teamwork is valued in modern workplaces",
+                sample: `Today, I want to talk about a team project I joined, how we overcame challenges, and why teamwork is essential at work.\n\n1. A Successful Team Project\nLast semester, three colleagues and I worked together to prepare a mock Olympiad tournament for local students. Each of us took responsibility for a different section: reading, grammar, listening, and organization.\n\n2. Challenges We Solved\nInitially, we disagreed on the difficulty level of the questions. By listening to each other respectfully and testing the questions together, we found the perfect balance.\n\n3. Why Teamwork Is Valued\n• First, a team combines different talents and perspectives that one person alone does not have.\n• Second, sharing a heavy workload reduces stress and produces higher-quality results.\n\nConclusion\nIn conclusion, knowing how to cooperate with others is one of the keys to professional success.`
+            },
+            {
+                title: "24. A Healthy Habit You Developed",
+                extra: true,
+                prompt: "Talk about:\n1. A healthy lifestyle change you made\n2. What positive effects it had on your body and mind\n3. Why many modern people struggle to live healthily",
+                sample: `I want to share a healthy habit I started, its benefits, and why staying healthy can be challenging today.\n\n1. A Healthy Habit I Developed\nFour months ago, I decided to stop using my phone late at night and started waking up at 6:00 AM to do twenty minutes of morning exercise and drink warm water.\n\n2. Positive Effects on Body and Mind\nPreviously, I often woke up feeling groggy. Since starting this routine, my sleep quality has improved, my back feels stronger, and my morning concentration during study hours has doubled.\n\n3. Why People Struggle to Live Healthily\n• Sedentary jobs: Many people sit in front of computers all day.\n• Fast food convenience: Busy workers grab cheap junk food instead of cooking fresh meals.\n\nConclusion\nIn conclusion, small daily habits in sleep and exercise are the best investment in our long-term health.`
+            },
+            {
+                title: "25. An Environmental Problem in Your Area",
+                extra: true,
+                prompt: "Talk about:\n1. An environmental issue you have noticed in your town\n2. What you and local people can do to help\n3. Why protecting nature is everyone's responsibility",
+                sample: `I would like to talk about an environmental problem in my area, practical solutions, and our duty toward nature.\n\n1. An Environmental Issue I Noticed\nOver the past few years, I have noticed an increase in single-use plastic bags littering streets and canals, along with rising exhaust fumes from the growing number of cars.\n\n2. What Local People Can Do\nLast month, our neighbourhood youth organized a weekend hashhar (clean-up) and planted fifty young trees along the street. In daily life, we can carry reusable cloth bags when shopping and walk or cycle for short trips.\n\n3. Why Protecting Nature Is Everyone's Duty\nThe government alone cannot keep every street clean if citizens throw litter carelessly. Clean air, water, and green parks directly affect our children's health.\n\nConclusion\nIn conclusion, protecting the environment starts with our own everyday habits.`
+            },
+            {
+                title: "26. A Time YouManaged Money Wisely",
+                extra: true,
+                prompt: "Talk about:\n1. A time you saved money to buy something important\n2. How you controlled your daily expenses\n3. Why schools should teach financial literacy to teenagers",
+                sample: `Today, I want to talk about a time I saved money for an important goal, how I budgeted, and why financial literacy matters.\n\n1. Saving for an Important Goal\nLast year, I wanted to buy a hosting plan and register my own educational domain name to build a website, without asking my parents for money.\n\n2. How I Controlled My Expenses\nFor three months, I wrote down every expense in a notebook, cut out unnecessary snacks and taxi rides, and set aside twenty percent of my earnings every week until I reached my target.\n\n3. Why Schools Should Teach Financial Literacy\nMany young adults waste money on impulse online shopping because nobody taught them how to budget or save. Teaching money management at school prevents debt and builds independence.\n\nConclusion\nIn conclusion, managing money wisely gives us freedom and helps us turn our plans into reality.`
+            },
+            {
+                title: "27. A Historical Monument You Admire",
+                extra: true,
+                prompt: "Talk about:\n1. A historical building or monument you have visited\n2. What impressed you most about it\n3. Why preserving historical monuments is important",
+                sample: `I want to talk about a historical monument I admire, my impressions of it, and why we must protect our heritage.\n\n1. A Monument I Visited\nThe monument that impressed me most is the Registan ensemble in Samarkand, which I visited with my friends in spring.\n\n2. What Impressed Me Most\nI was amazed by the giant portals covered in blue and turquoise mosaic tiles that have survived earthquakes and centuries of weather. Knowing that great astronomers like Mirzo Ulugbek taught science there six hundred years ago made me feel proud.\n\n3. Why Preserving Monuments Matters\n• Cultural identity: Monuments remind young generations of their ancestors' wisdom.\n• Economic value: Historical sites attract thousands of international tourists, creating local jobs.\n\nConclusion\nIn conclusion, historical monuments are a bridge between our past and our future.`
+            },
+            {
+                title: "28. A Time YouWere Late or Missed an Opportunity",
+                extra: true,
+                prompt: "Talk about:\n1. A time you arrived late for an important event\n2. What caused the delay and how you handled it\n3. Why punctuality is valued in professional life",
+                sample: `I would like to share a story about a time I was late, what I learned from it, and why being punctual is so important.\n\n1. A Time I Arrived Late\nLast winter, I was going to a regional training seminar, and I arrived twenty minutes after the session had started.\n\n2. What Caused the Delay\nHeavy snow caused a huge traffic jam on the main road, and I had left home with just enough time for normal traffic. I apologized politely to the organizer during the break and borrowed notes from a colleague.\n\n3. Why Punctuality Is Valued\n• First, arriving on time shows that you respect other people's time and schedule.\n• Second, in exams and job interviews, being late creates stress and leaves a poor impression.\n\nConclusion\nIn conclusion, that experience taught me to always leave home thirty minutes early for important events.`
+            }
+        ];
+
+        // ================= PART 3 DATA: FAYLDAGI BARCHA FOR/AGAINST MAVZULAR + 10 TA QO'SHIMCHA (JAMI 23 TA) =================
+        const part3Data = [
+            {
+                title: "1. Public Transport Should Be Free for Everyone",
+                extra: false,
+                forList: ["Reduces traffic congestion and pollution", "Encourages people to use environmentally friendly transportation", "Helps low-income individuals travel more easily"],
+                againstList: ["Extremely expensive for governments to fund", "Overcrowding could reduce comfort and safety", "People might overuse public transport for unnecessary trips"],
+                sample: `Today I would like to discuss whether public transport should be made completely free for everyone.\n\nOn the one hand, there are strong arguments in favour of free public transit. First and foremost, it would significantly reduce traffic congestion and air pollution in big cities, as thousands of car drivers would have a financial incentive to take buses and the metro instead. Secondly, fare-free transport helps low-income families and students travel to work and university much more easily without worrying about daily ticket costs.\n\nOn the other hand, opponents point out several serious drawbacks. The main concern is that running and maintaining buses and trains is extremely expensive for governments to fund, which could lead to higher taxes for citizens. Furthermore, if rides are completely free, buses might become overcrowded during rush hours, reducing passenger comfort and safety.\n\nIn conclusion, while making public transport completely free for everyone may be too costly for the state budget, I believe offering free rides to students, pensioners, and low-income citizens while keeping fares affordable for others is the most balanced solution.`
+            },
+            {
+                title: "2. Year-Round Schooling Is Better for Students",
+                extra: false,
+                forList: ["Reduces summer learning loss", "Keeps students engaged consistently", "Helps working parents with childcare"],
+                againstList: ["Lack of time to relax and recharge", "Increases stress and burnout", "Limits opportunities for summer activities"],
+                sample: `The question of whether year-round schooling is better for students than the traditional calendar with a long summer holiday is widely debated.\n\nProponents of year-round schooling argue that shorter, more frequent breaks throughout the year reduce 'summer learning loss', where children forget math and language skills during a three-month break. Moreover, it keeps students consistently engaged in their studies and helps working parents who struggle to find childcare during long summers.\n\nConversely, critics emphasize that both students and teachers need a long summer break to relax and recharge their batteries. Studying twelve months a year without a long pause can easily increase academic stress and cause mental burnout. Additionally, summer holidays give teenagers valuable time to travel, visit grandparents in villages, or learn practical life skills outside the classroom.\n\nAll in all, I believe the traditional school calendar with a proper summer break is healthier, provided that students read books and stay active during the holidays.`
+            },
+            {
+                title: "3. Owning a Pet Improves Quality of Life",
+                extra: false,
+                forList: ["Provides companionship and emotional support", "Encourages a sense of responsibility", "Can be beneficial for mental health"],
+                againstList: ["Pets require time, money, and care", "Not suitable for people with allergies or certain lifestyles", "Can lead to emotional distress if not managed properly"],
+                sample: `Let's examine whether owning a pet truly improves a person's quality of life.\n\nOn the positive side, keeping a pet such as a cat or a dog brings wonderful companionship and emotional support, especially for children and elderly people living alone. Caring for an animal every day also teaches young people a strong sense of responsibility and empathy, while studies show that playing with pets reduces daily stress and improves mental health.\n\nOn the flip side, pet ownership is not suitable for everyone. Animals require a great deal of time, money for food and veterinary care, and daily attention. For busy workers who travel frequently or people who suffer from allergies and live in small apartments, keeping a pet can become a stressful burden.\n\nIn conclusion, owning a pet certainly enriches quality of life, but only for families who have the time, space, and commitment to care for the animal properly.`
+            },
+            {
+                title: "4. Cultural Heritage Sites Should Be Open to Tourists",
+                extra: false,
+                forList: ["Increases awareness of history", "Boosts local economy", "Provides funding for preservation"],
+                againstList: ["Damages fragile sites", "Adverse impact on environment", "Focus shifts to profit over heritage"],
+                sample: `Whether ancient cultural heritage sites should be open to mass tourism is a crucial topic for countries with rich history like Uzbekistan.\n\nOn the one hand, opening historical monuments to visitors increases global awareness of our history and culture. More importantly, tourism boosts the local economy by creating jobs in hotels, restaurants, and craft markets, while ticket revenue provides essential funding for restoring and preserving those ancient buildings.\n\nOn the other hand, uncontrolled tourism can damage fragile historical sites. Thousands of footsteps, litter, and humidity can wear down ancient tiles and walls. Sometimes, authorities focus too much on commercial profit rather than protecting the authentic spirit of the heritage site.\n\nTo sum up, cultural heritage sites should definitely remain open to tourists, but with strict visitor rules, daily ticket limits, and careful conservation management.`
+            },
+            {
+                title: "5. Public Libraries Should Be Replaced by Digital Resources",
+                extra: false,
+                forList: ["Digital resources are more accessible and available 24/7", "They reduce costs associated with maintaining physical spaces", "Technology offers interactive tools for an enhanced learning experience"],
+                againstList: ["Not everyone has access to digital devices or reliable internet", "Libraries provide a quiet communal space for study and collaboration", "Digital resources can't replicate the tactile experience of reading physical books"],
+                sample: `In the digital era, some people suggest that traditional public libraries should be completely replaced by online e-books and digital databases.\n\nAdvocates of this view point out that digital resources are accessible 24/7 from anywhere with a smartphone, saving students travel time. Replacing large buildings with online platforms also reduces government costs for heating, electricity, and building maintenance, while offering interactive search tools.\n\nNevertheless, I strongly agree with those who defend physical libraries. Firstly, not every student from a low-income family has a personal laptop or fast internet at home. Secondly, public libraries provide a quiet, distraction-free community space where young people can focus on studying away from noisy homes. Finally, many readers still prefer the feeling of real paper books.\n\nIn conclusion, rather than closing public libraries, we should modernize them by combining printed books with free digital computers and Wi-Fi.`
+            },
+            {
+                title: "6. Countries Should Invest More in Renewable Energy Sources",
+                extra: false,
+                forList: ["Reduces dependence on fossil fuels", "Long-term economic benefits", "More cost-effective and eco-friendly in the long run"],
+                againstList: ["Expensive initial investment in infrastructure", "Weather-dependent and sometimes unreliable", "Challenging to transition without disrupting economies"],
+                sample: `Investing in renewable energy sources such as solar and wind power is one of the most urgent discussions in modern economics and ecology.\n\nOn the one hand, shifting to green energy reduces a country's dependence on polluting fossil fuels like coal, oil, and gas. In the long run, solar and wind power bring huge economic and health benefits by cutting carbon emissions and providing inexhaustible natural energy.\n\nOn the other hand, critics note that the initial investment required to build solar plants and modern power grids is extremely expensive. Moreover, renewable energy is weather-dependent—solar panels do not produce power at night or during storms—making a sudden transition risky for factories.\n\nIn conclusion, countries must steadily increase their investment in renewable energy while using backup storage systems to ensure stable electricity for everyone.`
+            },
+            {
+                title: "7. Children Should Use Phones Less",
+                extra: false,
+                forList: ["Improves concentration at school", "Encourages physical activity", "Reduces online dangers and eye strain"],
+                againstList: ["Phones support fast communication with parents", "Useful educational applications exist", "Technology skills are important today"],
+                sample: `Whether children should use smartphones less is a major concern for modern parents and teachers.\n\nThere are strong reasons to limit children's screen time. Spending fewer hours on phones improves students' concentration at school and sleep quality at night. It also encourages kids to play physical sports outdoors with friends and protects them from online dangers and gaming addiction.\n\nHowever, we cannot ban phones completely. Smartphones allow parents to stay in touch with their children for safety when they are at school. In addition, there are many useful educational apps and dictionaries that help children learn foreign languages and develop digital skills.\n\nOverall, children should definitely use phones less for entertainment and games, while using them in moderation for learning and communication under parental guidance.`
+            },
+            {
+                title: "8. University Education Should Be Free",
+                extra: false,
+                forList: ["Equal opportunities for everyone regardless of wealth", "Reduces student debt and financial stress", "Creates a more educated and skilled society"],
+                againstList: ["Extremely expensive for the government budget", "Some students might waste opportunities if it is free", "Higher taxes may be necessary for citizens"],
+                sample: `The debate over whether university education should be completely free for all students has strong arguments on both sides.\n\nSupporters of tuition-free higher education argue that it gives equal opportunities to talented youth from low-income families, ensuring that a person's future depends on ability rather than money. It also eliminates heavy student debt and creates a highly educated workforce that drives economic growth.\n\nOpponents, however, point out that funding free universities for everyone places a massive financial burden on the state budget, which often requires raising taxes. Furthermore, if tuition costs nothing, some unmotivated students might not take their studies seriously and waste university resources.\n\nIn conclusion, I believe the best approach is providing full state scholarships to hardworking, high-achieving students and those from low-income families.`
+            },
+            {
+                title: "9. National Dress Should Be Worn on Special Occasions",
+                extra: false,
+                forList: ["Promotes national identity and unity", "Honors cultural traditions and ancestors", "Encourages pride in heritage among youth"],
+                againstList: ["Can be uncomfortable or impractical in daily work", "Seems less appealing for some modern youth", "Expensive to purchase or maintain handmade fabrics"],
+                sample: `Wearing traditional national dress, such as atlas, adras, and doppi in Uzbekistan, on special occasions is a wonderful cultural topic.\n\nOn the plus side, wearing national clothes during holidays like Navruz, Independence Day, and weddings promotes our national identity and honours our ancestors' traditions. It creates a colourful festive atmosphere and instils cultural pride in the younger generation.\n\nOn the other hand, some people argue that traditional garments can be less practical for fast-paced modern movement or hot weather, and authentic handmade national clothes can be quite expensive to buy for a single day.\n\nIn conclusion, while casual modern clothes are practical for everyday work, wearing our beautiful national dress on special holidays is a tradition we should proudly keep alive.`
+            },
+            {
+                title: "10. Technology Makes People More Isolated",
+                extra: false,
+                forList: ["Less face-to-face communication in families", "Increased screen addiction among youth", "Weakens real neighborhood relationships"],
+                againstList: ["Easier global communication across distances", "Helps maintain long-distance friendships", "Creates online learning and hobby communities"],
+                sample: `Does modern technology make people more isolated, or does it bring us closer together? This is a paradox of our digital age.\n\nOn the one hand, excessive use of smartphones and social media often reduces face-to-face communication. Even when family members sit in the same room, everyone is frequently glued to their own screen, which weakens real-life neighbourhood and family bonds.\n\nOn the other hand, technology has made global communication effortless. Video calls allow people working or studying abroad to talk to their parents every day, and online communities help students connect with peers who share the same academic interests.\n\nUltimately, technology itself does not isolate people—it is how we use it. If we use digital tools to arrange real-life meetings rather than replace them, we can enjoy the best of both worlds.`
+            },
+            {
+                title: "11. Remote Work Is Better Than Office Work",
+                extra: false,
+                forList: ["Saves daily commuting time and money", "Better work-life balance and flexibility", "Lower office rental costs for businesses"],
+                againstList: ["Less social interaction and loneliness", "Difficult team communication and supervision", "Home distractions can reduce productivity"],
+                sample: `Since the rise of high-speed internet, remote work from home has become a popular alternative to traditional office work.\n\nOn the one hand, working from home saves employees two hours of stressful daily commuting in traffic, which improves work-life balance and saves money on transport. Companies also benefit from lower office rent and electricity bills.\n\nOn the other hand, working alone at home every day reduces social interaction with colleagues and can lead to feelings of isolation. Moreover, household chores and family noise can distract workers and make teamwork harder to coordinate.\n\nIn conclusion, a hybrid model—working three days at the office and two days from home—combines the teamwork of an office with the flexibility of remote work.`
+            },
+            {
+                title: "12. Students Should Be Allowed to Choose Their Own Subjects",
+                extra: false,
+                forList: ["Increases motivation and engagement in learning", "Builds a sense of responsibility over education", "Aligns subjects with future career goals"],
+                againstList: ["Teenagers may lack maturity to choose wisely", "Creates a lack of balance in general education", "Risk of dropping essential subjects like math or science"],
+                sample: `Should school students be allowed to choose their own subjects, or follow a fixed national curriculum?\n\nProponents of free choice argue that when students study subjects they genuinely enjoy and need for their future university major, their motivation and exam results improve dramatically. It also teaches teenagers responsibility over their own career path.\n\nConversely, critics warn that thirteen- or fourteen-year-old students may not have enough life experience to choose wisely. Given complete freedom, many teenagers might drop difficult but essential subjects like mathematics, physics, or foreign languages just to take easy classes.\n\nIn conclusion, schools should keep core subjects compulsory for everyone up to ninth grade, and then allow senior students in grades 10 and 11 to choose elective subjects matching their future profession.`
+            },
+            {
+                title: "13. Online Privacy Is More Important Than National Security",
+                extra: false,
+                forList: ["Personal freedom and privacy are fundamental human rights", "Government surveillance can be misused", "Protecting privacy builds public trust"],
+                againstList: ["Some surveillance is necessary to prevent crime and cyberattacks", "Citizens may need to sacrifice some privacy for public safety", "Modern security systems rely on digital data to catch criminals"],
+                sample: `The balance between online privacy and national security is one of the most complex dilemmas of the digital century.\n\nOn the one hand, personal privacy is a fundamental right. Citizens want to know that their private messages, bank details, and family photos are protected from unauthorized monitoring, as respecting privacy builds trust between people and institutions.\n\nOn the other hand, law enforcement agencies argue that limited digital monitoring is essential to prevent cybercrime, financial fraud, and terrorism. Without access to digital evidence, catching modern online criminals would be almost impossible.\n\nIn conclusion, neither side should be ignored: authorities must have legal tools to protect public safety, while strict laws must safeguard ordinary citizens' private data.`
+            },
+            {
+                title: "14. Art Classes Should Be Mandatory in Schools",
+                extra: false,
+                forList: ["Encourages creativity and self-expression", "Improves creative problem-solving skills", "Provides mental relief from heavy academic subjects"],
+                againstList: ["Not every student has talent or interest in art", "Reduces school hours for core subjects like math and science", "Expensive for schools to buy art and music supplies"],
+                sample: `Whether art and music classes should be compulsory in schools is a topic that divides educators.\n\nSupporters emphasize that creative classes nurture imagination, emotional expression, and innovative thinking—skills that machines cannot replace. Furthermore, painting or playing music gives students a healthy mental break from stressful math and science lessons.\n\nCritics, however, argue that students who have no interest or talent in drawing feel frustrated when graded on art, and that senior students need more hours for exam subjects.\n\nIn conclusion, art and music should be mandatory in primary and middle school to help children discover their talents, but without strict grading pressure.`
+            },
+            // +10 QO'SHIMCHA PART 3 BAHSLI MAVZULAR
+            {
+                title: "15. Artificial Intelligence Will Replace Most Human Teachers",
+                extra: true,
+                forList: ["AI provides 24/7 personalized lessons at low cost", "Instant grading and access to global information", "Helps students practice languages at their own pace"],
+                againstList: ["AI lacks human empathy, warmth, and moral guidance", "Teachers inspire motivation and discipline in ways machines cannot", "Students need real social interaction in a classroom"],
+                sample: `With the rapid rise of Artificial Intelligence, many people wonder whether AI programs will eventually replace human teachers in schools.\n\nOn the one hand, AI tools offer great advantages in education. They can provide 24/7 personalized practice, check grammar essays in seconds, and allow students to learn at their own pace from home.\n\nOn the other hand, a computer program can never replace the human heart of a real teacher. Education is not just about memorizing facts; it is about emotional support, moral upbringing, teamwork, and inspiration. When a student feels discouraged, only a caring human mentor can understand their feelings and motivate them.\n\nIn conclusion, AI will be a powerful assistant for teachers, but it will never replace them.`
+            },
+            {
+                title: "16. Fast Food Should Be Heavily Taxed by the Government",
+                extra: true,
+                forList: ["Reduces obesity, diabetes, and heart disease", "Encourages people to cook healthy homemade meals", "Tax revenue can fund public hospitals and sports parks"],
+                againstList: ["Unfairly affects low-income families and busy workers", "People should have personal freedom to choose what they eat", "Could hurt small local cafes and food businesses"],
+                sample: `Should governments impose a heavy tax on fast food and sugary drinks to improve public health?\n\nProponents of a 'junk food tax' argue that high prices discourage people—especially teenagers—from eating unhealthy burgers and sodas every day, reducing obesity and hospital costs. The tax money collected can also be used to build free sports facilities.\n\nConversely, opponents argue that what people eat is a matter of personal choice, and higher food taxes hurt busy, low-income workers and small local food businesses.\n\nIn conclusion, a moderate tax on sugary drinks combined with cheaper prices for fresh fruits and vegetables is the most effective way to promote healthy eating.`
+            },
+            {
+                title: "17. Cash Will Completely Disappear in the Near Future",
+                extra: true,
+                forList: ["Digital payments are faster, cleaner, and more convenient", "Reduces street theft and tax evasion", "Easy to track personal spending on mobile apps"],
+                againstList: ["Power outages or hacker attacks can freeze digital banking", "Elderly people in villages struggle with smartphone apps", "People spend more carelessly when using plastic cards"],
+                sample: `As mobile banking apps and credit cards become universal, some economists predict that physical paper cash will disappear completely.\n\nOn the one hand, cashless payments are fast, hygienic, and convenient. Shoppers do not need to carry heavy wallets, and digital records help prevent street crime and tax evasion.\n\nOn the other hand, eliminating physical money entirely is risky. During electricity blackouts, internet failures, or cyberattacks, digital terminals stop working. Moreover, many elderly citizens still rely on paper cash for daily shopping.\n\nIn conclusion, while digital payments will dominate, countries should always keep physical cash as a reliable backup.`
+            },
+            {
+                title: "18. Studying Abroad Is Better Than Studying in Your Home Country",
+                extra: true,
+                forList: ["Access to top global universities and laboratories", "Full immersion in a foreign language and culture", "Builds independence and international career networks"],
+                againstList: ["Extremely high tuition fees and living costs", "Severe homesickness, loneliness, and culture shock", "Local universities are improving rapidly and allow family support"],
+                sample: `Many ambitious students dream of studying abroad, while others prefer attending universities in their home country.\n\nStudying overseas offers clear benefits: students immerse themselves in a foreign language daily, gain access to international research labs, and become independent by living on their own.\n\nHowever, studying abroad is extremely expensive, often placing a heavy financial burden on families, and many young students suffer from loneliness and culture shock far from home. Meanwhile, universities in Uzbekistan are opening international branches that offer quality degrees close to family support.\n\nIn conclusion, while studying abroad is a great experience for a Master's degree, completing a Bachelor's degree at home first is often wiser and more affordable.`
+            },
+            {
+                title: "19. Exams Are the Best Way to Measure a Student's Intelligence",
+                extra: true,
+                forList: ["Provides a fair, standardized score for all applicants", "Motivates students to revise and organize their knowledge", "Easy for universities to compare thousands of candidates"],
+                againstList: ["Exams only test memory on one day under high stress", "Talented students may fail due to exam anxiety", "Ignores creativity, teamwork, and practical life skills"],
+                sample: `Are formal exams the fairest way to measure a student's ability, or should schools rely on continuous coursework?\n\nSupporters of formal exams point out that standardized tests treat every candidate equally, prevent cheating, and motivate students to review the entire subject thoroughly.\n\nCritics, however, argue that a two-hour exam only measures how well a student handles stress on a single morning. A brilliant student who gets sick or anxious on exam day may get an unfair low score, and written tests cannot measure creativity or teamwork.\n\nIn conclusion, combining final exams with year-round project grades gives the most accurate picture of a student's true potential.`
+            },
+            {
+                title: "20. Homework Should Be Abolished in Primary Schools",
+                extra: true,
+                forList: ["Young children need time to play outdoors and sleep", "Reduces family stress in the evenings", "Classroom hours should be enough for primary learning"],
+                againstList: ["Homework builds discipline and study habits early", "Helps parents see what their child is learning at school", "Reinforces reading and math skills taught in class"],
+                sample: `Whether primary school children should be given daily homework is an ongoing debate among educators.\n\nThose in favour of abolishing homework for young kids argue that after five hours at school, seven- or eight-year-olds need to run outdoors, play, and rest. Heavy homework causes tears at home and steals family time.\n\nOn the other hand, many teachers believe that twenty minutes of light practice at home builds self-discipline and helps parents stay involved in their child's education.\n\nIn conclusion, heavy written homework should be removed in primary school and replaced with fun, short reading stories with parents.`
+            },
+            {
+                title: "21. Social Media Influencers Do More Harm Than Good to Youth",
+                extra: true,
+                forList: ["Promote unrealistic luxury lifestyles and materialism", "Encourage teenagers to waste hours scrolling", "Spread unverified advice on health and money"],
+                againstList: ["Educational and fitness bloggers motivate self-improvement", "Help young people learn languages and coding for free", "Provide entertainment and creative inspiration"],
+                sample: `Social media influencers have a massive following among teenagers today, raising the question of whether their influence is harmful or helpful.\n\nOn the negative side, many commercial influencers show off fake luxury lifestyles, expensive cars, and filtered beauty, which makes ordinary teenagers feel dissatisfied with their own lives and encourages wasteful spending.\n\nOn the positive side, educational bloggers, language teachers, and fitness coaches on YouTube and Telegram inspire thousands of young people to learn English, read books, and exercise for free.\n\nIn conclusion, influencers themselves are not all bad—young people simply need the wisdom to follow educators rather than show-offs.`
+            },
+            {
+                title: "22. Living in a Big City Is Better Than Living in the Countryside",
+                extra: true,
+                forList: ["Better universities, hospitals, and high-paying jobs", "Convenient public transport and modern entertainment", "Faster internet and career networking opportunities"],
+                againstList: ["High cost of living, air pollution, and noisy traffic jams", "Stressful fast pace of life and smaller apartments", "Villages offer fresh air, organic food, and close communities"],
+                sample: `Comparing big city life with living in the countryside reveals clear trade-offs in lifestyle and wellbeing.\n\nBig cities attract young people because they offer top universities, specialized hospitals, high-paying corporate jobs, and modern facilities.\n\nHowever, city dwellers pay a high price in daily traffic jams, air pollution, expensive rent, and constant stress. In contrast, the countryside offers clean air, organic food, quiet nature, and warm neighbourhood relationships.\n\nIn conclusion, big cities are ideal for young adults building their education and career, while quiet towns and villages offer a healthier environment for family relaxation.`
+            },
+            {
+                title: "23.High Salary Is the Most Important Factor When Choosing a Job",
+                extra: true,
+                forList: ["Money is essential to support a family and buy a home", "High pay rewards years of hard study and skill", "Financial security reduces life stress"],
+                againstList: ["A toxic workplace with high stress ruins health", "Job satisfaction and passion matter more for long-term happiness", "Good colleagues and work-life balance cannot be bought"],
+                sample: `When choosing a career, should young people prioritize a high salary above everything else?\n\nUndeniably, earning a good income is vital. Money allows a person to support their parents, buy a comfortable home, afford quality healthcare, and live without financial anxiety.\n\nNevertheless, chasing money alone often leads to burnout. If a person works in a job they hate with a stressful boss and no free time for family, even a huge salary will not make them happy.\n\nIn conclusion, while a fair salary is necessary, finding a profession that matches your talent and offers a healthy work-life balance is equally important.`
+            }
+        ];
+
+        // Holat o'zgaruvchilari
+        let currentPart = 1;
+        let currentIdx = 0;
+        let studentName = "";
+        let sampleVisible = true;
+
+        // Taymer o'zgaruvchilari
+        let timerInterval = null;
+        let isPrepPhase = true;
+        let timeLeft = 5;
+        let timerRunning = false;
+
+        document.getElementById("student-name-input").addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                enterPlatform();
+            }
+        });
+
+        function enterPlatform() {
+            const val = document.getElementById("student-name-input").value.trim();
+            studentName = val !== "" ? val : "O'quvchi";
+            document.getElementById("student-name-display").textContent = studentName;
+            document.getElementById("login-overlay").style.display = "none";
+
+            try {
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(function(){});
+                }
+            } catch (e) {}
+
+            selectPart(1);
+        }
+
+        function getActiveList() {
+            if (currentPart === 1) return part1Data;
+            if (currentPart === 2) return part2Data;
+            return part3Data;
+        }
+
+        function selectPart(pNum) {
+            currentPart = pNum;
+            currentIdx = 0;
+
+            const root = document.documentElement;
+            if (pNum === 1) {
+                root.style.setProperty("--active-main", "#0d9488");
+                root.style.setProperty("--active-light", "#ccfbf1");
+                root.style.setProperty("--active-grad", "linear-gradient(135deg, #0d9488 0%, #0284c7 100%)");
+                document.getElementById("brand-logo").textContent = "P1";
+                document.getElementById("sidebar-header-text").textContent = `PART 1 SAVOLLARI (${part1Data.length} TA)`;
+                document.getElementById("timer-rules-text").innerHTML = `<strong>Part 1 Reglamenti:</strong><br>⏱ Tayyorlanish: <strong>5 soniya</strong><br>🎙 Gapirish vaqti: <strong>30 soniya</strong>`;
+            } else if (pNum === 2) {
+                root.style.setProperty("--active-main", "#7c3aed");
+                root.style.setProperty("--active-light", "#ede9fe");
+                root.style.setProperty("--active-grad", "linear-gradient(135deg, #7c3aed 0%, #db2777 100%)");
+                document.getElementById("brand-logo").textContent = "P2";
+                document.getElementById("sidebar-header-text").textContent = `PART 2 MAVZULARI (${part2Data.length} TA)`;
+                document.getElementById("timer-rules-text").innerHTML = `<strong>Part 2 Reglamenti:</strong><br>⏱ Tayyorlanish: <strong>1 daqiqa (60 sek)</strong><br>🎙 Gapirish vaqti: <strong>2 daqiqa (120 sek)</strong>`;
+            } else {
+                root.style.setProperty("--active-main", "#ea580c");
+                root.style.setProperty("--active-light", "#ffedd5");
+                root.style.setProperty("--active-grad", "linear-gradient(135deg, #ea580c 0%, #dc2626 100%)");
+                document.getElementById("brand-logo").textContent = "P3";
+                document.getElementById("sidebar-header-text").textContent = `PART 3 MUHOKAMA (${part3Data.length} TA)`;
+                document.getElementById("timer-rules-text").innerHTML = `<strong>Part 3 Reglamenti:</strong><br>⏱ Tayyorlanish: <strong>1 daqiqa (60 sek)</strong><br>🎙 Gapirish vaqti: <strong>2 daqiqa (120 sek)</strong>`;
+            }
+
+            document.getElementById("btn-p1").classList.toggle("active", pNum === 1);
+            document.getElementById("btn-p2").classList.toggle("active", pNum === 2);
+            document.getElementById("btn-p3").classList.toggle("active", pNum === 3);
+
+            renderSidebar();
+            loadQuestion(0);
+        }
+
+        function renderSidebar() {
+            const arr = getActiveList();
+            const list = document.getElementById("topics-list");
+            list.innerHTML = "";
+
+            arr.forEach((item, idx) => {
+                const li = document.createElement("li");
+                li.className = "topic-item" + (idx === currentIdx ? " active" : "");
+                const titleText = currentPart === 1 ? item.q : item.title.replace(/^\d+\.\s*/, "");
+                const extraBadge = "";
+                li.innerHTML = `<span class="topic-num">${idx + 1}</span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${titleText}</span>${extraBadge}`;
+                li.onclick = () => loadQuestion(idx);
+                list.appendChild(li);
+            });
+        }
+
+        function loadQuestion(idx) {
+            currentIdx = idx;
+            renderSidebar();
+
+            const arr = getActiveList();
+            const item = arr[idx];
+
+            document.getElementById("card-part-pill").textContent = `PART ${currentPart} • SAVOL ${idx + 1} / ${arr.length}`;
+            document.getElementById("card-source-tag").textContent = "";
+
+            const qBox = document.getElementById("question-display-text");
+            const p3Box = document.getElementById("part3-arguments-container");
+
+            if (currentPart === 1) {
+                qBox.textContent = `${idx + 1}. ${item.q}`;
+                p3Box.style.display = "none";
+            } else if (currentPart === 2) {
+                qBox.textContent = `${item.title}\n\n${item.prompt}`;
+                p3Box.style.display = "none";
+            } else {
+                qBox.textContent = item.title;
+                p3Box.style.display = "block";
+                p3Box.innerHTML = `
+                    <div class="for-against-grid">
+                        <div class="fa-box fa-for">
+                            <h5>👍 FOR (Qo'llab-quvvatlovchi dalillar)</h5>
+                            <ul>${item.forList.map(f => `<li>${f}</li>`).join("")}</ul>
+                        </div>
+                        <div class="fa-box fa-against">
+                            <h5>👎 AGAINST (Qarshi dalillar)</h5>
+                            <ul>${item.againstList.map(a => `<li>${a}</li>`).join("")}</ul>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const sBox = document.getElementById("sample-answer-box");
+            sBox.textContent = item.sample;
+            sBox.style.display = sampleVisible ? "block" : "none";
+
+            document.getElementById("prev-q-btn").disabled = idx === 0;
+            document.getElementById("next-q-btn").disabled = idx === arr.length - 1;
+
+            resetTimer();
+        }
+
+        function moveQuestion(dir) {
+            const arr = getActiveList();
+            const next = currentIdx + dir;
+            if (next >= 0 && next < arr.length) loadQuestion(next);
+        }
+
+        function toggleSampleAnswer() {
+            sampleVisible = !sampleVisible;
+            const sBox = document.getElementById("sample-answer-box");
+            sBox.style.display = sampleVisible ? "block" : "none";
+        }
+
+        // ================= IKKI BOSQICHLI AVTOMATIK TAYMER FUNKSIYALARI =================
+        function getPrepSeconds() {
+            return currentPart === 1 ? 5 : 60;
+        }
+
+        function getSpeakSeconds() {
+            return currentPart === 1 ? 30 : 120;
+        }
+
+        function formatMMSS(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, "0");
+            const s = (sec % 60).toString().padStart(2, "0");
+            return `${m}:${s}`;
+        }
+
+        function updateTimerUI() {
+            document.getElementById("timer-digits").textContent = formatMMSS(timeLeft);
+            const badge = document.getElementById("timer-phase-badge");
+            const circle = document.getElementById("timer-circle");
+            const sub = document.getElementById("timer-sublabel");
+
+            if (isPrepPhase) {
+                badge.textContent = "⏳ 1-BOSQICH: TAYYORLANISH VAQTI";
+                badge.className = "phase-badge prep";
+                circle.className = "timer-circle prep-ring";
+                sub.textContent = "Fikringizni jamlang";
+            } else {
+                badge.textContent = "🎙 2-BOSQICH: GAPIRISH VAQTI (SPEAKING)";
+                badge.className = "phase-badge speak";
+                circle.className = "timer-circle speak-ring";
+                sub.textContent = "Ovoz chiqarib gapiring!";
+            }
+        }
+
+        function startOrPauseTimer() {
+            const btn = document.getElementById("main-timer-btn");
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                btn.textContent = "▶ Davom ettirish";
+                return;
+            }
+
+            timerRunning = true;
+            btn.textContent = "⏸ To'xtatib turish (Pause)";
+
+            timerInterval = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    updateTimerUI();
+                } else {
+                    if (isPrepPhase) {
+                        // Tayyorlanish tugab, avtomatik Gapirish vaqtiga o'tadi
+                        isPrepPhase = false;
+                        timeLeft = getSpeakSeconds();
+                        updateTimerUI();
+                    } else {
+                        // Gapirish vaqti ham tugadi
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        document.getElementById("timer-phase-badge").textContent = "✅ VAQT TUGADI!";
+                        btn.textContent = "🔄 Qaytadan Boshlash";
+                    }
+                }
+            }, 1000);
+        }
+
+        function skipToSpeaking() {
+            if (timerInterval) clearInterval(timerInterval);
+            isPrepPhase = false;
+            timeLeft = getSpeakSeconds();
+            timerRunning = false;
+            updateTimerUI();
+            startOrPauseTimer();
+        }
+
+        function resetTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerRunning = false;
+            isPrepPhase = true;
+            timeLeft = getPrepSeconds();
+            updateTimerUI();
+            document.getElementById("main-timer-btn").textContent = "▶ Taymerni Boshlash (Tayyorlanish + Nutq)";
+        }
+
+(function(){
+ const $=id=>document.getElementById(id), g=$('rec-grade'), st=$('rec-status'), start=$('rec-start'), stop=$('rec-stop'), send=$('rec-send'), consent=$('rec-consent'), player=$('rec-audio'), dl=$('rec-download');
+ const params=new URLSearchParams(location.search); if(['9','10','11'].includes(params.get('grade'))){g.value=params.get('grade');g.disabled=true;}
+ let recorder=null,stream=null,blob=null,meta=null,url='',busy=false,clock=null,tick=null,startedAt=0,requesting=false,sent=false;
+ const status=x=>st.textContent=x;const sync=()=>{start.disabled=busy||requesting||!!recorder;stop.disabled=!recorder;send.disabled=busy||requesting||!!recorder||!blob||!consent.checked;};
+ function release(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;clearTimeout(clock);clock=null;clearInterval(tick);tick=null;}
+ function finish(){if(recorder&&recorder.state!=='inactive'){status('Ovoz to‘liq saqlanmoqda…');recorder.stop();}}
+ const elapsed=()=>Math.max(0,Math.round((performance.now()-startedAt)/1000));const timeText=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+ start.onclick=async()=>{if(busy||recorder||requesting)return;if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status('Mikrofon uchun Academy saytidagi HTTPS oynasidan foydalaning.');return;}if(!$('student-name-input').value.trim()){status('Avval ism-familiyangizni kiriting.');return;}if(blob&&!sent&&!confirm('Oldingi ovoz yuborilmagan. Yangi yozuv boshlansinmi?'))return;requesting=true;sync();try{
+ const item=getActiveList()[currentIdx], captured={grade:g.value,context:'Multilevel · '+studentName+' · Part '+currentPart+' · Question '+(currentIdx+1)+' · '+(item.q||item.title)};
+ stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1}});const choices=['audio/ogg;codecs=opus','audio/webm;codecs=opus','audio/mp4'];const mime=choices.find(t=>MediaRecorder.isTypeSupported(t));recorder=new MediaRecorder(stream,{...(mime?{mimeType:mime}:{}),audioBitsPerSecond:48000});const active=recorder,chunks=[];let failed=false;
+ active.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};active.onerror=()=>{failed=true;status('Ovoz yozishda xato. Qayta urinib ko‘ring.');finish();};active.onstop=()=>{const seconds=elapsed();release();recorder=null;blob=failed?null:new Blob(chunks,{type:active.mimeType||chunks[0]?.type||'audio/webm'});if(!blob||!blob.size){blob=null;status('Audio yozilmadi.');sync();return;}meta=captured;sent=false;$('rec-length').textContent='Yozuv: '+timeText(seconds)+' · '+Math.ceil(blob.size/1024)+' KB';url=URL.createObjectURL(blob);player.src=url;player.hidden=false;dl.href=url;dl.download='multilevel-speaking.'+(blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm');dl.hidden=false;$('rec-context').textContent=meta.context;status('Ovoz yozildi. Eshiting va rozilik bilan yuboring.');sync();};
+ if(url)URL.revokeObjectURL(url);url='';player.removeAttribute('src');player.hidden=true;dl.hidden=true;blob=null;meta=null;consent.checked=false;$('rec-context').textContent='';startedAt=performance.now();active.start(1000);$('rec-length').textContent='00:00 / 04:00';tick=setInterval(()=>{$('rec-length').textContent=timeText(elapsed())+' / 04:00';},250);clock=setTimeout(finish,240000);status('Ovoz yozilmoqda… Javob tugagach Stop bosing.');
+ }catch(e){release();recorder=null;status('Mikrofon ochilmadi: '+(e.message||'ruxsatni tekshiring'));}finally{requesting=false;sync();}};
+ stop.onclick=finish;consent.onchange=sync;
+ send.onclick=async()=>{if(!blob||!meta||!consent.checked||busy)return;if(blob.size>2500000){status('Audio 2,5 MB dan katta. Qisqaroq yozing yoki saqlang.');return;}if(location.origin!=='https://zuxriddin-academy-vercel.vercel.app'){status('Yuborish faqat Academy saytidagi xavfsiz Speaking oynasida ishlaydi.');return;}busy=true;sync();status('Yuborilmoqda…');try{const audio=await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob);});throw new Error('Bu versiyada o‘qituvchiga yuborish o‘chirilgan. Yozuvni qurilmangizda saqlang.'); const response=await fetch('/api/speaking-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...meta,audio,consent:true})});const data=await response.json();if(!response.ok||data.ok!==true)throw Error(data.message||'Yuborilmadi');if(typeof data.bytes==='number'&&data.bytes!==blob.size)throw Error('Audio hajmi mos kelmadi');sent=true;status('✅ Ovoz o‘qituvchiga yuborildi.'+(data.format?' · '+data.format.toUpperCase()+(data.voice?' voice message':' fayl'):''));consent.checked=false;}catch(e){status('Yuborilmadi: '+e.message+' — audio saqlash mumkin.');}finally{busy=false;sync();}};
+ addEventListener('pagehide',()=>{finish();release();if(url)URL.revokeObjectURL(url);});sync();
+})();
+    </script>
+<script src="/student-legacy.js"></script></body>
+</html>
