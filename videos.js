@@ -1,5 +1,5 @@
 // YouTube videodarslar: osondan murakkabga tartiblangan.
-// s=bo'lim, l=daraja, a=yosh (k: 6-11, t: 12-17, a: 18+), t/uz=mavzu, v=YouTube ID, d=davomiyligi, c=kanal; v2/d2/c2=o'zbekcha tushuntirish.
+// s=bo'lim, l=daraja, a=yosh (k: 6-11, t: 12-17, a: kattalar), t/uz=mavzu, v=YouTube ID, d=davomiyligi, c=kanal; v2/d2/c2=o'zbekcha tushuntirish.
 window.ZA_VIDEOS = [
   {"id": "grammar-this-is-that-is", "s": "grammar", "l": "A0", "a": "k", "t": "This is / That is", "uz": "Bu va u (uzoqdagi)", "v": "foxPlNDz7Ao", "d": "2:26", "c": "Periwinkle"},
   {"id": "grammar-subject-pronouns", "s": "grammar", "l": "A0", "a": "kta", "t": "Subject pronouns", "uz": "Kishilik olmoshlari", "v": "Dr8GIp94GgA", "d": "3:56", "c": "Ellii (formerly ESL Library)"},

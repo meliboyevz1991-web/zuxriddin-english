@@ -4,6 +4,7 @@
 /* ---------- Ma'lumotlar va xotira ---------- */
 const LESSONS = window.ZA_LESSONS;
 const VIDEOS = window.ZA_VIDEOS || [];
+const QUIZZES = window.ZA_QUIZZES || {};
 const $ = id => document.getElementById(id);
 const main = $('main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -14,13 +15,15 @@ let progress = read('zea-student-progress', {});
 let last = read('zea-student-last', '');
 let watched = read('zea-student-videos', {});
 let lastVideo = read('zea-student-last-video', '');
+let tests = read('zea-student-tests', {});
 let age = read('zea-student-age', 'all');
 let timer = null;
 let shownPage = null;
 
 const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const LEVEL_NAMES = ['Noldan', 'Boshlang‘ich', 'Elementar', 'O‘rta', 'O‘rtadan yuqori', 'Yuqori', 'Mukammal'];
-const AGES = [['all', 'Barcha yosh'], ['k', '6–11 yosh'], ['t', '12–17 yosh'], ['a', '18+ yosh']];
+const AGES = [['all', 'Barcha yosh'], ['k', '6–11 yosh'], ['t', '12–17 yosh']];
+if (!AGES.some(x => x[0] === age)) age = 'all';
 
 const SKILLS = {
   grammar: ['Grammar', 'Grammatika', 'Qoidalar va zamonlar, “to be” dan inversiyagacha.'],
@@ -33,6 +36,8 @@ const SKILLS = {
 
 /* ---------- Ikonkalar ---------- */
 const PATHS = {
+  lock: '<path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/>',
+  star: '<path d="m12 3 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2-5.6-3.2L6.4 20l1.3-6.2L3 9.500l6.300-.7z" fill="currentColor"/>',
   home: '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
   general: '<path d="M12 6c-2-1.6-4.7-2-8-2v14c3.3 0 6 .4 8 2 2-1.6 4.7-2 8-2V4c-3.3 0-6 .4-8 2zM12 6v14"/>',
   ielts: '<path d="m2 9 10-5 10 5-10 5zM6 11.5V16c1.5 1.7 3.5 2.5 6 2.5s4.5-.8 6-2.5v-4.5M22 9v6"/>',
@@ -62,48 +67,62 @@ const route = () => { try { return decodeURIComponent(location.hash.slice(1) || 
 const isDone = l => progress[l.id]?.score >= 80;
 const doneLessons = () => LESSONS.filter(isDone).length;
 const doneVideos = () => VIDEOS.filter(v => watched[v.id]).length;
+const PASS = 70;
+const passedTests = () => Object.keys(QUIZZES).filter(id => tests[id] >= PASS).length;
 const percent = (n, total) => total ? Math.round(n / total * 100) : 0;
 const fitsAge = v => age === 'all' || v.a.includes(age);
 const videosOf = skill => VIDEOS.filter(v => v.s === skill);
 
 const card = (url, title, desc, tag, ico) => {
   const external = /^https?:/.test(url);
-  return `<a class="course-card" href="${esc(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="card-ico">${icon(ico)}</span><span class="card-text"><h3>${esc(title)}</h3><p>${esc(desc)}</p><span class="tag-student">${esc(tag)}${external ? ' · tashqi sayt' : ''}</span></span></a>`;
+  return `<a class="course-card" href="${esc(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="card-ico i-${ico}">${icon(ico)}</span><span class="card-text"><h3>${esc(title)}</h3><p>${esc(desc)}</p><span class="tag-student">${esc(tag)}${external ? ' · tashqi sayt' : ''}</span></span></a>`;
 };
 const grid = cards => `<div class="grid-student">${cards.join('')}</div>`;
 const head = (title, sub, back = '', extra = '') => `${back ? `<a class="backlink" href="${back}">← Orqaga</a>` : ''}<div class="page-head"><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${extra}</div>`;
 const meter = value => `<div class="meter"><i style="width:${value}%"></i></div>`;
-const stats = () => `<div class="stat-grid"><div class="stat"><strong>${doneVideos()}<em> / ${VIDEOS.length}</em></strong><small>Ko‘rilgan videodars</small></div><div class="stat"><strong>${doneLessons()}<em> / ${LESSONS.length}</em></strong><small>Bajarilgan matnli dars</small></div><div class="stat"><strong>${doneLessons() * 10 + doneVideos() * 5}</strong><small>XP ball</small></div></div>`;
+const stats = () => `<div class="stat-grid"><div class="stat s1"><strong>${doneVideos()}<em> / ${VIDEOS.length}</em></strong><small>Ko‘rilgan videodars</small></div><div class="stat s2"><strong>${passedTests()}<em> / ${Object.keys(QUIZZES).length}</em></strong><small>Topshirilgan video testi</small></div><div class="stat s3"><strong>${doneLessons()}<em> / ${LESSONS.length}</em></strong><small>Bajarilgan matnli dars</small></div><div class="stat s4"><strong>${doneLessons() * 10 + doneVideos() * 5 + passedTests() * 15}</strong><small>XP ball</small></div></div>`;
 const list = ls => `<div class="lesson-list">${ls.map((l, i) => `<a class="lesson-row" href="#lesson/${l.id}"><span class="lesson-num${isDone(l) ? ' done' : ''}">${isDone(l) ? icon('check') : i + 1}</span><span class="grow"><b>${esc(l.title)}</b><small>${esc(l.uz)} · ${l.q.length} savol</small></span><span class="row-go">Ochish</span></a>`).join('') || '<p class="note">Bu bo‘lim uchun materiallar hali tayyorlanmagan.</p>'}</div>`;
 
 /* ---------- General English: ko'nikmalar va videodarslar ---------- */
-const skillCard = key => {
-  const [name, uz, desc] = SKILLS[key];
-  const vs = videosOf(key).filter(fitsAge), seen = vs.filter(v => watched[v.id]).length;
-  return `<a class="skill-card" href="#general/${key}"><span class="card-ico">${icon(key)}</span><h3>${name}</h3><b>${uz}</b><p>${desc}</p>${vs.length ? `<div class="skill-foot"><span>${vs.length} videodars</span><span>${seen} ko‘rildi</span></div>${meter(percent(seen, vs.length))}` : '<div class="skill-foot"><span>Tez orada</span></div>'}</a>`;
+const ART = {
+  grammar: '<g class="bob"><rect x="18" y="62" width="58" height="40" rx="9" fill="#ffd23f"/><rect x="80" y="62" width="44" height="40" rx="9" fill="#ff7ab8"/><rect x="128" y="62" width="58" height="40" rx="9" fill="#4be3c4"/><g fill="#1f1550" font-size="21" font-weight="700" text-anchor="middle"><text x="47" y="89">She</text><text x="102" y="89">is</text><text x="157" y="89">fun</text></g></g><rect x="62" y="18" width="78" height="34" rx="9" fill="#fff" transform="rotate(-7 101 35)"/><path d="m84 36 9 8 19-19" fill="none" stroke="#6d35ea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  vocabulary: '<g transform="rotate(-12 58 62)"><rect x="28" y="28" width="58" height="72" rx="12" fill="#fff"/><text x="57" y="80" font-size="42" font-weight="700" text-anchor="middle" fill="#e0208a">A</text></g><g class="bob"><rect x="74" y="18" width="58" height="76" rx="12" fill="#ffd23f"/><text x="103" y="72" font-size="42" font-weight="700" text-anchor="middle" fill="#1f1550">B</text></g><g transform="rotate(11 150 64)"><rect x="121" y="30" width="58" height="72" rx="12" fill="#5ce1e6"/><text x="150" y="82" font-size="42" font-weight="700" text-anchor="middle" fill="#1f1550">C</text></g>',
+  listening: '<path d="M62 74V62a40 40 0 0 1 80 0v12" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><rect x="48" y="62" width="27" height="42" rx="12" fill="#ffd23f"/><rect x="129" y="62" width="27" height="42" rx="12" fill="#ffd23f"/><g class="bob" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M88 78v10M102 66v34M116 74v18M22 70v18M34 60v36M170 60v36M182 70v18"/></g>',
+  reading: '<path d="M102 40C84 26 58 24 30 28v64c28-4 54-2 72 12 18-14 44-16 72-12V28c-28-4-54-2-72 12z" fill="#fff"/><path d="M102 40v64M46 46c14-1 26 1 38 6M46 62c14-1 26 1 38 6M158 46c-14-1-26 1-38 6M158 62c-14-1-26 1-38 6" stroke="#0b63d8" stroke-width="5" fill="none" stroke-linecap="round"/><g class="bob" fill="#ffd23f"><path d="m102 2 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></g>',
+  speaking: '<g class="bob"><path d="M32 18h74a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14H58L40 88V72h-8a14 14 0 0 1-14-14V32a14 14 0 0 1 14-14z" fill="#fff"/><text x="69" y="54" font-size="27" font-weight="700" text-anchor="middle" fill="#c23a00">Hello!</text></g><path d="M112 58h60a13 13 0 0 1 13 13v16a13 13 0 0 1-13 13h-4v13l-16-13h-40a13 13 0 0 1-13-13V71a13 13 0 0 1 13-13z" fill="#ffd23f"/><text x="142" y="87" font-size="21" font-weight="700" text-anchor="middle" fill="#1f1550">Salom!</text>',
+  writing: '<rect x="28" y="22" width="104" height="82" rx="12" fill="#fff"/><path d="M44 46h52M44 64q8-9 16 0t16 0 16 0 16 0M44 84h34" stroke="#0a8f4f" stroke-width="6" fill="none" stroke-linecap="round"/><g class="bob"><path d="m112 78 44-58 20 15-44 58-24 9z" fill="#ffd23f"/><path d="m156 20 9-12a6 6 0 0 1 8-1l12 9a6 6 0 0 1 1 8l-10 11z" fill="#ff7ab8"/><path d="m108 102 4-24 20 15z" fill="#1f1550"/></g>'
 };
-const skillGrid = () => `<div class="skill-grid">${Object.keys(SKILLS).map(skillCard).join('')}</div>`;
+const art = key => `<svg class="art" viewBox="0 0 204 118" aria-hidden="true">${ART[key]}</svg>`;
+const skillCard = (key, level = '') => {
+  const [name, uz, desc] = SKILLS[key];
+  const vs = videosOf(key).filter(v => fitsAge(v) && (!level || v.l === level)), seen = vs.filter(v => watched[v.id]).length;
+  return `<a class="skill-card k-${key}" href="#general/${key}${level ? '/' + level : ''}"><span class="skill-art">${art(key)}</span><span class="skill-body"><h3>${name}</h3><b>${uz}</b><p>${desc}</p>${vs.length ? `<span class="skill-foot"><span>${vs.length} videodars</span><span>${seen} ko‘rildi</span></span>${meter(percent(seen, vs.length))}` : `<span class="skill-foot"><span>${key === 'reading' ? 'Tez orada' : 'Bu tanlovda video yo‘q'}</span></span>`}</span></a>`;
+};
+const skillGrid = level => `<div class="skill-grid">${Object.keys(SKILLS).map(k => skillCard(k, level)).join('')}</div>`;
+const levelChips = (base, level) => `<div class="filter" role="group" aria-label="Daraja bo‘yicha saralash"><span class="filter-name">Daraja</span><a class="chip" href="#${base}"${level ? '' : ' aria-current="true"'}>Hammasi</a>${LEVELS.map((l, i) => `<a class="chip lv${i}" href="#${base}/${l}"${level === l ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div>`;
+const levelBadge = l => `<span class="level-badge lv${LEVELS.indexOf(l)}">${l}</span>`;
 const ageFilter = () => `<div class="filter" role="group" aria-label="Yosh bo‘yicha saralash"><span class="filter-name">Yosh</span>${AGES.map(([id, name]) => `<button type="button" class="chip" data-age="${id}" aria-pressed="${age === id}">${name}</button>`).join('')}</div>`;
 const thumb = v => `<span class="thumb"><img src="https://i.ytimg.com/vi/${v.v}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="thumb-play">${icon('play')}</span><span class="thumb-time">${esc(v.d)}</span></span>`;
-const videoCard = (v, n) => `<a class="video-card${watched[v.id] ? ' seen' : ''}" href="#video/${v.id}">${thumb(v)}<span class="video-text"><span class="video-no">${watched[v.id] ? `${icon('check')} Ko‘rildi` : `${n}-dars`}${v.v2 ? '<i>O‘zbekcha ham bor</i>' : ''}</span><b>${esc(v.t)}</b><small>${esc(v.uz)}</small></span></a>`;
+const videoCard = (v, n) => `<a class="video-card${watched[v.id] ? ' seen' : ''}" href="#video/${v.id}">${thumb(v)}<span class="video-text"><span class="video-no">${watched[v.id] ? `${icon('check')} Ko‘rildi` : `${n}-dars`}${v.id in tests ? `<i class="test-mark">Test ${tests[v.id]}%</i>` : v.v2 ? '<i>O‘zbekcha ham bor</i>' : ''}</span><b>${esc(v.t)}</b><small>${esc(v.uz)}</small></span></a>`;
+
+const banner = (key, sub, extra = '') => `<a class="backlink" href="#general">← General English</a><div class="banner k-${key}"><div><h1>${SKILLS[key][0]}</h1><p>${esc(sub)}</p>${extra}</div>${art(key)}</div>`;
 
 function skillPage(key, level) {
   const [name, uz] = SKILLS[key];
   if (key === 'reading') {
-    return head(name, uz, '#general') + `<div class="empty-panel"><span class="card-ico">${icon('reading')}</span><h2>Bu bo‘lim tayyorlanmoqda</h2><p>Hozircha boshqa ko‘nikmalar bilan shug‘ullanib turing.</p><a class="action" href="#general/grammar">Grammar bo‘limiga o‘tish</a></div>`;
+    return banner(key, `${uz}. Tez orada ochiladi.`) + `<div class="empty-panel"><h2>Bu bo‘lim tayyorlanmoqda</h2><p>Hozircha boshqa ko‘nikmalar bilan shug‘ullanib turing.</p><a class="action" href="#general/grammar">Grammar bo‘limiga o‘tish</a></div>`;
   }
   const all = videosOf(key), byAge = all.filter(fitsAge);
   const seen = all.filter(v => watched[v.id]).length;
   const next = byAge.find(v => !watched[v.id] && (!level || v.l === level)) || byAge.find(v => !watched[v.id]);
   const texts = LESSONS.filter(l => l.skill === key);
-  const chips = `<div class="filter" role="group" aria-label="Daraja bo‘yicha saralash"><span class="filter-name">Daraja</span><a class="chip" href="#general/${key}"${level ? '' : ' aria-current="true"'}>Hammasi</a>${LEVELS.map(l => `<a class="chip" href="#general/${key}/${l}"${level === l ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div>`;
   const groups = LEVELS.filter(l => !level || l === level).map(l => {
     const vs = byAge.filter(v => v.l === l), ts = texts.filter(t => t.level === l);
     if (!vs.length && !ts.length) return '';
-    return `<section class="level-group"><div class="level-head"><span class="level-badge">${l}</span><h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${vs.length ? `<div class="video-grid">${vs.map(v => videoCard(v, all.indexOf(v) + 1)).join('')}</div>` : ''}${ts.length ? `<h3 class="sub-title">Matnli dars va mini-testlar</h3>${list(ts)}` : ''}</section>`;
+    return `<section class="level-group"><div class="level-head">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${vs.length ? `<div class="video-grid">${vs.map(v => videoCard(v, all.indexOf(v) + 1)).join('')}</div>` : ''}${ts.length ? `<h3 class="sub-title">Matnli dars va mini-testlar</h3>${list(ts)}` : ''}</section>`;
   }).join('');
-  return head(name, `${uz}. Mavzular osondan murakkabga qarab joylashgan.`, '#general', next ? `<a class="action" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
-    + `<div class="path-bar"><div class="path-progress"><span><b>${seen}</b> / ${all.length} videodars ko‘rildi</span>${meter(percent(seen, all.length))}</div>${ageFilter()}${chips}</div>`
+  return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${key === 'grammar' ? ' Har bir videodan keyin 12 savollik test bor.' : ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
+    + `<div class="path-bar"><div class="path-progress"><span><b>${seen}</b> / ${all.length} videodars ko‘rildi</span>${meter(percent(seen, all.length))}</div>${ageFilter()}${levelChips('general/' + key, level)}</div>`
     + (groups || '<p class="note">Tanlangan yosh va daraja uchun video yo‘q. Boshqa daraja yoki “Barcha yosh”ni tanlang.</p>');
 }
 
@@ -112,38 +131,64 @@ function videoPage(v) {
   let queue = all.filter(fitsAge);
   if (!queue.includes(v)) queue = all;
   const i = queue.indexOf(v), prev = queue[i - 1], next = queue[i + 1];
-  const ages = AGES.slice(1).filter(([id]) => v.a.includes(id)).map(a => a[1]);
   return `<a class="backlink" href="#general/${v.s}/${v.l}">← ${SKILLS[v.s][0]} · ${v.l}</a>
-  <div class="watch"><div class="watch-main">
+  <div class="watch k-${v.s}"><div class="watch-main">
     <div class="player"><iframe id="player" title="${esc(v.t)}" src="${embed(v.v)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
     ${v.v2 ? `<div class="filter lang" role="group" aria-label="Tushuntirish tili"><button type="button" class="chip" data-video="${v.v}" data-channel="${esc(v.c)}" aria-pressed="true">Inglizcha · ${esc(v.d)}</button><button type="button" class="chip" data-video="${v.v2}" data-channel="${esc(v.c2)}" aria-pressed="false">O‘zbekcha tushuntirish · ${esc(v.d2)}</button></div>` : ''}
     <div class="watch-head"><div><h1>${esc(v.t)}</h1><p>${esc(v.uz)}</p></div><button type="button" class="action${watched[v.id] ? ' done' : ''}" id="markSeen" aria-pressed="${!!watched[v.id]}">${seenLabel(v)}</button></div>
-    <div class="watch-tags"><span class="level-badge">${v.l}</span>${ages.map(a => `<span class="tag-student">${a}</span>`).join('')}</div>
-    <div class="watch-nav">${prev ? `<a class="action secondary" href="#video/${prev.id}">← Oldingi dars</a>` : '<span></span>'}${next ? `<a class="action secondary" href="#video/${next.id}">Keyingi dars →</a>` : `<a class="action secondary" href="#general/${v.s}">Bo‘limga qaytish</a>`}</div>
+    <div class="watch-tags">${levelBadge(v.l)}<b>${LEVEL_NAMES[LEVELS.indexOf(v.l)]} daraja</b></div>
+    ${QUIZZES[v.id] ? '<section class="quiz" id="quiz" aria-label="Mavzu testi"></section>' : ''}
+    <div class="watch-nav">${prev ? `<a class="action secondary" href="#video/${prev.id}">← Oldingi dars</a>` : '<span></span>'}${next ? `<a class="action secondary" id="nextLesson" href="#video/${next.id}">Keyingi dars →</a>` : `<a class="action secondary" href="#general/${v.s}">Bo‘limga qaytish</a>`}</div>
     <p class="muted small">Video muallifi: <span id="channel">${esc(v.c)}</span> (YouTube). Video ochilmasa, <a id="ytLink" href="https://www.youtube.com/watch?v=${v.v}" target="_blank" rel="noopener noreferrer">YouTube’da ko‘ring</a>.</p>
   </div>
   <aside class="queue" aria-label="Darslar ro‘yxati"><h2>${SKILLS[v.s][0]} <small>${i + 1} / ${queue.length}</small></h2><div class="queue-list" id="queue">${queue.map((q, n) => `<a href="#video/${q.id}"${q === v ? ' aria-current="true"' : ''}><span class="lesson-num${watched[q.id] ? ' done' : ''}">${watched[q.id] ? icon('check') : n + 1}</span><span class="grow"><b>${esc(q.t)}</b><small>${q.l} · ${esc(q.d)}</small></span></a>`).join('')}</div></aside></div>`;
 }
-const embed = id => `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1`;
+const embed = id => `https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
 const seenLabel = v => watched[v.id] ? `${icon('check')} Ko‘rildi` : 'Ko‘rdim deb belgilash';
 
+// YouTube pleyeri "video tugadi" signalini berishi uchun rasmiy IFrame API
+let ytReady = null;
+const youtube = () => ytReady ||= new Promise(done => {
+  window.onYouTubeIframeAPIReady = () => done(window.YT);
+  const s = document.createElement('script');
+  s.src = 'https://www.youtube.com/iframe_api';
+  document.head.append(s);
+});
+
 function bindVideo(v) {
-  $('markSeen').onclick = () => {
-    if (watched[v.id]) delete watched[v.id]; else watched[v.id] = new Date().toISOString();
+  const quiz = QUIZZES[v.id] ? makeQuiz(v) : null;
+  const setSeen = on => {
+    if (on) watched[v.id] = new Date().toISOString(); else delete watched[v.id];
     save('zea-student-videos', watched);
     const b = $('markSeen');
     b.innerHTML = seenLabel(v);
-    b.classList.toggle('done', !!watched[v.id]);
-    b.setAttribute('aria-pressed', String(!!watched[v.id]));
+    b.classList.toggle('done', on);
+    b.setAttribute('aria-pressed', String(on));
     const num = $('queue').querySelector('[aria-current] .lesson-num');
-    num.classList.toggle('done', !!watched[v.id]);
-    num.innerHTML = watched[v.id] ? icon('check') : [...$('queue').children].indexOf(num.parentElement) + 1;
+    num.classList.toggle('done', on);
+    num.innerHTML = on ? icon('check') : [...$('queue').children].indexOf(num.parentElement) + 1;
     updateSide();
+    quiz?.intro();
   };
+  $('markSeen').onclick = () => setSeen(!watched[v.id]);
+  quiz?.intro();
+  $('quiz')?.addEventListener('click', e => { if (e.target.closest('[data-unlock]')) setSeen(true); });
+
+  let player = null;
+  const frame = $('player');
+  youtube().then(YT => {
+    if (!frame.isConnected) return;
+    player = new YT.Player(frame, {events: {onStateChange: e => {
+      if (e.data !== YT.PlayerState.ENDED || !frame.isConnected) return;
+      if (!watched[v.id]) setSeen(true);
+      if (document.fullscreenElement) document.exitFullscreen();
+      $('quiz')?.scrollIntoView({behavior: 'smooth', block: 'center'});
+    }}});
+  });
   main.querySelectorAll('[data-video]').forEach(b => b.onclick = () => {
     if (b.getAttribute('aria-pressed') === 'true') return;
     main.querySelectorAll('[data-video]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    $('player').src = embed(b.dataset.video);
+    if (player?.cueVideoById) player.cueVideoById(b.dataset.video); else frame.src = embed(b.dataset.video);
     $('channel').textContent = b.dataset.channel;
     $('ytLink').href = 'https://www.youtube.com/watch?v=' + b.dataset.video;
   });
@@ -151,17 +196,94 @@ function bindVideo(v) {
   $('queue').scrollTop = cur.offsetTop - $('queue').offsetTop - 60;
 }
 
+/* ---------- Mavzu testi ---------- */
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+const starsFor = p => p >= 90 ? 3 : p >= PASS ? 2 : p >= 50 ? 1 : 0;
+const starRow = p => `<span class="stars" role="img" aria-label="3 tadan ${starsFor(p)} yulduz">${[1, 2, 3].map(n => `<i class="${n <= starsFor(p) ? 'on' : ''}">${icon('star')}</i>`).join('')}</span>`;
+
+function makeQuiz(v) {
+  const box = $('quiz');
+  const [rule, ...rows] = QUIZZES[v.id].trim().split('\n');
+  const questions = rows.map(row => { const [q, ...options] = row.split('|'); return {q, answer: options[0], options}; });
+  const fill = q => esc(q).replace(/___/g, '<span class="blank"></span>');
+  let at = 0, right = 0, mistakes = [];
+
+  function intro() {
+    const best = tests[v.id];
+    box.className = 'quiz';
+    if (!watched[v.id] && best === undefined) {
+      box.classList.add('locked');
+      box.innerHTML = `<span class="quiz-ico">${icon('lock')}</span><div class="grow"><h2>${questions.length} savollik test</h2><p>Videoni oxirigacha ko‘ring, test o‘zi ochiladi.</p></div><button type="button" class="action secondary" data-unlock>Ko‘rib bo‘ldim</button>`;
+      return;
+    }
+    box.innerHTML = `${best === undefined ? `<span class="quiz-ico">${icon('tests')}</span>` : starRow(best)}<div class="grow"><h2>${best === undefined ? 'Endi o‘zingizni sinang!' : `Eng yaxshi natijangiz: ${best}%`}</h2><p>${esc(v.t)} · ${v.l} daraja · ${questions.length} savol</p></div><button type="button" class="action sun" id="quizStart">${best === undefined ? 'Testni boshlash' : 'Qayta ishlash'}</button>`;
+    $('quizStart').onclick = () => { at = 0; right = 0; mistakes = []; ask(); };
+  }
+
+  function ask() {
+    const {q, answer, options} = questions[at];
+    box.className = 'quiz playing';
+    box.innerHTML = `<div class="quiz-top"><span>${at + 1} / ${questions.length}</span>${meter(percent(at, questions.length))}<span class="quiz-right">${icon('star')} ${right}</span></div><h2 class="quiz-q" tabindex="-1">${fill(q)}</h2><div class="tiles">${shuffle([...options]).map((o, i) => `<button type="button" class="tile t${i}">${o === '–' ? 'artikl kerak emas' : esc(o)}</button>`).join('')}</div><div class="quiz-say" aria-live="polite"></div>`;
+    const label = answer === '–' ? 'artikl kerak emas' : answer;
+    const tiles = [...box.querySelectorAll('.tile')];
+    tiles.forEach(b => b.onclick = () => {
+      const ok = b.textContent === label;
+      if (ok) right++; else mistakes.push([q, label, b.textContent]);
+      tiles.forEach(x => { x.disabled = true; x.classList.add(x.textContent === label ? 'good' : x === b ? 'wrong' : 'dim'); });
+      box.querySelector('.quiz-say').innerHTML = `<b class="${ok ? 'yes' : 'no'}">${ok ? 'To‘g‘ri!' : `To‘g‘ri javob: ${esc(label)}`}</b><button type="button" class="action" id="quizNext">${at + 1 < questions.length ? 'Keyingi savol' : 'Natijani ko‘rish'}</button>`;
+      $('quizNext').onclick = () => { if (++at < questions.length) ask(); else finish(); };
+      $('quizNext').focus({preventScroll: true});
+    });
+    if (at) box.querySelector('.quiz-q').focus({preventScroll: true});
+    if (box.getBoundingClientRect().top < 64 || box.getBoundingClientRect().bottom > innerHeight) box.scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+
+  function finish() {
+    const p = percent(right, questions.length), next = $('nextLesson');
+    tests[v.id] = Math.max(p, tests[v.id] || 0);
+    save('zea-student-tests', tests);
+    updateSide();
+    box.className = 'quiz result';
+    box.innerHTML = `${starRow(p)}<h2 tabindex="-1">${p >= 90 ? 'Ajoyib natija!' : p >= PASS ? 'Barakalla, mavzuni o‘zlashtirdingiz!' : 'Yana bir urinib ko‘ring!'}</h2><p class="quiz-score">${questions.length} tadan <b>${right}</b> ta to‘g‘ri · ${p}%</p><p class="quiz-rule"><b>Qoida:</b> ${esc(rule)}</p>${mistakes.length ? `<div class="mistakes"><h3>Xatolar ustida ishlash</h3>${mistakes.map(([q, a, given]) => `<div><p>${fill(q)}</p><span class="no">${esc(given)}</span> → <span class="yes">${esc(a)}</span></div>`).join('')}</div>` : ''}<div class="actions"><button type="button" class="action secondary" id="quizAgain">Qayta ishlash</button>${next ? `<a class="action sun" href="${next.getAttribute('href')}">Keyingi dars →</a>` : ''}</div>`;
+    $('quizAgain').onclick = () => { at = 0; right = 0; mistakes = []; ask(); };
+    box.scrollIntoView({behavior: 'smooth', block: 'start'});
+    box.querySelector('h2').focus({preventScroll: true});
+    if (p >= PASS) confetti(box);
+  }
+  return {intro};
+}
+
+function confetti(box) {
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const c = document.createElement('div');
+  c.className = 'confetti';
+  c.setAttribute('aria-hidden', 'true');
+  c.innerHTML = Array.from({length: 60}, (_, i) => `<i class="lv${i % 7}" style="left:${Math.random() * 100}%;animation-delay:${Math.random() * .6}s;animation-duration:${1.8 + Math.random() * 1.4}s"></i>`).join('');
+  box.append(c);
+  setTimeout(() => c.remove(), 4200);
+}
+
 /* ---------- Boshqa bo'limlar ---------- */
 const BOOKS = [['Primary Grade 1', '/primary-grade1/'], ['Primary Grade 2', '/primary-grade2/'], ['Primary Grade 3', '/primary-grade3/'], ['Primary Grade 4', '/primary-grade4/'], ['Primary Grade 5', '/primary-grade5/'], ['Smart Textbook 5', '/smart-textbook-grade5/'], ['Smart Textbook 6', '/smart-textbook-grade6/'], ['Smart Textbook 7', '/smart-textbook-grade7/'], ['Smart Textbook 9', '/smart-textbook-grade9/'], ['Smart Textbook 10', '/smart-textbook-grade10/'], ['Smart Textbook 11', '/smart-textbook-grade11/'], ['Smart Audio Textbook', '/smart-audio-textbook/'], ['Smart Club', '/smart-club/'], ['Smart Club 5–6', '/smart-club-56/']];
 const CAMBRIDGE = [['A1', 'Beginner Listening', ''], ['A2', 'KET · A2 Key', 'key'], ['B1', 'PET · B1 Preliminary', 'preliminary'], ['B2', 'FCE · B2 First', 'first'], ['C1', 'CAE · C1 Advanced', 'advanced']];
 const LISTENING_LINKS = {A2: 'https://englishpracticetest.net/practice-ket-a2-listening-tests-with-answers-and-audioscripts/', B1: 'https://englishpracticetest.net/practice-pet-b1-listening-tests-with-answers-and-audioscripts/', B2: 'https://engexam.info/fce-listening-practice-tests/', C1: 'https://engexam.info/cae-listening-practice-tests/'};
 
+// Darajalar xaritasi: har bir orol General English'ning shu darajasini ochadi
+const STOPS = [[7, 58], [21, 40], [35, 60], [50, 36], [64, 52], [78, 27], [92, 16]];
+function levelMap() {
+  const d = STOPS.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [px, py] = STOPS[i - 1], m = (px + x) / 2; return `C${m} ${py} ${m} ${y} ${x} ${y}`; }).join('');
+  const current = LEVELS.find(l => VIDEOS.some(v => v.l === l && !watched[v.id])) || 'C2';
+  return `<nav class="map" aria-label="Darajalar xaritasi"><svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
+  <svg class="balloon" viewBox="0 0 80 110" aria-hidden="true"><path d="M40 4c22 0 34 15 34 33 0 17-16 29-25 41H31C22 66 6 54 6 37 6 19 18 4 40 4z" fill="#ff4f9a"/><path d="M40 4c10 0 15 15 15 33 0 17-6 29-10 41H35c-4-12-10-24-10-41C25 19 30 4 40 4z" fill="#ffd23f"/><path d="M33 80v10M47 80v10" stroke="#fff" stroke-width="2"/><rect x="29" y="89" width="22" height="16" rx="4" fill="#a4501b"/></svg>
+  ${STOPS.map(([x, y], i) => { const l = LEVELS[i], vs = VIDEOS.filter(v => v.l === l), n = vs.filter(v => watched[v.id]).length; return `<a class="stop lv${i}${l === current ? ' here' : ''}" style="left:${x}%;top:${y}%" href="#general/${l}" aria-label="${l}, ${LEVEL_NAMES[i]}: ${vs.length} video, ${n} ko‘rildi"><span class="coin">${n === vs.length ? icon('star') : l}</span><span class="stop-name">${LEVEL_NAMES[i]}</span></a>`; }).join('')}</nav>`;
+}
+
 function homePage() {
   const video = VIDEOS.find(v => v.id === lastVideo);
   const lesson = LESSONS.find(l => l.id === last);
   const resume = video ? ['#video/' + video.id, video.t] : lesson ? ['#lesson/' + lesson.id, lesson.title] : null;
-  return `<section class="hero-student"><div><h1>Ingliz tilini noldan, o‘z tezligingizda o‘rganing</h1><p>${VIDEOS.length} ta videodars osondan murakkabga qarab tartiblangan. Yoshingiz va darajangizni tanlab boshlang.</p><div class="actions"><a class="action gold" href="${resume ? resume[0] : '#general'}">${icon('play')} ${resume ? 'Davom ettirish: ' + esc(resume[1]) : 'O‘rganishni boshlash'}</a><a class="action ghost" href="#tests">Darajamni sinash</a></div></div></section>${stats()}
-  <h2 class="section-title">General English</h2>${skillGrid()}
+  return `<section class="hero-student"><div class="hero-text"><h1>Ingliz tili sayohatiga chiqamiz!</h1><p>${VIDEOS.length} ta videodars, o‘yin-testlar va yulduzlar. Darajangizni xaritadan tanlang.</p><div class="actions"><a class="action sun" href="${resume ? resume[0] : '#general/A0'}">${icon('play')} ${resume ? 'Davom ettirish: ' + esc(resume[1]) : 'Noldan boshlash'}</a><a class="action ghost" href="#tests">Darajamni sinash</a></div></div>${levelMap()}</section>${stats()}
+  <h2 class="section-title">Bugun nimani o‘rganamiz?</h2>${skillGrid()}
   <h2 class="section-title">Imtihon va qo‘shimcha materiallar</h2>${grid([card('#ielts', 'IELTS', 'Foundation, Reading, Writing, Listening va Speaking.', 'Imtihon', 'ielts'), card('#multilevel', 'Multilevel', 'Milliy sertifikatga mustaqil tayyorlanish.', 'B1–C1', 'multilevel'), card('#listening', 'Listening Library', 'Beginner, KET, PET, FCE va CAE.', 'A1–C1', 'listening'), card('#textbooks', 'Smart Textbook', 'Interaktiv maktab darsliklari.', '14 bo‘lim', 'textbooks'), card('#tests', 'Interactive Tests', 'Mustaqil testlar va javoblar tahlili.', '31 to‘plam', 'tests')])}`;
 }
 
@@ -249,19 +371,19 @@ function render() {
   if (window.speechSynthesis) speechSynthesis.cancel();
   let [r, a, b] = route();
   // Eski havolalar: #general/A1/grammar -> #general/grammar/A1
-  if (r === 'general' && LEVELS.includes(a)) [a, b] = SKILLS[b] ? [b, a] : ['', ''];
+  if (r === 'general' && LEVELS.includes(a) && SKILLS[b]) [a, b] = [b, a];
   const lesson = r === 'lesson' && LESSONS.find(x => x.id === a);
   const video = r === 'video' && VIDEOS.find(x => x.id === a);
   const section = lesson ? lesson.skill : r === 'video' ? 'general' : r;
   const active = ['grammar', 'vocabulary'].includes(section) ? 'general' : section === 'multi' ? 'multilevel' : section;
-  $('nav').innerHTML = NAV.map(([id, t]) => `<a href="#${id}"${active === id ? ' class="active" aria-current="page"' : ''}>${icon(id)}${t}</a>`).join('');
+  $('nav').innerHTML = NAV.map(([id, t]) => `<a class="n-${id}${active === id ? ' active' : ''}" href="#${id}"${active === id ? ' aria-current="page"' : ''}><span class="nav-ico">${icon(id)}</span>${t}</a>`).join('');
   $('crumb').textContent = NAV.find(x => x[0] === active)?.[1] || 'Dars';
   updateSide();
   closeMenu();
 
   let h = '';
   if (r === 'home') h = homePage();
-  else if (r === 'general' && !a) h = head('General English', 'Ko‘nikmani tanlang. Har birida darslar noldan yuqori darajagacha tartiblangan.', '#home') + `<div class="path-bar">${ageFilter()}</div>` + skillGrid();
+  else if (r === 'general' && (!a || LEVELS.includes(a))) h = head('General English', a ? `${a} · ${LEVEL_NAMES[LEVELS.indexOf(a)]} daraja. Endi ko‘nikmani tanlang.` : 'Yosh va darajani belgilang, keyin ko‘nikmani tanlang.', '#home') + `<div class="path-bar">${ageFilter()}${levelChips('general', a)}</div>` + skillGrid(a);
   else if (r === 'general' && SKILLS[a]) h = skillPage(a, LEVELS.includes(b) ? b : '');
   else if (video) { h = videoPage(video); lastVideo = video.id; save('zea-student-last-video', lastVideo); }
   else if (r === 'ielts' || r === 'multilevel') h = examPage(r === 'ielts');
@@ -275,7 +397,7 @@ function render() {
   if (video) bindVideo(video);
   if (lesson) bindLesson(lesson);
   // Faqat filtr o'zgarganda sahifa tepaga sakramasin
-  const page = r === 'general' ? r + '/' + (a || '') : r + '/' + (a || '') + '/' + (b || '');
+  const page = r === 'general' ? r + '/' + (SKILLS[a] ? a : '') : r + '/' + (a || '') + '/' + (b || '');
   if (page !== shownPage) window.scrollTo({top: 0, behavior: 'instant'});
   shownPage = page;
 }
