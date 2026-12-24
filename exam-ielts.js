@@ -1,5 +1,5 @@
 // IELTS: mock va practice testlar. Hamma matn, audio matni va savollar original, kitobdan ko'chirilmagan.
-// Savol qatori: "_" bo'sh joy, "*" variantli (birinchi javob to'g'ri), "t" True/False/Not Given, "y" Yes/No/Not Given, "m" ro'yxatdan harf, ">" ko'rsatma.
+// Savol qatori: "_" bo'sh joy, "*" variantli (birinchi javob to'g'ri), "t" True/False/Not Given, "y" Yes/No/Not Given, "m" ro'yxatdan harf, "g" matn ichiga yoziladigan bo'sh joy (matnda "(1) ______"), ">" ko'rsatma.
 // "#" dan keyin matndagi aynan shu dalil yoki "!" bilan boshlangan izoh.
 window.ZA_EXAMS = window.ZA_EXAMS || {};
 window.ZA_EXAMS.ielts = {

@@ -1535,7 +1535,7 @@ function examParts(parts) {
     return {type: line[0], q, answer, wrong, why: line.slice(at + 3), n: ++n};
   })}));
 }
-const examRight = (q, given) => !!given && (q.type === '_' ? q.answer.split('/').some(a => tidyAnswer(a) === tidyAnswer(given)) : q.answer === given);
+const examRight = (q, given) => !!given && ('_g'.includes(q.type) ? q.answer.split('/').some(a => tidyAnswer(a) === tidyAnswer(given)) : q.answer === given);
 const examQuestions = parts => examParts(parts).flatMap(p => p.items.filter(q => !q.head));
 const examScore = (parts, answers) => examQuestions(parts).filter(q => examRight(q, answers[q.n])).length;
 
@@ -1597,9 +1597,14 @@ const EXAM_MAPS = {
 function examTest(box, {skill, parts, run, plays = 0, ends = 0, keep = () => {}, finish, review = false, mock = false}) {
   const ps = examParts(parts), qs = ps.flatMap(p => p.items.filter(q => !q.head)), answers = run.answers;
   run.played ||= {};
-  const passage = (p, quote) => p.text.split('\n').map((t, i) => { const at = quote ? t.indexOf(quote) : -1; return `<p>${p.letters ? `<b class="ex-letter">${letterOf(i)}</b> ` : ''}${at < 0 ? esc(t) : `${esc(t.slice(0, at))}<mark tabindex="-1">${esc(quote)}</mark>${esc(t.slice(at + quote.length))}`}</p>`; }).join('');
+  // Multilevel Reading Part 1: javob variantdan tanlanmaydi, matn ichidagi bo'sh joyga yoziladi
+  const isGap = p => p.items.some(q => q.type === 'g');
+  let checked = review;
+  const gaps = (html, p) => isGap(p) ? html.replace(/\((\d+)\) _+/g, (_, k) => { const q = p.items.filter(x => x.type === 'g')[k - 1]; return `<span class="gap${checked ? (examRight(q, answers[q.n]) ? ' right' : ' wrong') : ''}" data-gap="${q.n}"><b>${q.n}</b><input type="text" name="ex${q.n}" value="${esc(answers[q.n] || '')}" aria-label="${q.n}-bo‘sh joy" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="30"${checked ? ' disabled' : ''}></span>`; }) : html;
+  const passage = (p, quote) => p.text.split('\n').map((t, i) => { const at = quote ? t.indexOf(quote) : -1; return `<p>${p.letters ? `<b class="ex-letter">${letterOf(i)}</b> ` : ''}${gaps(at < 0 ? esc(t) : `${esc(t.slice(0, at))}<mark tabindex="-1">${esc(quote)}</mark>${esc(t.slice(at + quote.length))}`, p)}</p>`; }).join('');
   const field = (q, p) => {
     const id = 'ex' + q.n, off = review ? ' disabled' : '', now = answers[q.n] || '';
+    if (q.type === 'g') return '';
     if (q.type === '_') { const [a, b] = esc(q.q).split('___'); return `<p class="rq-text">${a}<input type="text" name="${id}" value="${esc(now)}" aria-label="${q.n}-savol javobi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40"${off}>${b}</p>`; }
     if (q.type === 'm') { const count = p.map ? 7 : p.box?.length || p.text.split('\n').length; return `<div class="ex-match"><label class="rq-text" for="${id}">${esc(q.q)}</label><select name="${id}" id="${id}"${off}><option value="">Harf</option>${Array.from({length: count}, (_, i) => letterOf(i)).map(l => `<option${l === now ? ' selected' : ''}>${l}</option>`).join('')}</select></div>`; }
     const options = q.type === '*' ? shuffle([q.answer, ...q.wrong]) : q.type === 't' ? ['True', 'False', 'Not Given'] : ['Yes', 'No', 'Not Given'];
@@ -1612,6 +1617,7 @@ function examTest(box, {skill, parts, run, plays = 0, ends = 0, keep = () => {},
   ${ps.length > 1 ? `<div class="ex-tabs" role="group" aria-label="Qismlar">${ps.map((p, i) => { const f = p.items.filter(q => !q.head); return `<button type="button" class="chip" data-tab="${i}">Part ${i + 1} <small>${f[0].n}–${f.at(-1).n}</small></button>`; }).join('')}</div>` : ''}
   <form id="exForm" novalidate>${ps.map((p, i) => `<section class="ex-part" data-part="${i}" hidden>${p.script
     ? `<div class="ex-player"><button type="button" class="action sun" data-play="${i}">${icon('play')}<span></span></button><p class="ex-hint" data-hint="${i}" role="status"></p></div>${review ? script(p) : `<div data-script="${i}"></div>`}${p.map ? EXAM_MAPS[p.map]() : ''}<h2 class="ex-title" lang="en">${esc(p.t)}</h2><div class="read-questions ex-list">${questions(p)}</div>`
+    : isGap(p) ? `<article class="passage gap-text" lang="en"><h2>${esc(p.t)}</h2><p class="gap-rule">${esc(p.items[0].head)}</p><div data-text="${i}">${passage(p)}</div></article><div class="read-questions gap-notes" hidden>${questions({...p, items: p.items.slice(1)})}</div>`
     : `<div class="read-cols"><article class="passage" lang="en" tabindex="0" aria-label="Matn"><h2>${esc(p.t)}</h2><div data-text="${i}">${passage(p)}</div></article><div class="read-questions">${questions(p)}</div></div>`}</section>`).join('')}
   <p class="read-warn" id="exWarn" role="alert"></p><div class="ex-foot"><button type="button" class="action secondary" id="exNext">Keyingi qism →</button>${review ? '' : `<button class="action" id="exDone">${mock ? 'Bo‘limni topshirish' : 'Javoblarni tekshirish'}</button>`}</div></form>`;
   const form = $('exForm');
@@ -1649,12 +1655,15 @@ function examTest(box, {skill, parts, run, plays = 0, ends = 0, keep = () => {},
   const count = () => { $('exCount').textContent = `${qs.filter(q => answers[q.n]).length} / ${qs.length} javob`; };
   const mark = () => {
     let right = 0;
+    checked = true;
+    ps.forEach((p, i) => { if (isGap(p)) form.querySelector(`[data-text="${i}"]`).innerHTML = passage(p); });
+    form.querySelectorAll('.gap-notes').forEach(x => { x.hidden = false; });
     qs.forEach(q => {
       const ok = examRight(q, answers[q.n]), row = form.querySelector(`[data-n="${q.n}"]`), own = q.why[0] === '!';
       if (ok) right++;
       row.classList.remove('empty');
       row.classList.add(ok ? 'right' : 'wrong');
-      row.querySelector('.rq-note').innerHTML = `<b>${ok ? 'To‘g‘ri' : `To‘g‘ri javob: <span lang="en">${esc(q.type === '_' ? q.answer.split('/')[0] : q.answer)}</span>`}</b><p>${own ? esc(q.why.slice(1)) : `Dalil: <span lang="en">“${esc(q.why)}”</span>`}</p>${!own && ps.some(p => p.text && p.items.includes(q)) ? `<button type="button" class="chip" data-quote="${q.n}">Matnda ko‘rsatish</button>` : ''}`;
+      row.querySelector('.rq-note').innerHTML = `<b>${ok ? 'To‘g‘ri' : `To‘g‘ri javob: <span lang="en">${esc('_g'.includes(q.type) ? q.answer.split('/')[0] : q.answer)}</span>`}</b><p>${own ? esc(q.why.slice(1)) : `Dalil: <span lang="en">“${esc(q.why)}”</span>`}</p>${!own && ps.some(p => p.text && p.items.includes(q)) ? `<button type="button" class="chip" data-quote="${q.n}">Matnda ko‘rsatish</button>` : ''}`;
       row.querySelectorAll('input,select').forEach(x => { x.disabled = true; });
     });
     box.querySelectorAll('[data-tab]').forEach((b, i) => { const f = ps[i].items.filter(q => !q.head); b.querySelector('small').textContent = `${f.filter(q => examRight(q, answers[q.n])).length} / ${f.length}`; });
@@ -1695,7 +1704,7 @@ function examTest(box, {skill, parts, run, plays = 0, ends = 0, keep = () => {},
     const n = +e.target.name?.slice(2);
     if (!n || over) return;
     answers[n] = e.target.value.trim();
-    e.target.closest('.rq').classList.remove('empty');
+    e.target.closest('.rq, .gap').classList.remove('empty');
     count();
     keep();
   });
@@ -1707,7 +1716,7 @@ function examTest(box, {skill, parts, run, plays = 0, ends = 0, keep = () => {},
     const empty = qs.filter(q => !answers[q.n]);
     if (empty.length && !warned) {
       warned = true;
-      empty.forEach(q => form.querySelector(`[data-n="${q.n}"]`).classList.add('empty'));
+      empty.forEach(q => (form.querySelector(`[data-gap="${q.n}"]`) || form.querySelector(`[data-n="${q.n}"]`)).classList.add('empty'));
       $('exWarn').textContent = `${empty.length} ta savol javobsiz: ${empty.map(q => q.n).join(', ')}. To‘ldiring yoki shunday topshirish uchun tugmani yana bosing.`;
       return;
     }

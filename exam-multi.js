@@ -110,13 +110,14 @@ reading: {min: 60, parts: [
 {t: 'My First Market Day', text: `Last summer I sold vegetables at a market for the first time. My aunt has a small farm, and she usually goes to the market alone, but she had hurt her back and could not lift anything heavy. "You can (1) ______ the boxes and I will talk to the customers," she said. It sounded easy.
 We got up at four o'clock, when it was still (2) ______ outside. By six we had put tomatoes, onions and potatoes on the table. Then my aunt's phone rang, and she had to leave for an hour. Suddenly I was (3) ______, with a long line of people in front of me.
 At first I was terrible. I gave an old man too much change, and he kindly gave it back. A woman asked me how to cook a vegetable whose name I did not even (4) ______. But everyone was patient, and slowly I began to enjoy myself.
-When my aunt came back, half of the table was (5) ______. "Did somebody steal my tomatoes?" she asked. "No," I said, "I sold them!" She laughed and gave me some of the money. I have worked there every Saturday since then. I have learned that customers do not only want good food. They also want somebody to (6) ______ to.`, q: `> Read the text and fill each gap with ONE word from the list.
-* Gap 1|lift|buy|cook|wash # she had hurt her back and could not lift anything heavy
-* Gap 2|dark|hot|late|busy # We got up at four o'clock
-* Gap 3|alone|tired|ready|early # she had to leave for an hour
-* Gap 4|know|sell|write|call # A woman asked me how to cook a vegetable
-* Gap 5|empty|full|broken|dirty # I sold them!
-* Gap 6|talk|look|pay|work # customers do not only want good food`},
+When my aunt came back, half of the table was (5) ______. "Did somebody steal my tomatoes?" she asked. "No," I said, "I sold them!" She laughed and gave me some of the money. We put the empty boxes into the van and drove home.
+I have worked there every Saturday since then. I know most of the customers by name now, and I even like our drive through the dark streets. I have learned that people do not only want good food. They also want somebody to (6) ______ to.`, q: `> Fill each gap with ONE word. Use a word which is somewhere in the rest of the text.
+g Gap 1|lift # could not lift anything heavy
+g Gap 2|dark # our drive through the dark streets
+g Gap 3|alone # she usually goes to the market alone
+g Gap 4|know # I know most of the customers by name now
+g Gap 5|empty # We put the empty boxes into the van
+g Gap 6|talk # I will talk to the customers`},
 {t: 'City notices', letters: true, text: `Swimming pool: closed for repairs until 15 June. If you have a monthly ticket, we will add the lost days to it free of charge.
 Lost: a grey cat with one white foot, near Oak Street. She is shy, so please do not try to catch her. Just call us and say where you saw her.
 Piano lessons for adults who have never played before. The teacher comes to your home. The first lesson costs nothing.
@@ -223,14 +224,14 @@ _ Sea otters sometimes hold ___ while they sleep.|hands # they sometimes hold ha
 {id: 'multi-r1', skill: 'reading', t: 'Reading Part 1 va 3: gaps and headings', min: 25, parts: [
 {t: 'The Wrong Suitcase', text: `When I arrived at my hotel in Istanbul, I was tired and only wanted to (1) ______. I opened my suitcase to look for my pyjamas and found a wedding dress. It was white, expensive and definitely not (2) ______.
 I called the airport, but nobody answered. Then I noticed a small card in the pocket with a name and a phone (3) ______ on it. A woman picked up at once. She was crying. "I'm getting married tomorrow at eleven," she said, "and I have a suitcase full of men's (4) ______!"
-We met at midnight in a café halfway between our hotels. Her whole family had come with her. Her mother kissed me, her brother carried my bag and her father invited me to the wedding. I said that I had nothing to (5) ______, because all I had were jeans and old T-shirts. "Come in jeans," he answered.
-So I did. I danced with people whose language I did not (6) ______, and I ate the best food of my life. That was five years ago. Last month their daughter was born, and I am going to Istanbul again. This time I have put a red ribbon on my suitcase.`, q: `> Choose the best word for each gap.
-* Gap 1|sleep|eat|travel|dance # I opened my suitcase to look for my pyjamas
-* Gap 2|mine|new|clean|heavy # found a wedding dress
-* Gap 3|number|call|bill|shop # A woman picked up at once
-* Gap 4|clothes|books|money|gifts # all I had were jeans and old T-shirts
-* Gap 5|wear|say|bring|pay # "Come in jeans,"
-* Gap 6|speak|like|hear|teach # I danced with people`},
+We met at midnight in a café halfway between our hotels. Her whole family had come with her. I gave them the dress, and they gave me the suitcase that was mine. Her mother kissed me, and her father invited me to the wedding. I said that I had nothing to (5) ______, because all I had were jeans and old T-shirts. "You can wear jeans," he answered. "Nobody will look at your clothes."
+So I did. I danced with people whose language I did not (6) ______, and I ate the best food of my life. I did not sleep at all that night. That was five years ago. Now I can speak a little Turkish, and next week I am going to Istanbul again. This time I have written my name and number on the suitcase.`, q: `> Fill each gap with ONE word. Use a word which is somewhere in the rest of the text.
+g Gap 1|sleep # I did not sleep at all that night
+g Gap 2|mine # the suitcase that was mine
+g Gap 3|number # I have written my name and number on the suitcase
+g Gap 4|clothes # Nobody will look at your clothes
+g Gap 5|wear # You can wear jeans
+g Gap 6|speak # Now I can speak a little Turkish`},
 {t: 'A School Without Bells', letters: true, text: `For a hundred years a loud bell rang nine times a day at our school. Two years ago it broke during the winter holidays. The repair was going to take a month, so the director asked us to manage without it for a while.
 The first week was chaos. Some classes finished ten minutes early, others ran over, and in the corridor nobody knew where to go. Two teachers told me they felt as if they had lost an arm.
 Then something changed. Pupils began to look at the clock themselves. Teachers stopped in the middle of a sentence less often, and lessons ended when the work was finished. The corridors were calmer too, because eight hundred children no longer ran out at the same second.
