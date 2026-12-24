@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const VIDEOS = window.ZA_VIDEOS, QUIZ_COUNT = Object.keys(window.ZA_QUIZZES).length, LESSONS = window.ZA_LESSONS;
+const VIDEOS = window.ZA_VIDEOS, READING = window.ZA_READING, QUIZ_COUNT = Object.keys(window.ZA_QUIZZES).length + READING.length, LESSONS = window.ZA_LESSONS;
 const box = document.getElementById('admin'), out = document.getElementById('logout');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const TOKEN = 'zea-admin-token';
@@ -78,7 +78,7 @@ const average = s => { const v = Object.values(s.tests || {}); return v.length ?
 const fold = s => s.toLowerCase().replace(/[‘’ʻʼ`´′]/g, "'");
 
 function details(s) {
-  const title = id => { const v = VIDEOS.find(x => x.id === id); return v ? `${v.l} · ${v.t}` : id; };
+  const title = id => { const v = VIDEOS.find(x => x.id === id), r = READING.find(x => x.id === id); return v ? `${v.l} · ${v.t}` : r ? `${r.l} · Reading: ${r.t}` : id; };
   const rows = Object.entries(s.tests || {}).map(([id, p]) => `<li><span>${esc(title(id))}</span><b class="${p >= 70 ? 'good' : 'low'}">${p}%</b></li>`).join('');
   const untested = Object.keys(s.videos || {}).filter(id => !(id in (s.tests || {}))).map(id => `<li><span>${esc(title(id))}</span></li>`).join('');
   const lessons = Object.entries(s.progress || {}).map(([id, p]) => { const l = LESSONS.find(x => x.id === id); return `<li><span>${esc(l ? `${l.level} · ${l.title}` : id)}</span><b class="${p.score >= 80 ? 'good' : 'low'}">${p.score}%</b></li>`; }).join('');

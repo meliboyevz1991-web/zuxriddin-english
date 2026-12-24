@@ -6,6 +6,7 @@ const LESSONS = window.ZA_LESSONS;
 const VIDEOS = window.ZA_VIDEOS || [];
 const QUIZZES = window.ZA_QUIZZES || {};
 const WORDS = window.ZA_WORDS || {};
+const READING = window.ZA_READING || [];
 const $ = id => document.getElementById(id);
 const main = $('main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -30,7 +31,7 @@ const SKILLS = {
   grammar: ['Grammar', 'Grammatika', 'Qoidalar va zamonlar, “to be” dan inversiyagacha.'],
   vocabulary: ['Vocabulary', 'So‘z boyligi', 'Mavzular bo‘yicha so‘zlar, phrasal verb’lar va so‘z yasash.'],
   listening: ['Listening', 'Tinglab tushunish', 'Qo‘shiq va ertaklardan podcast va testlargacha.'],
-  reading: ['Reading', 'O‘qib tushunish', 'Matnlar va mashqlar tayyorlanmoqda.'],
+  reading: ['Reading', 'O‘qib tushunish', 'Strategiyalar, matnlar va IELTS uslubidagi mashqlar.'],
   speaking: ['Speaking', 'Gapirish', 'Salomlashishdan ravon nutq va imtihongacha.'],
   writing: ['Writing', 'Yozish', 'Harf yozishdan insho va rasmiy xatgacha.']
 };
@@ -69,7 +70,8 @@ const isDone = l => progress[l.id]?.score >= 80;
 const doneLessons = () => LESSONS.filter(isDone).length;
 const doneVideos = () => VIDEOS.filter(v => watched[v.id]).length;
 const PASS = 70;
-const passedTests = () => Object.keys(QUIZZES).filter(id => tests[id] >= PASS).length;
+const TESTS = [...Object.keys(QUIZZES), ...READING.map(r => r.id)];
+const passedTests = () => TESTS.filter(id => tests[id] >= PASS).length;
 const percent = (n, total) => total ? Math.round(n / total * 100) : 0;
 const videosOf = skill => VIDEOS.filter(v => v.s === skill);
 
@@ -80,7 +82,7 @@ const card = (url, title, desc, tag, ico) => {
 const grid = cards => `<div class="grid-student">${cards.join('')}</div>`;
 const head = (title, sub, back = '', extra = '') => `${back ? `<a class="backlink" href="${back}">← Orqaga</a>` : ''}<div class="page-head"><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${extra}</div>`;
 const meter = value => `<div class="meter"><i style="width:${value}%"></i></div>`;
-const stats = () => `<div class="stat-grid"><div class="stat s1"><strong>${doneVideos()}<em> / ${VIDEOS.length}</em></strong><small>Ko‘rilgan videodars</small></div><div class="stat s2"><strong>${passedTests()}<em> / ${Object.keys(QUIZZES).length}</em></strong><small>Topshirilgan video testi</small></div><div class="stat s3"><strong>${doneLessons()}<em> / ${LESSONS.length}</em></strong><small>Bajarilgan matnli dars</small></div><div class="stat s4"><strong>${doneLessons() * 10 + doneVideos() * 5 + passedTests() * 15}</strong><small>XP ball</small></div></div>`;
+const stats = () => `<div class="stat-grid"><div class="stat s1"><strong>${doneVideos()}<em> / ${VIDEOS.length}</em></strong><small>Ko‘rilgan videodars</small></div><div class="stat s2"><strong>${passedTests()}<em> / ${TESTS.length}</em></strong><small>Topshirilgan test</small></div><div class="stat s3"><strong>${doneLessons()}<em> / ${LESSONS.length}</em></strong><small>Bajarilgan matnli dars</small></div><div class="stat s4"><strong>${doneLessons() * 10 + doneVideos() * 5 + passedTests() * 15}</strong><small>XP ball</small></div></div>`;
 const list = ls => `<div class="lesson-list">${ls.map((l, i) => `<a class="lesson-row" href="#lesson/${l.id}"><span class="lesson-num${isDone(l) ? ' done' : ''}">${isDone(l) ? icon('check') : i + 1}</span><span class="grow"><b>${esc(l.title)}</b><small>${esc(l.uz)} · ${l.q.length} savol</small></span><span class="row-go">Ochish</span></a>`).join('') || '<p class="note">Bu bo‘lim uchun materiallar hali tayyorlanmagan.</p>'}</div>`;
 
 /* ---------- General English: ko'nikmalar va videodarslar ---------- */
@@ -95,11 +97,12 @@ const ART = {
 const art = key => `<svg class="art" viewBox="0 0 204 118" aria-hidden="true">${ART[key]}</svg>`;
 const skillCard = (key, level = '') => {
   const [name, uz, desc] = SKILLS[key];
+  const rs = key === 'reading' ? READING.filter(r => !level || r.l === level) : [], ok = rs.filter(readDone).length;
   const vs = videosOf(key).filter(v => !level || v.l === level), seen = vs.filter(v => watched[v.id]).length;
-  return `<a class="skill-card k-${key}" href="#general/${key}${level ? '/' + level : ''}"><span class="skill-art">${art(key)}</span><span class="skill-body"><h3>${name}</h3><b>${uz}</b><p>${desc}</p>${vs.length ? `<span class="skill-foot"><span>${vs.length} videodars</span><span>${seen} ko‘rildi</span></span>${meter(percent(seen, vs.length))}` : `<span class="skill-foot"><span>${key === 'reading' ? 'Tez orada' : 'Bu tanlovda video yo‘q'}</span></span>`}</span></a>`;
+  return `<a class="skill-card k-${key}" href="#general/${key}${level ? '/' + level : ''}"><span class="skill-art">${art(key)}</span><span class="skill-body"><h3>${name}</h3><b>${uz}</b><p>${desc}</p>${vs.length ? `<span class="skill-foot"><span>${vs.length} videodars</span><span>${seen} ko‘rildi</span></span>${meter(percent(seen, vs.length))}` : rs.length ? `<span class="skill-foot"><span>${rs.length} dars</span><span>${ok} bajarildi</span></span>${meter(percent(ok, rs.length))}` : `<span class="skill-foot"><span>Bu darajada ${key === 'reading' ? 'dars' : 'video'} yo‘q</span></span>`}</span></a>`;
 };
 const skillGrid = level => `<div class="skill-grid">${Object.keys(SKILLS).map(k => skillCard(k, level)).join('')}</div>`;
-const levelChips = (base, level) => `<div class="filter" role="group" aria-label="Daraja bo‘yicha saralash"><span class="filter-name">Daraja</span><a class="chip" href="#${base}"${level ? '' : ' aria-current="true"'}>Hammasi</a>${LEVELS.map((l, i) => `<a class="chip lv${i}" href="#${base}/${l}"${level === l ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div>`;
+const levelChips = (base, level, levels = LEVELS) => `<div class="filter" role="group" aria-label="Daraja bo‘yicha saralash"><span class="filter-name">Daraja</span><a class="chip" href="#${base}"${level ? '' : ' aria-current="true"'}>Hammasi</a>${levels.map(l => `<a class="chip lv${LEVELS.indexOf(l)}" href="#${base}/${l}"${level === l ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div>`;
 const levelBadge = l => `<span class="level-badge lv${LEVELS.indexOf(l)}">${l}</span>`;
 const thumb = v => `<span class="thumb"><img src="https://i.ytimg.com/vi/${v.v}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="thumb-play">${icon('play')}</span><span class="thumb-time">${esc(v.d)}</span></span>`;
 const videoCard = (v, n) => `<a class="video-card${watched[v.id] ? ' seen' : ''}" href="#video/${v.id}">${thumb(v)}<span class="video-text"><span class="video-no">${watched[v.id] ? `${icon('check')} Ko‘rildi` : `${n}-dars`}${v.id in tests ? `<i class="test-mark">Test ${tests[v.id]}%</i>` : v.v2 ? '<i>O‘zbekcha ham bor</i>' : ''}</span><b>${esc(v.t)}</b><small>${esc(v.uz)}</small></span></a>`;
@@ -108,9 +111,7 @@ const banner = (key, sub, extra = '') => `<a class="backlink" href="#general">�
 
 function skillPage(key, level) {
   const [name, uz] = SKILLS[key];
-  if (key === 'reading') {
-    return banner(key, `${uz}. Tez orada ochiladi.`) + `<div class="empty-panel"><h2>Bu bo‘lim tayyorlanmoqda</h2><p>Hozircha boshqa ko‘nikmalar bilan shug‘ullanib turing.</p><a class="action" href="#general/grammar">Grammar bo‘limiga o‘tish</a></div>`;
-  }
+  if (key === 'reading') return readingList(level);
   const all = videosOf(key);
   const seen = all.filter(v => watched[v.id]).length;
   const next = all.find(v => !watched[v.id] && (!level || v.l === level)) || all.find(v => !watched[v.id]);
@@ -293,6 +294,130 @@ function confetti(box) {
   setTimeout(() => c.remove(), 4200);
 }
 
+/* ---------- Reading: strategiya, matn va mashq ---------- */
+const TYPES = {mc: 'Bitta javobni tanlang', tf: 'True / False / Not Given', yn: 'Yes / No / Not Given', head: 'Xatboshiga mos sarlavhani tanlang', gap: 'Bo‘sh joyga matndan bitta so‘z yoki raqam yozing'};
+const readDone = r => tests[r.id] >= PASS;
+const readRow = r => `<a class="lesson-row" href="#reading/${r.id}"><span class="lesson-num${readDone(r) ? ' done' : ''}">${readDone(r) ? icon('check') : READING.indexOf(r) + 1}</span><span class="grow"><b>${esc(r.s)}</b><small>Matn: ${esc(r.t)} · ${r.q.length} savol · ${r.min} daqiqa</small></span><span class="row-go">${r.id in tests ? tests[r.id] + '%' : 'Ochish'}</span></a>`;
+
+const READ_LEVELS = LEVELS.filter(l => READING.some(r => r.l === l));
+function readingList(level) {
+  if (!READ_LEVELS.includes(level)) level = '';
+  const n = READING.filter(readDone).length, next = READING.find(r => !readDone(r) && (!level || r.l === level)) || READING.find(r => !readDone(r));
+  const groups = LEVELS.filter(l => !level || l === level).map(l => {
+    const rs = READING.filter(r => r.l === l);
+    return rs.length ? `<section class="level-group"><div class="level-head">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2><span class="level-count">${rs.filter(readDone).length} / ${rs.length} dars</span></div><div class="lesson-list">${rs.map(readRow).join('')}</div></section>` : '';
+  }).join('');
+  return banner('reading', 'O‘qib tushunish. Har bir darsda bitta strategiya, bitta matn va IELTS uslubidagi mashq bor.', next ? `<a class="action sun" href="#reading/${next.id}">${n ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
+    + `<div class="path-bar"><div class="path-progress"><span><b>${n}</b> / ${READING.length} dars bajarildi</span>${meter(percent(n, READING.length))}</div>${levelChips('general/reading', level, READ_LEVELS)}</div>`
+    + groups;
+}
+
+function readingPage(r) {
+  const i = READING.indexOf(r), prev = READING[i - 1], next = READING[i + 1];
+  return `<a class="backlink" href="#general/reading">← Reading</a><div class="k-reading reading">
+  <div class="page-head"><div><h1>${esc(r.s)}</h1><p>${r.l} daraja · ${i + 1} / ${READING.length}-dars · ${r.q.length} savol · ${r.min} daqiqa</p></div>${r.id in tests ? `<b class="read-best">Eng yaxshi natija: ${tests[r.id]}%</b>` : ''}</div>
+  <section class="strategy"><p>${esc(r.about)}</p><ol>${r.how.map(x => `<li>${esc(x)}</li>`).join('')}</ol><button type="button" class="action sun" id="readStart">Mashqni boshlash</button></section>
+  <section class="read-task" id="readTask" aria-label="Matn va savollar" hidden></section>
+  <div class="watch-nav">${prev ? `<a class="action secondary" href="#reading/${prev.id}">← Oldingi dars</a>` : '<span></span>'}${next ? `<a class="action secondary" href="#reading/${next.id}">Keyingi dars →</a>` : '<a class="action secondary" href="#general/reading">Bo‘limga qaytish</a>'}</div></div>`;
+}
+
+function bindReading(r) {
+  const box = $('readTask'), next = READING[READING.indexOf(r) + 1];
+  const tidy = s => s.toLowerCase().replace(/[‘’ʻʼ`´′]/g, "'").replace(/[‐‑–—]/g, '-').replace(/\s+/g, ' ').replace(/[.,;]+$/, '').trim();
+  const paragraphs = quote => r.p.map(p => {
+    const at = quote ? p.indexOf(quote) : -1;
+    return `<p>${at < 0 ? esc(p) : `${esc(p.slice(0, at))}<mark tabindex="-1">${esc(quote)}</mark>${esc(p.slice(at + quote.length))}`}</p>`;
+  }).join('');
+  const headings = () => shuffle([...r.q.filter(q => q[0] === 'head').map(q => q[2]), ...(r.heads || [])]);
+
+  function start() {
+    clearInterval(timer);
+    const heads = headings();
+    let warned = false, done = false, left = r.min * 60;
+    const field = ([type, q, answer, wrong], n) => {
+      const id = 'rq' + n;
+      if (type === 'gap') {
+        const [a, b] = esc(q).split('___');
+        return `<p class="rq-text">${a}<input type="text" name="${id}" aria-label="${n + 1}-savol javobi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40">${b}</p>`;
+      }
+      if (type === 'head') return `<label class="rq-text" for="${id}">${esc(q)}</label><select name="${id}" id="${id}"><option value="">Sarlavhani tanlang</option>${heads.map(h => `<option>${esc(h)}</option>`).join('')}</select>`;
+      const options = type === 'mc' ? shuffle([answer, ...wrong]) : [type === 'tf' ? 'True' : 'Yes', type === 'tf' ? 'False' : 'No', 'Not Given'];
+      return `<p class="rq-text" id="${id}">${esc(q)}</p><div class="rq-options${type === 'mc' ? '' : ' short'}" role="radiogroup" aria-labelledby="${id}">${options.map(o => `<label><input type="radio" name="${id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`;
+    };
+    box.hidden = false;
+    box.innerHTML = `<div class="read-bar"><span class="read-time" id="readTime" role="timer"></span><span id="readCount"></span>${ZA_FULL.button}</div>
+    <div class="read-cols"><article class="passage" id="passage" lang="en" tabindex="0" aria-label="Matn"><h2>${esc(r.t)}</h2><div id="passageText">${paragraphs()}</div><details lang="uz"><summary>Yordamchi so‘zlar</summary><dl>${r.g.map(w => { const [en, uz] = w.split('|'); return `<div><dt lang="en">${esc(en)}</dt><dd>${esc(uz)}</dd></div>`; }).join('')}</dl></details></article>
+    <form class="read-questions" id="readForm" novalidate><div id="readResult" tabindex="-1" hidden></div>${r.q.map((q, n) => `${n && r.q[n - 1][0] === q[0] ? '' : `<h3>${TYPES[q[0]]}</h3>`}<div class="rq" data-n="${n}"><span class="rq-no">${n + 1}</span><div class="rq-body">${field(q, n)}<div class="rq-note"></div></div></div>`).join('')}<p id="readWarn" class="read-warn" role="alert"></p><button class="action" id="readCheck">Javoblarni tekshirish</button></form></div>`;
+    const form = $('readForm');
+    const given = n => (new FormData(form).get('rq' + n) || '').trim();
+    const count = () => { $('readCount').textContent = `${r.q.filter((_, n) => given(n)).length} / ${r.q.length} javob`; };
+    const tick = () => { $('readTime').textContent = left > 0 ? `Vaqt: ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : 'Vaqt tugadi, lekin davom etishingiz mumkin'; };
+    count(); tick();
+    timer = setInterval(() => { left--; tick(); if (left <= 0) clearInterval(timer); }, 1000);
+    form.addEventListener('input', e => { count(); e.target.closest('.rq')?.classList.remove('empty'); });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (done) return;
+      const answers = r.q.map((_, n) => given(n)), empty = answers.flatMap((a, n) => a ? [] : [n]);
+      if (empty.length && !warned) {
+        warned = true;
+        empty.forEach(n => form.querySelector(`[data-n="${n}"]`).classList.add('empty'));
+        $('readWarn').textContent = `${empty.length} ta savol javobsiz: ${empty.map(n => n + 1).join(', ')}. To‘ldiring yoki shunday tekshirish uchun tugmani yana bosing.`;
+        return;
+      }
+      done = true;
+      clearInterval(timer);
+      let right = 0;
+      r.q.forEach(([type, , answer, , quote, why], n) => {
+        const ok = type === 'gap' ? answer.split('/').some(a => tidy(a) === tidy(answers[n])) : answers[n] === answer;
+        if (ok) right++;
+        const row = form.querySelector(`[data-n="${n}"]`);
+        row.classList.remove('empty');
+        row.classList.add(ok ? 'right' : 'wrong');
+        row.querySelector('.rq-note').innerHTML = `<b>${ok ? 'To‘g‘ri' : `To‘g‘ri javob: <span lang="en">${esc(type === 'gap' ? answer.split('/')[0] : answer)}</span>`}</b><p>${esc(why)}</p>${quote ? `<button type="button" class="chip" data-quote="${n}">Matnda ko‘rsatish</button>` : ''}`;
+        row.querySelectorAll('input,select').forEach(x => { x.disabled = true; });
+      });
+      const p = percent(right, r.q.length);
+      tests[r.id] = Math.max(p, tests[r.id] || 0);
+      save('zea-student-tests', tests);
+      updateSide();
+      $('readWarn').textContent = '';
+      $('readCheck').hidden = true;
+      const res = $('readResult');
+      res.hidden = false;
+      res.className = 'read-result';
+      res.innerHTML = `${starRow(p)}<h2>${p >= 90 ? 'Ajoyib natija!' : p >= PASS ? 'Barakalla, strategiyani o‘zlashtirdingiz!' : 'Yana bir urinib ko‘ring!'}</h2><p>${r.q.length} tadan <b>${right}</b> ta to‘g‘ri · ${p}%</p><p>Har bir savol ostida izoh bor. “Matnda ko‘rsatish” tugmasi javob turgan joyni belgilaydi.</p><div class="actions"><button type="button" class="action secondary" id="readAgain">Qayta ishlash</button>${next ? `<a class="action sun" href="#reading/${next.id}">Keyingi dars →</a>` : ''}</div>`;
+      $('readAgain').onclick = start;
+      res.scrollIntoView({behavior: 'smooth', block: 'center'});
+      res.focus({preventScroll: true});
+      if (p >= PASS) confetti(res);
+    });
+    form.addEventListener('click', e => {
+      const b = e.target.closest('[data-quote]');
+      if (!b) return;
+      $('passageText').innerHTML = paragraphs(r.q[b.dataset.quote][4]);
+      const mark = $('passageText').querySelector('mark');
+      const pane = $('passage');
+      if (getComputedStyle(pane).position === 'sticky') pane.scrollTo({top: pane.scrollTop + mark.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.clientHeight / 3, behavior: 'smooth'});
+      else {
+        // Telefonda matn savollardan tepada: o'qib bo'lgach savolga qaytish tugmasi
+        const back = document.createElement('button');
+        back.type = 'button';
+        back.className = 'chip back-to-question';
+        back.textContent = `${+b.dataset.quote + 1}-savolga qaytish`;
+        back.onclick = () => { b.scrollIntoView({behavior: 'smooth', block: 'center'}); b.focus({preventScroll: true}); };
+        mark.closest('p').after(back);
+        mark.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }
+      mark.focus({preventScroll: true});
+    });
+    box.scrollTop = 0;
+    box.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+  $('readStart').onclick = start;
+}
+
 /* ---------- Boshqa bo'limlar ---------- */
 const BOOKS = [['Primary Grade 1', '/primary-grade1/'], ['Primary Grade 2', '/primary-grade2/'], ['Primary Grade 3', '/primary-grade3/'], ['Primary Grade 4', '/primary-grade4/'], ['Primary Grade 5', '/primary-grade5/'], ['Smart Textbook 5', '/smart-textbook-grade5/'], ['Smart Textbook 6', '/smart-textbook-grade6/'], ['Smart Textbook 7', '/smart-textbook-grade7/'], ['Smart Textbook 9', '/smart-textbook-grade9/'], ['Smart Textbook 10', '/smart-textbook-grade10/'], ['Smart Textbook 11', '/smart-textbook-grade11/'], ['Smart Audio Textbook', '/smart-audio-textbook/'], ['Smart Club', '/smart-club/'], ['Smart Club 5–6', '/smart-club-56/']];
 const CAMBRIDGE = [['A1', 'Beginner Listening', ''], ['A2', 'KET · A2 Key', 'key'], ['B1', 'PET · B1 Preliminary', 'preliminary'], ['B2', 'FCE · B2 First', 'first'], ['C1', 'CAE · C1 Advanced', 'advanced']];
@@ -384,16 +509,16 @@ function bindLesson(l) {
 function progressPage() {
   const seen = VIDEOS.filter(v => watched[v.id]);
   return head('Natijalarim', user ? `${user.first} ${user.last}. Natijalaringiz hisobingizda saqlanadi.` : 'Natijalar hozir faqat shu qurilmada. Saqlab qolish uchun ism va familiya bilan kiring.', '#home') + stats()
-    + `<h2 class="section-title">Ko‘nikmalar bo‘yicha</h2><div class="panel-student">${Object.keys(SKILLS).filter(k => videosOf(k).length).map(k => { const vs = videosOf(k), n = vs.filter(v => watched[v.id]).length; return `<a class="skill-line" href="#general/${k}"><b>${SKILLS[k][0]}</b>${meter(percent(n, vs.length))}<span>${n} / ${vs.length}</span></a>`; }).join('')}</div>`
+    + `<h2 class="section-title">Ko‘nikmalar bo‘yicha</h2><div class="panel-student">${Object.keys(SKILLS).filter(k => videosOf(k).length).map(k => { const vs = videosOf(k), n = vs.filter(v => watched[v.id]).length; return `<a class="skill-line" href="#general/${k}"><b>${SKILLS[k][0]}</b>${meter(percent(n, vs.length))}<span>${n} / ${vs.length}</span></a>`; }).join('')}<a class="skill-line" href="#general/reading"><b>Reading</b>${meter(percent(READING.filter(readDone).length, READING.length))}<span>${READING.filter(readDone).length} / ${READING.length}</span></a></div>`
     + (seen.length ? `<h2 class="section-title">Ko‘rilgan videolar</h2><div class="video-grid">${seen.map(v => videoCard(v, 0)).join('')}</div>` : '')
     + `<h2 class="section-title">Ishlangan darslar</h2>${LESSONS.some(l => progress[l.id]) ? list(LESSONS.filter(l => progress[l.id])) : '<p class="note">Hali dars ishlanmagan.</p>'}`;
 }
 
 /* ---------- Sahifani chizish ---------- */
 function updateSide() {
-  const n = doneLessons() + doneVideos();
+  const n = doneLessons() + doneVideos() + READING.filter(readDone).length;
   $('sideProgress').textContent = n;
-  $('sideBar').style.width = percent(n, LESSONS.length + VIDEOS.length) + '%';
+  $('sideBar').style.width = percent(n, LESSONS.length + VIDEOS.length + READING.length) + '%';
 }
 
 function render() {
@@ -404,7 +529,8 @@ function render() {
   if (r === 'general' && LEVELS.includes(a) && SKILLS[b]) [a, b] = [b, a];
   const lesson = r === 'lesson' && LESSONS.find(x => x.id === a);
   const video = r === 'video' && VIDEOS.find(x => x.id === a);
-  const section = lesson ? lesson.skill : r === 'video' ? 'general' : r;
+  const text = r === 'reading' && READING.find(x => x.id === a);
+  const section = lesson ? lesson.skill : ['video', 'reading'].includes(r) ? 'general' : r;
   const active = ['grammar', 'vocabulary'].includes(section) ? 'general' : section === 'multi' ? 'multilevel' : section;
   $('nav').innerHTML = NAV.map(([id, t]) => `<a class="n-${id}${active === id ? ' active' : ''}" href="#${id}"${active === id ? ' aria-current="page"' : ''}><span class="nav-ico">${icon(id)}</span>${t}</a>`).join('');
   $('crumb').textContent = NAV.find(x => x[0] === active)?.[1] || 'Dars';
@@ -420,11 +546,13 @@ function render() {
   else if (r === 'listening') h = listeningPage(a);
   else if (r === 'textbooks') h = head('Smart Textbook', 'Interaktiv darsliklar. Ayrim audio va media tashqi manbaga bog‘liq.', '#home') + grid(BOOKS.map(([t, u]) => card(u, t, 'Interaktiv darslik va mashqlar.', 'Darslik', 'textbooks')));
   else if (r === 'tests') h = head('Interactive Tests', 'Filtrlar, taymer va javoblar tahlili.', '#home') + grid([card('/tests.html', 'Test kutubxonasi', 'Daraja va ko‘nikma bo‘yicha testlarni tanlang.', '31 to‘plam', 'tests')]);
+  else if (text) h = readingPage(text);
   else if (r === 'progress') h = progressPage();
   else if (lesson) { h = lessonPage(lesson); last = lesson.id; save('zea-student-last', last); }
 
   main.innerHTML = h || head('Sahifa topilmadi', 'Asosiy sahifaga qayting.', '#home');
   if (video) bindVideo(video);
+  if (text) bindReading(text);
   if (lesson) bindLesson(lesson);
   // Faqat filtr o'zgarganda sahifa tepaga sakramasin
   const page = r === 'general' ? r + '/' + (SKILLS[a] ? a : '') : r + '/' + (a || '') + '/' + (b || '');
@@ -508,7 +636,7 @@ function sync() {
 }
 const later = () => { if (!user) return; dirty = true; clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1500); };
 // Video yoki test ochiq bo'lsa sahifani qayta chizmaymiz: dars uzilib qoladi
-function refresh() { if (['video', 'lesson'].includes(route()[0])) updateSide(); else render(); }
+function refresh() { if (['video', 'lesson', 'reading'].includes(route()[0])) updateSide(); else render(); }
 
 function accountButton() {
   const b = $('account');
