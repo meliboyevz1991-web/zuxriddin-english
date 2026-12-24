@@ -607,8 +607,30 @@ html[data-theme=dark] .motto{--g:linear-gradient(90deg,#b79bff,#ff8ad4 35%,#ffb0
 .quiz-full .two-pane .ex-foot{flex:none;margin:0;padding:10px 0;border-top:2px solid var(--stroke)}.quiz-full .two-pane .read-warn{flex:none;margin:8px 0}
 }
 
-/* Sarlavha: tepada o'zbekcha, pastda inglizcha izoh */
-.slogan{display:grid;gap:2px;justify-items:start}.slogan small{font:600 13px/1.3 var(--font);color:var(--sub)}
-.at-home .student-top{height:88px}
-@media(max-width:700px){.slogan{gap:1px}.slogan small{font-size:11.5px;line-height:1.2;white-space:nowrap}.slogan small span{display:none}}
-@media(max-width:350px){.slogan small{font-size:10.5px}}
+/* Sarlavha: chapda o'zbekcha, o'ngda inglizcha */
+.at-home .student-top{height:92px}
+.slogan{display:flex;align-items:center;gap:clamp(16px,2vw,30px)}.slogan>span{display:grid;gap:6px;justify-items:start}
+.slogan>span+span{border-left:3px solid #ff9b3d;padding-left:clamp(16px,2vw,30px)}
+.slogan strong{font:700 23px/1.2 var(--fun);white-space:nowrap;color:#0a7f48}.slogan [lang=en] strong{color:#0b63d8}
+html[data-theme=dark] .slogan strong{color:#5fe0a0}html[data-theme=dark] .slogan [lang=en] strong{color:#7db6ff}
+@media(min-width:701px){.slogan .motto{flex-wrap:nowrap}}
+@media(min-width:701px) and (max-width:1320px){.slogan .motto{font-size:18px;gap:2px 6px}.slogan .motto>span{gap:6px}.slogan .motto b{min-width:34px;height:27px;font-size:16px}.slogan strong{font-size:18px}}
+@media(min-width:701px) and (max-width:1120px){.slogan [lang=en]{display:none}}
+@media(max-width:700px){.at-home .student-top{height:104px}.slogan{display:grid;gap:3px}.slogan>span{gap:3px}.slogan>span+span{border:0;padding:0}.slogan strong{font-size:12.6px}.slogan [lang=en] .motto{display:none}}
+@media(max-width:350px){.slogan strong{font-size:11.5px;white-space:normal}}
+
+/* About Founder */
+.student-brand{margin-bottom:12px}
+.founder-link{display:flex;align-items:center;gap:10px;margin:0 8px 18px;padding:5px 14px 5px 5px;border-radius:999px;font:600 15px/1.2 var(--fun);color:#fff;background:linear-gradient(100deg,#5a2be0,#c81d96);transition:filter .15s}
+.founder-link img{border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff}.founder-link:hover{filter:brightness(1.12)}.founder-link[aria-current]{outline:3px solid #ff9b3d;outline-offset:2px}
+.founder{display:grid;grid-template-columns:minmax(200px,320px) minmax(0,1fr);gap:clamp(20px,3.5vw,48px);align-items:center;padding:clamp(20px,3.2vw,44px);border-radius:32px;color:#fff;background:linear-gradient(125deg,#3416a8,#6a28d9 48%,#c81d96)}
+.founder>img{width:100%;height:auto;border-radius:28px;background:#fff;border:5px solid #ffc933}
+.founder h1{margin:0 0 8px;font-size:clamp(30px,4vw,50px);line-height:1.08}.founder p{margin:0 0 12px;line-height:1.6;max-width:62ch}.founder .founder-role{font:600 20px/1.35 var(--fun);color:#ffd95c;margin-bottom:4px}.founder .founder-place{margin-bottom:16px}.founder .actions{margin-top:18px}
+.founder-chat{background:#fff;color:#3416a8;box-shadow:0 4px 0 #c9bdf5}
+.founder-facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.founder-facts>div{display:flex;flex-direction:column;gap:4px;border-radius:20px;padding:18px 16px;color:#fff;background:#0a7f48;line-height:1.35}.founder-facts>div:nth-child(2){background:#0b63d8}.founder-facts>div:nth-child(3){background:#6d35ea}.founder-facts>div:nth-child(4){background:#c2410c}.founder-facts>div:nth-child(5){background:#b81a8a}
+.founder-facts b{font:700 23px/1.15 var(--fun)}.founder small{color:inherit}:is(.founder-facts,.founder-mission) small{display:block;font-size:14px}
+.founder-mission{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;margin-top:20px;padding:clamp(20px,3vw,36px);border-radius:28px;color:#1f1550;background:linear-gradient(110deg,#ffd95c,#ffab5c)}
+.founder-mission h2{margin:0 0 10px;font-size:28px}.founder-mission p{margin:0;line-height:1.6}.founder-mission ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.founder-mission li{display:flex;gap:12px;align-items:center;font-weight:650}.founder-mission li small{font-weight:500}.founder-mission .ico{flex:none;width:40px;height:40px;padding:9px;border-radius:13px;background:#3a1fa8;color:#fff}
+@media(max-width:1180px){.founder-facts{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}}
+@media(max-width:700px){.founder,.founder-mission{grid-template-columns:minmax(0,1fr)}.founder>img{width:min(220px,70%);margin:auto}.founder .action{width:100%}.founder-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.founder-facts>div:first-child{grid-column:1/-1}}

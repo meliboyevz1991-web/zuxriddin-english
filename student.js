@@ -1290,6 +1290,23 @@ function updateSide() {
 }
 
 let hub = null;
+/* Asoschi haqida: matn va rasm zuxriddin-academy.uz saytidan */
+function founderPage() {
+  const facts = [['13 years', 'Teaching experience', '13 yillik o‘qituvchilik tajribasi'], ['International', 'English language certificate', 'Xalqaro ingliz tili sertifikati'], ['National', 'English language certificate', 'Milliy ingliz tili sertifikati'], ['70%', 'Salary supplement certificate', '70% ustama sertifikati'], ['Highest', 'Teaching qualification category', 'Oliy malaka toifasi']];
+  const goals = [['play', 'Make lessons interactive', 'Darslarni interaktiv qilish'], ['check', 'Simplify teachers’ work', 'O‘qituvchilar ishini yengillashtirish'], ['star', 'Inspire student motivation', 'O‘quvchilarni ilhomlantirish']];
+  const both = ([en, uz]) => `<span lang="en">${en}</span><small lang="uz">${uz}</small>`;
+  return `<section class="founder"><img src="/assets/founder.jpg" alt="Meliboyev Zuxriddin" width="640" height="640"><div>
+    <h1>Meliboyev Zuxriddin</h1>
+    <p class="founder-role" lang="en">English Teacher &amp; Founder of Zuxriddin English Academy</p>
+    <p class="founder-place" lang="en">Namangan District Specialised School · Uzbekistan</p>
+    <p lang="en">With 13 years of teaching experience, I am passionate about making English lessons more interactive, supporting teachers with practical digital resources, and helping students become confident, motivated learners.</p>
+    <p lang="uz">13 yildan beri ingliz tilidan dars beraman. Maqsadim: darslarni qiziqarli va interaktiv qilish, o‘qituvchilarga tayyor raqamli materiallar berish, o‘quvchilarda esa ishonch va ishtiyoq uyg‘otish.</p>
+    <div class="actions"><a class="action sun" href="https://t.me/englishzuxriddin" target="_blank" rel="noopener">Telegram kanal</a><a class="action founder-chat" href="https://t.me/Zuxridddin1991" target="_blank" rel="noopener">Menga yozish</a></div>
+  </div></section>
+  <h2 class="section-title">Professional credentials</h2><div class="founder-facts">${facts.map(([n, ...t]) => `<div><b lang="en">${n}</b>${both(t)}</div>`).join('')}</div>
+  <section class="founder-mission"><div><h2 lang="en">Better lessons. Brighter futures.</h2><p lang="en">I aim to make English education more engaging and effective by bringing interactive technology into the classroom, easing teachers’ daily workload and inspiring students to enjoy learning.</p></div><ul>${goals.map(([i, ...t]) => `<li>${icon(i)}<div>${both(t)}</div></li>`).join('')}</ul></section>`;
+}
+
 function render() {
   clearInterval(timer);
   writePanel = null;
@@ -1313,8 +1330,9 @@ function render() {
   const active = hub ? hub[0] : ['grammar', 'vocabulary'].includes(section) ? 'general' : section === 'multi' ? 'multilevel' : section;
   $('nav').innerHTML = NAV.map(([id, t]) => `<a class="n-${id}${active === id ? ' active' : ''}" href="#${id}"${active === id ? ' aria-current="page"' : ''}><span class="nav-ico">${icon(id)}</span>${t}</a>`).join('');
   document.body.classList.toggle('at-home', active === 'home');
-  if (active === 'home') $('crumb').innerHTML = '<span class="slogan"><small lang="uz">Mustaqil ta’lim platformasi</small><span class="motto"><span><i>Ingliz tilini</i> <b class="lv0">A0</b> <i>dan</i></span> <span><b class="lv5">C1</b> <i>gacha o‘rganing</i></span></span><small lang="en">Self-study platform<span> · Learn English from A0 to C1</span></small></span>';
-  else $('crumb').textContent = NAV.find(x => x[0] === active)?.[1] || (route()[0] === 'placement' ? 'Daraja testi' : 'Dars');
+  if (active === 'home') $('crumb').innerHTML = '<span class="slogan"><span lang="uz"><strong>Mustaqil ta’lim platformasi</strong><span class="motto"><span><i>Ingliz tilini</i> <b class="lv0">A0</b> <i>dan</i></span> <span><b class="lv5">C1</b> <i>gacha o‘rganing</i></span></span></span><span lang="en"><strong>Self-study platform</strong><span class="motto"><span><i>Learn English</i> <b class="lv0">A0</b> <i>to</i></span> <span><b class="lv5">C1</b></span></span></span></span>';
+  else $('crumb').textContent = NAV.find(x => x[0] === active)?.[1] || (route()[0] === 'placement' ? 'Daraja testi' : r === 'founder' ? 'About Founder' : 'Dars');
+  $('founderLink').toggleAttribute('aria-current', r === 'founder');
   updateSide();
   closeMenu();
 
@@ -1332,6 +1350,7 @@ function render() {
   else if (guide) h = guidePage(guide);
   else if (r === 'placement') h = placementPage();
   else if (r === 'progress') h = progressPage();
+  else if (r === 'founder') h = founderPage();
   else if (lesson) { h = lessonPage(lesson); last = lesson.id; save('zea-student-last', last); }
 
   main.innerHTML = h || head('Sahifa topilmadi', 'Asosiy sahifaga qayting.', '#home');

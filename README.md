@@ -15,6 +15,7 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 - Multilevel: faqat Writing, Speaking, Listening, Reading. Speaking: 121 savol, Part 1.1, 1.2, 2, 3 (multilevel.js; savollar Zuxriddin Academy Speaking botidan, namuna javoblar qayta yozilgan, rasmlar Unsplash havolalari).
 - Grammar: 51 mavzuning har birida 12 savollik test (quizzes.js), video tugagach ochiladi.
 - Vocabulary: 49 mavzu (A0–C1), har birida video, so‘zlar ro‘yxati va 12 savollik test (vocab.js). A0–A1 testlari so‘z va tarjima, A2–C1 testlari gap ichida ishlatish bo‘yicha. Matnlar original, kitobdan ko‘chirilmagan.
+- About Founder (#founder): `founderPage` (student.js), rasm assets/founder.jpg.
 - IELTS: 6 ko‘nikma (#ielts/<ko‘nikma>), darslar umumiy ro‘yxatdan saralanadi (student.js, `IELTS`).
 - IELTS va Multilevel ichida Practice tests va Mock test (#ielts/practice, #ielts/mock, #multilevel/practice, #multilevel/mock). Savollar original: exam-ielts.js, exam-multi.js; format exam-ielts.js boshida. Audio brauzer ovozida o‘qiladi. Mock javoblari va tugash vaqti `zea-student-exam` da saqlanadi. Ball jadvali taxminiy (student.js, `BANDS`, `multiLevel`).
 - Haqiqiy IELTS testlari (#ielts/real): faqat ielts.org, British Council va IDP sahifalariga havolalar (student.js, `REAL_FULL`, `REAL_TASKS`). Savollar nusxalanmaydi. Havola ishlamay qolsa, yangisi ielts.org dagi "Academic sample test questions" sahifasida.
