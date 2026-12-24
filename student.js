@@ -86,11 +86,6 @@ const passedTests = () => TESTS.filter(id => tests[id] >= PASS).length;
 const percent = (n, total) => total ? Math.round(n / total * 100) : 0;
 const videosOf = skill => VIDEOS.filter(v => v.s === skill);
 
-const card = (url, title, desc, tag, ico) => {
-  const external = /^https?:/.test(url);
-  return `<a class="course-card" href="${esc(url)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="card-ico i-${ico}">${icon(ico)}</span><span class="card-text"><h3>${esc(title)}</h3><p>${esc(desc)}</p><span class="tag-student">${esc(tag)}${external ? ' · tashqi sayt' : ''}</span></span></a>`;
-};
-const grid = cards => `<div class="grid-student">${cards.join('')}</div>`;
 const head = (title, sub, back = '', extra = '') => `${back ? `<a class="backlink" href="${back}">← Orqaga</a>` : ''}<div class="page-head"><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${extra}</div>`;
 const meter = value => `<div class="meter"><i style="width:${value}%"></i></div>`;
 const stats = () => `<div class="stat-grid"><div class="stat s1"><strong>${doneVideos()}<em> / ${VIDEOS.length}</em></strong><small>Ko‘rilgan videodars</small></div><div class="stat s2"><strong>${passedTests()}<em> / ${TESTS.length}</em></strong><small>Topshirilgan test</small></div><div class="stat s3"><strong>${doneLessons()}<em> / ${LESSONS.length}</em></strong><small>Bajarilgan matnli dars</small></div><div class="stat s4"><strong>${doneLessons() * 10 + doneVideos() * 5 + passedTests() * 15}</strong><small>XP ball</small></div></div>`;
@@ -98,6 +93,10 @@ const list = ls => `<div class="lesson-list">${ls.map((l, i) => `<a class="lesso
 
 /* ---------- General English: ko'nikmalar va videodarslar ---------- */
 const ART = {
+  ielts: '<rect x="34" y="10" width="112" height="100" rx="12" fill="#fff"/><g stroke-width="9" stroke-linecap="round"><path d="M52 34h76M52 52h76M52 70h76M52 88h76" stroke="#dbe6fb"/><path d="M52 34h62" stroke="#17b3a5"/><path d="M52 52h70" stroke="#2f7df0"/><path d="M52 70h44" stroke="#2fb866"/><path d="M52 88h54" stroke="#f0772b"/></g><g class="bob"><circle cx="152" cy="78" r="29" fill="#ffd23f"/><text x="152" y="87" font-size="25" font-weight="700" text-anchor="middle" fill="#1f1550">7.5</text></g>',
+  textbooks: '<rect x="36" y="84" width="118" height="24" rx="6" fill="#fff"/><path d="M36 96h100" stroke="#cfe9d9" stroke-width="5"/><rect x="48" y="58" width="104" height="24" rx="6" fill="#ff7ab8"/><path d="M64 70h44" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="40" y="32" width="100" height="24" rx="6" fill="#5ce1e6"/><path d="M56 44h52" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g class="bob"><path d="m112 2 44 14-44 14-44-14z" fill="#ffd23f"/><path d="M156 16v20" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><circle cx="156" cy="40" r="5" fill="#ffd23f"/></g>',
+  tests: '<rect x="48" y="14" width="88" height="98" rx="12" fill="#fff"/><rect x="72" y="6" width="40" height="18" rx="7" fill="#1f1550"/><g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="m60 42 6 6 11-12M60 66l6 6 11-12M60 90l6 6 11-12" stroke="#0a8f4f"/><path d="M88 43h34M88 67h34M88 91h24" stroke="#f3c9d1"/></g><g class="bob"><circle cx="150" cy="78" r="26" fill="#ffd23f"/><path d="M150 64v15l10 7" fill="none" stroke="#1f1550" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>',
+  progress: '<rect x="28" y="70" width="30" height="40" rx="8" fill="#5ce1e6"/><rect x="66" y="50" width="30" height="60" rx="8" fill="#ff7ab8"/><rect x="104" y="28" width="30" height="82" rx="8" fill="#fff"/><g class="bob"><path d="m160 30 9 18 20 3-15 14 4 20-18-10-18 10 4-20-15-14 20-3z" fill="#ffd23f"/></g>',
   grammar: '<g class="bob"><rect x="18" y="62" width="58" height="40" rx="9" fill="#ffd23f"/><rect x="80" y="62" width="44" height="40" rx="9" fill="#ff7ab8"/><rect x="128" y="62" width="58" height="40" rx="9" fill="#4be3c4"/><g fill="#1f1550" font-size="21" font-weight="700" text-anchor="middle"><text x="47" y="89">She</text><text x="102" y="89">is</text><text x="157" y="89">fun</text></g></g><rect x="62" y="18" width="78" height="34" rx="9" fill="#fff" transform="rotate(-7 101 35)"/><path d="m84 36 9 8 19-19" fill="none" stroke="#6d35ea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
   vocabulary: '<g transform="rotate(-12 58 62)"><rect x="28" y="28" width="58" height="72" rx="12" fill="#fff"/><text x="57" y="80" font-size="42" font-weight="700" text-anchor="middle" fill="#e0208a">A</text></g><g class="bob"><rect x="74" y="18" width="58" height="76" rx="12" fill="#ffd23f"/><text x="103" y="72" font-size="42" font-weight="700" text-anchor="middle" fill="#1f1550">B</text></g><g transform="rotate(11 150 64)"><rect x="121" y="30" width="58" height="72" rx="12" fill="#5ce1e6"/><text x="150" y="82" font-size="42" font-weight="700" text-anchor="middle" fill="#1f1550">C</text></g>',
   listening: '<path d="M62 74V62a40 40 0 0 1 80 0v12" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><rect x="48" y="62" width="27" height="42" rx="12" fill="#ffd23f"/><rect x="129" y="62" width="27" height="42" rx="12" fill="#ffd23f"/><g class="bob" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M88 78v10M102 66v34M116 74v18M22 70v18M34 60v36M170 60v36M182 70v18"/></g>',
@@ -106,13 +105,23 @@ const ART = {
   writing: '<rect x="28" y="22" width="104" height="82" rx="12" fill="#fff"/><path d="M44 46h52M44 64q8-9 16 0t16 0 16 0 16 0M44 84h34" stroke="#0a8f4f" stroke-width="6" fill="none" stroke-linecap="round"/><g class="bob"><path d="m112 78 44-58 20 15-44 58-24 9z" fill="#ffd23f"/><path d="m156 20 9-12a6 6 0 0 1 8-1l12 9a6 6 0 0 1 1 8l-10 11z" fill="#ff7ab8"/><path d="m108 102 4-24 20 15z" fill="#1f1550"/></g>'
 };
 const art = key => `<svg class="art" viewBox="0 0 204 118" aria-hidden="true">${ART[key]}</svg>`;
-const skillCard = (key, level = '') => {
-  const [name, uz, desc] = SKILLS[key];
+// Bo'lim banneri va kartochkasi: hamma sahifada bir xil uslub.
+const hero = (key, title, sub, extra = '', pic = art(key)) => `<section class="ml-hero h-${key}"><div class="ml-copy"><h1>${esc(title)}</h1><p>${esc(sub)}</p>${extra}</div>${pic}</section>`;
+const tile = ({href, k, pic, title, uz = '', p = '', left = '', right = '', pct = null}) => {
+  const external = /^https?:/.test(href);
+  return `<a class="ml-tile ${k}" href="${esc(href)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="ml-art">${pic}</span><span class="ml-text"><h3>${esc(title)}${uz ? ` <small>${esc(uz)}</small>` : ''}</h3>${p ? `<p>${esc(p)}</p>` : ''}${left ? `<span class="skill-foot"><span>${left}</span><span>${right}</span></span>` : ''}${pct === null ? '' : meter(pct)}</span></a>`;
+};
+const tiles = (list, cls = '') => `<div class="ml-tiles ${cls}">${list.map(tile).join('')}</div>`;
+const cover = text => `<b class="cover">${esc(text)}</b>`;
+const skillTile = (key, level = '') => {
+  const [title, uz, p] = SKILLS[key], end = {href: `#general/${key}${level ? '/' + level : ''}`, k: 'k-' + key, pic: art(key), title, uz, p};
   const rs = key === 'reading' ? READING.filter(r => !level || r.l === level) : [], ok = rs.filter(readDone).length;
   const vs = videosOf(key).filter(v => !level || v.l === level), seen = vs.filter(v => watched[v.id]).length;
-  return `<a class="skill-card k-${key}" href="#general/${key}${level ? '/' + level : ''}"><span class="skill-art">${art(key)}</span><span class="skill-body"><h3>${name}</h3><b>${uz}</b><p>${desc}</p>${vs.length ? `<span class="skill-foot"><span>${vs.length} videodars</span><span>${seen} ko‘rildi</span></span>${meter(percent(seen, vs.length))}` : rs.length ? `<span class="skill-foot"><span>${rs.length} dars</span><span>${ok} bajarildi</span></span>${meter(percent(ok, rs.length))}` : `<span class="skill-foot"><span>Bu darajada ${key === 'reading' ? 'dars' : 'video'} yo‘q</span></span>`}</span></a>`;
+  if (vs.length) return {...end, left: `${vs.length} videodars`, right: seen ? `${seen} ko‘rildi` : '', pct: percent(seen, vs.length)};
+  if (rs.length) return {...end, left: `${rs.length} dars`, right: ok ? `${ok} bajarildi` : '', pct: percent(ok, rs.length)};
+  return {...end, left: `Bu darajada ${key === 'reading' ? 'dars' : 'video'} yo‘q`};
 };
-const skillGrid = level => `<div class="skill-grid">${Object.keys(SKILLS).map(k => skillCard(k, level)).join('')}</div>`;
+const skillGrid = level => tiles(Object.keys(SKILLS).map(k => skillTile(k, level)), 'three');
 const levelChips = (base, level, levels = LEVELS) => `<div class="filter" role="group" aria-label="Daraja bo‘yicha saralash"><span class="filter-name">Daraja</span><a class="chip" href="#${base}"${level ? '' : ' aria-current="true"'}>Hammasi</a>${levels.map(l => `<a class="chip lv${LEVELS.indexOf(l)}" href="#${base}/${l}"${level === l ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div>`;
 const levelBadge = l => `<span class="level-badge lv${LEVELS.indexOf(l)}">${l}</span>`;
 const thumb = v => `<span class="thumb"><img src="https://i.ytimg.com/vi/${v.v}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="thumb-play">${icon('play')}</span><span class="thumb-time">${esc(v.d)}</span></span>`;
@@ -975,9 +984,9 @@ const partRow = (p, full) => { const [t, uz, time, about] = PARTS[p], n = saidIn
 function multiHome() {
   const all = ORDER.flatMap(p => MULTI[p]), next = all.find(x => !spoken[x.id]) || all[0], began = all.some(x => spoken[x.id]);
   const about = {writing: 'Shikoyat xatidan bahsli inshogacha: tushuntirish, namuna va o‘qituvchi bahosi.', listening: 'Suhbat, intervyu va ma’ruzalarni tinglab, tushunganingizni tekshiring.', reading: 'Har bir savol turi uchun strategiya, yangi matn va mashq.'};
-  return `<section class="ml-hero"><div class="ml-copy"><h1>Multilevel</h1><p>Milliy sertifikat imtihoniga to‘rt ko‘nikma bo‘yicha tayyorlaning: gapiring, yozing, tinglang, o‘qing.</p><a class="action sun" href="#multilevel/speaking/${next.id}">${icon('speaking')} ${began ? 'Gapirishni davom ettirish' : 'Gapirishdan boshlash'}</a></div>${CERT}</section>
+  return hero('multilevel', 'Multilevel', 'Milliy sertifikat imtihoniga to‘rt ko‘nikma bo‘yicha tayyorlaning: gapiring, yozing, tinglang, o‘qing.', `<a class="action sun" href="#multilevel/speaking/${next.id}">${icon('speaking')} ${began ? 'Gapirishni davom ettirish' : 'Gapirishdan boshlash'}</a>`, CERT) + `
   <div class="ml-grid"><section class="ml-speaking k-speaking"><a class="ml-top" href="#multilevel/speaking"><span><h2>Speaking</h2><p>121 ta savol. Taymer bilan gapiring, ovozingizni eshiting, namuna bilan solishtiring.</p></span>${art('speaking')}</a><div class="ml-parts">${ORDER.map(p => partRow(p)).join('')}</div></section>
-  <div class="ml-side">${['writing', 'listening', 'reading'].map(k => { const [xs, n, what, did] = ML[k](); return `<a class="ml-tile k-${k}" href="#multilevel/${k}"><span class="ml-art">${art(k)}</span><span class="ml-text"><h2>${SKILLS[k][0]}</h2><p>${about[k]}</p><span class="skill-foot"><span>${xs.length} ta ${what}</span><span>${n ? `${n} tasi ${did}` : ''}</span></span>${meter(percent(n, xs.length))}</span></a>`; }).join('')}</div></div>`;
+  <div class="ml-side">${['writing', 'listening', 'reading'].map(k => { const [xs, n, what, did] = ML[k](); return tile({href: '#multilevel/' + k, k: 'k-' + k, pic: art(k), title: SKILLS[k][0], p: about[k], left: `${xs.length} ta ${what}`, right: n ? `${n} tasi ${did}` : '', pct: percent(n, xs.length)}); }).join('')}</div></div>`;
 }
 function multiPage(a, b) {
   const basics = id => { const l = LESSONS.filter(x => x.id === id); return l.length ? `<h2 class="section-title">Boshlang‘ich dars</h2>${list(l)}` : ''; };
@@ -1053,19 +1062,26 @@ function homePage() {
   const resume = video ? ['#video/' + video.id, video.t] : lesson ? ['#lesson/' + lesson.id, lesson.title] : null;
   return `<section class="hero-student"><div class="hero-text"><h1>Ingliz tili sayohatiga chiqamiz!</h1><p>${VIDEOS.length} ta videodars, o‘yin-testlar va yulduzlar. Darajangizni xaritadan tanlang.</p><div class="actions"><a class="action sun" href="${resume ? resume[0] : '#general/A0'}">${icon('play')} ${resume ? 'Davom ettirish: ' + esc(resume[1]) : 'Noldan boshlash'}</a><a class="action ghost" href="#placement">${placement ? 'O‘qish rejam' : 'Darajamni aniqlash'}</a></div></div>${levelMap()}</section>${placementCard()}${stats()}
   <h2 class="section-title">Bugun nimani o‘rganamiz?</h2>${skillGrid()}
-  <h2 class="section-title">Imtihon va qo‘shimcha materiallar</h2>${grid([card('#ielts', 'IELTS', 'Foundation, Reading, Writing, Listening va Speaking.', 'Imtihon', 'ielts'), card('#multilevel', 'Multilevel', 'Milliy sertifikatga mustaqil tayyorlanish.', 'B1–C1', 'multilevel'), card('#listening', 'Listening Library', 'Beginner, KET, PET, FCE va CAE.', 'A1–C1', 'listening'), card('#textbooks', 'Smart Textbook', 'Interaktiv maktab darsliklari.', '14 bo‘lim', 'textbooks'), card('#tests', 'Interactive Tests', 'Mustaqil testlar va javoblar tahlili.', '31 to‘plam', 'tests')])}`;
+  <h2 class="section-title">Imtihon va qo‘shimcha materiallar</h2>${tiles([
+    {href: '#ielts', k: 'k-reading', pic: art('ielts'), title: 'IELTS', p: 'Foundation darslari, Reading va Writing qo‘llanmalari.'},
+    {href: '#multilevel', k: 'k-grammar', pic: CERT, title: 'Multilevel', p: 'Milliy sertifikatga to‘rt ko‘nikma bo‘yicha tayyorlanish.'},
+    {href: '#listening', k: 'k-listening', pic: art('listening'), title: 'Listening Library', p: 'Beginner, KET, PET, FCE va CAE testlari.'},
+    {href: '#textbooks', k: 'k-writing', pic: art('textbooks'), title: 'Smart Textbook', p: `${BOOKS.length} ta interaktiv maktab darsligi.`},
+    {href: '#tests', k: 'k-red', pic: art('tests'), title: 'Interactive Tests', p: '31 ta test to‘plami, taymer va javoblar tahlili.'}], 'three')}`;
 }
 
 function examPage() {
-  return head('IELTS', 'Foundation bosqichidan imtihon tayyorgarligigacha', '#home')
-    + '<p class="note">Ingliz tilini umuman bilmasangiz, avval <a href="#general/grammar/A0">General English A0</a> dan boshlang. Natijalar rasmiy imtihon ballari emas.</p><h2 class="section-title">Boshlang‘ich darslar</h2>'
-    + list(LESSONS.filter(l => l.skill === 'ielts'))
+  const first = LESSONS.filter(l => l.skill === 'ielts'), next = first.find(l => !isDone(l)) || first[0];
+  return hero('ielts', 'IELTS', 'Foundation bosqichidan imtihon tayyorgarligigacha.', `<a class="action sun" href="#lesson/${next.id}">${icon('play')} ${first.some(isDone) ? 'Davom ettirish' : 'Birinchi darsdan boshlash'}</a>`)
+    + '<h2 class="section-title">Boshlang‘ich darslar</h2>' + list(first)
     + '<h2 class="section-title">Qo‘shimcha materiallar</h2>'
-    + grid([card('/mindset2-reading/', 'Reading practice', 'Arxivdagi Mindset 2 mashqlari.', 'Reading', 'reading'), card('/books/ielts-reading-starter.pdf', 'Reading Starter', 'PDF qo‘llanma.', 'PDF', 'file'), card('/books/ielts-writing-task2.pdf', 'Writing Task 2', 'PDF qo‘llanma.', 'PDF', 'file')]);
+    + tiles([{href: '/mindset2-reading/', k: 'k-reading', pic: art('reading'), title: 'Reading practice', p: 'Mindset 2 mashqlari.'}, {href: '/books/ielts-reading-starter.pdf', k: 'k-listening', pic: cover('PDF'), title: 'Reading Starter', p: 'Reading bo‘yicha qo‘llanma.'}, {href: '/books/ielts-writing-task2.pdf', k: 'k-writing', pic: cover('PDF'), title: 'Writing Task 2', p: 'Insho yozish qo‘llanmasi.'}], 'three')
+    + '<p class="note">Ingliz tilini umuman bilmasangiz, avval <a href="#general/grammar/A0">General English A0</a> dan boshlang. Natijalar rasmiy imtihon ballari emas.</p>';
 }
 
 function listeningPage(level) {
-  if (!level) return head('Listening Library', 'Tinglash darajasini tanlang. Cambridge imtihonlari shu bo‘lim ichida.', '#home') + grid(CAMBRIDGE.map(([l, t]) => card(LISTENING_LINKS[l] || '#listening/' + l, t, EXTERNAL[l] ? `${EXTERNAL[l][2]} ta test: audio, savollar va javoblar.` : LISTENING_LINKS[l] ? 'Audio, testlar va javoblar.' : 'Qisqa original audio mashqlari va imtihon materiallari.', l, 'listening')));
+  if (!level) return hero('listening', 'Listening Library', 'Darajangizni tanlang: qisqa audiolardan Cambridge imtihon testlarigacha.')
+    + tiles(CAMBRIDGE.map(([l, t]) => { const n = EXTERNAL[l]?.[2], did = n ? opened.filter(x => x.startsWith(EXTERNAL[l][0] + '-')).length : 0; return {href: LISTENING_LINKS[l] || '#listening/' + l, k: 'lv' + LEVELS.indexOf(l), pic: cover(l), title: t.replace(/ · .*/, ''), uz: t.split(' · ')[1] || '', p: n ? 'Audio, savollar va javoblar.' : LISTENING_LINKS[l] ? 'Audio, testlar va javoblar. Tashqi saytda ochiladi.' : 'Qisqa audio mashqlar.', left: n ? `${n} ta test` : '', right: did ? `${did} ochildi` : '', pct: n ? percent(did, n) : null}; }), 'three');
   const v = CAMBRIDGE.find(x => x[0] === level), link = LISTENING_LINKS[level];
   return head(v?.[1] || 'Listening', 'Savollarni o‘qing, tinglang, keyin javoblarni tekshiring.', '#listening')
     + (link ? `<div class="panel-student"><h2>${esc(v?.[1] || 'Listening')} practice</h2><p>Audio, savollar va javoblar tashqi saytda ochiladi.</p><a class="action" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Listening testlari ↗</a></div>` : '')
@@ -1121,7 +1137,7 @@ function bindLesson(l) {
 
 function progressPage() {
   const seen = VIDEOS.filter(v => watched[v.id]);
-  return head('Natijalarim', user ? `${user.first} ${user.last}. Natijalaringiz hisobingizda saqlanadi.` : 'Natijalar hozir faqat shu qurilmada. Saqlab qolish uchun ism va familiya bilan kiring.', '#home') + placementCard() + stats()
+  return hero('progress', 'Natijalarim', user ? `${user.first} ${user.last}. Natijalaringiz hisobingizda saqlanadi.` : 'Natijalar hozir faqat shu qurilmada. Saqlab qolish uchun ism va familiya bilan kiring.') + stats() + placementCard()
     + `<h2 class="section-title">Ko‘nikmalar bo‘yicha</h2><div class="panel-student">${Object.keys(SKILLS).filter(k => videosOf(k).length).map(k => { const vs = videosOf(k), n = vs.filter(v => watched[v.id]).length; return `<a class="skill-line" href="#general/${k}"><b>${SKILLS[k][0]}</b>${meter(percent(n, vs.length))}<span>${n} / ${vs.length}</span></a>`; }).join('')}<a class="skill-line" href="#general/reading"><b>Reading</b>${meter(percent(READING.filter(readDone).length, READING.length))}<span>${READING.filter(readDone).length} / ${READING.length}</span></a></div>`
     + (seen.length ? `<h2 class="section-title">Ko‘rilgan videolar</h2><div class="video-grid">${seen.map(v => videoCard(v, 0)).join('')}</div>` : '')
     + (writingRows() ? `<h2 class="section-title">Yozma ishlarim</h2><div class="lesson-list">${writingRows()}</div>` : '')
@@ -1158,14 +1174,14 @@ function render() {
 
   let h = '';
   if (r === 'home') h = homePage();
-  else if (r === 'general' && (!a || LEVELS.includes(a))) h = head('General English', a ? `${a} · ${LEVEL_NAMES[LEVELS.indexOf(a)]} daraja. Endi ko‘nikmani tanlang.` : 'Darajani belgilang, keyin ko‘nikmani tanlang.', '#home') + `<div class="path-bar">${levelChips('general', a)}</div>` + skillGrid(a);
+  else if (r === 'general' && (!a || LEVELS.includes(a))) h = hero('vocabulary', 'General English', a ? `${a} · ${LEVEL_NAMES[LEVELS.indexOf(a)]} daraja. Endi ko‘nikmani tanlang.` : 'Darajani belgilang, keyin ko‘nikmani tanlang.') + `<div class="path-bar">${levelChips('general', a)}</div>` + skillGrid(a);
   else if (r === 'general' && SKILLS[a]) h = skillPage(a, LEVELS.includes(b) ? b : '');
   else if (video) { h = videoPage(video); lastVideo = video.id; save('zea-student-last-video', lastVideo); }
   else if (r === 'multilevel') h = multiPage(a, b);
   else if (r === 'ielts') h = examPage();
   else if (r === 'listening') h = listeningPage(a);
-  else if (r === 'textbooks') h = head('Smart Textbook', 'Interaktiv darsliklar. Ayrim audio va media tashqi manbaga bog‘liq.', '#home') + grid(BOOKS.map(([t, u]) => card(u, t, 'Interaktiv darslik va mashqlar.', 'Darslik', 'textbooks')));
-  else if (r === 'tests') h = head('Interactive Tests', 'Filtrlar, taymer va javoblar tahlili.', '#home') + grid([card('/tests.html', 'Test kutubxonasi', 'Daraja va ko‘nikma bo‘yicha testlarni tanlang.', '31 to‘plam', 'tests')]);
+  else if (r === 'textbooks') h = hero('textbooks', 'Smart Textbook', 'Interaktiv maktab darsliklari. Ayrim audiolar tashqi saytdan ochiladi.') + tiles(BOOKS.map(([t, u], i) => ({href: u, k: ['k-writing', 'k-listening', 'k-reading', 'k-grammar', 'k-vocabulary', 'k-speaking'][i % 6], pic: cover(t.match(/\d+(–\d+)?$/)?.[0] || (/Audio/.test(t) ? 'MP3' : 'Club')), title: t, p: /^Primary/.test(t) ? 'Boshlang‘ich sinf darsligi.' : /Audio/.test(t) ? 'Darslik audiolari.' : /Club/.test(t) ? 'To‘garak uchun mashqlar.' : `${t.match(/\d+/)[0]}-sinf darsligi va mashqlari.`})), 'three');
+  else if (r === 'tests') h = hero('tests', 'Interactive Tests', '31 ta test to‘plami. Daraja va ko‘nikmani tanlab ishlang, javoblar tahlilini oxirida ko‘rasiz.', `<a class="action sun" href="/tests.html">${icon('tests')} Testlarni ochish</a>`) + placementCard();
   else if (text) h = readingPage(text);
   else if (guide) h = guidePage(guide);
   else if (r === 'placement') h = placementPage();
