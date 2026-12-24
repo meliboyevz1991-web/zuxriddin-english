@@ -469,19 +469,6 @@ Having ___ the book, I didn’t want to see the film.|read|reading|been read
 ___ carefully, the machine will last for years.|Used|Using|Having used
 Anyone ___ to join should email us.|wishing|wished|wishes
 Qaysi gap mantiqan to‘g‘ri?|Opening the door, I saw a stranger.|Opening the door, the stranger was seen.|Opening the door, there was a stranger.`,
-'grammar-the-subjunctive': `suggest, insist, demand, essential kabi so‘zlardan keyin fe’l asl shaklida: that he go, that it be. I wish / as if bilan were ishlatiladi.
-I suggest that he ___ a doctor.|see|sees|saw to
-It is essential that she ___ on time.|be|is being|been
-They demanded that the manager ___.|resign|resigns|resigning
-The judge ordered that he ___ released.|be|is|was being
-I wish I ___ taller.|were|am|be
-It’s vital that he ___ told the truth.|be|is being|being
-She insisted that we ___ for dinner.|stay|to stay|staying
-He talks as if he ___ the boss, but he isn’t.|were|be|has been being
-I recommend that she not ___ alone.|travel|travels|to travel
-___ that as it may, we must continue.|Be|Is|Being
-Long ___ the Queen!|live|lives|living
-Subjunktiv ishlatilgan gapni toping.|We propose that the plan be changed.|We know that the plan is changed.|We think that the plan was changed.`,
 'grammar-object-pronouns-me-him-them': `Fe’l va predlogdan keyin keladi: I – me, you – you, he – him, she – her, it – it, we – us, they – them.
 I love my mum. I love ___.|her|she|him
 This is Tom. Do you know ___?|him|he|his
@@ -676,96 +663,5 @@ It could be ___ that schools need more funding.|argued|argue|arguing
 We need more data, but the results are ___ linked to age.|possibly|definitely|undoubtedly
 It is ___ believed that exercise improves mood.|generally|always must|certain
 Ehtiyotkor qilib yozing: “Social media harms teenagers.”|Social media may harm some teenagers.|Social media harms all teenagers.|Social media certainly harms teenagers.
-To‘g‘ri gapni toping.|This would seem to indicate a problem.|This would seems indicate a problem.|This would to seem indicate a problem.`,
-'grammar-impersonal-passive-is-said-to': `It is said that he is rich = He is said to be rich. Oldinroq bo‘lgan ish: to have + 3-shakl; davom etayotgan ish: to be + -ing.
-It ___ said that the house is haunted.|is|has|does
-He is said ___ very rich.|to be|being|that he is
-She is believed ___ the country last week.|to have left|to leave|leaving
-The painting is thought ___ stolen in 1990.|to have been|to be being|having
-They are reported ___ in a secret place now.|to be living|to have live|living to
-It is expected ___ prices will fall.|that|to|for
-The bridge is known ___ over 500 years old.|to be|that is|being
-“People say that he works hard.” =|He is said to work hard.|He is said that he works hard.|He says to work hard.
-“They think she was a spy.” =|She is thought to have been a spy.|She is thought to be a spy yesterday.|She was thinking to be a spy.
-There ___ thought to be ten survivors.|are|is it|have
-The company was ___ to be losing money.|rumoured|rumour|rumouring
-To‘g‘ri gapni toping.|The suspect is alleged to have taken the money.|The suspect alleges to have been taken the money by.|It is alleged the suspect to have taken the money.`,
-'grammar-conditional-inversion-had-i-were-i-to': `If tushib qoladi, yordamchi fe’l oldinga chiqadi: Should you need…, Were I you…, Were he to ask…, Had we known… Inkorda not egadan keyin turadi.
-___ I known, I would have helped.|Had|If|Were
-___ you need help, just call.|Should|Had|Were
-___ I in your position, I’d resign.|Were|Had|Should
-Were he ___ apologise, I would forgive him.|to|for|that
-Had it ___ for you, we would have failed.|not been|been not|weren’t
-Had she ___ earlier, she’d have met him.|arrived|arrive|arriving
-Should the alarm ___, leave the building.|ring|rings|rang
-“If they had asked” =|Had they asked|Had asked they|They had asked if
-“If you should change your mind” =|Should you change your mind|Should change you your mind|Would you change your mind
-Were the plan to fail, we ___ in trouble.|would be|will have been|had been
-Inkorni to‘g‘ri toping.|Had we not left early, we’d have missed it.|Hadn’t we left early, we’d have missed it.|Not had we left early, we’d have missed it.
-To‘g‘ri gapni toping.|Were it not for his help, I would be lost.|Weren’t it for his help, I would be lost.|Was it not for his help, I will be lost.`,
-'grammar-fronting': `Ta’kid uchun gap bo‘lagi oldinga chiqadi. O‘rin-joy bo‘lagi va harakat fe’li bilan ot ega fe’ldan keyin keladi; olmosh ega bilan tartib o‘zgarmaydi.
-On the hill ___ an old castle.|stood|it stood|did stand it
-Here ___ the bus!|comes|come|is come
-Here ___!|he comes|comes he|does he come
-Down ___ the rain.|came|it came|did came
-Strange ___ it may seem, I enjoyed it.|as|so|than
-Ta’kidlang: “I can’t stand his attitude.”|His attitude I can’t stand.|His attitude can’t I stand.|Can’t stand his attitude I.
-Attached ___ the documents you requested.|are|is|they are
-So tired ___ that he fell asleep at once.|was he|he was being|did he
-Such ___ the noise that we couldn’t talk.|was|it was|did
-Try ___ he might, he couldn’t open it.|as|so|than
-Among the guests ___ two ministers.|were|was|they were
-To‘g‘ri gapni toping.|Away ran the thief.|Away ran he.|Away did the thief ran.`,
-'grammar-nominalisation': `Fe’l yoki sifatni otga aylantirish: decide – decision, fail – failure, able – ability. Matn ixcham va rasmiyroq bo‘ladi.
-After hours of discussion, the committee finally reached a ___.|decision|decidement|decide
-The ___ of the engine caused the accident.|failure|failment|failing of
-Her ___ to learn languages quickly impressed everyone.|ability|ableness|able
-The rapid ___ of the city has led to housing problems.|growth|growment|grown
-His ___ to answer the question made the police suspicious.|refusal|refusement|refuse
-“They arrived late” → Their late ___|arrival|arrivement|arrive
-The ___ of the law caused protests.|introduction|introduce|introducing it
-There has been a sharp ___ in prices.|rise|raising|rose
-“The team analysed the data.” → The team carried out an ___ of the data.|analysis|analyse|analytic
-“Because he was absent…” → Because of his ___|absence|absentness|absent
-Eng rasmiy variantni toping.|The destruction of the forest led to floods.|They destroyed the forest and so it flooded.|The forest got destroyed, then floods happened.
-The ___ to act quickly is essential.|ability|able|ably`,
-'grammar-advanced-relative-clauses-whereby-of-which': `Rasmiy uslubda predlog oldinda: to whom, in which. Shuningdek: most of whom, none of which, whereby (shu orqali), whose.
-The person to ___ I spoke was helpful.|whom|who|that
-The house in ___ we live is old.|which|that|where
-She has three brothers, all of ___ are doctors.|whom|them|who
-He made ten claims, none of ___ were true.|which|them|that
-They have a system ___ staff can work from home.|whereby|which|whose
-A company ___ profits have doubled is hiring.|whose|which|of which
-He failed the test, ___ surprised everyone.|which|that|what
-The speed at ___ it moves is amazing.|which|that|whom
-There may come a time ___ we need this.|when|which|whereby which
-Take ___ seat you like.|whichever|whoever|which that
-Rasmiy variantni toping.|the colleague with whom I work|the colleague with who I work|the colleague with that I work
-To‘g‘ri gapni toping.|He wrote two books, both of which I’ve read.|He wrote two books, both of them which I’ve read.|He wrote two books, both of that I’ve read.`,
-'grammar-modal-verbs-advanced-meanings': `will – odatdagi yoki qaysar xatti-harakat; would – o‘tmishdagi odat; can – nazariy imkoniyat; may/might as well – boshqa yaxshi chora yo‘q; shall – rasmiy majburiyat.
-He ___ sit for hours staring at the sea. (hozirgi odat)|will|shall|must
-As a child, I ___ spend summers with my aunt.|would|will|may
-The car ___ start. I’ve tried everything! (o‘tmish)|wouldn’t|mustn’t|shouldn’t
-Winters here ___ be very cold. (ba’zan shunday bo‘ladi)|can|shall|need
-There’s nothing on TV. We ___ as well go to bed.|might|must|will
-The tenant ___ pay the rent monthly. (shartnoma)|shall|might|would
-___ you succeed in all you do! (tilak)|May|Can|Shall
-You ___ have told me! I’ve been waiting for hours. (ta’na)|might|must|will
-How ___ you speak to me like that!|dare|need|ought
-It’s strange that he ___ say that.|should|shall|ought
-He may be old, ___ he’s very fit.|but|so|because
-That ___ be Dad at the door. (ishonchli taxmin)|will|shall|dare`,
-'grammar-discourse-markers': `Nutqni bog‘laydi: mind you (biroq), as for (…ga kelsak), by the way (aytgancha), in other words, having said that, after all.
-___, did you call Anna? (mavzuni o‘zgartirish)|By the way|In other words|As a result
-He’s rich. ___, he’s a millionaire.|In fact|On the other hand|By the way
-___ the price, it’s very reasonable.|As for|Mind|After all
-He’s often late. ___, he works hard. (biroq)|Having said that|In other words|For instance
-It’s not free. ___, you have to pay.|In other words|By the way|Mind you
-Don’t be hard on him. He’s only five, ___.|after all|as for|above all of
-I’d like to visit many places, Japan ___.|in particular|as a result|on the contrary
-Is it easy? – ___, it’s extremely difficult.|On the contrary|Similarly|Moreover
-The roads were icy. ___, the match was cancelled.|Consequently|Nevertheless|Likewise
-It was risky. ___, they went ahead.|Nevertheless|Therefore|For example
-___, I’d like to thank you all. (yakunda)|To conclude|To begin with|By contrast
-Suhbatda o‘ylab olish uchun qaysi biri tabiiy?|Well, let me see…|Furthermore, …|Notwithstanding, …`
+To‘g‘ri gapni toping.|This would seem to indicate a problem.|This would seems indicate a problem.|This would to seem indicate a problem.`
 };

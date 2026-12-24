@@ -59,6 +59,12 @@ export function merge(old, body) {
   for (const k of Array.isArray(body.unseen) ? body.unseen.slice(0, 1000) : []) if (ID.test(k)) delete s.videos[k];
   for (const [k, v] of entries(body.tests)) if (isScore(v)) s.tests[k] = Math.max(v, s.tests[k] ?? 0);
   for (const [k, v] of entries(body.progress)) if (isScore(v?.score) && v.score >= (s.progress[k]?.score ?? 0)) s.progress[k] = { score: v.score, date: date(v.date) };
+  // Yozma ishlar: matn o'zgarsa, eski baho olib tashlanadi. Bahoni faqat admin qo'yadi
+  s.writings = { ...old.writings };
+  for (const [k, v] of entries(body.writings).slice(0, 100)) {
+    const text = typeof v?.text === 'string' ? v.text.replace(/\r/g, '').trim().slice(0, 5000) : '';
+    if (text && text !== s.writings[k]?.text) s.writings[k] = { text, date: new Date().toISOString() };
+  }
   const p = cleanPlacement(body.placement);
   if (p && !(s.placement?.date > p.date)) s.placement = p;
   return s;

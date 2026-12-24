@@ -50,6 +50,16 @@ export async function onRequestPost({ request, env }) {
     await db.prepare('DELETE FROM students WHERE key = ?').bind(body.key).run();
     return json({ ok: true });
   }
+  if (body?.action === 'review' && KEY.test(body.key)) {
+    const mark = Number(body.mark), note = String(body.note ?? '').trim().slice(0, 1000), id = String(body.id);
+    if (!Number.isInteger(mark) || mark < 1 || mark > 5) return json({ error: 'mark' }, 400);
+    const review = { mark, note, date: new Date().toISOString() };
+    // O'quvchi shu orada matnni yangilagan bo'lsa, eski matnga qo'yilgan baho yangisiga tushmasin
+    const done = await save(db, body.key, s => s && Object.hasOwn(s.writings ?? {}, id) && s.writings[id].date === body.date
+      ? { ...s, writings: { ...s.writings, [id]: { ...s.writings[id], review } } } : null);
+    if (done.missing) return json({ error: 'changed' }, 409);
+    return done.busy ? json({ error: 'busy' }, 409) : json({ review });
+  }
   // Eski (Netlify) saytdagi natijalarni ko'chirish. Necha marta bosilsa ham takrorlanmaydi: natijalar birlashadi
   if (body?.action === 'import') {
     const ask = async (data, token = '') => {

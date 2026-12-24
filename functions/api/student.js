@@ -17,6 +17,6 @@ export async function onRequestPost({ request, env }) {
     old || body.login ? { ...merge(old ?? { first, last, created: now }, body), seen: now } : null);
   if (missing) return json({ error: 'unknown' }, 404);
   if (busy) return json({ error: 'busy' }, 409);
-  return json({ isNew, first: s.first, last: s.last, videos: s.videos, tests: s.tests, progress: s.progress, placement: s.placement });
+  return json({ isNew, first: s.first, last: s.last, videos: s.videos, tests: s.tests, progress: s.progress, placement: s.placement, writings: s.writings });
 }
 export const onRequest = () => json({ error: 'method' }, 405);

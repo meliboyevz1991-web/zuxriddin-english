@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const VIDEOS = window.ZA_VIDEOS, READING = window.ZA_READING, QUIZ_COUNT = Object.keys(window.ZA_QUIZZES).length + READING.length, LESSONS = window.ZA_LESSONS;
+const VIDEOS = window.ZA_VIDEOS, READING = window.ZA_READING, GUIDES = window.ZA_GUIDES, WRITING = window.ZA_WRITING, QUIZ_COUNT = Object.keys(window.ZA_QUIZZES).length + Object.keys(WRITING).length + READING.length, LESSONS = window.ZA_LESSONS;
 const box = document.getElementById('admin'), out = document.getElementById('logout');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const TOKEN = 'zea-admin-token';
@@ -15,6 +15,8 @@ const MESSAGES = {
   many: 'Urinishlar juda ko‘p. 15 daqiqadan keyin qayta urinib ko‘ring.',
   oldPassword: 'Eski saytning admin paroli noto‘g‘ri.',
   oldSite: 'Eski sayt javob bermadi. Birozdan keyin qayta urinib ko‘ring.',
+  changed: 'O‘quvchi matnni yangilagan. “Yangilash”ni bosib, yangi matnni o‘qing.',
+  mark: 'Avval bahoni tanlang.',
   busy: 'Baza band. Qayta urinib ko‘ring.',
   exists: 'Parol allaqachon yaratilgan. Sahifani yangilab, shu parol bilan kiring.',
   short: 'Parol kamida 10 ta belgidan iborat bo‘lsin.',
@@ -77,18 +79,27 @@ async function load() {
 
 const pad = n => String(n).padStart(2, '0');
 const when = s => { const d = new Date(s); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
-const size = o => Object.keys(o || {}).length;
+const KNOWN = new Set([...VIDEOS, ...READING, ...LESSONS].map(x => x.id));
+// Olib tashlangan darslar (masalan, C2) hisobga kirmaydi
+const size = o => Object.keys(o || {}).filter(id => KNOWN.has(id)).length;
 const average = s => { const v = Object.values(s.tests || {}); return v.length ? Math.round(v.reduce((a, b) => a + b) / v.length) + '%' : '—'; };
 const fold = s => s.toLowerCase().replace(/[‘’ʻʼ`´′]/g, "'");
 
+const title = id => { const v = VIDEOS.find(x => x.id === id), r = READING.find(x => x.id === id), g = GUIDES.find(x => x.id === id); return g ? `${g.l} · Writing: ${g.t}` : v ? `${v.l} · ${v.t}` : r ? `${r.l} · Reading: ${r.t}` : id; };
+const taskOf = id => GUIDES.find(g => g.id === id)?.task || WRITING[id]?.split('\n').find(l => l[0] === '?')?.slice(2) || '';
+const unread = s => Object.values(s.writings || {}).filter(w => !w.review).length;
+const badge = s => unread(s) ? `<span class="unread">${unread(s)} ta yangi matn</span>` : '';
+const waiting = () => { const n = students.reduce((a, s) => a + unread(s), 0); return n ? ` Tekshirilmagan yozma ish: ${n} ta.` : ''; };
+const reviewState = w => w.review ? `Baholangan: ${w.review.mark} / 5` : 'Tekshirilmagan';
+const writingsHtml = s => { const all = Object.entries(s.writings || {}).sort((a, b) => !!a[1].review - !!b[1].review || b[1].date.localeCompare(a[1].date)); return all.length ? `<section class="works"><h3>Yozma ishlar</h3>${all.map(([id, w]) => `<details${w.review ? '' : ' open'}><summary>${esc(title(id))} · <span data-state>${reviewState(w)}</span></summary><p class="muted">${esc(taskOf(id))}</p><div class="work-text" lang="en">${esc(w.text)}</div><p class="muted small">${when(w.date)} · ${w.text.split(/\s+/).length} ta so‘z</p><form class="review-form" data-key="${s.key}" data-id="${esc(id)}" data-date="${esc(w.date)}"><label>Baho<select name="mark"><option value="">Tanlang</option>${[5, 4, 3, 2, 1].map(n => `<option value="${n}"${w.review?.mark === n ? ' selected' : ''}>${n}</option>`).join('')}</select></label><label class="grow">Izoh (o‘quvchi ko‘radi)<textarea name="note" rows="2" maxlength="1000">${esc(w.review?.note || '')}</textarea></label><button class="action">Saqlash</button><p class="form-error" role="status"></p></form></details>`).join('')}</section>` : ''; };
+
 function details(s) {
-  const title = id => { const v = VIDEOS.find(x => x.id === id), r = READING.find(x => x.id === id); return v ? `${v.l} · ${v.t}` : r ? `${r.l} · Reading: ${r.t}` : id; };
   const rows = Object.entries(s.tests || {}).map(([id, p]) => `<li><span>${esc(title(id))}</span><b class="${p >= 70 ? 'good' : 'low'}">${p}%</b></li>`).join('');
   const untested = Object.keys(s.videos || {}).filter(id => !(id in (s.tests || {}))).map(id => `<li><span>${esc(title(id))}</span></li>`).join('');
   const lessons = Object.entries(s.progress || {}).map(([id, p]) => { const l = LESSONS.find(x => x.id === id); return `<li><span>${esc(l ? `${l.level} · ${l.title}` : id)}</span><b class="${p.score >= 80 ? 'good' : 'low'}">${p.score}%</b></li>`; }).join('');
-  const p = s.placement, level = p ? `<li><span>${esc(p.level)} daraja, endi ${esc(p.study)} ni o‘qiydi</span><b>${when(p.date)}</b></li>${p.gaps.map(id => `<li><span>Xato qilgan mavzusi: ${esc(title(id))}</span></li>`).join('')}` : '';
+  const p = s.placement, level = p ? `<li><span>${esc(p.level.replace('C2', 'C1'))} daraja, endi ${esc(p.study.replace('C2', 'C1'))} ni o‘qiydi</span><b>${when(p.date)}</b></li>${p.gaps.map(id => `<li><span>Xato qilgan mavzusi: ${esc(title(id))}</span></li>`).join('')}` : '';
   const part = (name, items) => `<section><h3>${name}</h3>${items ? `<ul>${items}</ul>` : '<p class="muted">Hali yo‘q.</p>'}</section>`;
-  return `<div class="student-detail">${part('Daraja testi', level)}${part('Testlar', rows)}${part('Ko‘rgan, test ishlanmagan videolar', untested)}${part('Matnli darslar', lessons)}</div><div class="detail-foot"><span class="muted">Birinchi kirgan: ${when(s.created)}</span><button type="button" class="action danger" data-delete="${s.key}">O‘quvchini o‘chirish</button></div>`;
+  return `${writingsHtml(s)}<div class="student-detail">${part('Daraja testi', level)}${part('Testlar', rows)}${part('Ko‘rgan, test ishlanmagan videolar', untested)}${part('Matnli darslar', lessons)}</div><div class="detail-foot"><span class="muted">Birinchi kirgan: ${when(s.created)}</span><button type="button" class="action danger" data-delete="${s.key}">O‘quvchini o‘chirish</button></div>`;
 }
 
 const importForm = `<details class="import"><summary>Eski saytdagi natijalarni ko‘chirish</summary><form><p>Eski (netlify.app) saytning admin parolini yozing. O‘quvchilar va natijalari shu yerga qo‘shiladi, bu yerdagilar o‘chmaydi.</p><label>Eski saytning admin paroli<input type="password" name="password" autocomplete="off" required></label><p class="form-error" role="alert"></p><button class="action">Ko‘chirish</button></form></details>`;
@@ -109,7 +120,7 @@ function bindImport() {
 
 function listView() {
   const day = Date.now() - 7 * 864e5, active = students.filter(s => Date.parse(s.seen) > day).length;
-  box.innerHTML = `<div class="page-head"><div><h1>O‘quvchilar</h1><p>${students.length} ta o‘quvchi, oxirgi 7 kunda ${active} tasi kirgan.</p></div><button type="button" class="action secondary" id="refresh">Yangilash</button></div>
+  box.innerHTML = `<div class="page-head"><div><h1>O‘quvchilar</h1><p>${students.length} ta o‘quvchi, oxirgi 7 kunda ${active} tasi kirgan.<span id="waiting">${waiting()}</span></p></div><button type="button" class="action secondary" id="refresh">Yangilash</button></div>
   ${students.length ? '<input type="search" id="search" class="search" placeholder="Ism yoki familiya bo‘yicha qidirish" aria-label="O‘quvchini qidirish"><div class="table-wrap"><table class="students"><thead><tr><th>O‘quvchi</th><th>Daraja</th><th>Videolar</th><th>Testlar</th><th>O‘rtacha ball</th><th>Matnli dars</th><th>Oxirgi kirish</th></tr></thead><tbody id="rows"></tbody></table></div>' : '<div class="empty-panel"><h2>Hali o‘quvchi yo‘q</h2><p>O‘quvchilar saytga ism va familiya bilan kirsa, shu yerda ko‘rinadi.</p></div>'}${canImport ? importForm : ''}`;
   if (canImport) bindImport();
   document.getElementById('refresh').onclick = load;
@@ -121,7 +132,7 @@ function listView() {
 }
 function rows() {
   const shown = students.filter(s => fold(`${s.first} ${s.last} ${s.first}`).includes(fold(query.trim())));
-  document.getElementById('rows').innerHTML = shown.map(s => `<tr><td><button type="button" class="name" data-open="${s.key}" aria-expanded="${s.key === openKey}">${esc(s.first)} ${esc(s.last)}</button></td><td>${s.placement ? esc(s.placement.level) : '—'}</td><td>${size(s.videos)} / ${VIDEOS.length}</td><td>${size(s.tests)} / ${QUIZ_COUNT}</td><td>${average(s)}</td><td>${size(s.progress)} / ${LESSONS.length}</td><td>${when(s.seen)}</td></tr>${s.key === openKey ? `<tr class="open"><td colspan="7">${details(s)}</td></tr>` : ''}`).join('') || '<tr><td colspan="7">Bunday o‘quvchi topilmadi.</td></tr>';
+  document.getElementById('rows').innerHTML = shown.map(s => `<tr><td><button type="button" class="name" data-open="${s.key}" aria-expanded="${s.key === openKey}">${esc(s.first)} ${esc(s.last)}</button><span data-badge="${s.key}">${badge(s)}</span></td><td>${s.placement ? esc(s.placement.level.replace('C2', 'C1')) : '—'}</td><td>${size(s.videos)} / ${VIDEOS.length}</td><td>${size(s.tests)} / ${QUIZ_COUNT}</td><td>${average(s)}</td><td>${size(s.progress)} / ${LESSONS.length}</td><td>${when(s.seen)}</td></tr>${s.key === openKey ? `<tr class="open"><td colspan="7">${details(s)}</td></tr>` : ''}`).join('') || '<tr><td colspan="7">Bunday o‘quvchi topilmadi.</td></tr>';
 }
 box.addEventListener('click', async e => {
   const open = e.target.closest('[data-open]'), del = e.target.closest('[data-delete]');
@@ -133,6 +144,25 @@ box.addEventListener('click', async e => {
     try { await api({action: 'delete', key: s.key}); students = students.filter(x => x !== s); openKey = ''; listView(); }
     catch (err) { alert(err.message); del.disabled = false; }
   }
+});
+box.addEventListener('submit', async e => {
+  const f = e.target.closest('.review-form');
+  if (!f) return;
+  e.preventDefault();
+  const {key, id, date} = f.dataset, b = f.querySelector('button'), say = f.querySelector('.form-error');
+  if (!f.mark.value) { say.textContent = MESSAGES.mark; return; }
+  b.disabled = true;
+  say.textContent = ''; say.style.color = '';
+  try {
+    const {review} = await api({action: 'review', key, id, date, mark: +f.mark.value, note: f.note.value});
+    const s = students.find(x => x.key === key);
+    s.writings[id].review = review;
+    say.style.color = 'var(--ok)'; say.textContent = 'Saqlandi. O‘quvchi saytga kirganda ko‘radi.';
+    f.closest('details').querySelector('[data-state]').textContent = reviewState(s.writings[id]);
+    box.querySelector(`[data-badge="${key}"]`).innerHTML = badge(s);
+    document.getElementById('waiting').textContent = waiting();
+  } catch (err) { say.textContent = err.message; }
+  b.disabled = false;
 });
 out.onclick = () => { sessionStorage.removeItem(TOKEN); students = []; loginView(); };
 sessionStorage.getItem(TOKEN) ? load() : start();

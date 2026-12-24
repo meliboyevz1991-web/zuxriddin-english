@@ -43,12 +43,5 @@ grammar-needn-t-have-and-didn-t-need-to|You ___ a taxi; I could have driven you.
 grammar-contrast-although-despite-whereas|___ the heavy traffic, we got there on time.|Despite|Although|Whereas|However
 vocabulary-thinking-and-knowledge|I was completely ___ to the danger until she warned me.|oblivious|aware|obvious|conscious
 vocabulary-academic-vocabulary|The results are ___ with those of earlier studies.|consistent|constant|insistent|persistent
-reading-writers-views|Supporters of the scheme point to lower costs. What they rarely mention is who pays when something goes wrong. ## What is the writer’s attitude to the scheme?|Critical|Enthusiastic|Neutral|Amused`,
-C2: `grammar-the-subjunctive|It is essential that he ___ informed at once.|be|was|were|being
-grammar-conditional-inversion-had-i-were-i-to|___ I known about the strike, I would have stayed at home.|Had|If|Should|Were
-grammar-impersonal-passive-is-said-to|The painting is said ___ stolen in 1987.|to have been|that it was|to be|having been
-grammar-advanced-relative-clauses-whereby-of-which|They introduced a system ___ staff can share their holidays.|whereby|which|of which|what
-vocabulary-proficiency-level-words|His answer was so ___ that nobody knew what he really meant.|ambiguous|candid|lucid|blunt
-vocabulary-communication-and-persuasion|The lawyer’s ___ argument convinced the whole jury.|compelling|tenuous|flimsy|futile
-reading-writers-views|The sequel is not without charm, though one suspects the director found it rather more charming than audiences will. ## What does the reviewer suggest?|The film is less charming than its director thinks|The film is better than the first one|The film has no charm at all|Audiences will adore the film`
+reading-writers-views|Supporters of the scheme point to lower costs. What they rarely mention is who pays when something goes wrong. ## What is the writer’s attitude to the scheme?|Critical|Enthusiastic|Neutral|Amused`
 };
