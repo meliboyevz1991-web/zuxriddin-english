@@ -308,8 +308,8 @@ h1,h2,h3{font-weight:600}
 .login-card h1,.login-card h2{font-family:var(--fun);font-size:30px;line-height:1.1;margin:0;font-weight:600}
 .login-card p{margin:0}
 .login-card label{display:grid;gap:6px;font-weight:650;font-size:15px}
-.login-card input,.search{font:inherit;font-size:17px;min-height:50px;padding:8px 14px;border:2px solid var(--stroke);border-radius:14px;background:var(--bg);color:var(--fg);width:100%}
-.login-card input:focus,.search:focus{border-color:var(--primary)}
+.login-card input,.import input,.search{font:inherit;font-size:17px;min-height:50px;padding:8px 14px;border:2px solid var(--stroke);border-radius:14px;background:var(--bg);color:var(--fg);width:100%}
+.login-card input:focus,.import input:focus,.search:focus{border-color:var(--primary)}
 .form-error{color:var(--bad);font-weight:600;font-size:15px}.form-error:empty{display:none}
 .link-button{background:none;border:0;color:var(--primary);font-weight:650;font-size:15px;min-height:40px;text-decoration:underline}
 .action:disabled{opacity:.6;cursor:wait}
@@ -418,3 +418,4 @@ html.quiz-full{overflow:hidden}
 @media(max-width:560px){.tiles.four{grid-template-columns:1fr}.place-card .action,.place-foot .action{width:100%}.place-card .actions{width:100%}}
 .tile.t3{background:#a3155f;box-shadow:0 6px 0 #710d41}
 @media(max-width:560px){.tiles.four .tile,.quiz-full .tiles.four .tile{min-height:56px;padding-block:10px}}
+.import{margin-top:28px;max-width:520px}.import summary{cursor:pointer;font-weight:700;padding:10px 0}.import label{display:grid;gap:6px;font-weight:700;margin:12px 0}

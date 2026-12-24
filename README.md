@@ -19,3 +19,11 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 - Admin sahifasi: /admin.html. Parol birinchi marta sinov havolasidagi (deploy preview) admin sahifasida yaratiladi, bazada faqat xeshi turadi.
 - Smart Textbook ichidagi ayrim audio/media tashqi xizmatlarga bog‘liq. Ularning mavjudligi, tarqatish huquqlari va barcha eski funksiyalarni ommaga chiqarishdan avval tekshiring.
 - Yangi JavaScript sintaksisi, savol ma’lumotlari tekshirildi. Brauzer sinovi muhitdagi tarmoq cheklovi sabab bajarilmadi.
+
+## Cloudflare Pages
+- Sayt fayllari ildizda, server qismi `functions/api/` va `server/lib.js` da. Natijalar D1 bazasida saqlanadi, jadvallar o‘zi ochiladi.
+- Workers & Pages > Create application > Pages > Import an existing Git repository. Production branch: `cloudflare`, Build command: bo‘sh, Build output directory: `/`.
+- Settings > Bindings > Add > D1 database: Variable name `DB`.
+- Settings > Variables and Secrets: `ADMIN_PASSWORD` nomli Secret, kamida 10 belgi. Admin paroli shu.
+- Bindings va Secret qo‘shilgach, Deployments bo‘limida Retry deployment bosiladi.
+- Eski saytdagi natijalar: admin sahifasi > Eski saytdagi natijalarni ko‘chirish.

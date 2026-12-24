@@ -4,14 +4,18 @@ const VIDEOS = window.ZA_VIDEOS, READING = window.ZA_READING, QUIZ_COUNT = Objec
 const box = document.getElementById('admin'), out = document.getElementById('logout');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const TOKEN = 'zea-admin-token';
-let students = [], query = '', openKey = '';
+let students = [], canImport = false, query = '', openKey = '';
 
 document.documentElement.dataset.theme = (() => { try { return JSON.parse(localStorage.getItem('zea-student-theme')) || 'light'; } catch { return 'light'; } })();
 
 const MESSAGES = {
   password: 'Parol noto‘g‘ri.',
   auth: 'Kirish muddati tugadi. Parolni qayta kiriting.',
-  setup: 'Admin paroli hali yaratilmagan. Uni sinov havolasidagi admin sahifasida yarating.',
+  setup: 'Admin paroli yoki baza hali ulanmagan. Avval Cloudflare sozlamalarini tugating.',
+  many: 'Urinishlar juda ko‘p. 15 daqiqadan keyin qayta urinib ko‘ring.',
+  oldPassword: 'Eski saytning admin paroli noto‘g‘ri.',
+  oldSite: 'Eski sayt javob bermadi. Birozdan keyin qayta urinib ko‘ring.',
+  busy: 'Baza band. Qayta urinib ko‘ring.',
   exists: 'Parol allaqachon yaratilgan. Sahifani yangilab, shu parol bilan kiring.',
   short: 'Parol kamida 10 ta belgidan iborat bo‘lsin.',
   429: 'Urinishlar juda ko‘p. Bir daqiqadan keyin qayta urinib ko‘ring.'
@@ -67,7 +71,7 @@ async function start() {
 async function load() {
   out.hidden = false;
   box.innerHTML = '<p class="note">O‘quvchilar yuklanmoqda…</p>';
-  try { students = (await api({action: 'list'})).students.sort((a, b) => b.seen.localeCompare(a.seen)); listView(); }
+  try { const data = await api({action: 'list'}); canImport = !!data.canImport; students = data.students.sort((a, b) => b.seen.localeCompare(a.seen)); listView(); }
   catch (err) { if (err.code) { sessionStorage.removeItem(TOKEN); loginView(err.message); } else { box.innerHTML = `<p class="note">${esc(err.message)}</p><p><button class="action" id="retry">Qayta urinish</button></p>`; document.getElementById('retry').onclick = load; } }
 }
 
@@ -87,10 +91,27 @@ function details(s) {
   return `<div class="student-detail">${part('Daraja testi', level)}${part('Testlar', rows)}${part('Ko‘rgan, test ishlanmagan videolar', untested)}${part('Matnli darslar', lessons)}</div><div class="detail-foot"><span class="muted">Birinchi kirgan: ${when(s.created)}</span><button type="button" class="action danger" data-delete="${s.key}">O‘quvchini o‘chirish</button></div>`;
 }
 
+const importForm = `<details class="import"><summary>Eski saytdagi natijalarni ko‘chirish</summary><form><p>Eski (netlify.app) saytning admin parolini yozing. O‘quvchilar va natijalari shu yerga qo‘shiladi, bu yerdagilar o‘chmaydi.</p><label>Eski saytning admin paroli<input type="password" name="password" autocomplete="off" required></label><p class="form-error" role="alert"></p><button class="action">Ko‘chirish</button></form></details>`;
+function bindImport() {
+  const form = box.querySelector('.import form'), button = form.querySelector('button');
+  form.onsubmit = async e => {
+    e.preventDefault();
+    button.disabled = true;
+    button.textContent = 'Ko‘chirilmoqda…';
+    form.querySelector('.form-error').textContent = '';
+    try {
+      const {added, updated} = await api({action: 'import', password: form.password.value});
+      await load();
+      alert(`Ko‘chirildi. Yangi o‘quvchi: ${added} ta, natijasi birlashtirilgan: ${updated} ta.`);
+    } catch (err) { form.querySelector('.form-error').textContent = err.message; button.disabled = false; button.textContent = 'Ko‘chirish'; }
+  };
+}
+
 function listView() {
   const day = Date.now() - 7 * 864e5, active = students.filter(s => Date.parse(s.seen) > day).length;
   box.innerHTML = `<div class="page-head"><div><h1>O‘quvchilar</h1><p>${students.length} ta o‘quvchi, oxirgi 7 kunda ${active} tasi kirgan.</p></div><button type="button" class="action secondary" id="refresh">Yangilash</button></div>
-  ${students.length ? '<input type="search" id="search" class="search" placeholder="Ism yoki familiya bo‘yicha qidirish" aria-label="O‘quvchini qidirish"><div class="table-wrap"><table class="students"><thead><tr><th>O‘quvchi</th><th>Daraja</th><th>Videolar</th><th>Testlar</th><th>O‘rtacha ball</th><th>Matnli dars</th><th>Oxirgi kirish</th></tr></thead><tbody id="rows"></tbody></table></div>' : '<div class="empty-panel"><h2>Hali o‘quvchi yo‘q</h2><p>O‘quvchilar saytga ism va familiya bilan kirsa, shu yerda ko‘rinadi.</p></div>'}`;
+  ${students.length ? '<input type="search" id="search" class="search" placeholder="Ism yoki familiya bo‘yicha qidirish" aria-label="O‘quvchini qidirish"><div class="table-wrap"><table class="students"><thead><tr><th>O‘quvchi</th><th>Daraja</th><th>Videolar</th><th>Testlar</th><th>O‘rtacha ball</th><th>Matnli dars</th><th>Oxirgi kirish</th></tr></thead><tbody id="rows"></tbody></table></div>' : '<div class="empty-panel"><h2>Hali o‘quvchi yo‘q</h2><p>O‘quvchilar saytga ism va familiya bilan kirsa, shu yerda ko‘rinadi.</p></div>'}${canImport ? importForm : ''}`;
+  if (canImport) bindImport();
   document.getElementById('refresh').onclick = load;
   const search = document.getElementById('search');
   if (!search) return;
