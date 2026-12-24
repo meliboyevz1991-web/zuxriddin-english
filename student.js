@@ -570,7 +570,7 @@ const wordsIn = s => (s.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}’'‘-]*/gu) || [])
 const cleanText = s => s.replace(/\r/g, '').trim().slice(0, 5000);
 const quotes = s => s.trim().replace(/[‘’ʻʼ`´′]/g, "'").replace(/\s+/g, ' ');
 const bare = s => quotes(s).toLowerCase().replace(/[.,!?;:]+$/, '');
-const writingTitle = id => { const g = GUIDES.find(x => x.id === id), v = VIDEOS.find(x => x.id === id); return g ? {t: g.t, l: g.l, url: '#guide/' + id} : v && {t: v.t, l: v.l, url: '#video/' + id}; };
+const writingTitle = id => { const e = examWork(id); if (e) return e; const g = GUIDES.find(x => x.id === id), v = VIDEOS.find(x => x.id === id); return g ? {t: g.t, l: g.l, url: '#guide/' + id} : v && {t: v.t, l: v.l, url: '#video/' + id}; };
 function parseWriting(id) {
   const o = {rule: '', items: [], say: [], sample: []};
   WRITING[id].split('\n').forEach((line, i) => {
@@ -986,7 +986,7 @@ function multiHome() {
   const about = {writing: 'Shikoyat xatidan bahsli inshogacha: tushuntirish, namuna va o‘qituvchi bahosi.', listening: 'Suhbat, intervyu va ma’ruzalarni tinglab, tushunganingizni tekshiring.', reading: 'Har bir savol turi uchun strategiya, yangi matn va mashq.'};
   return hero('multilevel', 'Multilevel', 'Milliy sertifikat imtihoniga to‘rt ko‘nikma bo‘yicha tayyorlaning: gapiring, yozing, tinglang, o‘qing.', `<a class="action sun" href="#multilevel/speaking/${next.id}">${icon('speaking')} ${began ? 'Gapirishni davom ettirish' : 'Gapirishdan boshlash'}</a>`, CERT) + `
   <div class="ml-grid"><section class="ml-speaking k-speaking"><a class="ml-top" href="#multilevel/speaking"><span><h2>Speaking</h2><p>121 ta savol. Taymer bilan gapiring, ovozingizni eshiting, namuna bilan solishtiring.</p></span>${art('speaking')}</a><div class="ml-parts">${ORDER.map(p => partRow(p)).join('')}</div></section>
-  <div class="ml-side">${['writing', 'listening', 'reading'].map(k => { const [xs, n, what, did] = ML[k](); return tile({href: '#multilevel/' + k, k: 'k-' + k, pic: art(k), title: SKILLS[k][0], p: about[k], left: `${xs.length} ta ${what}`, right: n ? `${n} tasi ${did}` : '', pct: percent(n, xs.length)}); }).join('')}</div></div>`;
+  <div class="ml-side">${['writing', 'listening', 'reading'].map(k => { const [xs, n, what, did] = ML[k](); return tile({href: '#multilevel/' + k, k: 'k-' + k, pic: art(k), title: SKILLS[k][0], p: about[k], left: `${xs.length} ta ${what}`, right: n ? `${n} tasi ${did}` : '', pct: percent(n, xs.length)}); }).join('')}</div></div><h2 class="section-title">Imtihon sinovi</h2>${examTiles('multilevel')}`;
 }
 function multiPage(a, b) {
   const basics = id => { const l = LESSONS.filter(x => x.id === id); return l.length ? `<h2 class="section-title">Boshlang‘ich dars</h2>${list(l)}` : ''; };
@@ -1088,7 +1088,7 @@ const ieltsGuides = () => ['guide-ielts-both-views', 'guide-problem-solution', '
 function examPage(k) {
   const done = x => x.q ? readDone(x) : watched[x.id];
   if (!SKILLS[k]) return hero('ielts', 'IELTS', 'Olti ko‘nikma bo‘yicha tayyorgarlik. Eng qiynalgan ko‘nikmangizdan boshlang.')
-    + tiles(Object.keys(IELTS).map(s => { const xs = ieltsItems(s), n = xs.filter(done).length; return {href: '#ielts/' + s, k: 'k-' + s, pic: art(s), title: SKILLS[s][0], p: IELTS[s][0], left: `${xs.length} ${s === 'reading' ? 'matn va mashq' : 'videodars'}`, right: n ? `${n} bajarildi` : '', pct: percent(n, xs.length)}; }));
+    + tiles(Object.keys(IELTS).map(s => { const xs = ieltsItems(s), n = xs.filter(done).length; return {href: '#ielts/' + s, k: 'k-' + s, pic: art(s), title: SKILLS[s][0], p: IELTS[s][0], left: `${xs.length} ${s === 'reading' ? 'matn va mashq' : 'videodars'}`, right: n ? `${n} bajarildi` : '', pct: percent(n, xs.length)}; })) + '<h2 class="section-title">Imtihon sinovi</h2>' + examTiles('ielts');
   const xs = ieltsItems(k), next = xs.find(x => !done(x)) || xs[0], first = LESSONS.filter(l => l.id === IELTS[k][1]);
   const block = (title, html) => `<h2 class="section-title">${title}</h2>${html}`;
   return banner(k, IELTS[k][0], `<a class="action sun" href="#${k === 'reading' ? 'reading' : 'video'}/${next.id}">${icon('play')} ${xs.some(done) ? 'Davom ettirish' : 'Boshlash'}</a>`).replace(/^<a.*?<\/a>/, '<a class="backlink" href="#ielts">← IELTS</a>')
@@ -1175,6 +1175,7 @@ let hub = null;
 function render() {
   clearInterval(timer);
   writePanel = null;
+  closeExam();
   closeSpeaker?.();
   closeSpeaker = null;
   document.documentElement.classList.remove('replay');
@@ -1186,6 +1187,7 @@ function render() {
   const video = r === 'video' && VIDEOS.find(x => x.id === a);
   const text = r === 'reading' && READING.find(x => x.id === a);
   const guide = r === 'guide' && GUIDES.find(x => x.id === a);
+  const exam = ['ielts', 'multilevel'].includes(r) && ['practice', 'mock'].includes(a);
   const section = lesson ? lesson.skill : ['video', 'reading', 'guide'].includes(r) ? 'general' : r;
   // Imtihon bo'limidan ochilgan dars o'sha bo'limga qaytaradi
   if (['ielts', 'multilevel'].includes(r)) hub = SKILLS[a] ? [r, a] : null;
@@ -1201,8 +1203,8 @@ function render() {
   else if (r === 'general' && (!a || LEVELS.includes(a))) h = hero('vocabulary', 'General English', a ? `${a} · ${LEVEL_NAMES[LEVELS.indexOf(a)]} daraja. Endi ko‘nikmani tanlang.` : 'Darajani belgilang, keyin ko‘nikmani tanlang.') + `<div class="path-bar">${levelChips('general', a)}</div>` + skillGrid(a);
   else if (r === 'general' && SKILLS[a]) h = skillPage(a, LEVELS.includes(b) ? b : '');
   else if (video) { h = videoPage(video); lastVideo = video.id; save('zea-student-last-video', lastVideo); }
-  else if (r === 'multilevel') h = multiPage(a, b);
-  else if (r === 'ielts') h = examPage(a);
+  else if (r === 'multilevel') h = exam ? examPageHtml(r, a, b) : multiPage(a, b);
+  else if (r === 'ielts') h = exam ? examPageHtml(r, a, b) : examPage(a);
   else if (r === 'listening') h = listeningPage(a);
   else if (r === 'textbooks') h = hero('textbooks', 'Smart Textbook', 'Interaktiv maktab darsliklari. Ayrim audiolar tashqi saytdan ochiladi.') + tiles(BOOKS.map(([t, u], i) => ({href: u, k: ['k-writing', 'k-listening', 'k-reading', 'k-grammar', 'k-vocabulary', 'k-speaking'][i % 6], pic: cover(t.match(/\d+(–\d+)?$/)?.[0] || (/Audio/.test(t) ? 'MP3' : 'Club')), title: t, p: /^Primary/.test(t) ? 'Boshlang‘ich sinf darsligi.' : /Audio/.test(t) ? 'Darslik audiolari.' : /Club/.test(t) ? 'To‘garak uchun mashqlar.' : `${t.match(/\d+/)[0]}-sinf darsligi va mashqlari.`})), 'three');
   else if (r === 'tests') h = hero('tests', 'Interactive Tests', '31 ta test to‘plami. Daraja va ko‘nikmani tanlab ishlang, javoblar tahlilini oxirida ko‘rasiz.', `<a class="action sun" href="/tests.html">${icon('tests')} Testlarni ochish</a>`) + placementCard();
@@ -1214,11 +1216,12 @@ function render() {
 
   main.innerHTML = h || head('Sahifa topilmadi', 'Asosiy sahifaga qayting.', '#home');
   const skill = SKILLS[a] ? a : lesson ? lesson.skill : video ? video.s : text ? 'reading' : guide ? 'writing' : '';
-  main.className = 'k-' + (SKILLS[skill] ? skill : hub ? hub[1] : r);
+  main.className = 'k-' + (exam ? a : SKILLS[skill] ? skill : hub ? hub[1] : r);
   const back = main.querySelector('.backlink');
   if (hub && back && !['ielts', 'multilevel'].includes(r)) { back.href = '#' + hub.join('/'); back.textContent = `← ${hub[0] === 'ielts' ? 'IELTS' : 'Multilevel'} · ${SKILLS[hub[1]][0]}`; }
   if (video) bindVideo(video);
   if (r === 'multilevel' && a === 'speaking') bindMulti(b);
+  if (exam) bindExam(r, a, b);
   if (guide) bindWriteTask(guide.id, {min: guide.min});
   if (r === 'placement') bindPlacement();
   if (text) bindReading(text);
@@ -1369,7 +1372,7 @@ function accountView() {
     dirty = false;
     user = null; progress = {}; watched = {}; tests = {}; unseen = []; opened = []; placement = null; writings = {}; drafts = {}; spoken = {}; last = ''; lastVideo = '';
     keep();
-    ['zea-student-user', 'zea-student-last', 'zea-student-last-video', 'zea-placement-asked', 'zea-student-opened', 'zea-student-drafts', 'zea-student-spoken'].forEach(k => localStorage.removeItem(k));
+    ['zea-student-user', 'zea-student-last', 'zea-student-last-video', 'zea-placement-asked', 'zea-student-opened', 'zea-student-drafts', 'zea-student-spoken', 'zea-student-exam'].forEach(k => localStorage.removeItem(k));
     accountButton();
     location.hash = 'home';
     render();
@@ -1380,6 +1383,402 @@ function accountView() {
 $('account').onclick = () => user ? accountView() : askName();
 $('login').addEventListener('close', () => { try { sessionStorage.setItem('zea-login-seen', '1'); } catch {} });
 document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) sync(); });
+/* ---------- Practice tests va Mock test: savollar exam-ielts.js va exam-multi.js da ---------- */
+const EXAM = window.ZA_EXAMS || {};
+const EXAM_NAME = {ielts: 'IELTS', multilevel: 'Multilevel'};
+const EXAM_STEPS = ['listening', 'reading', 'writing', 'speaking'];
+const EXAM_RULE = {
+  listening: x => `Audio ${x.plays === 1 ? 'faqat bir marta' : 'ikki martagacha'} eshitiladi. Avval savollarni o‘qib oling.`,
+  reading: () => 'Matnlarni istalgan tartibda ishlang. Vaqt tugasa, javoblar o‘zi topshiriladi.',
+  writing: () => 'Matnlaringiz oxirida o‘qituvchiga yuboriladi.',
+  speaking: () => 'Ovozingiz faqat shu qurilmada yoziladi. Har javobdan keyin o‘zingizni eshitib, namuna bilan solishtirasiz.'
+};
+let examTimer = null, examAudio = null;
+const closeExam = () => { clearInterval(examTimer); examAudio?.(); examAudio = null; };
+const examKey = (r, id) => id === 'mock' ? `mock-${r}-1` : 'exam-' + id;
+const examFind = (r, id) => EXAM[r]?.practice.find(x => x.id === id);
+const letterOf = i => String.fromCharCode(65 + i);
+const tidyAnswer = s => s.toLowerCase().replace(/[‘’ʻʼ`´′]/g, "'").replace(/[‐‑–—]/g, '-').replace(/^£/, '').replace(/\s+/g, ' ').replace(/[.,;]+$/, '').trim();
+
+// Savollarni o'qish
+function examParts(parts) {
+  let n = 0;
+  return parts.map(p => ({...p, items: p.q.split('\n').map(line => {
+    if (line[0] === '>') return {head: line.slice(2)};
+    const at = line.lastIndexOf(' # '), [q, answer, ...wrong] = line.slice(2, at).split('|').map(x => x.trim());
+    return {type: line[0], q, answer, wrong, why: line.slice(at + 3), n: ++n};
+  })}));
+}
+const examRight = (q, given) => !!given && (q.type === '_' ? q.answer.split('/').some(a => tidyAnswer(a) === tidyAnswer(given)) : q.answer === given);
+const examQuestions = parts => examParts(parts).flatMap(p => p.items.filter(q => !q.head));
+const examScore = (parts, answers) => examQuestions(parts).filter(q => examRight(q, answers[q.n])).length;
+
+// Taxminiy ball: rasmiy jadval har testda biroz farq qiladi
+const BANDS = {listening: [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4]], reading: [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4]]};
+const ieltsBand = (skill, n) => BANDS[skill].find(([min]) => n >= min)?.[1] || 0;
+const multiLevel = (n, total) => { const p = Math.round(n / total * 75); return [p, p >= 65 ? 'C1' : p >= 51 ? 'B2' : p >= 38 ? 'B1' : 'B1 dan past']; };
+
+/* Audio: suhbatdagi har odamga alohida ovoz beriladi */
+function examVoices() {
+  const vs = (window.speechSynthesis?.getVoices() || []).filter(v => /^en[-_]/i.test(v.lang) && (v.localService || navigator.onLine)), best = bestVoice();
+  const rank = v => (/natural/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 2 : 0) + (/GB/.test(v.lang) ? 1 : 0);
+  const pick = re => vs.filter(v => re.test(v.name)).sort((a, b) => rank(b) - rank(a));
+  const female = pick(/female|zira|hazel|susan|libby|sonia|maisie|aria|jenny|samantha|karen|moira|tessa|emma|ava|michelle|ana\b/i).filter(v => !/\bmale/i.test(v.name));
+  const male = pick(/\bmale|david|mark|george|ryan|thomas|guy|daniel|alex\b|fred|brian|andrew|christopher|eric|roger|steffan/i);
+  const f = female[0] || best, m = male[0] || best;
+  return {W: [f, f === m ? 1.15 : 1], M: [m, f === m ? .8 : 1], T: [male[1] || m, male[1] ? 1 : .75], N: [female[1] || f, female[1] ? 1 : .92]};
+}
+function examPlay(part, done) {
+  if (!window.speechSynthesis) { done(false); return () => {}; }
+  speechSynthesis.cancel();
+  const voices = examVoices(), turns = [];
+  let who = 'N', alive = true, started = false, wait = null;
+  part.script.split('\n').forEach(line => {
+    const m = line.match(/^([WMNT]): (.*)$/), next = m ? m[1] : who, text = m ? m[2] : line;
+    (text.match(/[^.!?]+(?:[.!?]+(?=\s|$)|[.!?](?=\S)|$)+["”’]*\s*/g) || [text]).forEach((s, i) => { if (s.trim()) turns.push({who: next, text: s.trim(), gap: i ? 0 : m?.[1] === 'N' && turns.length ? (part.gap || 3) * 1000 : m ? 350 : 500}); });
+    who = next;
+  });
+  const end = () => { if (!alive) return; alive = false; clearTimeout(wait); speechSynthesis.cancel(); done(started); };
+  const say = i => {
+    if (!alive) return;
+    if (i >= turns.length) return end();
+    const t = turns[i], u = new SpeechSynthesisUtterance(t.text), [voice, pitch] = voices[t.who];
+    u.lang = voice?.lang.replace('_', '-') || 'en-GB';
+    if (voice) u.voice = voice;
+    u.pitch = pitch;
+    u.rate = .95;
+    let left = false;
+    const go = () => { if (left) return; left = true; if (!started && i > 1) return end(); wait = setTimeout(() => say(i + 1), turns[i + 1]?.gap || 0); };
+    u.onstart = () => { started = true; };
+    u.onend = go;
+    u.onerror = e => { if (!alive || ['interrupted', 'canceled'].includes(e.error)) return; started ? go() : end(); };
+    queue = [u];
+    speechSynthesis.speak(u);
+  };
+  setTimeout(() => { if (!started && alive) end(); }, 6000);
+  say(0);
+  return () => { alive = false; clearTimeout(wait); speechSynthesis.cancel(); };
+}
+
+const EXAM_MAPS = {
+  centre: () => {
+    const room = (x, y, w, h, l) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><text x="${x + w / 2}" y="${y + h / 2 + 9}">${l}</text>`;
+    return `<svg class="ex-map" viewBox="0 0 420 390" role="img" aria-label="Plan of the sports centre: pool area G at the top, rooms C, B, A on the left and F, E, D on the right of the corridor, entrance at the bottom">${room(20, 14, 380, 76, 'G')}${room(20, 100, 140, 76, 'C')}${room(20, 186, 140, 76, 'B')}${room(20, 272, 140, 76, 'A')}${room(260, 100, 140, 76, 'F')}${room(260, 186, 140, 76, 'E')}${room(260, 272, 140, 76, 'D')}<text class="s" x="210" y="225">corridor</text><path d="M210 378v-34m-9 10 9-10 9 10"/><text class="s" x="290" y="378">main entrance</text></svg>`;
+  }
+};
+
+/* Listening va Reading testi. review berilsa, tekshirilgan holatda ochiladi */
+function examTest(box, {skill, parts, run, plays = 0, ends = 0, keep = () => {}, finish, review = false, mock = false}) {
+  const ps = examParts(parts), qs = ps.flatMap(p => p.items.filter(q => !q.head)), answers = run.answers;
+  run.played ||= {};
+  const passage = (p, quote) => p.text.split('\n').map((t, i) => { const at = quote ? t.indexOf(quote) : -1; return `<p>${p.letters ? `<b class="ex-letter">${letterOf(i)}</b> ` : ''}${at < 0 ? esc(t) : `${esc(t.slice(0, at))}<mark tabindex="-1">${esc(quote)}</mark>${esc(t.slice(at + quote.length))}`}</p>`; }).join('');
+  const field = (q, p) => {
+    const id = 'ex' + q.n, off = review ? ' disabled' : '', now = answers[q.n] || '';
+    if (q.type === '_') { const [a, b] = esc(q.q).split('___'); return `<p class="rq-text">${a}<input type="text" name="${id}" value="${esc(now)}" aria-label="${q.n}-savol javobi" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="40"${off}>${b}</p>`; }
+    if (q.type === 'm') { const count = p.map ? 7 : p.box?.length || p.text.split('\n').length; return `<div class="ex-match"><label class="rq-text" for="${id}">${esc(q.q)}</label><select name="${id}" id="${id}"${off}><option value="">Harf</option>${Array.from({length: count}, (_, i) => letterOf(i)).map(l => `<option${l === now ? ' selected' : ''}>${l}</option>`).join('')}</select></div>`; }
+    const options = q.type === '*' ? shuffle([q.answer, ...q.wrong]) : q.type === 't' ? ['True', 'False', 'Not Given'] : ['Yes', 'No', 'Not Given'];
+    return `<p class="rq-text" id="${id}">${esc(q.q)}</p><div class="rq-options${q.type === '*' ? '' : ' short'}" role="radiogroup" aria-labelledby="${id}">${options.map(o => `<label><input type="radio" name="${id}" value="${esc(o)}"${o === now ? ' checked' : ''}${off}><span>${esc(o)}</span></label>`).join('')}</div>`;
+  };
+  const questions = p => p.items.map((q, i) => q.head ? `<h3 lang="en">${esc(q.head)}</h3>${p.box && p.items[i + 1]?.type === 'm' ? `<ul class="ex-box" lang="en">${p.box.map((b, j) => `<li><b>${letterOf(j)}</b> ${esc(b)}</li>`).join('')}</ul>` : ''}` : `<div class="rq" data-n="${q.n}"><span class="rq-no">${q.n}</span><div class="rq-body" lang="en">${field(q, p)}<div class="rq-note" lang="uz"></div></div></div>`).join('');
+  const script = p => `<details class="ex-script"><summary>Audio matni</summary><div lang="en">${p.script.split('\n').map(l => `<p>${esc(l.replace(/^[WMNT]: /, '– '))}</p>`).join('')}</div></details>`;
+  box.className = `ex-test read-task k-${skill}`;
+  box.innerHTML = `<div class="read-bar">${review ? '<span>Javoblar tahlili</span>' : `<span class="read-time" id="exTime" role="timer"></span>`}<span id="exCount"></span>${ZA_FULL.button}</div>
+  ${ps.length > 1 ? `<div class="ex-tabs" role="group" aria-label="Qismlar">${ps.map((p, i) => { const f = p.items.filter(q => !q.head); return `<button type="button" class="chip" data-tab="${i}">Part ${i + 1} <small>${f[0].n}–${f.at(-1).n}</small></button>`; }).join('')}</div>` : ''}
+  <form id="exForm" novalidate>${ps.map((p, i) => `<section class="ex-part" data-part="${i}" hidden>${p.script
+    ? `<div class="ex-player"><button type="button" class="action sun" data-play="${i}">${icon('play')}<span></span></button><p class="ex-hint" data-hint="${i}" role="status"></p></div>${review ? script(p) : `<div data-script="${i}"></div>`}${p.map ? EXAM_MAPS[p.map]() : ''}<h2 class="ex-title" lang="en">${esc(p.t)}</h2><div class="read-questions ex-list">${questions(p)}</div>`
+    : `<div class="read-cols"><article class="passage" lang="en" tabindex="0" aria-label="Matn"><h2>${esc(p.t)}</h2><div data-text="${i}">${passage(p)}</div></article><div class="read-questions">${questions(p)}</div></div>`}</section>`).join('')}
+  <p class="read-warn" id="exWarn" role="alert"></p><div class="ex-foot"><button type="button" class="action secondary" id="exNext">Keyingi qism →</button>${review ? '' : `<button class="action" id="exDone">${mock ? 'Bo‘limni topshirish' : 'Javoblarni tekshirish'}</button>`}</div></form>`;
+  const form = $('exForm');
+  let tab = 0, warned = false, over = false, playing = -1;
+  const show = (i, jump) => {
+    tab = i;
+    form.querySelectorAll('.ex-part').forEach((s, j) => { s.hidden = j !== i; });
+    box.querySelectorAll('[data-tab]').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    $('exNext').hidden = i === ps.length - 1;
+    if (jump) { box.scrollTop = 0; if (box.getBoundingClientRect().top < 60) box.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  };
+  const label = () => form.querySelectorAll('[data-play]').forEach(b => {
+    const i = +b.dataset.play, n = run.played[i] || 0, gone = plays && n >= plays && !review;
+    b.disabled = playing >= 0 ? playing !== i || (mock && !review) : gone;
+    b.querySelector('span').textContent = playing === i ? (mock && !review ? 'Eshittirilyapti…' : 'To‘xtatish') : gone ? 'Audio tugadi' : n ? 'Yana tinglash' : 'Tinglash';
+  });
+  const play = i => {
+    examAudio?.();
+    if (playing === i) { playing = -1; label(); return; }
+    playing = i;
+    label();
+    examAudio = examPlay(ps[i], started => {
+      playing = -1;
+      examAudio = null;
+      if (!box.isConnected) return;
+      if (started) { run.played[i] = (run.played[i] || 0) + 1; keep(); }
+      else {
+        form.querySelector(`[data-hint="${i}"]`).textContent = 'Qurilmada inglizcha ovoz topilmadi. Saytni Chrome yoki Edge brauzerida oching yoki audio matnini o‘qib ishlang.';
+        const s = form.querySelector(`[data-script="${i}"]`);
+        if (s) s.innerHTML = script(ps[i]);
+      }
+      label();
+    });
+  };
+  const count = () => { $('exCount').textContent = `${qs.filter(q => answers[q.n]).length} / ${qs.length} javob`; };
+  const mark = () => {
+    let right = 0;
+    qs.forEach(q => {
+      const ok = examRight(q, answers[q.n]), row = form.querySelector(`[data-n="${q.n}"]`), own = q.why[0] === '!';
+      if (ok) right++;
+      row.classList.remove('empty');
+      row.classList.add(ok ? 'right' : 'wrong');
+      row.querySelector('.rq-note').innerHTML = `<b>${ok ? 'To‘g‘ri' : `To‘g‘ri javob: <span lang="en">${esc(q.type === '_' ? q.answer.split('/')[0] : q.answer)}</span>`}</b><p>${own ? esc(q.why.slice(1)) : `Dalil: <span lang="en">“${esc(q.why)}”</span>`}</p>${!own && ps.some(p => p.text && p.items.includes(q)) ? `<button type="button" class="chip" data-quote="${q.n}">Matnda ko‘rsatish</button>` : ''}`;
+      row.querySelectorAll('input,select').forEach(x => { x.disabled = true; });
+    });
+    box.querySelectorAll('[data-tab]').forEach((b, i) => { const f = ps[i].items.filter(q => !q.head); b.querySelector('small').textContent = `${f.filter(q => examRight(q, answers[q.n])).length} / ${f.length}`; });
+    $('exCount').textContent = `${right} / ${qs.length} to‘g‘ri`;
+    return right;
+  };
+  const submit = () => {
+    if (over) return;
+    over = true;
+    closeExam();
+    playing = -1;
+    finish(examScore(parts, answers), qs.length, {mark, box, form});
+  };
+  box.onclick = e => {
+    const t = e.target.closest('[data-tab]'), p = e.target.closest('[data-play]'), quote = e.target.closest('[data-quote]');
+    if (t) show(+t.dataset.tab, true);
+    else if (p) play(+p.dataset.play);
+    else if (e.target.closest('#exNext')) show(tab + 1, true);
+    else if (quote) {
+      const q = qs[quote.dataset.quote - 1], i = ps.findIndex(x => x.items.includes(q)), text = form.querySelector(`[data-text="${i}"]`), pane = text.closest('.passage');
+      text.innerHTML = passage(ps[i], q.why);
+      const m = text.querySelector('mark');
+      if (!m) return;
+      if (getComputedStyle(pane).position === 'sticky') pane.scrollTo({top: pane.scrollTop + m.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.clientHeight / 3, behavior: 'smooth'});
+      else {
+        const back = document.createElement('button');
+        back.type = 'button';
+        back.className = 'chip back-to-question';
+        back.textContent = `${q.n}-savolga qaytish`;
+        back.onclick = () => { quote.scrollIntoView({behavior: 'smooth', block: 'center'}); quote.focus({preventScroll: true}); };
+        m.closest('p').after(back);
+        m.scrollIntoView({behavior: 'smooth', block: 'center'});
+      }
+      m.focus({preventScroll: true});
+    }
+  };
+  form.addEventListener('input', e => {
+    const n = +e.target.name?.slice(2);
+    if (!n || over) return;
+    answers[n] = e.target.value.trim();
+    e.target.closest('.rq').classList.remove('empty');
+    count();
+    keep();
+  });
+  // Bo'sh joyda Enter bosilsa, test bexosdan topshirilib ketmasin
+  form.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('input')) e.preventDefault(); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (over) return;
+    const empty = qs.filter(q => !answers[q.n]);
+    if (empty.length && !warned) {
+      warned = true;
+      empty.forEach(q => form.querySelector(`[data-n="${q.n}"]`).classList.add('empty'));
+      $('exWarn').textContent = `${empty.length} ta savol javobsiz: ${empty.map(q => q.n).join(', ')}. To‘ldiring yoki shunday topshirish uchun tugmani yana bosing.`;
+      return;
+    }
+    submit();
+  });
+  show(0);
+  label();
+  if (review) { mark(); return; }
+  count();
+  const born = Date.now();
+  const tick = () => {
+    if (!box.isConnected) return clearInterval(examTimer);
+    const s = ends ? Math.max(0, Math.ceil((ends - Date.now()) / 1000)) : Math.floor((Date.now() - born) / 1000);
+    $('exTime').textContent = `${ends ? 'Qoldi' : 'Vaqt'}: ${spClock(s)}`;
+    $('exTime').classList.toggle('hurry', !!ends && s <= 300);
+    if (ends && !s) { toast('Vaqt tugadi. Javoblaringiz topshirildi.'); submit(); }
+  };
+  clearInterval(examTimer);
+  examTimer = setInterval(tick, 500);
+  tick();
+}
+
+/* Writing: bir nechta topshiriq, qoralama saqlanadi, oxirida o'qituvchiga ketadi */
+const examTable = t => `<div class="ex-table"><table lang="en"><caption>${esc(t[0][0])}</caption><tr><td></td>${t[0].slice(1).map(x => `<th scope="col">${esc(x)}</th>`).join('')}</tr>${t.slice(1).map(r => `<tr>${r.map((x, i) => i ? `<td>${esc(x)}</td>` : `<th scope="row">${esc(x)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+const examBars = ({title, sets, rows}) => { const max = 25; return `<figure class="ex-bars" lang="en"><figcaption>${esc(title)}</figcaption><p class="ex-key">${sets.map((s, i) => `<span><i class="b${i}"></i>${esc(s)}</span>`).join('')}</p>${rows.map(([name, ...v]) => `<div class="ex-bar"><b>${esc(name)}</b><div>${v.map((n, i) => `<span><i class="b${i}" style="width:${n / max * 100}%"></i>${n}</span>`).join('')}</div></div>`).join('')}</figure>`; };
+const examTask = t => `${t.table ? examTable(t.table) : ''}${t.bars ? examBars(t.bars) : ''}<p class="write-q" lang="en">${esc(t.task)}</p>`;
+const examLetter = w => w.letter ? `<div class="ex-letter-box" lang="en"><p>${esc(w.intro)}</p><blockquote>${w.letter.split('\n').map(x => `<p>${esc(x)}</p>`).join('')}</blockquote></div>` : '';
+const examStatus = id => { const w = writings[id]; return !w ? '<p class="write-status">Bu topshiriq yozilmagan.</p>' : `<p class="write-status">${!w.pending ? `Yuborildi: ${new Date(w.date).toLocaleDateString('ru-RU')}. ${w.review ? '' : 'O‘qituvchi o‘qib chiqsa, bahosi shu yerda ko‘rinadi.'}` : user ? 'Saqlandi. Internet bo‘lishi bilan o‘qituvchiga yuboriladi.' : 'Matn shu qurilmada saqlandi. O‘qituvchiga yuborish uchun ism va familiya bilan kiring.'}</p>${w.review ? reviewCard(w.review) : ''}`; };
+const examSample = t => `<details class="write-sample"><summary>Namuna bilan solishtirish</summary><div lang="en">${t.sample.map(p => `<p>${esc(p)}</p>`).join('')}</div></details>`;
+const examWorks = w => w.tasks.map(t => `<section class="write-task ex-work"><h3>${esc(t.t.replace(/^.*: /, ''))}</h3>${writings[t.id] ? `<details><summary>Mening matnim, ${wordsIn(writings[t.id].text)} so‘z</summary><p class="ex-mine" lang="en">${esc(writings[t.id].text)}</p></details>` : ''}<div data-status="${t.id}">${examStatus(t.id)}</div>${examSample(t)}</section>`).join('');
+function examWrite(box, {w, ends = 0, old = true, finish}) {
+  box.className = 'ex-test read-task k-writing';
+  box.innerHTML = `<div class="read-bar"><span class="read-time" id="exTime" role="timer"></span>${ZA_FULL.button}</div>${examLetter(w)}${w.tasks.map((t, i) => `<section class="write-task"><h2>${esc(t.t.replace(/^.*: /, ''))} <small>${esc(t.about)}</small></h2>${examTask(t)}<label for="exw${i}">Matningiz</label><textarea id="exw${i}" data-task="${i}" lang="en" rows="${t.min > 100 ? 13 : 6}" maxlength="5000" spellcheck="false" placeholder="Shu yerga inglizcha yozing…">${esc(drafts[t.id] ?? (old && writings[t.id]?.text || ''))}</textarea><p class="ex-words" id="exc${i}"></p></section>`).join('')}<p class="read-warn" id="exWarn" role="alert"></p><button type="button" class="action" id="exDone">Topshirish va yuborish</button>`;
+  const area = i => $('exw' + i), count = i => { const n = wordsIn(area(i).value); $('exc' + i).textContent = `${n} ta so‘z · kamida ${w.tasks[i].min} ta`; $('exc' + i).classList.toggle('enough', n >= w.tasks[i].min); return n; };
+  let warned = false, over = false;
+  const submit = () => {
+    if (over) return;
+    over = true;
+    closeExam();
+    let wrote = 0;
+    w.tasks.forEach((t, i) => {
+      const text = cleanText(area(i).value);
+      if (text) wrote++;
+      if (text && writings[t.id]?.text !== text) writings[t.id] = {text, date: new Date().toISOString(), pending: true};
+      delete drafts[t.id];
+    });
+    store('zea-student-writings', writings);
+    store('zea-student-drafts', drafts);
+    if (user) Promise.resolve(sync()).then(() => dirty && sync()).then(() => box.querySelectorAll('[data-status]').forEach(x => { x.innerHTML = examStatus(x.dataset.status); })).catch(() => {});
+    finish(wrote);
+  };
+  box.onclick = null;
+  box.oninput = e => { const i = e.target.dataset.task; if (i === undefined) return; drafts[w.tasks[i].id] = e.target.value; store('zea-student-drafts', drafts); count(i); };
+  $('exDone').onclick = () => {
+    const short = w.tasks.filter((t, i) => count(i) < t.min);
+    if (short.length && !warned) { warned = true; $('exWarn').textContent = `So‘zlar yetarli emas: ${short.map(t => t.t.replace(/^.*: /, '')).join(', ')}. To‘ldiring yoki shunday topshirish uchun tugmani yana bosing.`; return; }
+    submit();
+  };
+  w.tasks.forEach((_, i) => count(i));
+  const born = Date.now(), tick = () => {
+    if (!box.isConnected) return clearInterval(examTimer);
+    const s = ends ? Math.max(0, Math.ceil((ends - Date.now()) / 1000)) : Math.floor((Date.now() - born) / 1000);
+    $('exTime').textContent = `${ends ? 'Qoldi' : 'Vaqt'}: ${spClock(s)}`;
+    $('exTime').classList.toggle('hurry', !!ends && s <= 300);
+    if (ends && !s) { toast('Vaqt tugadi. Matnlaringiz topshirildi.'); submit(); }
+  };
+  clearInterval(examTimer);
+  examTimer = setInterval(tick, 500);
+  tick();
+}
+
+/* Speaking */
+const examMultiItems = ids => ORDER.flatMap(part => ids[part].map(id => MULTI[part].find(x => x.id === id)).filter(Boolean).flatMap(x => x.q.map(([sec, en, uz, sample]) => ({id: x.id, title: x.t, en, uz, sec, sample, prep: {'1.1': 5, '1.2': 0}[part] ?? 60, kind: PARTS[part][0], img: x.img, cap: x.cap, for: x.for, against: x.against}))));
+const examRandom = () => { const some = (p, n) => shuffle(MULTI[p].map(x => x.id)).slice(0, n); return {'1.1': some('1.1', 3), '1.2': some('1.2', 1), '2': some('2', 1), '3': some('3', 1)}; };
+function examSpeak(box, speaking, id, finish) {
+  const items = Array.isArray(speaking) ? speaking.map(q => ({id, title: q.title || q.en, en: q.en, uz: q.uz, sec: q.sec, prep: q.prep || 0, sample: q.s, kind: q.p})) : examMultiItems(speaking);
+  box.oninput = null;
+  const speaker = makeSpeaker(box, items, {after: 'Tugatish', finish: () => { const n = items.filter(q => q.said).length; if (n) { spoken[id] = 1; store('zea-student-spoken', spoken); } finish(n, items.length); }});
+  closeSpeaker = speaker.close;
+  speaker.begin();
+}
+
+/* Sahifalar */
+const examTiles = r => tiles([
+  {href: `#${r}/practice`, k: 'k-practice', pic: art('tests'), title: 'Practice tests', p: 'Har ko‘nikma bo‘yicha alohida testlar. Vaqt bosimisiz, javoblar tahlili bilan.', left: `${EXAM[r].practice.length} ta test`},
+  {href: `#${r}/mock`, k: 'k-mock', pic: `<b class="cover">${r === 'ielts' ? '9.0' : 'C1'}</b>`, title: 'Mock test', p: 'To‘liq imtihon: to‘rt bo‘lim ketma-ket, taymer va taxminiy ball bilan.', left: examSaved(r) ? (examSaved(r).step >= 4 ? 'Natijangiz tayyor' : 'Davom ettirish mumkin') : 'Taxminan 2 soat 45 daqiqa'}
+], 'pair');
+const examSaved = r => read('zea-student-exam', {})[r];
+const examSave = (r, run) => { const all = read('zea-student-exam', {}); if (run) all[r] = run; else delete all[r]; store('zea-student-exam', all); };
+const examDone = x => { const k = 'exam-' + x.id; return x.skill === 'writing' ? x.tasks.some(t => writings[t.id]) : x.skill === 'speaking' ? !!spoken[k] : k in tests; };
+function examPageHtml(r, a, b) {
+  const name = EXAM_NAME[r], x = a === 'practice' && examFind(r, b);
+  if (a === 'mock') return `<a class="backlink" href="#${r}">← ${name}</a><div class="page-head"><div><h1>${name} Mock test</h1><p>To‘liq imtihon: Listening, Reading, Writing va Speaking.</p></div></div><section id="exam"></section>`;
+  if (x) return `<a class="backlink" href="#${r}/practice">← ${name} · Practice tests</a><div class="page-head"><div><h1 lang="en">${esc(x.t)}</h1><p>${x.min ? `Tavsiya etilgan vaqt: ${x.min} daqiqa. Vaqt tugasa ham davom etasiz.` : x.parts ? 'Shoshilmay ishlang, oxirida javoblar tahlili chiqadi.' : x.tasks ? 'Matningizni yozing, namuna bilan solishtiring va o‘qituvchi bahosini oling.' : 'Taymer bilan gapiring, ovozingizni eshiting va namuna bilan solishtiring.'}</p></div></div><section id="exam"></section>`;
+  let n = 0;
+  return `<a class="backlink" href="#${r}">← ${name}</a><div class="page-head"><div><h1>${name} Practice tests</h1><p>Ko‘nikmani tanlab, alohida qismlarni mashq qiling.</p></div></div>${EXAM_STEPS.map(s => { const xs = EXAM[r].practice.filter(p => p.skill === s); return xs.length ? `<h2 class="section-title">${SKILLS[s][0]}</h2><div class="lesson-list">${xs.map(p => { n++; const k = 'exam-' + p.id, done = examDone(p); return `<a class="lesson-row" href="#${r}/practice/${p.id}"><span class="lesson-num${done ? ' done' : ''}">${done ? icon('check') : n}</span><span class="grow"><b lang="en">${esc(p.t.replace(/^\w+:? /, m => /^Listening|^Reading|^Writing|^Speaking/.test(m) ? '' : m).replace(/^./, c => c.toUpperCase()))}</b><small>${p.parts ? `${examQuestions(p.parts).length} savol` : p.tasks ? `${p.tasks.length} ta yozma topshiriq, o‘qituvchi tekshiradi` : p.random ? 'har safar yangi savollar' : `${p.speaking.length} savol, taymer va namuna bilan`}</small></span><span class="row-go">${k in tests ? tests[k] + '%' : 'Ochish'}</span></a>`; }).join('')}</div>` : ''; }).join('')}`;
+}
+
+function bindExam(r, a, b) {
+  const box = $('exam');
+  if (!box) return;
+  if (a === 'mock') return bindMock(box, r);
+  const x = examFind(r, b), again = '<button type="button" class="action secondary" id="exAgain">Qayta ishlash</button>', list = `<a class="action sun" href="#${r}/practice">Boshqa testlar</a>`;
+  const key = 'exam-' + x.id;
+  if (x.parts) {
+    const run = {answers: {}};
+    examTest(box, {skill: x.skill, parts: x.parts, run, finish: (right, total, {mark, form}) => {
+      mark();
+      const p = percent(right, total);
+      tests[key] = Math.max(p, tests[key] || 0);
+      save('zea-student-tests', tests);
+      form.querySelectorAll('[data-script]').forEach(s => { s.outerHTML = `<details class="ex-script"><summary>Audio matni</summary><div lang="en">${x.parts[+s.dataset.script].script.split('\n').map(l => `<p>${esc(l.replace(/^[WMNT]: /, '– '))}</p>`).join('')}</div></details>`; });
+      form.querySelectorAll('[data-play]').forEach(b => { b.disabled = false; b.querySelector('span').textContent = 'Yana tinglash'; });
+      $('exWarn').textContent = '';
+      $('exDone').hidden = true;
+      form.insertAdjacentHTML('beforebegin', `<div class="read-result" id="exResult" tabindex="-1">${starRow(p)}<h2>${total} tadan ${right} ta to‘g‘ri</h2><p>Har bir savol ostida dalil ko‘rsatilgan.</p><div class="actions">${again}${list}</div></div>`);
+      $('exAgain').onclick = () => bindExam(r, a, b);
+      ZA_FULL.exit();
+      $('exResult').scrollIntoView({behavior: 'smooth', block: 'center'});
+      $('exResult').focus({preventScroll: true});
+      if (p >= PASS) confetti($('exResult'));
+    }});
+  } else if (x.tasks) examWrite(box, {w: x, finish: () => {
+    ZA_FULL.exit();
+    box.className = 'ex-done k-writing';
+    box.innerHTML = `<div class="read-result"><h2 tabindex="-1">Matnlaringiz saqlandi</h2><p>O‘zingizning matningizni namuna bilan solishtiring.</p><div class="actions">${again}${list}</div></div>${examWorks(x)}`;
+    $('exAgain').onclick = () => bindExam(r, a, b);
+    box.scrollIntoView({behavior: 'smooth', block: 'start'});
+    if (!user && x.tasks.some(t => writings[t.id])) askName();
+  }});
+  else examSpeak(box, x.random ? examRandom() : x.speaking, key, (n, total) => {
+    box.onclick = null;
+    box.className = 'ex-done';
+    box.innerHTML = `<div class="read-result"><h2 tabindex="-1">${n ? 'Barakalla!' : 'Endi ovoz chiqarib ko‘ring!'}</h2><p>${total} ta savoldan ${n} tasiga gapirib javob berdingiz.</p><div class="actions">${again}${list}</div></div>`;
+    $('exAgain').onclick = () => bindExam(r, a, b);
+    box.scrollIntoView({behavior: 'smooth', block: 'center'});
+  });
+}
+
+function bindMock(box, r) {
+  const M = EXAM[r].mock, name = EXAM_NAME[r], key = examKey(r, 'mock');
+  let run = examSaved(r);
+  const keep = () => examSave(r, run);
+  const about = s => s === 'listening' || s === 'reading' ? `${examQuestions(M[s].parts).length} savol, ${M[s].parts.length} qism · ${M[s].min} daqiqa` : s === 'writing' ? `${M.writing.tasks.length} ta topshiriq · ${M.writing.min} daqiqa` : r === 'ielts' ? 'Part 1, 2 va 3 · taxminan 12 daqiqa' : 'Part 1.1, 1.2, 2 va 3 · taxminan 12 daqiqa';
+  const steps = now => `<ol class="ex-steps">${EXAM_STEPS.map((s, i) => `<li class="k-${s}${i < now ? ' done' : i === now ? ' now' : ''}"><span>${i < now ? icon('check') : icon(s)}</span><div><b>${SKILLS[s][0]}</b><small>${about(s)}</small></div></li>`).join('')}</ol>`;
+  const fresh = () => { if (!confirm('Mock test boshidan boshlanadi. Hozirgi javoblar va ball o‘chadi. Davom etamizmi?')) return; examSave(r, null); run = null; closeExam(); intro(); };
+  const top = () => box.scrollIntoView({behavior: 'smooth', block: 'start'});
+  const plain = html => { closeExam(); ZA_FULL.exit(); box.onclick = box.oninput = null; box.className = 'ex-done'; box.innerHTML = html; };
+
+  function intro() {
+    plain(`<div class="ex-intro">${steps(0)}<p>Bo‘limlar ketma-ket ochiladi, orasida dam olishingiz mumkin. Har bir bo‘limning vaqti boshlangach to‘xtamaydi. Sahifa yopilib qolsa, javoblaringiz shu qurilmada saqlanib turadi.</p><p>Audio brauzer ovozida o‘qiladi. Boshlashdan oldin tekshirib oling.</p><div class="actions"><button type="button" class="action sun" id="mockGo">Mock testni boshlash</button><button type="button" class="action secondary" id="mockSound">${icon('sound')} Ovozni tekshirish</button></div><p id="mockVoice" class="ex-hint" role="status"></p></div>`);
+    $('mockSound').onclick = () => { $('mockVoice').textContent = 'Eshityapsizmi?'; examAudio?.(); examAudio = examPlay({script: 'W: Hello. This is a sound check.\nM: If you can hear both of us, you are ready to start.'}, ok => { if ($('mockVoice')) $('mockVoice').textContent = ok ? 'Ovoz ishlayapti. Ikkala gapni eshitgan bo‘lsangiz, boshlayvering.' : 'Inglizcha ovoz topilmadi. Saytni Chrome yoki Edge brauzerida oching.'; }); };
+    $('mockGo').onclick = () => { run = {step: 0, answers: {listening: {}, reading: {}}, played: {}, scores: {}, date: new Date().toISOString()}; keep(); start(); };
+  }
+  function pause() {
+    const s = EXAM_STEPS[run.step];
+    plain(`<div class="ex-intro">${steps(run.step)}<h2 tabindex="-1">Keyingi bo‘lim: ${SKILLS[s][0]}</h2><p>${about(s)}. ${EXAM_RULE[s](M[s])}</p><div class="actions"><button type="button" class="action sun" id="mockGo">${SKILLS[s][0]} bo‘limini boshlash</button><button type="button" class="action secondary" id="mockSkip">O‘tkazib yuborish</button><button type="button" class="action secondary" id="mockNew">Boshidan boshlash</button></div></div>`);
+    $('mockGo').onclick = start;
+    $('mockSkip').onclick = () => next();
+    $('mockNew').onclick = fresh;
+  }
+  function next() { run.step++; run.ends = 0; keep(); run.step < 4 ? pause() : result(); top(); }
+  function start() {
+    const s = EXAM_STEPS[run.step];
+    box.onclick = box.oninput = null;
+    if (s !== 'speaking' && !run.ends) { run.ends = Date.now() + M[s].min * 60000; keep(); }
+    if (s === 'writing') examWrite(box, {w: M.writing, ends: run.ends, old: false, finish: n => { run.scores.writing = n; next(); }});
+    else if (s === 'speaking') examSpeak(box, M.speaking, key, n => { run.scores.speaking = n; next(); });
+    else {
+      const state = {answers: run.answers[s], played: s === 'listening' ? run.played : {}};
+      examTest(box, {skill: s, parts: M[s].parts, run: state, plays: M[s].plays, ends: run.ends, mock: true, keep, finish: (right, total) => {
+        run.scores[s] = right;
+        const id = `${key}-${s}`;
+        tests[id] = Math.max(percent(right, total), tests[id] || 0);
+        save('zea-student-tests', tests);
+        next();
+      }});
+    }
+    top();
+  }
+  function result() {
+    const got = s => run.scores[s], total = s => examQuestions(M[s].parts).length, both = ['listening', 'reading'].filter(s => got(s) !== undefined);
+    const band = s => r === 'ielts' ? (ieltsBand(s, got(s)) || '4 dan past') : multiLevel(got(s), total(s))[0] + ' ball';
+    const overall = both.length < 2 ? '' : r === 'ielts' ? (b => b.every(Boolean) ? (Math.round((b[0] + b[1]) / 2 * 2) / 2).toFixed(1) : '')(both.map(s => ieltsBand(s, got(s)))) : multiLevel(both.reduce((n, s) => n + got(s), 0), both.reduce((n, s) => n + total(s), 0))[1];
+    plain(`<div class="read-result ex-score"><h2 tabindex="-1">${name} mock natijangiz</h2>${overall ? `<p class="ex-overall"><b>${overall}</b> <span>Listening va Reading bo‘yicha taxminiy ${r === 'ielts' ? 'ball' : 'daraja'}</span></p>` : ''}<div class="ex-cards">${EXAM_STEPS.map(s => `<div class="k-${s}"><b>${SKILLS[s][0]}</b>${s in BANDS ? got(s) === undefined ? '<strong>–</strong><small>Topshirilmadi</small>' : `<strong>${band(s)}</strong><small>${total(s)} tadan ${got(s)} ta to‘g‘ri</small><button type="button" class="chip" data-review="${s}">Javoblarni ko‘rish</button>` : s === 'writing' ? `<strong>${got(s) || 0} / ${M.writing.tasks.length}</strong><small>topshiriq yozildi, bahosini o‘qituvchi qo‘yadi</small>` : `<strong>${got(s) || 0}</strong><small>ta savolga gapirdingiz</small>`}</div>`).join('')}</div><p>Ball taxminiy: rasmiy imtihonda jadval har safar biroz farq qiladi, Writing va Speaking’ni esa imtihon oluvchi baholaydi.</p><div class="actions"><button type="button" class="action secondary" id="mockNew">Boshidan ishlash</button><a class="action sun" href="#${r}/practice">Practice tests</a></div></div><section id="mockReview"></section><h2 class="section-title">Yozma ishlar</h2>${examWorks(M.writing)}`);
+    $('mockNew').onclick = fresh;
+    box.querySelectorAll('[data-review]').forEach(b => { b.onclick = () => { const s = b.dataset.review; examAudio?.(); examTest($('mockReview'), {skill: s, parts: M[s].parts, run: {answers: run.answers[s]}, review: true}); $('mockReview').scrollIntoView({behavior: 'smooth', block: 'start'}); }; });
+    if (!user && M.writing.tasks.some(t => writings[t.id])) $('mockReview').insertAdjacentHTML('beforebegin', '<p class="note">Yozma ishlaringizni o‘qituvchiga yuborish uchun tepadagi <b>Kirish</b> tugmasi orqali ism va familiyangizni yozing.</p>');
+  }
+  if (!run) intro();
+  else if (run.step >= 4) result();
+  else if (run.ends) start();
+  else pause();
+}
+// "Yozma ishlarim" ro'yxati uchun
+const examWork = id => { for (const r in EXAM) { const t = EXAM[r].mock.writing.tasks.find(x => x.id === id); if (t) return {t: t.t, l: EXAM_NAME[r], url: `#${r}/mock`}; const p = EXAM[r].practice.find(x => x.tasks?.some(y => y.id === id)); if (p) return {t: p.tasks.find(y => y.id === id).t, l: EXAM_NAME[r], url: `#${r}/practice/${p.id}`}; } };
+
 accountButton();
 render();
 if (user) sync().then(ok => { if (ok && user) offerPlacement(); });

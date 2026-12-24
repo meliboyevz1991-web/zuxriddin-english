@@ -85,8 +85,15 @@ const size = o => Object.keys(o || {}).filter(id => KNOWN.has(id)).length;
 const average = s => { const v = Object.values(s.tests || {}); return v.length ? Math.round(v.reduce((a, b) => a + b) / v.length) + '%' : '—'; };
 const fold = s => s.toLowerCase().replace(/[‘’ʻʼ`´′]/g, "'");
 
-const title = id => { const v = VIDEOS.find(x => x.id === id), r = READING.find(x => x.id === id), g = GUIDES.find(x => x.id === id); return g ? `${g.l} · Writing: ${g.t}` : v ? `${v.l} · ${v.t}` : r ? `${r.l} · Reading: ${r.t}` : id; };
-const taskOf = id => GUIDES.find(g => g.id === id)?.task || WRITING[id]?.split('\n').find(l => l[0] === '?')?.slice(2) || '';
+const EXAM_NAMES = {}, EXAM_TASKS = {};
+for (const [r, name] of [['ielts', 'IELTS'], ['multilevel', 'Multilevel']]) {
+  const e = window.ZA_EXAMS[r];
+  for (const s of ['listening', 'reading']) EXAM_NAMES[`mock-${r}-1-${s}`] = `${name} Mock 1: ${s === 'reading' ? 'Reading' : 'Listening'}`;
+  for (const p of e.practice) EXAM_NAMES['exam-' + p.id] = `${name} practice: ${p.t}`;
+  for (const t of [...e.mock.writing.tasks, ...e.practice.flatMap(p => p.tasks || [])]) { EXAM_NAMES[t.id] = t.t; EXAM_TASKS[t.id] = t.task; }
+}
+const title = id => { if (EXAM_NAMES[id]) return EXAM_NAMES[id]; const v = VIDEOS.find(x => x.id === id), r = READING.find(x => x.id === id), g = GUIDES.find(x => x.id === id); return g ? `${g.l} · Writing: ${g.t}` : v ? `${v.l} · ${v.t}` : r ? `${r.l} · Reading: ${r.t}` : id; };
+const taskOf = id => EXAM_TASKS[id] || GUIDES.find(g => g.id === id)?.task || WRITING[id]?.split('\n').find(l => l[0] === '?')?.slice(2) || '';
 const unread = s => Object.values(s.writings || {}).filter(w => !w.review).length;
 const badge = s => unread(s) ? `<span class="unread">${unread(s)} ta yangi matn</span>` : '';
 const waiting = () => { const n = students.reduce((a, s) => a + unread(s), 0); return n ? ` Tekshirilmagan yozma ish: ${n} ta.` : ''; };
