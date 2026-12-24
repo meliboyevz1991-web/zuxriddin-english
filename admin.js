@@ -11,7 +11,9 @@ document.documentElement.dataset.theme = (() => { try { return JSON.parse(localS
 const MESSAGES = {
   password: 'Parol noto‘g‘ri.',
   auth: 'Kirish muddati tugadi. Parolni qayta kiriting.',
-  setup: 'Admin paroli hali o‘rnatilmagan. Netlify sozlamalarida ADMIN_PASSWORD nomi bilan kamida 10 belgili parol kiriting va saytni qayta deploy qiling.',
+  setup: 'Admin paroli hali yaratilmagan. Uni sinov havolasidagi admin sahifasida yarating.',
+  exists: 'Parol allaqachon yaratilgan. Sahifani yangilab, shu parol bilan kiring.',
+  short: 'Parol kamida 10 ta belgidan iborat bo‘lsin.',
   429: 'Urinishlar juda ko‘p. Bir daqiqadan keyin qayta urinib ko‘ring.'
 };
 async function api(body) {
@@ -38,6 +40,28 @@ function loginView(message = '') {
       load();
     } catch (err) { form.querySelector('.form-error').textContent = err.message; b.disabled = false; }
   };
+}
+
+function setupView() {
+  out.hidden = true;
+  box.innerHTML = '<form class="login-card"><h1>Admin parolini yarating</h1><p>Kamida 10 ta belgi. Uni yozib qo‘ying: keyin admin sahifasiga shu parol bilan kirasiz.</p><label>Yangi parol<input type="password" name="password" autocomplete="new-password" minlength="10" maxlength="200" required></label><label>Parolni takrorlang<input type="password" name="again" autocomplete="new-password" required></label><p class="form-error" role="alert"></p><button class="action">Saqlash va kirish</button></form>';
+  const form = box.querySelector('form'), error = form.querySelector('.form-error');
+  form.password.focus();
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (form.password.value !== form.again.value) { error.textContent = 'Ikki parol bir xil emas.'; return; }
+    const b = form.querySelector('button');
+    b.disabled = true;
+    try {
+      await api({action: 'setup', password: form.password.value});
+      sessionStorage.setItem(TOKEN, (await api({action: 'login', password: form.password.value})).token);
+      load();
+    } catch (err) { error.textContent = err.message; b.disabled = false; }
+  };
+}
+async function start() {
+  try { const s = await api({action: 'status'}); s.canSetup ? setupView() : loginView(s.ready ? '' : MESSAGES.setup); }
+  catch (err) { loginView(err.message); }
 }
 
 async function load() {
@@ -89,5 +113,5 @@ box.addEventListener('click', async e => {
   }
 });
 out.onclick = () => { sessionStorage.removeItem(TOKEN); students = []; loginView(); };
-sessionStorage.getItem(TOKEN) ? load() : loginView();
+sessionStorage.getItem(TOKEN) ? load() : start();
 })();

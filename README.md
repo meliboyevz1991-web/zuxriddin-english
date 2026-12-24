@@ -12,6 +12,6 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 - IELTS, Multilevel va 14 Smart Textbook/Club bo‘limi: arxivdan tanlangan materiallar bilan.
 - Listening: A1, KET, PET, FCE, CAE uchun qisqa original brauzer ovozli mashqlar; Cambridge rasmiy tayyorlov havolalari. Rasmiy MP3 testlar nusxalanmagan.
 - Kirish: o‘quvchi ism va familiya yozadi (parolsiz). Natijalar Netlify Blobs’da saqlanadi (netlify/functions/student.mjs); kirmaganlarda faqat brauzerda.
-- Admin sahifasi: /admin.html. Parol Netlify’dagi ADMIN_PASSWORD o‘zgaruvchisida (kamida 10 belgi), kodga yozilmaydi.
+- Admin sahifasi: /admin.html. Parol birinchi marta sinov havolasidagi (deploy preview) admin sahifasida yaratiladi, bazada faqat xeshi turadi.
 - Smart Textbook ichidagi ayrim audio/media tashqi xizmatlarga bog‘liq. Ularning mavjudligi, tarqatish huquqlari va barcha eski funksiyalarni ommaga chiqarishdan avval tekshiring.
 - Yangi JavaScript sintaksisi, savol ma’lumotlari tekshirildi. Brauzer sinovi muhitdagi tarmoq cheklovi sabab bajarilmadi.
