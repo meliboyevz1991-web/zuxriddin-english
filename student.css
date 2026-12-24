@@ -580,3 +580,12 @@ html[data-theme=dark] .motto{--g:linear-gradient(90deg,#b79bff,#ff8ad4 35%,#ffb0
 @media(prefers-reduced-motion:no-preference){.motto b{animation:motto .6s cubic-bezier(.3,1.6,.5,1) backwards}.motto .lv5{animation-delay:.18s}@keyframes motto{from{transform:scale(.2) rotate(-25deg);opacity:0}}}
 @media(max-width:700px){.motto{font-size:15.5px;gap:3px 6px}.motto>span{gap:5px}.motto i{padding:1px 0;background-size:300px 100%}.motto>span:first-child i:last-child{background-position-x:-120px}.motto>span:last-child i{background-position-x:-110px}.motto b{min-width:28px;height:21px;padding:0 5px;border-radius:7px;font-size:13px;box-shadow:0 2px 0 var(--c2)}.top-left{gap:10px}}
 @media(max-width:350px){.student-top{padding-inline:10px}.top-left,.top-right{gap:7px}.motto{font-size:12px}.motto>span{gap:4px}.motto b{min-width:24px;height:19px;padding:0 4px;font-size:12px}}
+.masters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.path-bar+.master{margin:0 0 20px}
+.master{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:22px;color:#fff;background:radial-gradient(circle at 92% 0,#ffffff38,transparent 42%),linear-gradient(115deg,#3a1fa8,#8a1c8f 62%,#c81d60);transition:transform .15s}
+.master.k-vocabulary{background:radial-gradient(circle at 92% 0,#ffffff38,transparent 42%),linear-gradient(115deg,#07407f,#00697a 62%,#0a7a4a)}
+.master-text{flex:1;min-width:0}.master i{display:inline-block;font:700 13px/1 var(--fun);padding:5px 10px;border-radius:20px;background:#ffd23f;color:#1f1550}
+.master b{display:block;font:600 25px/1.15 var(--fun);margin:8px 0 4px}.master small{display:block;font-size:15px;line-height:1.45;color:#fff}
+.master-go{display:inline-flex;white-space:nowrap;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;border-radius:14px;background:#fff;color:#1f1550;font-weight:700;font-size:15px}.master-go .ico{width:16px;height:16px}
+.master .art{width:120px;flex:none}@media(hover:hover){.master:hover{transform:translateY(-3px)}}
+@media(max-width:820px){.masters{grid-template-columns:minmax(0,1fr)}}@media(max-width:480px){.master .art{width:84px}.master b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.master:hover{transform:none}}

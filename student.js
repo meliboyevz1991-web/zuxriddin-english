@@ -129,6 +129,16 @@ const videoCard = (v, n) => `<a class="video-card${watched[v.id] ? ' seen' : ''}
 
 const banner = (key, sub, extra = '') => `<a class="backlink" href="#general">← General English</a><div class="banner k-${key}"><div><h1>${SKILLS[key][0]}</h1><p>${esc(sub)}</p>${extra}</div>${art(key)}</div>`;
 
+// O'qituvchining alohida sahifadagi to'plamlari (/grammar-master/, /vocabulary-master/). Natija kaliti: gm-1…, vm-1…
+const MASTERS = {
+  grammar: ['Grammar Master', '/grammar-master/', 'gm', '20 ta asosiy mavzu: ikki tilda tushuntirish, formulalar va har birida 15 ta mashq.'],
+  vocabulary: ['Vocabulary Master', '/vocabulary-master/', 'vm', '20 ta mavzu: 400 so‘z, 200 phrasal verb, so‘z yasash, matn va har birida 25 ta mashq.']
+};
+const masterCard = key => {
+  const [name, url, id, text] = MASTERS[key], done = Object.keys(tests).filter(k => k.startsWith(id + '-')).length;
+  return `<a class="master k-${key}" href="${url}"><span class="master-text"><i>A2–B1</i><b>${name}</b><small>${text}</small><span class="master-go">${icon('play')} ${done ? `Davomi · ${done} / 20` : 'Ochish'}</span></span>${art(key)}</a>`;
+};
+
 function skillPage(key, level) {
   const [name, uz] = SKILLS[key];
   if (key === 'reading') return readingList(level);
@@ -143,6 +153,7 @@ function skillPage(key, level) {
   }).join('');
   return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har birida video, o‘zbekcha tushuntirish, mashqlar va 12 savollik test bor.', listening: ' Videoni tinglang, keyin tushunganingizni testda tekshiring.', speaking: ' Har birida video va gapirish mashqlari: ovozingizni yozib, namuna bilan solishtirasiz.', writing: ' Har birida video, mashqlar va o‘qituvchi tekshiradigan yozma topshiriq bor.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
     + `<div class="path-bar"><div class="path-progress"><span><b>${seen}</b> / ${all.length} videodars ko‘rildi</span>${meter(percent(seen, all.length))}</div>${levelChips('general/' + key, level)}</div>`
+    + (MASTERS[key] && (!level || ['A2', 'B1'].includes(level)) ? masterCard(key) : '')
     + (groups || '<p class="note">Bu daraja uchun video hali yo‘q. Boshqa darajani tanlang.</p>');
 }
 
@@ -1307,7 +1318,7 @@ function render() {
 
   let h = '';
   if (r === 'home') h = homePage();
-  else if (r === 'general' && (!a || LEVELS.includes(a))) h = hero('vocabulary', 'General English', a ? `${a} · ${LEVEL_NAMES[LEVELS.indexOf(a)]} daraja. Endi ko‘nikmani tanlang.` : 'Darajani belgilang, keyin ko‘nikmani tanlang.') + `<div class="path-bar">${levelChips('general', a)}</div>` + skillGrid(a);
+  else if (r === 'general' && (!a || LEVELS.includes(a))) h = hero('vocabulary', 'General English', a ? `${a} · ${LEVEL_NAMES[LEVELS.indexOf(a)]} daraja. Endi ko‘nikmani tanlang.` : 'Darajani belgilang, keyin ko‘nikmani tanlang.') + `<div class="path-bar">${levelChips('general', a)}</div>` + skillGrid(a) + (!a || a === 'A2' || a === 'B1' ? `<div class="masters">${masterCard('grammar')}${masterCard('vocabulary')}</div>` : '');
   else if (r === 'general' && SKILLS[a]) h = skillPage(a, LEVELS.includes(b) ? b : '');
   else if (video) { h = videoPage(video); lastVideo = video.id; save('zea-student-last-video', lastVideo); }
   else if (r === 'multilevel') h = exam ? examPageHtml(r, a, b) : multiPage(a, b);
@@ -1423,6 +1434,13 @@ function sync() {
     return false;
   }).finally(() => { syncing = null; if (dirty) later(); });
 }
+// Alohida sahifadan "orqaga" qaytilganda u yerdagi natija yo'qolmasin
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  for (const [k, v] of Object.entries(read('zea-student-tests', {}))) tests[k] = Math.max(v, tests[k] || 0);
+  refresh();
+  later();
+});
 const later = () => { if (!user) return; dirty = true; clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1500); };
 // Video yoki test ochiq bo'lsa sahifani qayta chizmaymiz: dars uzilib qoladi
 function refresh() { if (['video', 'lesson', 'reading', 'guide'].includes(route()[0]) || $('quiz')) updateSide(); else render(); }

@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A2–B1 Vocabulary Master | Zuxriddin Academy</title>
+<style>
+:root{
+  --bg:#f8fafc;--card:#ffffff;--txt:#0f172a;--mut:#475569;--bdr:#e2e8f0;
+  --indigo:#4f46e5;--teal:#0d9488;--amber:#d97706;--rose:#e11d48;--purple:#7c3aed;--sky:#0284c7;--ok:#16a34a;--err:#dc2626;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:linear-gradient(135deg,#eef2ff 0%,#f0fdfa 50%,#fff7ed 100%);color:var(--txt);display:flex;min-height:100vh}
+
+.brand-fixed{
+  position:fixed;top:12px;right:16px;z-index:9999;
+  background:linear-gradient(135deg,#4f46e5,#9333ea,#ec4899);
+  color:#fff;padding:9px 16px;border-radius:14px;
+  box-shadow:0 6px 18px rgba(79,70,229,.35);
+  font-size:13.5px;font-weight:800;display:flex;flex-direction:column;align-items:flex-end;
+  line-height:1.25;text-decoration:none;letter-spacing:.2px;transition:.2s;
+}
+.brand-fixed:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(147,51,234,.45)}
+.brand-fixed span{font-size:11.5px;font-weight:600;color:#fef08a}
+
+.sidebar{
+  width:280px;background:linear-gradient(180deg,#1e1b4b 0%,#312e81 55%,#1e293b 100%);
+  color:#e2e8f0;padding:18px 12px;overflow-y:auto;height:100vh;position:sticky;top:0;flex-shrink:0;
+  box-shadow:4px 0 20px rgba(15,23,42,.15);
+}
+.sidebar h2{font-size:18px;background:linear-gradient(90deg,#38bdf8,#f472b6,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent;padding:0 6px;margin-bottom:4px}
+.sidebar p{font-size:12px;color:#c7d2fe;margin-bottom:12px;padding:0 6px}
+.search{width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.1);color:#fff;margin-bottom:12px;font-size:13px;outline:none}
+.search::placeholder{color:#cbd5e1}
+.topic-btn{
+  width:100%;text-align:left;background:transparent;border:none;color:#e0e7ff;
+  padding:9px 11px;border-radius:10px;cursor:pointer;font-size:13px;margin-bottom:4px;
+  display:flex;justify-content:space-between;align-items:center;transition:.15s;
+}
+.topic-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.topic-btn.active{background:linear-gradient(90deg,#4f46e5,#06b6d4);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(6,182,212,.3)}
+.lvl{font-size:10px;background:rgba(255,255,255,.22);padding:2px 7px;border-radius:99px;font-weight:700}
+
+.main{flex:1;padding:24px 28px 70px;max-width:1120px;margin:0 auto;width:100%}
+.header{margin-bottom:18px;padding-right:200px}
+.header h1{font-size:26px;color:#1e1b4b;margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lvl-badge{font-size:12px;padding:4px 10px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{padding:10px 16px;border:none;border-radius:10px;cursor:pointer;font-size:13.5px;font-weight:700;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.btn-p{background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff;box-shadow:0 3px 10px rgba(37,99,235,.25)}
+.btn-p:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn-s{background:linear-gradient(135deg,#0d9488,#10b981);color:#fff;box-shadow:0 3px 10px rgba(16,185,129,.25)}
+.btn-s:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn-r{background:linear-gradient(135deg,#e11d48,#f97316);color:#fff;box-shadow:0 3px 10px rgba(225,29,72,.25)}
+.btn-r:hover{transform:translateY(-1px);filter:brightness(1.08)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:10px 16px;border-radius:12px;border:2px solid transparent;background:#fff;cursor:pointer;font-weight:700;color:var(--mut);font-size:13.5px;box-shadow:0 2px 6px rgba(0,0,0,.05);transition:.18s}
+.tab:hover{transform:translateY(-1px)}
+.tab.t0.active{background:linear-gradient(135deg,#4f46e5,#3b82f6);color:#fff}
+.tab.t1.active{background:linear-gradient(135deg,#0d9488,#10b981);color:#fff}
+.tab.t2.active{background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff}
+.tab.t3.active{background:linear-gradient(135deg,#e11d48,#9333ea);color:#fff}
+
+.card{background:var(--card);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(15,23,42,.06);border-top:5px solid var(--indigo)}
+.card.c-teal{border-top-color:var(--teal)}
+.card.c-amber{border-top-color:var(--amber)}
+.card.c-sky{border-top-color:var(--sky)}
+.card.c-purple{border-top-color:var(--purple)}
+.card.c-rose{border-top-color:var(--rose)}
+.card h3{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#1e293b}
+.tag{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.tag-indigo{background:#e0e7ff;color:#3730a3}
+.tag-teal{background:#ccfbf1;color:#115e59}
+.tag-amber{background:#fef3c7;color:#92400e}
+.tag-rose{background:#ffe4e6;color:#9f1239}
+.tag-purple{background:#f3e8ff;color:#6b21a8}
+.tag-sky{background:#e0f2fe;color:#075985}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid #f1f5f9;text-align:left;vertical-align:top}
+th{background:#f8fafc;color:#475569;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+tr:nth-child(even) td{background:#fafcff}
+tr:hover td{background:#eef2ff}
+.w-pill{display:inline-block;padding:3px 10px;border-radius:8px;font-weight:700;background:#e0e7ff;color:#3730a3}
+.p-pill{display:inline-block;padding:3px 10px;border-radius:8px;font-weight:700;background:#ccfbf1;color:#115e59}
+
+.wf-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;padding:10px 14px;background:#fffbeb;border-radius:10px;border:1px solid #fde68a;font-size:12.5px}
+.wf-root{display:inline-block;padding:5px 11px;border-radius:8px;background:linear-gradient(135deg,#d97706,#f59e0b);color:#fff;font-weight:800;font-size:13px;letter-spacing:.4px}
+.wf-list{display:flex;flex-wrap:wrap;gap:7px}
+.wf-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:10px;
+  font-size:13px;border:1px solid #e2e8f0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+.wf-chip b{color:#0f172a}
+.wf-chip .uz{color:#475569;font-size:12px}
+.pos{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase}
+.pos-n{background:#dbeafe;color:#1e40af}
+.pos-v{background:#dcfce7;color:#166534}
+.pos-adj{background:#fef3c7;color:#92400e}
+.pos-adv{background:#f3e8ff;color:#6b21a8}
+.pos-neg{background:#ffe4e6;color:#9f1239}
+
+.reading-box{
+  background:linear-gradient(135deg,#f0f9ff,#eef2ff);
+  border-left:5px solid #0284c7;padding:18px;border-radius:12px;
+  line-height:1.9;font-size:15.5px;margin-bottom:16px;color:#1e293b;
+}
+.hl{background:#fef08a;padding:2px 6px;border-radius:6px;font-weight:700;color:#854d0e;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+.q-item{padding:12px 0;border-bottom:1px dashed #cbd5e1}
+.q-item:last-child{border-bottom:none}
+.q-text{font-size:15px;line-height:1.6;margin-bottom:8px;color:#0f172a}
+.opt-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.opt-btn{
+  padding:7px 14px;border-radius:10px;border:2px solid #cbd5e1;background:#fff;
+  cursor:pointer;font-size:13.5px;font-weight:600;color:#334155;transition:.15s;
+}
+.opt-btn:hover{border-color:#6366f1;background:#eef2ff}
+.opt-btn.selected{border-color:#4f46e5;background:#4f46e5;color:#fff;box-shadow:0 2px 8px rgba(79,70,229,.3)}
+.opt-btn.correct{border-color:#16a34a!important;background:#dcfce7!important;color:#14532d!important}
+.opt-btn.wrong{border-color:#dc2626!important;background:#fee2e2!important;color:#7f1d1d!important}
+
+.bank{
+  display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-radius:12px;
+  background:linear-gradient(135deg,#f0fdfa,#ecfeff);border:2px dashed #14b8a6;margin-bottom:16px;
+}
+.chip{
+  padding:7px 14px;border-radius:99px;background:linear-gradient(135deg,#0d9488,#06b6d4);
+  color:#fff;font-weight:700;font-size:13.5px;cursor:grab;user-select:none;
+  box-shadow:0 3px 8px rgba(13,148,136,.25);transition:.15s;
+}
+.chip:hover{transform:scale(1.04)}
+.chip.picked{outline:3px solid #f59e0b;transform:scale(1.06)}
+.chip.used{opacity:.35;pointer-events:none}
+.dropzone{
+  display:inline-block;min-width:130px;padding:4px 12px;margin:0 4px;
+  border-radius:8px;border:2px dashed #0d9488;background:#f0fdfa;
+  color:#0f766e;font-weight:700;text-align:center;cursor:pointer;transition:.15s;vertical-align:middle;
+}
+.dropzone.over{background:#ccfbf1;border-style:solid}
+.dropzone.filled{background:#0d9488;color:#fff;border-style:solid}
+.dropzone.dz-ok{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+.dropzone.dz-err{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}
+
+.match-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;margin-top:8px}
+.match-col{display:flex;flex-direction:column;gap:8px}
+.m-btn{
+  padding:10px 14px;border-radius:10px;border:2px solid #cbd5e1;background:#fff;
+  text-align:left;cursor:pointer;font-size:13.5px;font-weight:600;transition:.15s;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.m-btn:hover{border-color:#f59e0b;background:#fffbeb}
+.m-btn.active-left{border-color:#4f46e5;background:#eef2ff;box-shadow:0 0 0 3px rgba(79,70,229,.2)}
+.m-badge{font-size:11px;padding:2px 8px;border-radius:99px;color:#fff;font-weight:800}
+
+.exp-box{
+  display:none;margin-top:9px;padding:10px 14px;border-radius:10px;
+  font-size:13.5px;line-height:1.55;border-left:4px solid #6366f1;
+}
+.exp-ok{background:#f0fdf4;border-left-color:#16a34a;color:#14532d}
+.exp-err{background:#fef2f2;border-left-color:#dc2626;color:#7f1d1d}
+.match-exp-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.match-exp-item{padding:7px 11px;border-radius:8px;font-size:13px;line-height:1.45}
+
+.score-bar{
+  margin-top:16px;padding:16px 20px;border-radius:14px;
+  background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;
+  font-size:15.5px;font-weight:700;display:none;box-shadow:0 6px 18px rgba(79,70,229,.3);
+  line-height:1.6;
+}
+.hint-note{font-size:12.5px;color:#64748b;margin-bottom:10px;background:#f8fafc;padding:8px 12px;border-radius:8px;border-left:3px solid #94a3b8}
+
+#printArea{display:none}
+@media(max-width:850px){
+  body{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:relative}
+  .header{padding-right:0;margin-top:52px}
+  .match-grid{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff}
+  .sidebar,.main{display:none!important}
+  .brand-fixed{position:fixed;top:0;right:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea{display:block!important;padding:8px;font-size:11px;color:#0f172a}
+  #printArea h1{font-size:17px;color:#312e81;margin-bottom:4px;padding-right:180px}
+  #printArea h2{font-size:13px;margin:10px 0 5px;color:#4f46e5;border-bottom:1.5px solid #c7d2fe;padding-bottom:2px}
+  #printArea table{font-size:10.5px;margin-bottom:8px;width:100%;border-collapse:collapse}
+  #printArea th,#printArea td{padding:4px 6px;border:1px solid #cbd5e1}
+  .p-read{background:#f8fafc;border:1px solid #94a3b8;padding:8px;line-height:1.5;margin-bottom:8px;border-radius:6px}
+  .p-bank{border:1px dashed #0d9488;padding:6px 10px;margin-bottom:8px;font-weight:700}
+  .page-break{page-break-before:always}
+}
+
+.back-site{display:block;text-align:center;margin-bottom:14px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#facc15,#fb923c);color:#1e1b4b;font-weight:800;font-size:13.5px;text-decoration:none}
+.back-site:hover{filter:brightness(1.06)}
+a:focus-visible,button:focus-visible,input:focus-visible,.chip:focus-visible,.dropzone:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.main{min-width:0}.card{overflow-x:auto}
+@media(max-width:850px){
+  .brand-fixed{position:static;border-radius:0;flex-direction:row;justify-content:space-between;align-items:center;box-shadow:none}
+  .header{margin-top:0}.main{padding:18px 14px 50px}#topicList{max-height:190px;overflow-y:auto}.card{padding:16px 14px}
+}
+@media print{.back-site{display:none}}
+</style>
+</head>
+<body>
+
+<a class="brand-fixed" href="https://t.me/englishzuxriddin" target="_blank" rel="noopener">
+  Zuxriddin Academy
+  <span>@englishzuxriddin</span>
+</a>
+
+<aside class="sidebar">
+  <a class="back-site" href="/#general/vocabulary">← Saytga qaytish</a>
+  <h2>A2–B1 Vocabulary Master</h2>
+  <p>20 ta mavzu • 400 so'z • 200 ibora • 1000 shakl</p>
+  <input class="search" id="searchBox" placeholder="Mavzu qidirish..." oninput="renderSidebar()">
+  <div id="topicList"></div>
+</aside>
+
+<main class="main">
+  <div class="header">
+    <h1 id="tTitle"></h1>
+    <div class="actions">
+      <button type="button" class="btn btn-r" id="fsBtn" onclick="toggleFullscreen()">⛶ To'liq ekran</button>
+      <button class="btn btn-p" onclick="printPDF(false)">📄 PDF yuklab olish (O'quvchi)</button>
+      <button class="btn btn-s" onclick="printPDF(true)">🔑 PDF yuklab olish (Javoblar bilan)</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab t0 active" onclick="setTab(0)">📘 1. Vocabulary (20)</button>
+    <button class="tab t1" onclick="setTab(1)">🚀 2. Phrasal Verbs (10)</button>
+    <button class="tab t2" onclick="setTab(2)">🧩 3. Word Formation (10×5)</button>
+    <button class="tab t3" onclick="setTab(3)">🎯 4. Reading & Practice</button>
+  </div>
+
+  <div id="content"></div>
+</main>
+
+<div id="printArea"></div>
+
+<script>
+const PAIR_COLORS = ["#4f46e5","#0d9488","#d97706","#e11d48","#7c3aed","#0284c7"];
+const POS_UZ = {v:"Fe'l (Verb)", n:"Ot (Noun)", adj:"Sifat (Adjective)", adv:"Ravish (Adverb)", neg:"Inkor shakl (Negative)"};
+
+const TOPICS = [
+{
+  t:"1. Travel and Transport", lvl:"A2",
+  v:"ticket|chipta|yo'l haqi hujjati;luggage|yuk|sayohat sumkalari;passenger|yo'lovchi|transportdagi inson;platform|perron|poyezd kutish joyi;flight|parvoz|samolyot safari;delay|kechikish|vaqtdan ortda qolish;abroad|chet elda|boshqa mamlakatda;passport|pasport|shaxsni tasdiqlovchi hujjat;journey|safar|bir joydan boshqasiga borish;souvenir|esdalik sovg'a|sayohatdan olingan buyum;route|yo'nalish|boriladigan yo'l;ferry|parom|suv transporti;traffic|tirbandlik|yo'ldagi mashinalar oqimi;station|bekat|poyezd yoki avtobus bekati;guidebook|yo'lko'rsatkich kitob|sayyohlar uchun qo'llanma;backpack|ryukzak|yelkada taqiladigan sumka;border|chegara|ikki davlat o'rtasidagi chiziq;depart|jo'nab ketmoq|safarni boshlamoq;arrive|yetib kelmoq|manzilga yetmoq;accommodation|turar joy|mehmonxona yoki yotoqxona",
+  p:"set off|yo'lga chiqmoq|safarni boshlamoq;check in|ro'yxatdan o'tmoq|aeroport yoki mehmonxonada;check out|chiqib ketmoq|mehmonxonani topshirmoq;take off|uchib ketmoq|samolyot ko'tarilishi;get on|minmoq|avtobus yoki poyezdga chiqmoq;get off|tushmoq|transportdan tushmoq;pick up|olib ketmoq|mashinada biror kimni olish;see off|kuzatib qo'ymoq|bekatda xayrlashmoq;turn back|ortga qaytmoq|yo'ldan qaytmoq;break down|buzilib qolmoq|mashina ishdan chiqishi",
+  w:"TRAVEL|travel~v~sayohat qilmoq^traveller~n~sayohatchi^travelling~n~sayohat qilish^travelled~adj~ko'p kezgan^untravelled~neg~kezilmagan;FLY|fly~v~uchmoq^flight~n~parvoz^flier~n~uchuvchi/yo'lovchi^flying~adj~uchuvchi^flown~adj~uchilgan;DEPART|depart~v~jo'namoq^departure~n~jo'nash^departing~adj~jo'nayotgan^departed~adj~ketgan^non-departure~neg~jo'namaslik;ARRIVE|arrive~v~yetib kelmoq^arrival~n~yetib kelish^arriving~adj~kelayotgan^arrived~adj~yetib kelgan^non-arrival~neg~yetib kelmaslik;TOUR|tour~v~sayohat qilmoq^tourist~n~sayyoh^tourism~n~turizm^touring~adj~sayohatdagi^touristic~adj~sayyohlik;DRIVE|drive~v~haydamoq^driver~n~haydovchi^driving~n~haydash^drivable~adj~haydashga yaroqli^driverless~neg~haydovchisiz;COMFORT|comfort~v~tasalli bermoq^comfort~n~qulaylik^comfortable~adj~qulay^uncomfortable~neg~noqulay^comfortably~adv~qulay tarzda;SAFE|safe~adj~xavfsiz^safety~n~xavfsizlik^safely~adv~xavfsiz tarzda^unsafe~neg~xavfli^safeguard~v~himoya qilmoq;DIRECT|direct~v~yo'naltirmoq^direction~n~yo'nalish^direct~adj~to'g'ridan-to'g'ri^directly~adv~bevosita^indirect~neg~bilvosita;RESERVE|reserve~v~band qilmoq^reservation~n~band qilish^reserved~adj~band qilingan^unreserved~neg~band qilinmagan^reserving~n~bronlash",
+  r:"Last summer, my family decided to travel {abroad}. We packed our {luggage} early and {set off} for the airport. Because of heavy {traffic}, we almost missed our {flight}, but we managed to {check in} on time. After the plane {take off|took off}, every {passenger} relaxed. When we {arrive|arrived}, our {accommodation} was near the beach, and we bought a lovely {souvenir} to remember the {journey}.",
+  rq:"The family travelled inside their own country.|F|Matnda 'travel abroad' (chet elga sayohat) deyilgan.;Heavy traffic made them nearly miss the flight.|T|Matnda 'Because of heavy traffic, we almost missed our flight' deyilgan.;They failed to check in on time.|F|Matnda 'we managed to check in on time' (vaqtida ro'yxatdan o'tishga ulgurdik) deyilgan.;Their hotel was close to the beach.|T|Matnda 'our accommodation was near the beach' deyilgan.;They bought a souvenir during the trip.|T|Matnda 'we bought a lovely souvenir' deyilgan.",
+  abc:"The train to Samarkand leaves from ___ 4.|platform|ferry|souvenir;We had a two-hour ___ because of the snow.|delay|route|backpack;Don't forget your ___ when you cross the border.|passport|traffic|passenger;We booked cheap ___ near the city centre.|accommodation|border|platform;She read the ___ to find the best museums.|guidebook|delay|flight",
+  dd:"We have to ___ at 6 a.m. to avoid the traffic.|set off;Please ___ at the hotel reception before going to your room.|check in;Old cars often ___ on long journeys, so take a mechanic's number.|break down;My dad will ___ my sister from the airport tonight.|pick up;The plane will ___ in ten minutes, please fasten your seatbelt.|take off",
+  m:"luggage|bags and suitcases you carry on a trip;passenger|a person travelling in a bus, train, or plane;abroad|in or to a foreign country;souvenir|something you buy to remember a holiday;ferry|a boat that carries people and cars across water",
+  wf:"The bus ___ (DRIVE) was very polite and helpful.|driver|drive|driving|driverless;We sat ___ (COMFORT) in the first-class train carriage.|comfortably|comfort|comfortable|uncomfortable;Please drive ___ (SAFE) on the icy mountain road.|safely|safe|safety|unsafe;We confirmed our hotel ___ (RESERVE) online.|reservation|reserve|reserved|unreserved;The flight went ___ (DIRECT) from Tashkent to Istanbul.|directly|direction|direct|indirect"
+},
+{
+  t:"2. Hobbies, Sport and Games", lvl:"A2",
+  v:"coach|murabbiy|sport o'rgatuvchisi;champion|chempion|musobaqa g'olibi;tournament|turnir|yirik sport musobaqasi;score|hisob/gol urmoq|o'yin natijasi;team|jamoa|birga o'ynaydigan guruh;stadium|stadion|katta sport maydoni;practice|mashq|ko'nikma oshirish;rule|qoida|o'yin tartibi;prize|mukofot|g'olibga beriladigan sovrin;referee|hakam|o'yinni boshqaruvchi;spectator|tomoshabin|sport o'yinini kuzatuvchi;gym|sport zali|mashq qilish joyi;racket|raketka|tennis anjomi;chess|shaxmat|aqliy stol o'yini;cycling|velosport|velosiped haydash;hobby|sevimli mashg'ulot|bo'sh vaqtdagi qiziqish;medal|medal|g'oliblik nishoni;training|mashg'ulot|muntazam tayyorgarlik;winner|g'olib|birinchi o'rin egasi;draw|durang|teng hisob",
+  p:"warm up|qizib olmoq|mashqdan oldin tayyorlanish;work out|mashq qilmoq|sport zalida shug'ullanish;give up|taslim bo'lmoq|to'xtatib qo'ymoq;take up|boshlamoq|yangi hobbi tanlamoq;join in|qo'shilmoq|o'yinda ishtirok etmoq;knock out|chiqarib yubormoq|musobaqadan tushirmoq;carry on|davom etmoq|to'xtamay harakat qilish;catch up|yetib olmoq|oldindagiga yetish;send off|maydondan haydamoq|qizil kartochka berish;cheer on|qo'llab-quvvatlamoq|qarsak bilan ruhlantirish",
+  w:"PLAY|play~v~o'ynamoq^player~n~o'yinchi^playful~adj~sho'x/quvnoq^playfully~adv~o'ynoqi tarzda^replay~v~qayta o'ynamoq;WIN|win~v~yutmoq^winner~n~g'olib^winning~adj~g'alabali^winnings~n~yutuq puli^unwinnable~neg~yutib bo'lmaydigan;TRAIN|train~v~mashq qildirmoq^trainer~n~murabbiy^training~n~mashg'ulot^trained~adj~tajribali^untrained~neg~tayyorgarliksiz;COMPETE|compete~v~musobaqalashmoq^competition~n~musobaqa^competitor~n~raqib^competitive~adj~raqobatbardosh^competitively~adv~raqobatli tarzda;SWIM|swim~v~suzmoq^swimmer~n~suzuvchi^swimming~n~suzish^swimsuit~n~suzish kiyimi^swimmable~adj~suzishga yaroqli;ACT|act~v~harakat qilmoq^action~n~harakat^active~adj~faol^actively~adv~faol tarzda^inactive~neg~nofaol;COLLECT|collect~v~to'plamoq^collection~n~to'plam^collector~n~kolleksioner^collective~adj~jamoaviy^collectively~adv~birgalikda;ENJOY|enjoy~v~zavqlanmoq^enjoyment~n~zavq^enjoyable~adj~yoqimli^enjoyably~adv~maroqli tarzda^unenjoyable~neg~yoqimsiz;MUSIC|music~n~musiqa^musician~n~musiqachi^musical~adj~musiqiy^musically~adv~musiqiy jihatdan^unmusical~neg~musiqaga uquvsiz;FIT|fit~v~mos kelmoq^fitness~n~jismoniy holat^fit~adj~tetik/sog'lom^unfit~neg~jismonan zaif^fitting~adj~mos/loyiq",
+  r:"Ali loves football and never misses {training}. Before every {tournament} game, his {coach} tells the {team} to {warm up} properly. Yesterday they played in a huge {stadium}. Although the first half ended in a {draw}, Ali did not {give up}. He managed to {score} the final goal, and every {spectator} stood up to {cheer on} the new {champion}.",
+  rq:"Ali often skips his football training.|F|Matnda 'never misses training' (mashg'ulotni hech qachon qoldirmaydi) deyilgan.;The coach reminds players to warm up.|T|Matnda murabbiy jamoaga 'warm up properly' deb aytishi yozilgan.;The first half ended with equal scores.|T|'Ended in a draw' — durang (teng hisob) bilan tugagan.;Ali scored the winning goal.|T|Matnda 'managed to score the final goal' deyilgan.;Spectators stayed quiet at the end.|F|Tomoshabinlar o'rnidan turib olqishlashdi ('stood up to cheer on').",
+  abc:"The ___ blew his whistle to end the football game.|referee|racket|medal;Both teams scored two goals, so the game ended in a ___.|draw|prize|gym;You need a light ___ to play tennis well.|racket|chess|rule;She won a gold ___ at the national championship.|medal|stadium|hobby;Our ___ gives us helpful advice before every game.|coach|draw|cycling",
+  dd:"I want to ___ chess in my free time this summer.|take up;Always ___ for five minutes before running to avoid injury.|warm up;She goes to the gym three times a week to ___.|work out;Even though he was tired, he didn't ___ and finished the race.|give up;Everyone came to the stadium to ___ our school team.|cheer on",
+  m:"champion|a person or team that wins a competition;stadium|a large building with seats where people watch sports;spectator|a person who watches a live sporting event;rule|an official instruction about what you can do in a game;chess|a board game for two players using kings and queens",
+  wf:"She entered a national swimming ___ (COMPETE).|competition|compete|competitor|competitively;Regular exercise improves your ___ (FIT).|fitness|fit|unfit|fitting;He is a serious ___ (COLLECT) of vintage stamps.|collector|collect|collection|collectively;We had a very ___ (ENJOY) afternoon at the park.|enjoyable|enjoy|enjoyment|unenjoyable;You should stay ___ (ACT) instead of sitting all day.|active|act|action|inactive"
+},
+{
+  t:"3. Science and Technology", lvl:"B1",
+  v:"device|qurilma|elektron jihoz;screen|ekran|tasvir ko'rsatuvchi yuza;battery|batareya|quvvat manbai;software|dasturiy ta'minot|kompyuter dasturlari;password|parol|maxfiy kod;download|yuklab olmoq|internetdan saqlamoq;upload|yuklamoq|internetga joylamoq;invent|ixtiro qilmoq|yangi narsa yaratmoq;discover|kashf etmoq|mavjud narsani topmoq;experiment|tajriba|ilmiy sinov;laboratory|laboratoriya|ilmiy tadqiqot xonasi;network|tarmoq|bog'langan tizim;wireless|simsiz|kabelsiz aloqa;keyboard|klaviatura|yozish tugmalari;robot|robot|avtomatik mashina;update|yangilamoq|yangi versiyaga o'tkazish;delete|o'chirmoq|faylni yo'q qilish;connect|ulamoq|tarmoqqa bog'lash;charger|quvvatlagich|zaryadka qurilmasi;data|ma'lumot|raqamli axborot",
+  p:"log in|tizimga kirmoq|parol bilan ochmoq;log out|tizimdan chiqmoq|akkauntni yopmoq;turn on|yoqmoq|qurilmani ishga tushirish;turn off|o'chirmoq|qurilmani to'xtatish;plug in|rozetkaga ulamoq|tokka qo'shmoq;back up|nusxa saqlamoq|ma'lumotni zaxiralash;scroll down|pastga tushmoq|sahifani surmoq;set up|sozlamoq|dastur yoki jihozni o'rnatish;find out|aniqlamoq|ma'lumot topmoq;shut down|to'liq o'chirmoq|kompyuterni yopish",
+  w:"INVENT|invent~v~ixtiro qilmoq^invention~n~ixtiro^inventor~n~ixtirochi^inventive~adj~ixtirochi/topqir^inventively~adv~topqirlik bilan;DISCOVER|discover~v~kashf etmoq^discovery~n~kashfiyot^discoverer~n~kashfiyotchi^discoverable~adj~topish mumkin^undiscovered~neg~kashf etilmagan;SCIENCE|science~n~fan^scientist~n~olim^scientific~adj~ilmiy^scientifically~adv~ilmiy jihatdan^unscientific~neg~noilmiy;CREATE|create~v~yaratmoq^creation~n~ijod mahsuli^creator~n~yaratuvchi^creative~adj~ijodkor^creatively~adv~ijodkorona;CONNECT|connect~v~ulamoq^connection~n~ulanish^connected~adj~ulangan^disconnected~neg~uzilgan^connector~n~ulagich;DEVELOP|develop~v~rivojlantirmoq^development~n~rivojlanish^developer~n~dasturchi/ishlab chiquvchi^developed~adj~rivojlangan^underdeveloped~neg~kam rivojlangan;ELECTRIC|electricity~n~elektr energiyasi^electrician~n~elektrik^electric~adj~elektrli^electrical~adj~elektrga oid^electrically~adv~elektr orqali;USE|use~v~ishlatmoq^user~n~foydalanuvchi^useful~adj~foydali^useless~neg~foydasiz^usefully~adv~foydali tarzda;EQUIP|equip~v~jihozlamoq^equipment~n~jihozlar^equipped~adj~jihozlangan^unequipped~neg~jihozlanmagan^well-equipped~adj~yaxshi jihozlangan;INFORM|inform~v~xabar bermoq^information~n~axborot^informative~adj~ma'lumotli^informed~adj~xabardor^uninformed~neg~bexabar",
+  r:"Modern life depends on digital {device}s. Every morning I {turn on} my laptop, {connect} to the {wireless} {network}, and {log in} with a strong {password}. Scientists in a {laboratory} constantly {invent} smarter {software} and test ideas through an {experiment}. Remember to {back up} your {data} before you {update} your computer.",
+  rq:"The writer uses a weak password to log in.|F|Matnda 'with a strong password' (kuchli parol bilan) deyilgan.;Scientists test new ideas through experiments.|T|Matnda 'test ideas through an experiment' deyilgan.;Wireless networks are mentioned in the text.|T|Matnda 'wireless network' tilga olingan.;You should back up data after deleting everything.|F|Matnda 'before you update' (yangilashdan oldin) zaxiralash aytilgan.;Digital devices play an important role in modern life.|T|Birinchi gapda 'Modern life depends on digital devices' deyilgan.",
+  abc:"My phone ___ is almost dead; do you have a charger?|battery|keyboard|robot;You can ___ the free app from the store.|download|invent|delete;Scientists did a careful ___ in the chemistry room.|experiment|password|screen;Never share your secret ___ with strangers online.|password|charger|network;Remember to ___ your computer software to stay safe.|update|discover|upload",
+  dd:"Please ___ your laptop before leaving the office.|shut down;You need to ___ with your email to see your lessons.|log in;Always ___ your important photos to a USB or cloud.|back up;Can you ___ the TV? I want to watch the news.|turn on;Let's search online to ___ when the museum opens.|find out",
+  m:"laboratory|a special room where scientists do research;wireless|working without any cables or wires;software|programs that run on a computer or phone;delete|to remove a file or message permanently;invent|to create something new that never existed before",
+  wf:"This old broken charger is completely ___ (USE).|useless|useful|user|usefully;Thomas Edison was a famous ___ (INVENT).|inventor|invent|invention|inventive;They presented ___ (SCIENCE) evidence to prove the theory.|scientific|science|scientist|unscientific;The hospital bought modern medical ___ (EQUIP).|equipment|equip|equipped|unequipped;Our Wi-Fi became ___ (CONNECT) during the storm.|disconnected|connect|connection|connector"
+},
+{
+  t:"4. Media and Communication", lvl:"B1",
+  v:"newspaper|gazeta|bosma yangiliklar;article|maqola|matbuot yozuvi;headline|sarlavha|maqola nomi;journalist|jurnalist|xabar tayyorlovchi;broadcast|efirga uzatmoq|TV/radio orqali ko'rsatish;channel|kanal|televideniye yo'nalishi;interview|intervyu|savol-javob suhbati;advertisement|reklama|mahsulot targ'iboti;message|xabar|yozma aloqa;comment|izoh|fikr bildirish;podcast|podkast|audio dastur;magazine|jurnal|davriy nashr;press|matbuot|ommaviy axborot vositalari;report|hisobot/xabar|voqea bayoni;viewer|tomoshabin|TV/video ko'ruvchi;publish|nashr etmoq|chop qilmoq;rumour|mish-mish|tasdiqlanmagan gap;opinion|fikr|shaxsiy qarash;source|manba|xabar kelgan joy;live|jonli efir|ayni paytda uzatiladigan",
+  p:"speak up|balandroq gapirmoq|ovozni ko'tarish;hang up|go'shakni qo'ymoq|qo'ng'iroqni tugatish;call back|qayta qo'ng'iroq qilmoq|javob qo'ng'irog'i;put through|ulab bermoq|telefonni boshqaga berish;cut off|aloqa uzilmoq|gap o'rtasida uzilish;bring up|mavzu ochmoq|suhbatda tilga olish;pass on|yetkazmoq|xabarni boshqaga aytish;write down|yozib olmoq|qog'ozga qayd etish;switch over|kanalni almashtirmoq|boshqa kanalga o'tish;read out|ovoz chiqarib o'qimoq|hammaga o'qib berish",
+  w:"COMMUNICATE|communicate~v~muloqot qilmoq^communication~n~aloqa^communicator~n~notiq^communicative~adj~kirishimli^uncommunicative~neg~kamgap;ADVERTISE|advertise~v~reklama qilmoq^advertisement~n~reklama^advertiser~n~reklama beruvchi^advertising~n~reklama sohasi^unadvertised~neg~reklama qilinmagan;JOURNAL|journal~n~jurnal/kundalik^journalist~n~jurnalist^journalism~n~jurnalistika^journalistic~adj~jurnalistik^photojournalist~n~fotojurnalist;PUBLISH|publish~v~nashr etmoq^publisher~n~nashriyotchi^publication~n~nashr^published~adj~chop etilgan^unpublished~neg~nashr etilmagan;DISCUSS|discuss~v~muhokama qilmoq^discussion~n~muhokama^discussable~adj~muhokamaga loyiq^discussed~adj~muhokama qilingan^undiscussed~neg~muhokama qilinmagan;ANNOUNCE|announce~v~e'lon qilmoq^announcement~n~e'lon^announcer~n~diktor^announced~adj~e'lon qilingan^unannounced~neg~kutilmagan/e'lonsiz;TRANSLATE|translate~v~tarjima qilmoq^translation~n~tarjima^translator~n~tarjimon^translatable~adj~tarjima qilinadigan^untranslatable~neg~tarjima qilib bo'lmas;EXPLAIN|explain~v~tushuntirmoq^explanation~n~tushuntirish^explanatory~adj~izohlovchi^explainable~adj~tushuntirib bo'ladigan^unexplained~neg~izohsiz/sirli;REPORT|report~v~xabar bermoq^reporter~n~muxbir^report~n~hisobot^reportedly~adv~xabarlarga ko'ra^unreported~neg~xabar qilinmagan;INTERVIEW|interview~v~intervyu olmoq^interview~n~suhbat^interviewer~n~intervyu oluvchi^interviewee~n~suhbatdosh^uninterviewed~neg~suhbat olinmagan",
+  r:"A good {journalist} always checks the {source} before they {publish} an {article}. Yesterday I watched a {live} {interview} on a news {channel}. The {headline} looked shocking, so every {viewer} left a {comment}. However, we must not believe every {rumour}. If you want to share your {opinion}, {write down} your ideas clearly and never {hang up} rudely during a call.",
+  rq:"A good journalist publishes stories without checking sources.|F|Matnda 'always checks the source before they publish' deyilgan.;The writer watched a live interview yesterday.|T|Matnda 'Yesterday I watched a live interview' deyilgan.;Viewers ignored the headline completely.|F|Matnda 'every viewer left a comment' (har bir tomoshabin izoh qoldirdi) deyilgan.;The text warns against believing every rumour.|T|Matnda 'we must not believe every rumour' deyilgan.;Writing down ideas helps express opinions clearly.|T|Oxirgi gapda fikrni aniq bo'lishish uchun yozib olish tavsiya qilingan.",
+  abc:"The big ___ on the front page caught everyone's eye.|headline|podcast|channel;Don't believe that ___; nobody knows if it is true.|rumour|source|press;I listen to an English ___ while walking to school.|podcast|magazine|newspaper;The football match will be shown ___ at 8 p.m.|live|publish|report;She wrote an interesting ___ about healthy habits.|article|broadcast|opinion",
+  dd:"I can't hear you well; could you ___ a bit?|speak up;I'm busy right now, so I will ___ later.|call back;Please ___ my phone number so you don't forget it.|write down;He got angry and decided to ___ the phone.|hang up;Can you ___ this message to your teacher?|pass on",
+  m:"journalist|a person who writes news stories for TV or papers;advertisement|a short video or poster trying to sell a product;headline|the title of a newspaper story in large letters;source|the place or person where information comes from;opinion|what you personally think or believe about something",
+  wf:"Good ___ (COMMUNICATE) is essential in every team.|communication|communicate|communicative|uncommunicative;The airport ___ (ANNOUNCE) has a very clear and pleasant voice.|announcer|announce|announcement|unannounced;Her novel remained ___ (PUBLISH) for ten years.|unpublished|publish|publisher|publication;A skilled ___ (TRANSLATE) worked at the conference.|translator|translate|translation|untranslatable;The mystery stayed ___ (EXPLAIN) for decades.|unexplained|explain|explanation|explanatory"
+},
+{
+  t:"5. People and Daily Life", lvl:"A2",
+  v:"routine|kun tartibi|har kunlik odat;habit|odat|takrorlanadigan harakat;neighbour|qo'shni|yaqin uyda yashovchi;chore|uy yumushi|kundalik uy ishi;alarm|budilnik|uyg'otuvchi soat;commute|ishga qatnamoq|uy va ish orasidagi yo'l;tidy|ozoda|tartibli holat;messy|tartibsiz|sochilib yotgan;iron|dazmollamoq|kiyim tekislamoq;laundry|kir yuvish|kiyimlarni yuvish;grocery|oziq-ovqat|do'kondan olinadigan mahsulot;schedule|jadval|vaqt rejasi;leisure|bo'sh vaqt|dam olish payti;nap|mizg'ish|qisqa uyqu;energetic|g'ayratli|kuchga to'la;exhausted|holdan toygan|juda charchagan;courteous|xushmuomala|odobli;generous|saxiy|qo'li ochiq;punctual|vaqtida keluvchi|kechikmaydigan;relaxed|xotirjam|tinch holat",
+  p:"wake up|uyg'onmoq|uyqudan turmoq;get up|o'rindan turmoq|to'shakdan chiqmoq;tidy up|yig'ishtirmoq|xonani tartibga solish;wash up|idish yuvmoq|ovqatdan keyin yuvish;put away|joyiga qo'ymoq|narsalarni tartiblash;stay up|kech uxlamoq|uyg'oq qolmoq;sleep in|kech turmoq|dam olish kuni uzoq uxlash;run out of|tugab qolmoq|zaxira qolmasligi;pop in|kirib o'tmoq|qisqa tashrif buyurish;chill out|dam olmoq|bo'shashmoq",
+  w:"DAY|day~n~kun^daily~adj~kundalik^daytime~n~kunduzi^daylight~n~kun yorug'i^everyday~adj~har kunlik;HELP|help~v~yordam bermoq^helper~n~yordamchi^helpful~adj~foydali/yordamchi^helpless~neg~chorasiz^helpfully~adv~yordam berib;CARE|care~v~g'amxo'rlik qilmoq^careful~adj~ehtiyotkor^careless~neg~beparvo^carefully~adv~ehtiyotkorlik bilan^carelessly~adv~e'tiborsizlarcha;ORGANIZE|organize~v~tashkil qilmoq^organization~n~tashkilot^organizer~n~tashkilotchi^organized~adj~tartibli^disorganized~neg~tartibsiz;TIRE|tire~v~charchamoq^tired~adj~charchagan^tiring~adj~charchatadigan^tiredness~n~charchoq^tireless~adj~charchamas;KIND|kind~adj~mehribon^kindness~n~mehribonlik^kindly~adv~mehribonlik bilan^unkind~neg~shafqatsiz^unkindly~adv~qo'pol tarzda;NOISE|noise~n~shovqin^noisy~adj~shovqinli^noisily~adv~shovqin bilan^noiseless~neg~shovqinsiz^noiselessly~adv~tovushsiz;PEACE|peace~n~tinchlik^peaceful~adj~tinch^peacefully~adv~osoyishta^peacekeeper~n~tinchlikparvar^unpeaceful~neg~notinch;REGULAR|regular~adj~muntazam^regularly~adv~muntazam ravishda^regularity~n~muntazamlik^irregular~neg~nomuntazam^irregularly~adv~tartibsiz ravishda;HABIT|habit~n~odat^habitual~adj~odatdagi^habitually~adv~odatdagidek^habituate~v~o'rgatmoq^unhabituated~neg~o'rganmagan",
+  r:"My daily {routine} starts at 6:30 when my {alarm} rings. I {wake up} quickly because I like to be {punctual}. Before I {commute} to work, I {tidy up} my {messy} desk. In the evening, I do a small {chore} like {laundry} and {wash up} the dishes. On Sundays, I {sleep in} and {chill out} with my {courteous} {neighbour}.",
+  rq:"The writer wakes up at 8:30 every day.|F|Matnda 'starts at 6:30' (6:30 da boshlanadi) deyilgan.;The writer prefers to be punctual.|T|Matnda 'I like to be punctual' deyilgan.;Laundry is done in the evening.|T|Matnda 'In the evening, I do a small chore like laundry' deyilgan.;On Sundays the writer wakes up very early.|F|Matnda yakshanba kuni 'sleep in' (kechroq uyg'onaman) deyilgan.;The writer spends time with a neighbour on Sundays.|T|Oxirgi gapda qo'shnisi bilan dam olishi aytilgan.",
+  abc:"After working for ten hours, I felt completely ___.|exhausted|punctual|messy;He is always ___ and never arrives late for class.|punctual|courteous|relaxed;I need to ___ my white shirt before the meeting.|iron|commute|nap;Washing the dishes is my least favourite household ___.|chore|habit|leisure;My ___ lives next door and waters my plants.|neighbour|alarm|schedule",
+  dd:"Please ___ your room before our guests arrive.|tidy up;We have ___ milk, so I'll go to the shop.|run out of;On Saturdays I love to ___ until 10 a.m.|sleep in;Don't ___ too late if you have an exam tomorrow.|stay up;After dinner, I always help my mum ___ the plates.|wash up",
+  m:"routine|the usual order in which you do things every day;commute|to travel regularly between home and work;generous|happy to give money, help, or time to others;nap|a short sleep during the day;messy|untidy or dirty with things everywhere",
+  wf:"Thank you for your ___ (KIND) and warm welcome.|kindness|kind|kindly|unkind;The children played ___ (NOISE) in the garden.|noisily|noise|noisy|noiseless;His desk is so ___ (ORGANIZE) that he loses everything.|disorganized|organize|organization|organizer;You must read the instructions ___ (CARE).|carefully|care|careless|carelessly;We exercise ___ (REGULAR) three times a week.|regularly|regular|regularity|irregular"
+},
+{
+  t:"6. Education and Learning", lvl:"A2-B1",
+  v:"subject|fan|o'quv predmeti;exam|imtihon|bilim sinovi;grade|baho|o'zlashtirish darajasi;homework|uy vazifasi|mustaqil topshiriq;timetable|dars jadvali|fanlar vaqti;library|kutubxona|kitoblar maskani;dictionary|lug'at|so'z ma'nolari kitobi;notebook|daftar|yozuv daftari;certificate|sertifikat|tasdiqlovchi hujjat;degree|diplom/daraja|oliy ta'lim darajasi;lecture|ma'ruza|universitet darsi;campus|kampus|universitet hududi;revise|takrorlamoq|imtihonga tayyorlanish;memorize|yodlamoq|xotirada saqlamoq;attend|qatnashmoq|darsga bormoq;fail|yiqilmoq|imtihondan o'ta olmaslik;pass|o'tmoq|imtihonni muvaffaqiyatli topshirish;scholarship|stipendiya|o'qish uchun grant;essay|insho|yozma fikr;research|tadqiqot|chuqur o'rganish",
+  p:"hand in|topshirmoq|vazifani o'qituvchiga berish;hand out|tarqatmoq|qog'ozlarni berib chiqish;look up|qidirmoq|lug'atdan so'z topish;jot down|tez yozib olmoq|qisqa qayd etish;fall behind|ortda qolmoq|darsdan qolib ketish;catch up with|yetib olmoq|qolib ketgan darsni o'zlashtirish;drop out|o'qishni tashlamoq|maktab/OTMdan ketish;go over|ko'rib chiqmoq|qayta tekshirmoq;figure out|tushunib yetmoq|yechim topmoq;read through|to'liq o'qib chiqmoq|matnni tekshirish",
+  w:"EDUCATE|educate~v~ta'lim bermoq^education~n~ta'lim^educator~n~pedagog^educational~adj~ta'limiy^uneducated~neg~savodsiz;KNOW|know~v~bilmoq^knowledge~n~bilim^knowledgeable~adj~bilimdon^known~adj~ma'lum^unknown~neg~noma'lum;LEARN|learn~v~o'rganmoq^learner~n~o'quvchi^learning~n~ta'lim olish^learned~adj~olim/bilimli^unlearned~neg~o'rganilmagan;TEACH|teach~v~o'qitmoq^teacher~n~o'qituvchi^teaching~n~o'qitish^teachable~adj~o'rgatsa bo'ladigan^unteachable~neg~o'rgatib bo'lmas;FAIL|fail~v~yiqilmoq^failure~n~mag'lubiyat^failing~n~kamchilik^failed~adj~muvaffaqiyatsiz^unfailing~adj~doimiy/ishonchli;IMPROVE|improve~v~yaxshilamoq^improvement~n~rivojlanish^improved~adj~yaxshilangan^improving~adj~o'sayotgan^unimproved~neg~o'zgarmagan;DECIDE|decide~v~qaror qilmoq^decision~n~qaror^decisive~adj~qat'iy^indecisive~neg~ikkilanuvchi^decisively~adv~qat'iyat bilan;CONCENTRATE|concentrate~v~diqqat jamlamoq^concentration~n~diqqat^concentrated~adj~jamlangan^concentrating~adj~diqqat qilayotgan^unconcentrated~neg~tarqoq;MEMORY|memory~n~xotira^memorize~v~yodlamoq^memorable~adj~unutilmas^memorably~adv~esda qolarli^memorization~n~yodlash;STUDY|study~v~o'qimoq^student~n~talaba^studious~adj~tirishqoq^studiously~adv~qunt bilan^studies~n~tadqiqotlar",
+  r:"To get a high {grade} in your final {exam}, you must {attend} every class and {revise} regularly. Whenever you see a new word in an {essay}, {look up} its meaning in a {dictionary}. Last week I stayed in the {library} to finish my {research} and {hand in} my {homework} on time. With hard work, anyone can {pass} and win a {scholarship}.",
+  rq:"Attending classes helps you get a good grade.|T|Matnda yuqori baho uchun har bir darsga qatnashish ('attend every class') kerakligi aytilgan.;You should never use a dictionary for new words.|F|Aksincha, matnda yangi so'zni lug'atdan qidirish ('look up in a dictionary') tavsiya etilgan.;The writer worked in the library last week.|T|Matnda 'Last week I stayed in the library' deyilgan.;The homework was handed in late.|F|Matnda 'hand in my homework on time' (vaqtida topshirdim) deyilgan.;Hard work can lead to winning a scholarship.|T|Oxirgi gapda mehnat bilan stipendiya yutish mumkinligi aytilgan.",
+  abc:"She studied hard and won a full ___ to study in London.|scholarship|timetable|notebook;We have to ___ all our notes before Friday's test.|revise|attend|fail;At university, students listen to a ___ in a big hall.|lecture|grade|dictionary;He got an official ___ after finishing the English course.|certificate|campus|subject;If you study every day, you will easily ___ the exam.|pass|fail|memorize",
+  dd:"Don't forget to ___ your essay before 5 p.m. today.|hand in;If you don't know a word, ___ its meaning in a dictionary.|look up;The teacher asked me to ___ the worksheets to the class.|hand out;It took me ten minutes to ___ the difficult maths problem.|figure out;Let's ___ the grammar rules one more time.|go over",
+  m:"timetable|a chart showing the times of your classes;campus|the buildings and grounds of a university;memorize|to learn something so you can remember it exactly;research|careful study to discover new facts about a topic;degree|a qualification you receive when you finish university",
+  wf:"Her English speaking showed great ___ (IMPROVE).|improvement|improve|improved|unimproved;Our professor is very ___ (KNOW) about world history.|knowledgeable|know|knowledge|unknown;That graduation ceremony was truly ___ (MEMORY).|memorable|memory|memorize|memorization;He is too ___ (DECIDE) and can never pick a major.|indecisive|decide|decision|decisive;Children love ___ (EDUCATE) games on tablets.|educational|educate|education|uneducated"
+},
+{
+  t:"7. Shopping and Money", lvl:"A2",
+  v:"price|narx|mahsulot qiymati;discount|chegirma|narx tushirilishi;receipt|chek|xarid qog'ozi;cash|naqd pul|qog'oz/tanga pul;wallet|hamyon|pul solinadigan buyum;customer|xaridor|mahsulot oluvchi;cashier|kassir|pul qabul qiluvchi;bargain|arzon topilma|juda qulay narx;refund|pulni qaytarish|qaytarilgan to'lov;budget|byudjet|moliyaviy reja;debt|qarz|qaytarilishi kerak pul;salary|maosh|oylik ish haqi;afford|qurbi yetmoq|sotib olishga imkon bo'lish;borrow|qarz olmoq|vaqtincha olmoq;lend|qarz bermoq|vaqtincha bermoq;spend|sarflamoq|pul ishlatmoq;save|jamg'armoq|pul yig'moq;exchange|almashtirmoq|boshqasiga o'zgartirish;expensive|qimmat|yuqori narxli;cheap|arzon|past narxli",
+  p:"pay back|qarzni qaytarmoq|olingan pulni berish;save up|pul yig'moq|biror maqsad uchun;shop around|narxlarni solishtirmoq|turli do'konlarni ko'rish;try on|kiyib ko'rmoq|kiyim o'lchamini tekshirish;take back|qaytarib bermoq|do'konga olib borish;sell out|sotilib ketmoq|mahsulot qolmasligi;add up|qo'shib hisoblamoq|umumiy summani topish;rip off|aldab qimmat sotmoq|ortiqcha haq olish;pay for|to'lamoq|xarid pulini berish;cut back on|xarajatni qisqartirmoq|tejamkor bo'lish",
+  w:"SHOP|shop~v~xarid qilmoq^shopper~n~xaridor^shopping~n~xarid qilish^shopkeeper~n~do'kondor^shoplifter~n~do'kon o'g'risi;PAY|pay~v~to'lamoq^payment~n~to'lov^payer~n~to'lovchi^payable~adj~to'lanishi lozim^unpaid~neg~to'lanmagan;VALUE|value~v~qadrlamoq^value~n~qiymat^valuable~adj~qimmatli^valueless~neg~qadrsiz^invaluable~adj~bebaho;EXPENSE|expense~n~xarajat^expensive~adj~qimmat^inexpensive~neg~arzon^expensively~adv~qimmatga^inexpensively~adv~arzon narxda;AFFORD|afford~v~qurbi yetmoq^affordable~adj~hamyonbop^unaffordable~neg~qimmatlik qiladigan^affordability~n~qurbi yetishlik^affordably~adv~qulay narxda;SAVE|save~v~tejamkorlik qilmoq^saver~n~jamg'aruvchi^savings~n~jamg'arma^saving~n~tejash^unsaved~neg~saqlanmagan;DELIVER|deliver~v~yetkazib bermoq^delivery~n~yetkazib berish^deliverer~n~kuryer^deliverable~adj~yetkaziladigan^undelivered~neg~yetkazilmagan;CHOOSE|choose~v~tanlamoq^choice~n~tanlov^choosy~adj~injiq/tanlovchan^chosen~adj~tanlangan^unchosen~neg~tanlanmagan;SELL|sell~v~sotmoq^seller~n~sotuvchi^sale~n~sotuv/chegirma^sellable~adj~sotiladigan^unsold~neg~sotilmagan;WEALTH|wealth~n~boylik^wealthy~adj~badavlat^wealthier~adj~boyroq^wealthiest~adj~eng boy^commonwealth~n~hamdo'stlik",
+  r:"Before buying a jacket, I always {shop around} to find a good {bargain}. Yesterday a friendly {cashier} gave me a 20% {discount}. I decided to {try on} the coat first, and it fit perfectly. I paid in {cash} and kept the {receipt} in my {wallet} in case I need a {refund}. Smart {customer}s follow a {budget} and {save up} for big goals.",
+  rq:"The writer buys the first jacket without comparing prices.|F|Matnda 'always shop around' (doim narxlarni solishtiraman) deyilgan.;The cashier offered a 20% discount.|T|Matnda kassir 20% chegirma bergani yozilgan.;The writer paid by credit card.|F|Matnda 'I paid in cash' (naqd pulda to'ladim) deyilgan.;Keeping the receipt is useful for a refund.|T|Chekni pulni qaytarish ('refund') kerak bo'lganda ishlatish uchun saqlagan.;Following a budget helps people save money.|T|Oxirgi gapda byudjetga amal qilish va pul yig'ish ('save up') aytilgan.",
+  abc:"The shoes were broken, so the shop gave me a full ___.|refund|salary|debt;I can't ___ to buy a new car this year.|afford|lend|exchange;Always keep your ___ in case you want to return an item.|receipt|wallet|budget;This coat was only $20—what a great ___!|bargain|cashier|price;Could you ___ me $10 until tomorrow?|lend|borrow|spend",
+  dd:"I want to ___ these jeans to see if they fit.|try on;He is trying to ___ enough money to buy a new laptop.|save up;You should ___ before buying an expensive phone.|shop around;I promise I will ___ the money next Monday.|pay back;Tickets for his concerts always ___ in less than an hour.|sell out",
+  m:"discount|a reduction in the usual price of something;cashier|the person who takes your money in a shop;budget|a plan of how to spend your money carefully;borrow|to take money or an item and return it later;customer|a person who buys goods or services",
+  wf:"The online shop offers free ___ (DELIVER) for big orders.|delivery|deliver|deliverer|undelivered;That hotel is ___ (AFFORD) for most students.|unaffordable|afford|affordable|affordability;We ate well at an ___ (EXPENSE) local cafe.|inexpensive|expense|expensive|expensively;You have a wide ___ (CHOOSE) of fresh fruit here.|choice|choose|choosy|chosen;Several bills remained ___ (PAY) at the end of the month.|unpaid|pay|payment|payable"
+},
+{
+  t:"8. Work and Careers", lvl:"B1",
+  v:"career|karyera|kasbiy yo'l;profession|kasb|ixtisoslik;employer|ish beruvchi|rahbar yoki kompaniya;employee|xodim|ishlaydigan shaxs;colleague|hamkasb|birga ishlovchi;office|ofis|ishxona;resume|rezyume|tajriba hujjati;vacancy|bo'sh ish o'rni|ochiq lavozim;experience|tajriba|ish malakasi;skill|ko'nikma|amaliy qobiliyat;promote|lavozim oshirmoq|yuqori ishga ko'tarish;retire|nafaqaga chiqmoq|ishni yakunlamoq;overtime|qo'shimcha ish vaqti|belgilanganidan ortiq ishlash;part-time|yarim stavka|qisqa soatli ish;full-time|to'liq stavka|to'liq kunlik ish;contract|shartnoma|rasmiy kelishuv;deadline|oxirgi muddat|topshirish vaqti;manager|menejer|boshqaruvchi;apply|ariza bermoq|ish so'rab murojaat qilish;earn|pul topmoq|mehnat bilan daromad olish",
+  p:"take on|ishga olmoq|yangi xodim qabul qilish;branch out|biznesni kengaytirmoq|yangi sohaga kirish;fill in|to'ldirmoq|anketa yozish;turn down|rad etmoq|taklifni qabul qilmaslik;carry out|bajarmoq|vazifani amalga oshirish;put off|kechiktirmoq|keyinga qoldirish;deal with|hal qilmoq|muammo yoki mijoz bilan ishlash;work on|ustida ishlamoq|loyiha tayyorlash;get ahead|muvaffaqiyatga erishmoq|karyerada o'sish;step down|lavozimdan ketmoq|rahbarlikni topshirish",
+  w:"EMPLOY|employ~v~ishga olmoq^employer~n~ish beruvchi^employee~n~xodim^employment~n~bandlik^unemployed~neg~ishsiz;MANAGE|manage~v~boshqarmoq^manager~n~menejer^management~n~boshqaruv^manageable~adj~boshqariladigan^unmanageable~neg~boshqarib bo'lmas;APPLY|apply~v~ariza bermoq^application~n~ariza^applicant~n~nomzod^applicable~adj~tatbiq etiladigan^inapplicable~neg~mos kelmaydigan;ASSIST|assist~v~yordam bermoq^assistant~n~yordamchi^assistance~n~yordam^assisted~adj~yordam berilgan^unassisted~neg~yordamsiz;PROMOTE|promote~v~ko'tarmoq/targ'ib qilmoq^promotion~n~lavozim oshishi^promoter~n~targ'ibotchi^promotional~adj~reklama/targ'ibot^promoted~adj~ko'tarilgan;RETIRE|retire~v~nafaqaga chiqmoq^retirement~n~nafaqa^retired~adj~nafaqadagi^retiree~n~nafaqaxo'r^retiring~adj~kamtar/ketayotgan;QUALIFY|qualify~v~malaka olmoq^qualification~n~malaka^qualified~adj~malakali^unqualified~neg~malakasiz^disqualify~v~chetlatmoq;RESPONSIBLE|responsible~adj~mas'uliyatli^responsibility~n~mas'uliyat^responsibly~adv~mas'uliyat bilan^irresponsible~neg~mas'uliyatsiz^irresponsibly~adv~mas'uliyatsizlarcha;PROFESSION|profession~n~kasb^professional~adj~professional^professionally~adv~professional tarzda^unprofessional~neg~noprofessional^professionalism~n~kasbiy mahorat;OPERATE|operate~v~boshqarmoq/ishlamoq^operation~n~operatsiya/faoliyat^operator~n~operator^operational~adj~ishlaydigan^cooperative~adj~hamkorlikdagi",
+  r:"When you {apply} for a {full-time} {vacancy}, prepare a clear {resume} showing your {experience} and {skill}s. First, {fill in} the form carefully and never miss a {deadline}. Explain clearly how you {deal with} challenges. A supportive {employer} and kind {colleague}s make any {career} enjoyable, and hard work can help you {get ahead} and {earn} more.",
+  rq:"A resume should list your skills and experience.|T|Matnda rezyumeda 'experience and skills' ko'rsatilishi kerakligi aytilgan.;Missing deadlines is acceptable when applying for jobs.|F|Matnda 'never miss a deadline' (oxirgi muddatni o'tkazib yubormang) deyilgan.;Knowing how to deal with challenges is important.|T|Matnda qiyinchiliklarni qanday hal qilishni ('deal with challenges') tushuntirish aytilgan.;Good colleagues make work more enjoyable.|T|Matnda yaxshi hamkasblar karyerani yoqimli qilishi yozilgan.;Hard work helps people advance in their career.|T|Oxirgi gapda mehnat karyerada o'sishga ('get ahead') yordam berishi aytilgan.",
+  abc:"We must finish the report before Friday's ___.|deadline|contract|office;My grandfather plans to ___ next year at the age of 65.|retire|apply|promote;She works ___ at a cafe while studying at university.|part-time|overtime|experience;Every ___ in this company gets 20 days of holiday.|employee|employer|resume;He signed a two-year ___ with the tech company.|contract|skill|career",
+  dd:"Please ___ this form with your name and address.|fill in;She decided to ___ the job offer because the salary was too low.|turn down;Receptionists have to ___ many customers every day.|deal with;Never ___ important work until the last minute.|put off;The company wants to ___ five new programmers.|take on",
+  m:"colleague|a person that you work with in the same place;overtime|extra hours worked beyond your normal schedule;resume|a short document listing your education and work history;vacancy|a job position that is available for someone to take;earn|to receive money for the work you do",
+  wf:"Over fifty ___ (APPLY) sent their CVs for the post.|applicants|apply|application|inapplicable;She received a well-deserved ___ (PROMOTE) to team leader.|promotion|promote|promoter|promotional;He was ___ (EMPLOY) for six months before finding this job.|unemployed|employ|employer|employment;Leaving the office unlocked was very ___ (RESPONSIBLE).|irresponsible|responsible|responsibility|responsibly;Thank you for your kind ___ (ASSIST) with the project.|assistance|assist|assistant|unassisted"
+},
+{
+  t:"9. Health and Fitness", lvl:"A2-B1",
+  v:"symptom|alomat|kasallik belgisi;fever|isitma|yuqori harorat;cough|yo'tal|tomoq bezovtaligi;headache|bosh og'rig'i|boshdagi og'riq;medicine|dori|davolash vositasi;prescription|retsept|shifokor yozuvi;patient|bemor|davolanayotgan kishi;clinic|klinika|tibbiy markaz;injury|jarohat|tanadagi shikast;bandage|bint|jarohat bog'ichi;vitamin|vitamin|foydali modda;diet|parhez|ovqatlanish tartibi;stress|stress|asabiy zo'riqish;allergy|allergiya|organizm reaksiyasi;check-up|tibbiy ko'rik|umumiy tekshiruv;recover|tuzalmoq|sog'ayib ketmoq;breathe|nafas olmoq|havo yutmoq;healthy|sog'lom|tetik holat;painful|og'riqli|azob beruvchi;prevent|oldini olmoq|kasallikdan saqlanish",
+  p:"get over|tuzalib ketmoq|kasallikdan chiqish;come down with|kasal bo'lib qolmoq|shamollash boshlanishi;pass out|hushidan ketmoq|qisqa hush yo'qotish;cut down on|kamaytirmoq|shakar/tuzni ozaytirish;slim down|ozmoq|vazn tashlash;look after|parvarish qilmoq|o'ziga qarash;build up|kuch yig'moq|immunitetni oshirish;throw up|ko'ngil aynib qusmoq|oshqozon buzilishi;wear off|ta'siri ketmoq|og'riq qoldiruvchi ta'siri;fight off|yengmoq|infeksiyaga qarshi kurashish",
+  w:"HEALTH|health~n~sog'liq^healthy~adj~sog'lom^unhealthy~neg~nosog'lom^healthily~adv~sog'lom tarzda^healthcare~n~sog'liqni saqlash;ILL|ill~adj~kasal^illness~n~kasallik^ill~adv~yomon^mentally-ill~adj~ruhiy bemor^ill-health~n~yomon sog'liq;TREAT|treat~v~davolamoq^treatment~n~davolash^treatable~adj~davolanadigan^untreatable~neg~davolab bo'lmas^mistreat~v~yomon munosabatda bo'lmoq;RECOVER|recover~v~tuzalmoq^recovery~n~sog'ayish^recoverable~adj~tiklanadigan^unrecoverable~neg~tiklab bo'lmas^recovering~adj~tuzalayotgan;INJURE|injure~v~jarohatlamoq^injury~n~jarohat^injured~adj~jarohatlangan^uninjured~neg~jarohatlanmagan^injurious~adj~zararli;PAIN|pain~n~og'riq^painful~adj~og'riqli^painless~neg~og'riqsiz^painfully~adv~og'riqli tarzda^painkiller~n~og'riq qoldiruvchi;STRONG|strong~adj~kuchli^strength~n~kuch^strengthen~v~mustahkamlamoq^strongly~adv~qattiq/kuchli^stronghold~n~tayanch;WEIGH|weigh~v~tortmoq^weight~n~vazn^overweight~adj~ortiqcha vaznli^underweight~adj~kam vaznli^weightless~neg~vaznsiz;MEDICINE|medicine~n~dori/tibbiyot^medical~adj~tibbiy^medically~adv~tibbiy jihatdan^medicate~v~dori bermoq^medication~n~dori-darmon;PREVENT|prevent~v~oldini olmoq^prevention~n~profilaktika^preventive~adj~oldini oluvchi^preventable~adj~oldini olsa bo'ladigan^unpreventable~neg~oldini olib bo'lmas",
+  r:"Last week Karim seemed to {come down with} a bad {cough} and a high {fever}. He went to the {clinic} for a {check-up}. The doctor examined the {patient} and wrote a {prescription} for {medicine}. She also advised him to {cut down on} sugar, eat a balanced {diet}, and {look after} his body so he could {get over} the illness and {recover} fast.",
+  rq:"Karim had a cough and a fever last week.|T|Matnda 'a bad cough and a high fever' deyilgan.;He refused to visit the clinic.|F|Matnda 'He went to the clinic' (klinikaga bordi) deyilgan.;The doctor gave him a prescription.|T|Matnda shifokor dori uchun retsept yozib bergani ('wrote a prescription') aytilgan.;The doctor told him to eat more sugar.|F|Aksincha, shakarni kamaytirishni ('cut down on sugar') maslahat bergan.;A balanced diet helps with recovery.|T|Oxirgi gapda muvozanatli parhez tez tuzalishga yordam berishi aytilgan.",
+  abc:"The nurse put a clean ___ around his cut finger.|bandage|symptom|vitamin;Take this ___ to the pharmacy to buy your pills.|prescription|allergy|clinic;A high temperature is a common ___ of the flu.|symptom|injury|diet;It took him two weeks to fully ___ from the operation.|recover|breathe|prevent;I have a nut ___, so I cannot eat peanuts.|allergy|headache|stress",
+  dd:"I think I'm going to ___ a cold; my throat hurts.|come down with;It took her a week to ___ the flu.|get over;The doctor told him to ___ fast food and sugary drinks.|cut down on;You must ___ your health by sleeping well.|look after;Vitamin C helps your body ___ winter infections.|fight off",
+  m:"patient|a person who is receiving medical care;fever|a body temperature that is higher than normal;check-up|a general medical examination to make sure you are healthy;injury|physical damage to a part of your body;prevent|to stop something bad from happening",
+  wf:"Eating too much fast food is very ___ (HEALTH).|unhealthy|health|healthy|healthily;Luckily, the driver was ___ (INJURE) in the crash.|uninjured|injure|injury|injured;The dentist promised the procedure would be ___ (PAIN).|painless|pain|painful|painfully;Swimming helps ___ (STRONG) your back muscles.|strengthen|strong|strength|strongly;The hospital provides free ___ (MEDICINE) advice.|medical|medicine|medicate|medication"
+},
+{
+  t:"10. Food and Drink", lvl:"A2",
+  v:"ingredient|masalliq|taom tarkibi;recipe|retsept|pishirish yo'riqnomasi;flavour|ta'm|mazasi;spicy|achchiq|ziravorli;sweet|shirin|shakarli ta'm;sour|nordon|limon kabi;bitter|taxir|achchiq-taxir;fresh|yangi|sarxil mahsulot;frozen|muzlatilgan|sovuqda saqlangan;boil|qaynatmoq|suvda pishirmoq;fry|qovurmoq|yog'da pishirmoq;bake|pishirmoq|duxovkada tayyorlash;slice|tilimlamoq|yupqa kesmoq;stir|aralashtirmoq|qoshiqda qo'zg'amoq;dessert|shirinlik|ovqatdan keyingi taom;appetizer|salat/gazak|asosiy taomdan oldin;waiter|ofitsiant|restoran xodimi;menu|menyu|taomlar ro'yxati;nutrition|oziqlanish|foydali moddalar;beverage|ichimlik|suyuq ichimlik",
+  p:"eat out|tashqarida ovqatlanmoq|restoranga borish;cut up|mayda to'g'ramoq|pichoqda bo'lish;heat up|isitmoq|ovqatni qaynoq qilish;go off|aynib qolmoq|sut/ovqat buzilishi;live on|faqat bir narsa yemoq|asosiy ozuqa bo'lish;pig out|ko'p yeb qo'ymoq|me'yordan ortiq yeyish;cool down|sovumoq|issiq taom sovishi;mix up|aralashtirib yubormoq|masalliqlarni qo'shish;wash down|ichib yubormoq|ovqat ketidan ichish;tuck into|ishtaha bilan yemoq|mazza qilib yeyish",
+  w:"COOK|cook~v~pishirmoq^cook~n~oshpaz^cooker~n~plita/pech^cooking~n~pishirish^undercooked~neg~chala pishgan;BAKE|bake~v~duxovkada pishirmoq^baker~n~novvoy^bakery~n~nonvoyxona^baked~adj~pishirilgan^unbaked~neg~pishirilmagan;TASTE|taste~v~tatib ko'rmoq^tasty~adj~mazali^tasteless~neg~bema'za^tasteful~adj~didli^taster~n~degustator;SALT|salt~n~tuz^salty~adj~sho'r^salted~adj~tuzlangan^unsalted~neg~tuzsiz^saltiness~n~sho'rlik;SPICE|spice~n~ziravor^spicy~adj~achchiq/ziravorli^spiced~adj~ziravorlangan^spiciness~n~achchiqlik^unspiced~neg~ziravorsiz;HUNGER|hunger~n~ochlik^hungry~adj~och^hungrily~adv~ochko'zlik bilan^hungrier~adj~ochroq^hungriness~n~och qolish;THIRST|thirst~n~chanqoq^thirsty~adj~chanqagan^thirstily~adv~chanqab^thirstier~adj~chanqoqroq^bloodthirsty~adj~qonxo'r;FRESH|fresh~adj~yangi/sarxil^freshness~n~yangilik^freshly~adv~hozirgina^refresh~v~tetiklashtirmoq^refreshing~adj~tetiklashtiruvchi;SERVE|serve~v~xizmat qilmoq^service~n~xizmat^server~n~ofitsiant^serving~n~porsiya^self-service~n~o'z-o'ziga xizmat;VARY|vary~v~farqlanmoq^variety~n~xilma-xillik^various~adj~turli^varied~adj~rang-barang^invariable~neg~o'zgarmas",
+  r:"Cooking at home is healthier than choosing to {eat out} every day. Yesterday I followed a simple {recipe} with {fresh} {ingredient}s. First, I {slice|sliced} the vegetables, then I decided to {boil} the soup and {stir} it slowly. It had a rich, slightly {spicy} {flavour}. Finally, we let it {cool down} and enjoyed fruit for {dessert}.",
+  rq:"Eating out daily is healthier than home cooking.|F|Matnda uyda pishirish tashqarida ovqatlanishdan foydaliroq ('healthier') deyilgan.;The writer used fresh ingredients.|T|Matnda 'with fresh ingredients' deyilgan.;The vegetables were fried in oil.|F|Matnda sabzavotlar qovurilmagan, sho'rva qaynatilgan ('boil the soup').;The soup had a slightly spicy flavour.|T|Matnda 'slightly spicy flavour' deyilgan.;They ate fruit for dessert.|T|Oxirgi gapda shirinlik sifatida meva yeyishgani ('fruit for dessert') aytilgan.",
+  abc:"Lemons have a very ___ taste.|sour|sweet|frozen;Please ___ the soup with a wooden spoon so it doesn't burn.|stir|bake|slice;Chocolate cake is my favourite ___ after dinner.|dessert|appetizer|menu;We asked the ___ for two glasses of water.|waiter|recipe|flavour;You need to ___ the potatoes in hot water for 15 minutes.|boil|fry|bake",
+  dd:"Put the milk in the fridge, or it will ___!|go off;Let's ___ at that new Uzbek restaurant tonight.|eat out;Wait a minute for the hot tea to ___.|cool down;Can you ___ the carrots into small pieces?|cut up;I'll ___ the leftover plov in the microwave.|heat up",
+  m:"ingredient|one of the food items needed to make a dish;recipe|a set of instructions for cooking a particular dish;bake|to cook bread or cakes inside an oven;beverage|any type of drink such as tea, juice, or coffee;menu|a list of dishes you can order in a restaurant",
+  wf:"Without any herbs or salt, the soup was ___ (TASTE).|tasteless|taste|tasty|taster;We bought ___ (FRESH) baked bread from the shop.|freshly|fresh|freshness|refresh;The cafe offers a huge ___ (VARY) of herbal teas.|variety|vary|various|invariable;The boy ate his sandwich ___ (HUNGER) after football.|hungrily|hunger|hungry|hungrier;Please buy ___ (SALT) butter for the cake recipe.|unsalted|salt|salty|salted"
+},
+{
+  t:"11. Nature and the Environment", lvl:"B1",
+  v:"climate|iqlim|uzoq muddatli ob-havo;pollution|ifloslanish|tabiat zararlanishi;recycle|qayta ishlamoq|chiqindini foydali qilish;wildlife|yovvoyi tabiat|hayvonot dunyosi;forest|o'rmon|daraxtlar maskani;ocean|okean|ulkan suv havzasi;desert|cho'l|quruq qumli hudud;energy|energiya|quvvat manbai;solar|quyoshli|quyosh energiyasi;plastic|plastik|sun'iy material;waste|chiqindi|keraksiz narsa;protect|himoya qilmoq|asrab qolmoq;destroy|vayron qilmoq|yo'q qilmoq;planet|sayyora|Yer sharimiz;species|tur|hayvon/o'simlik turi;flood|toshqin|suv bosishi;drought|qurg'oqchilik|yomg'irsiz davr;global|global|butun dunyo bo'ylab;oxygen|kislorod|nafas havosi;eco-friendly|ekologik toza|tabiatga zararsiz",
+  p:"cut down|kesmoq|daraxtlarni qirqish;die out|qirilib ketmoq|tur yo'qolishi;clean up|tozalamoq|hududni chiqindidan tozalash;use up|tugatmoq|resursni ishlatib bo'lish;throw away|tashlab yubormoq|axlatga otish;give off|chiqarmoq|tutun/gaz tarqatish;dry out|qurib ketmoq|tuproq/daryo qurishi;watch over|qo'riqlamoq|tabiatni asrash;turn into|aylanmoq|boshqa holatga o'tish;wipe out|butunlay yo'qotmoq|katta zarar yetkazish",
+  w:"POLLUTE|pollute~v~ifloslantirmoq^pollution~n~ifloslanish^pollutant~n~ifloslantiruvchi^polluted~adj~ifloslangan^unpolluted~neg~toza/ifloslanmagan;NATURE|nature~n~tabiat^natural~adj~tabiiy^naturally~adv~tabiiy ravishda^unnatural~neg~g'ayritabiiy^naturalist~n~tabiatshunos;GLOBE|globe~n~Yer shari^global~adj~global^globally~adv~dunyo miqyosida^globalize~v~globallashtirmoq^globalization~n~globallashuv;DANGER|danger~n~xavf^dangerous~adj~xavfli^dangerously~adv~xavfli tarzda^endanger~v~xavf ostiga qo'ymoq^endangered~adj~yo'qolib borayotgan;PROTECT|protect~v~himoya qilmoq^protection~n~himoya^protector~n~himoyachi^protective~adj~himoyalovchi^unprotected~neg~himoyasiz;DESTROY|destroy~v~vayron qilmoq^destruction~n~vayronagarchilik^destructive~adj~halokatli^destroyer~n~vayron qiluvchi^indestructible~neg~buzilmas;RECYCLE|recycle~v~qayta ishlamoq^recycling~n~qayta ishlash^recyclable~adj~qayta ishlanadigan^recycled~adj~qayta ishlangan^non-recyclable~neg~qayta ishlanmaydigan;ENVIRONMENT|environment~n~atrof-muhit^environmental~adj~ekologik^environmentally~adv~ekologik jihatdan^environmentalist~n~ekolog^microenvironment~n~mikromuhit;HARM|harm~v~zarar yetkazmoq^harmful~adj~zararli^harmless~neg~zararsiz^harmfully~adv~zararli tarzda^unharmed~adj~zarar ko'rmagan;ENERGY|energy~n~energiya^energetic~adj~g'ayratli^energetically~adv~g'ayrat bilan^energize~v~kuch bermoq^low-energy~adj~kam quvvatli",
+  r:"Our {planet} faces serious {pollution} and {climate} change. When factories {give off} smoke and people {throw away} {plastic} {waste}, {wildlife} suffers and rare {species} may {die out}. Instead of choosing to {cut down} every {forest}, we should {recycle}, use {solar} {energy}, and {clean up} parks to {protect} nature.",
+  rq:"Factories and plastic waste harm wildlife.|T|Matnda zavod tutuni va plastik chiqindi yovvoyi tabiatga zarar yetkazishi ('wildlife suffers') aytilgan.;Cutting down forests helps protect the planet.|F|Matnda o'rmonlarni kesish o'rniga tabiatni asrash kerakligi aytilgan.;Some rare species are in danger of dying out.|T|Matnda 'rare species may die out' deyilgan.;Solar energy is mentioned as a positive step.|T|Matnda quyosh energiyasidan ('solar energy') foydalanish tavsiya qilingan.;Recycling is discouraged in the passage.|F|Aksincha, 'we should recycle' (qayta ishlashimiz kerak) deyilgan.",
+  abc:"Trees produce ___ that humans and animals need to breathe.|oxygen|plastic|drought;Heavy rain caused a terrible ___ in the valley.|flood|desert|solar;We should ___ paper, glass, and metal bottles.|recycle|destroy|waste;Many houses now use ___ panels to get power from the sun.|solar|global|eco-friendly;A long ___ damaged all the crops because there was no rain.|drought|ocean|wildlife",
+  dd:"Volunteers met on Sunday to ___ the river bank.|clean up;If we don't protect tigers, they might ___ completely.|die out;Don't ___ glass jars; you can reuse them!|throw away;Old cars ___ a lot of dirty smoke into the air.|give off;Workers must not ___ healthy trees in the city park.|cut down",
+  m:"wildlife|animals and plants living in natural conditions;eco-friendly|not harmful to the natural environment;species|a group of similar animals or plants;drought|a long period of time when there is very little rain;recycle|to treat waste materials so they can be used again",
+  wf:"Plastic bags are very ___ (HARM) to sea turtles.|harmful|harm|harmless|unharmed;Snow leopards are an ___ (DANGER) species.|endangered|danger|dangerous|dangerously;The hurricane caused terrible ___ (DESTROY) along the coast.|destruction|destroy|destructive|indestructible;She works as an ___ (ENVIRONMENT) to save rivers.|environmentalist|environment|environmental|environmentally;We swam in a clean, ___ (POLLUTE) mountain lake.|unpolluted|pollute|pollution|polluted"
+},
+{
+  t:"12. Weather and Seasons", lvl:"A2",
+  v:"forecast|ob-havo bashorati|oldindan xabar;temperature|harorat|issiq-sovuqlik darajasi;storm|bo'ron|kuchli shamol va yomg'ir;lightning|chaqmoq|osmondagi elektr chaqnashi;thunder|momaqaldiroq|chaqmoq ovozi;foggy|tumanli|ko'rish qiyin havo;windy|shamolli|kuchli havo oqimi;sunny|quyoshli|ochiq osmon;freezing|juda sovuq|muzlatadigan daraja;boiling|juda issiq|jazirama;breeze|shabada|yengil yoqimli shamol;shower|qisqa yomg'ir|tez o'tadigan yog'in;snowfall|qor yog'ishi|qishki yog'ingarchilik;rainbow|kamalak|yomg'irdan keyingi ranglar;humid|nam|havoda namlik yuqori;chilly|salqin|biroz sovuq;celsius|selsiy|harorat o'lchovi;umbrella|soyabon|yomg'irdan himoya;cloud|bulut|osmondagi bug' to'plami;season|fasl|yilning to'rt qismi",
+  p:"clear up|ochilib ketmoq|osmon musaffo bo'lishi;pour down|chelaklab quymoq|kuchli yomg'ir yog'ishi;blow over|o'tib ketmoq|bo'ron tinchishi;heat up|qizimoq|kun isib ketishi;die down|pasaymoq|shamol tinchishi;freeze over|muzlab qolmoq|ko'l yuzasi muzlashi;wrap up|issiq kiyinmoq|qalin kiyim kiyish;hold off|kechikmoq|yomg'ir boshlanmay turishi;dry up|qurib qolmoq|suv yo'qolishi;brighten up|yorishmoq|quyosh chiqishi",
+  w:"SUN|sun~n~quyosh^sunny~adj~quyoshli^sunshine~n~quyosh nuri^sunlight~n~quyosh yorug'i^sunless~neg~quyoshsiz;RAIN|rain~v~yomg'ir yog'moq^rainy~adj~yomg'irli^rainfall~n~yog'in miqdori^raincoat~n~yomg'irpo'sh^rainless~neg~yomg'irsiz;WIND|wind~n~shamol^windy~adj~shamolli^windless~neg~shamolsiz^windmill~n~shamol tegirmoni^windy-looking~adj~shamolli ko'rinadigan;CLOUD|cloud~n~bulut^cloudy~adj~bulutli^cloudless~neg~bulutsiz^cloudiness~n~bulutlilik^overcloud~v~bulut bosmoq;FOG|fog~n~tuman^foggy~adj~tumanli^fogginess~n~tumanlilik^foghorn~n~tuman signali^unfogged~neg~tumansiz;SNOW|snow~v~qor yog'moq^snowy~adj~qorli^snowfall~n~qor yog'ishi^snowflake~n~qor parchasi^snowless~neg~qorsiz;STORM|storm~n~bo'ron^stormy~adj~bo'ronli^storminess~n~bo'ronlilik^thunderstorm~n~momaqaldiroqli bo'ron^rainstorm~n~jalali bo'ron;FREEZE|freeze~v~muzlamoq^freezing~adj~juda sovuq^frozen~adj~muzlatilgan^freezer~n~muzlatkich^antifreeze~n~muzlatmas modda;WARM|warm~adj~iliq^warmth~n~iliqlik^warmly~adv~iliq tarzda^warm-up~n~qizib olish^lukewarm~adj~iliqroq;PREDICT|predict~v~bashorat qilmoq^prediction~n~bashorat^predictable~adj~oldindan aytib bo'ladigan^unpredictable~neg~kutilmagan^predictably~adv~kutilganidek",
+  r:"Always check the weather {forecast} before leaving home. This morning was {foggy} and {chilly}, and the {temperature} dropped to five degrees {celsius}. Suddenly, a {storm} arrived with loud {thunder}, bright {lightning}, and heavy rain started to {pour down}. Luckily, I had my {umbrella}. By noon, the sky began to {clear up} and a lovely {rainbow} appeared.",
+  rq:"The morning started hot and sunny.|F|Matnda 'This morning was foggy and chilly' (tumanli va salqin edi) deyilgan.;The temperature fell to five degrees.|T|Matnda 'dropped to five degrees celsius' deyilgan.;The writer forgot to bring an umbrella.|F|Matnda 'Luckily, I had my umbrella' (soyabonim bor edi) deyilgan.;Thunder and lightning occurred during the storm.|T|Matnda 'loud thunder, bright lightning' tilga olingan.;A rainbow appeared when the sky cleared.|T|Oxirgi gapda osmon ochilib, kamalak chiqqani aytilgan.",
+  abc:"It's minus 15 degrees outside—absolutely ___!|freezing|boiling|humid;A cool evening ___ blew across the garden.|breeze|thunder|snowfall;Drive slowly today because the road is very ___.|foggy|sunny|chilly;We saw a flash of ___ in the dark sky.|lightning|forecast|umbrella;According to the weather ___, it will snow tomorrow.|forecast|season|celsius",
+  dd:"Take a coat and ___ well; it's very cold tonight.|wrap up;Rain started to ___ right when we left the cinema.|pour down;I hope the clouds ___ before our picnic starts.|clear up;In winter, the small lake can completely ___.|freeze over;The strong wind began to ___ after midnight.|die down",
+  m:"forecast|a report saying what the weather will be like;shower|a short period of light rain;humid|warm and damp with a lot of water in the air;boiling|extremely hot;rainbow|an arch of colours seen in the sky after rain",
+  wf:"Spring weather in the mountains is very ___ (PREDICT).|unpredictable|predict|prediction|predictably;We enjoyed the bright ___ (SUN) on the balcony.|sunshine|sun|sunny|sunless;The sky was blue and completely ___ (CLOUD).|cloudless|cloud|cloudy|cloudiness;Put the ice cream back into the ___ (FREEZE).|freezer|freeze|freezing|frozen;We felt the pleasant ___ (WARM) of the spring air.|warmth|warm|warmly|lukewarm"
+},
+{
+  t:"13. Friends and Relations", lvl:"A2-B1",
+  v:"relative|qarindosh|oila a'zosi;sibling|aka-uka/opa-singil|bir ota-ona farzandlari;cousin|amakivachcha/xolavachcha|qarindosh tengdosh;twin|egizak|bir vaqtda tug'ilgan;partner|sherik/juft|hayotiy yoki ish hamkori;trust|ishonch|sadoqat va ishonish;honest|halol|rostgo'y inson;loyal|sadoqatli|do'stiga sodiq;jealous|hasadgo'y|birovga havas/rashk qiluvchi;argument|bahs|kelishmovchilik;apologize|uzr so'ramoq|xatosini tan olmoq;forgive|kechirmoq|xafagarchilikni unutmoq;support|qo'llab-quvvatlamoq|yordam bermoq;respect|hurmat qilmoq|qadrlamoq;introduce|tanishtirmoq|birovni boshqaga aytish;guest|mehmon|uyga kelgan inson;host|mezbon|mehmon kutuvchi;close|yaqin|samimiy do'st;polite|odobli|hurmatli muomala;secret|sir|boshqalarga aytilmaydigan gap",
+  p:"get on with|chiqishib ketmoq|yaxshi munosabatda bo'lish;fall out with|urishib qolmoq|do'st bilan arazlashish;make up|yarashmoq|janjaldan keyin kelishish;hang out|vaqt o'tkazmoq|do'stlar bilan aylanish;look up to|hurmat qilmoq|ibrat olish;let down|ishonchini poymol qilmoq|va'dani buzish;grow up|ulg'aymoq|katta bo'lish;bring up|tarbiyalamoq|bola o'stirish;take after|o'xshamoq|ota-onasiga tortish;keep in touch|aloqada bo'lmoq|xabarlashib turish",
+  w:"FRIEND|friend~n~do'st^friendship~n~do'stlik^friendly~adj~do'stona^unfriendly~neg~nodo'stona^befriend~v~do'stlashmoq;RELATE|relate~v~bog'lamoq^relationship~n~munosabat^relative~n~qarindosh^related~adj~bog'liq^unrelated~neg~aloqasiz;HONEST|honest~adj~halol^honesty~n~halollik^honestly~adv~rostini aytsam^dishonest~neg~insofsiz^dishonestly~adv~aldab;LOYAL|loyal~adj~sadoqatli^loyalty~n~sadoqat^loyally~adv~sadoqat bilan^disloyal~neg~xoin/sadoqatsiz^disloyalty~neg~xiyonat;APOLOGIZE|apologize~v~uzr so'ramoq^apology~n~uzr^apologetic~adj~uzrli^apologetically~adv~uzr so'rab^unapologetic~neg~uzr so'ramaydigan;FORGIVE|forgive~v~kechirmoq^forgiveness~n~kechirim^forgiving~adj~kechirimli^unforgiving~neg~kechirmaydigan^forgivable~adj~kechirsa bo'ladigan;MARRY|marry~v~turmush qurmoq^marriage~n~nikoh^married~adj~turmush qurgan^unmarried~neg~bo'ydoq/turmush qurmagan^remarry~v~qayta turmush qurmoq;BEHAVE|behave~v~o'zini tutmoq^behaviour~n~xulq-atvor^well-behaved~adj~odobli^misbehave~v~sho'xlik qilmoq^behavioural~adj~xulqiy;AGREE|agree~v~rozi bo'lmoq^agreement~n~kelishuv^agreeable~adj~yoqimli/mos^disagree~neg~qarshi chiqmoq^disagreement~neg~kelishmovchilik;ARGUE|argue~v~bahslashmoq^argument~n~bahs^argumentative~adj~bahsni sevuvchi^arguable~adj~bahsli^arguably~adv~ehtimol/asosli",
+  r:"True friendship needs {trust} and {honest} communication. I {get on with} my {cousin} very well because we {grow up|grew up} together. Sometimes even {close} friends have an {argument} and {fall out with} each other. However, a {loyal} friend will quickly {apologize}, {forgive}, and {make up}. Even if we move away, we promise to {keep in touch}.",
+  rq:"Trust and honesty are important for friendship.|T|Matnda 'True friendship needs trust and honest communication' deyilgan.;The writer does not get on well with their cousin.|F|Matnda 'I get on with my cousin very well' (juda yaxshi chiqishaman) deyilgan.;Close friends never argue.|F|Matnda 'Sometimes even close friends have an argument' deyilgan.;Loyal friends apologize and make up.|T|Matnda sodiq do'st tezda uzr so'rab yarashishi aytilgan.;They plan to stay in touch if they move.|T|Oxirgi gapda 'we promise to keep in touch' deyilgan.",
+  abc:"You should ___ to your sister for breaking her mug.|apologize|introduce|respect;I have two ___s: one older brother and one younger sister.|sibling|twin|guest;A ___ friend always stays by your side in hard times.|loyal|jealous|secret;Let me ___ you to my best friend, Aziz.|introduce|forgive|support;Our ___ welcomed us warmly with green tea and sweets.|host|relative|partner",
+  dd:"I really ___ my older brother; he is a great role model.|look up to;On weekends I love to ___ with my classmates at the park.|hang out;They had a silly fight, but they decided to ___ the next day.|make up;Everyone says I ___ my father because we both love chess.|take after;Even after graduation, we still ___ by phone.|keep in touch",
+  m:"relative|a member of your extended family;honest|always telling the truth and not cheating;forgive|to stop feeling angry with someone for a mistake;jealous|feeling unhappy because someone has something you want;secret|information that you keep hidden from others",
+  wf:"Our ___ (FRIEND) has lasted for more than ten years.|friendship|friend|friendly|unfriendly;Lying to your parents is ___ (HONEST).|dishonest|honest|honesty|honestly;He looked ___ (APOLOGIZE) after breaking the glass.|apologetic|apologize|apology|unapologetic;The two friends had a small ___ (AGREE) about the plan.|disagreement|agree|agreement|agreeable;Teachers praised the class for their polite ___ (BEHAVE).|behaviour|behave|misbehave|behavioural"
+},
+{
+  t:"14. Home and Accommodation", lvl:"A2",
+  v:"apartment|kvartira|ko'p qavatli uydagi xonadon;cottage|kottej|qishloqdagi kichik uy;balcony|balkon|tashqi ayvoncha;basement|yerto'la|uy ostidagi xona;attic|cherdak|tom ostidagi xona;furniture|mebel|uy jihozlari;curtain|parda|deraza yopinchig'i;carpet|gilam|pol to'shamasi;kitchen|oshxona|ovqat pishirish xonasi;garage|garaj|mashina saqlash joyi;rent|ijara|pulga vaqtincha yashash;landlord|uy egasi|ijaraga beruvchi;tenant|ijarachi|ijarada yashovchi;suburb|shahar cheti|markazdan tashqari hudud;neighbourhood|mahalla|atrof-muhit hududi;spacious|keng|katta maydonli;cosy|shinam|issiq va qulay;modern|zamonaviy|yangi uslubdagi;repair|ta'mirlamoq|buzilganini tuzatish;decorate|bezamoq|chiroyli ko'rinish berish",
+  p:"move in|ko'chib kirmoq|yangi uyga joylashish;move out|ko'chib chiqmoq|eski uydan ketish;do up|ta'mirlamoq|eski uyni yangilash;put up|mehmon qilmoq|tunashga joy berish;settle in|o'rnashib olmoq|yangi joyga ko'nikish;lock up|qulflamoq|eshiklarni yopish;clear out|bo'shatib tozalamoq|keraksiz narsalarni olish;put up with|chidamoq|shovqinga sabr qilish;pull down|buzib tashlamoq|eski binoni yiqitish;stay in|uyda qolmoq|ko'chaga chiqmaslik",
+  w:"ACCOMMODATE|accommodate~v~joylashtirmoq^accommodation~n~turar joy^accommodating~adj~xushmuomala/qulay^accommodated~adj~joylashtirilgan^unaccommodating~neg~noqulay;FURNISH|furnish~v~jihozlamoq^furniture~n~mebel^furnished~adj~mebelli^unfurnished~neg~mebelsiz^furnishings~n~uy bezaklari;DECORATE|decorate~v~bezamoq^decoration~n~bezak^decorator~n~bezakchi^decorative~adj~bezakli^undecorated~neg~bezaksiz;SPACE|space~n~bo'shliq/joy^spacious~adj~keng^spaciously~adv~keng tarzda^spaciousness~n~kenglik^spaceship~n~fazoviy kema;LIVE|live~v~yashamoq^living~n~tirikchilik^lively~adj~jonli/quvnoq^alive~adj~tirik^lifeless~neg~jonsiz;BUILD|build~v~qurmoq^building~n~bino^builder~n~quruvchi^rebuild~v~qayta qurmoq^unbuilt~neg~qurilmagan;OWN|own~v~egalik qilmoq^owner~n~egasi^ownership~n~mulkchilik^co-owner~n~hammulkdor^unowned~neg~egasiz;HEAT|heat~v~isitmoq^heating~n~isitish tizimi^heater~n~isitkich^heated~adj~isitilgan^unheated~neg~isitilmagan;LOCATE|locate~v~joylashtirmoq^location~n~joylashuv^located~adj~joylashgan^relocate~v~ko'chmoq^unlocated~neg~topilmagan;CLEAN|clean~v~tozalamoq^cleaner~n~tozalovchi^cleanliness~n~ozodalik^cleanly~adv~toza tarzda^unclean~neg~iflos",
+  r:"Last month we decided to {move out} of our tiny flat and {move in} to a {spacious} {apartment} in a quiet {suburb}. The {landlord} let us {decorate} the rooms and buy new {furniture}. Now we have a sunny {balcony} and a {cosy} {kitchen}. It took a week to {settle in}, and we love our peaceful {neighbourhood}.",
+  rq:"The family moved to a smaller flat.|F|Ular kichik uydan keng kvartiraga ('spacious apartment') ko'chib o'tishgan.;Their new apartment is in a quiet suburb.|T|Matnda 'in a quiet suburb' deyilgan.;The landlord allowed them to decorate.|T|Matnda 'The landlord let us decorate the rooms' deyilgan.;The new home has no balcony.|F|Matnda 'we have a sunny balcony' (quyoshli balkonimiz bor) deyilgan.;They enjoy living in their new neighbourhood.|T|Oxirgi gapda tinch mahallani yaxshi ko'rishlari aytilgan.",
+  abc:"We store old bicycles in the ___ under the house.|basement|balcony|attic;Our living room is small, but it feels warm and ___.|cosy|spacious|modern;The ___ collects the monthly rent on the first day.|landlord|tenant|suburb;They bought a new sofa and other ___ for the flat.|furniture|curtain|carpet;We need a plumber to ___ the broken kitchen tap.|repair|decorate|rent",
+  dd:"We get the keys tomorrow and can finally ___!|move in;My aunt kindly offered to ___ our family for the weekend.|put up;They bought an old cottage and plan to ___ all the rooms.|do up;It's raining heavily, so let's ___ and watch a film.|stay in;Remember to ___ the front door before going to bed.|lock up",
+  m:"suburb|an area where people live outside the city centre;tenant|a person who pays rent to live in a house or flat;attic|a space or room directly under the roof of a house;spacious|large and having plenty of room;balcony|a platform on the outside of an upper floor",
+  wf:"The flat was ___ (FURNISH), so we had to buy beds.|unfurnished|furnish|furniture|furnished;Our new house has central ___ (HEAT) for winter.|heating|heat|heater|unheated;She bought ___ (DECORATE) pillows for the sofa.|decorative|decorate|decoration|decorator;The company plans to ___ (LOCATE) its office downtown.|relocate|locate|location|located;A skilled ___ (BUILD) repaired our roof in two days.|builder|build|building|unbuilt"
+},
+{
+  t:"15. Fashion and Clothes", lvl:"A2-B1",
+  v:"outfit|kiyim to'plami|to'liq libos;fabric|mato|kiyim materiali;cotton|paxta|tabiiy yumshoq mato;leather|charm|teri material;sleeve|yeng|ko'ylak qo'l qismi;collar|yoqa|bo'yin atrofi qismi;zip|zamok/molniya|kiyim yopgichi;button|tugma|qadagich;pocket|cho'ntak|narsa solish joyi;pattern|naqsh|matodagi bezak;striped|chiziqli|yo'l-yo'l naqsh;casual|kundalik|erkin uslub;formal|rasmiy|tadbir libosi;trendy|urfda bo'lgan|zamonaviy moda;tight|tor|yopishib turadigan;loose|keng|erkin turadigan;match|mos tushmoq|rang/uslub uyg'unligi;suit|yarashmoq|insonga chiroyli turishi;fit|loyiq kelmoq|o'lchami to'g'ri kelishi;designer|dizayner|kiyim yaratuvchi",
+  p:"put on|kiymoq|libosni egniga olish;slip off|tez yechmoq|oyoq kiyim/kiyimni yechish;try out|sinab ko'rmoq|yangi uslubni tekshirish;dress up|bayramona kiymoq|chiroyli kiyinish;do up|tugmalamoq|zamok/tugmani yopish;wear out|eskirib ketmoq|ko'p kiyib yirtilishi;hang up|ilmoq|ilgichga qo'yish;fold up|taxlamoq|kiyimni buklash;grow out of|kichik bo'lib qolmoq|bo'y o'sib sig'masligi;stand out|ajralib turmoq|diqqatni tortish",
+  w:"FASHION|fashion~n~moda^fashionable~adj~modaga mos^unfashionable~neg~eskirgan/urfdan qolgan^fashionably~adv~zamonaviy tarzda^fashionista~n~moda ishqibozi;STYLE|style~n~uslub^stylish~adj~zamonaviy^stylishly~adv~did bilan^stylist~n~stilist^unstylish~neg~didsiz;DESIGN|design~v~loyihalamoq^designer~n~dizayner^design~n~dizayn^redesigned~adj~qayta ishlangan^well-designed~adj~yaxshi loyihalangan;APPEAR|appear~v~ko'rinmoq^appearance~n~tashqi ko'rinish^disappear~neg~g'oyib bo'lmoq^disappearance~neg~yo'qolish^reappear~v~qayta paydo bo'lmoq;ATTRACT|attract~v~jalb qilmoq^attraction~n~joziba/maskan^attractive~adj~jozibali^unattractive~neg~ko'rimsiz^attractively~adv~jozibali tarzda;SUIT|suit~v~yarashmoq^suitable~adj~mos^unsuitable~neg~nomos^suitably~adv~mos tarzda^suitability~n~moslik;TRADITION|tradition~n~an'ana^traditional~adj~an'anaviy^traditionally~adv~an'anaga ko'ra^traditionalist~n~an'anaparvar^untraditional~neg~noan'anaviy;COLOUR|colour~n~rang^colourful~adj~rang-barang^colourless~neg~rangsiz^coloured~adj~rangli^colourfully~adv~yorqin tarzda;IMPRESS|impress~v~ta'sir qoldirmoq^impression~n~taassurot^impressive~adj~ta'sirli^unimpressive~neg~oddiy/ta'sirsiz^impressively~adv~ta'sirchan tarzda;WEAR|wear~v~kiymoq^wearable~adj~kiyishga yaroqli^unwearable~neg~kiyib bo'lmaydigan^worn~adj~eskirgan^footwear~n~oyoq kiyim",
+  r:"For work, I prefer {formal} clothes, but on weekends I {put on} {casual} jeans and a {cotton} shirt. Yesterday I bought a {trendy} {leather} jacket that really {suit|suits} me. The {sleeve}s are not too {tight}, and the blue colour {match|matches} my shoes. When I get home, I always {slip off} my shoes and {hang up} my {outfit} neatly.",
+  rq:"The writer wears formal clothes on weekends.|F|Dam olish kunlari kundalik ('casual') kiyim kiyishi aytilgan.;The new jacket is made of leather.|T|Matnda 'a trendy leather jacket' deyilgan.;The sleeves of the jacket are too tight.|F|Matnda 'The sleeves are not too tight' (yenglari juda tor emas) deyilgan.;The colour matches the writer's shoes.|T|Matnda 'the blue colour matches my shoes' deyilgan.;The writer hangs up the outfit at home.|T|Oxirgi gapda kiyimini tartibli ilib qo'yishi ('hang up') aytilgan.",
+  abc:"This green colour really ___s you; you look great!|suit|fit|match;I prefer ___ clothes like T-shirts and trainers on holiday.|casual|formal|tight;The ___ on my jacket broke, so I can't close it.|zip|collar|sleeve;These shoes don't ___ me—they are one size too small.|fit|suit|match;Uzbekistan is famous for soft, high-quality ___.|cotton|leather|pattern",
+  dd:"Please ___ your muddy boots at the door.|slip off;It's chilly outside, so ___ your warm scarf.|put on;We love to ___ in nice clothes for wedding parties.|dress up;Always ___ your coat in the wardrobe after work.|hang up;Kids quickly ___ their shoes because they grow fast.|grow out of",
+  m:"outfit|a set of clothes worn together for an occasion;fabric|cloth or material used for making clothes;striped|marked with long lines of different colours;loose|not tight and allowing free movement;pocket|a small bag sewn into clothes to hold things",
+  wf:"She wore a ___ (TRADITION) atlas dress to the festival.|traditional|tradition|traditionally|untraditional;Those boots look very ___ (STYLE) and modern.|stylish|style|stylist|unstylish;Jeans are ___ (SUIT) for a formal job interview.|unsuitable|suit|suitable|suitably;The garden looked bright and ___ (COLOUR) in spring.|colourful|colour|colourless|coloured;Her first ___ (IMPRESS) of the fashion show was great.|impression|impress|impressive|unimpressive"
+},
+{
+  t:"16. Crime and the Law", lvl:"B1",
+  v:"crime|jinoyat|qonunga zid harakat;law|qonun|davlat qoidalari;police|politsiya|tartib posbonlari;thief|o'g'ri|birovning mulkini oluvchi;burglar|uy o'g'risi|binoga kirib o'g'irlovchi;robbery|talonchilik|kuch bilan o'g'irlash;witness|guvoh|voqeani ko'rgan shaxs;suspect|gumonlanuvchi|shubha ostidagi shaxs;judge|sudya|hukm chiqaruvchi;lawyer|advokat|huquq himoyachisi;court|sud|adolat mahkamasi;prison|qamoqxona|jazo o'tash joyi;fine|jarima|pul jazosi;guilty|aybdor|jinoyat qilgan;innocent|aybsiz|gunohsiz;evidence|dalil|isbotlovchi fakt;arrest|hibsga olmoq|qo'lga olish;investigate|tergov qilmoq|voqeani tekshirish;steal|o'g'irlamoq|ruxsatsiz olish;punish|jazolamoq|qilmishi uchun chora ko'rish",
+  p:"break into|buzib kirmoq|uyga noqonuniy kirish;get away with|jazosiz qolmoq|qochib qutulish;give in|taslim bo'lmoq|politsiyaga topshirilish;let off|kechirib yubormoq|yengil jazo berish;put away|qamoqqa olmoq|panjara ortiga qo'yish;make off|qochib ketmoq|tezda g'oyib bo'lish;turn in|topshirmoq|politsiyaga xabar berish;look into|o'rganib chiqmoq|ishni tergov qilish;hold up|to'xtatib talamoq|qurolli hujum qilish;own up|aybini tan olmoq|rostini aytish",
+  w:"CRIME|crime~n~jinoyat^criminal~n~jinoyatchi^criminal~adj~jinoiy^criminally~adv~jinoiy tarzda^decriminalize~v~jinoyatdan chiqarmoq;ROB|rob~v~talamoq^robber~n~talonchi^robbery~n~talonchilik^robbed~adj~talangan^robbing~n~talash;THIEF|thief~n~o'g'ri^thieves~n~o'g'rilar^theft~n~o'g'irlik^thieving~n~o'g'rilik^thievish~adj~o'g'ri tabiatli;BURGLAR|burglar~n~uy o'g'risi^burglary~n~uy o'g'irligi^burgle~v~uyga o'g'irlikka kirmoq^burgled~adj~tunalgan^burglar-proof~adj~o'g'ridan himoyalangan;LAW|law~n~qonun^lawyer~n~advokat^lawful~adj~qonuniy^unlawful~neg~noqonuniy^lawless~neg~qonunsiz;PUNISH|punish~v~jazolamoq^punishment~n~jazo^punishable~adj~jazolanadigan^unpunished~neg~jazosiz^punishing~adj~og'ir/mashaqqatli;INVESTIGATE|investigate~v~tergov qilmoq^investigation~n~tergov^investigator~n~tergovchi^investigative~adj~tergovga oid^uninvestigated~neg~tekshirilmagan;PROVE|prove~v~isbotlamoq^proof~n~isbot^proven~adj~isbotlangan^unproven~neg~isbotlanmagan^disprove~neg~rad etmoq;LEGAL|legal~adj~qonuniy^illegal~neg~noqonuniy^legally~adv~qonuniy tarzda^illegally~adv~noqonuniy tarzda^legalize~v~qonuniylashtirmoq;JUST|just~adj~adolatli^justice~n~adolat^injustice~neg~adolatsizlik^unjust~neg~adolatsiz^justly~adv~adolat bilan",
+  r:"Last night a {burglar} tried to {break into} a local shop to {steal} cash. Luckily, a brave {witness} called the {police}. Officers arrived quickly to {investigate} and found clear {evidence} on camera. They managed to {arrest} the {suspect} before he could {make off}. In {court}, the {judge} decided he was {guilty} and ordered him to pay a heavy {fine}.",
+  rq:"A burglar tried to break into a shop at night.|T|Matnda 'Last night a burglar tried to break into a local shop' deyilgan.;Nobody saw the crime happen.|F|Matnda jasur guvoh ('a brave witness') politsiyani chaqirgani aytilgan.;Police found evidence on camera.|T|Matnda 'found clear evidence on camera' deyilgan.;The suspect escaped completely.|F|Politsiya uni qochib ketishidan oldin hibsga olgan ('arrest the suspect before he could make off').;The judge found the suspect guilty.|T|Oxirgi gapda sudya uni aybdor ('guilty') deb topgani aytilgan.",
+  abc:"He had to pay a parking ___ for leaving his car there.|fine|court|law;The ___ saw the accident and described the car to police.|witness|judge|thief;There was no ___ that he took the money, so he went free.|evidence|prison|robbery;Everyone is ___ until proven guilty in court.|innocent|guilty|suspect;Detectives are going to ___ the mysterious case.|investigate|steal|punish",
+  dd:"Someone tried to ___ the jewellery shop at midnight.|break into;The police promised to ___ the complaint immediately.|look into;Nobody should ___ cheating in an important exam.|get away with;The boy finally decided to ___ and admit he broke the window.|own up;The thief grabbed the bag and tried to ___ down the street.|make off",
+  m:"burglar|a person who enters a building illegally to steal things;judge|the official who makes decisions in a law court;suspect|a person believed by police to have committed a crime;fine|an amount of money you must pay as a punishment;evidence|facts or objects that show whether something is true",
+  wf:"Parking in front of the hospital gate is ___ (LEGAL).|illegal|legal|legally|legalize;A senior ___ (INVESTIGATE) led the police team.|investigator|investigate|investigation|uninvestigated;The crime did not go ___ (PUNISH) in the end.|unpunished|punish|punishment|punishable;We need solid ___ (PROVE) before accusing anyone.|proof|prove|proven|disprove;People protested against the ___ (JUST) of the decision.|injustice|just|justice|justly"
+},
+{
+  t:"17. Entertainment and Arts", lvl:"B1",
+  v:"concert|konsert|jonli musiqa kechasi;stage|sahna|ijrochilar maydoni;actor|aktyor|rol ijrochisi;director|rejissyor|film boshqaruvchisi;plot|syujet|asar voqealari;scene|sahna ko'rinishi|film qismi;comedy|komediya|kulgili film;documentary|hujjatli film|real voqealar filmi;exhibition|ko'rgazma|san'at namoyishi;gallery|galereya|rasmlar zali;sculpture|haykal|tosh/yog'och san'ati;novel|roman|katta badiiy kitob;author|muallif|kitob yozuvchisi;review|taqriz|tanqidiy baho;character|qahramon|asar personaji;perform|ijro etmoq|sahnada chiqish qilish;applaud|qarsak chalmoq|olqishlamoq;rehearse|repetitsiya qilmoq|oldindan mashq qilish;entertaining|qiziqarli|zavqli;masterpiece|durdona|eng yuksak san'at asari",
+  p:"put on|sahnalashtirmoq|spektakl ko'rsatish;act out|rol o'ynamoq|harakat bilan ko'rsatish;turn up|ovozni ko'tarmoq|musiqani balandlatish;turn down|ovozni pasaytirmoq|tovushni kamaytirish;book up|joylar band bo'lmoq|chiptalar tugashi;come out|ekranga chiqmoq|yangi film taqdimoti;make up|to'qib chiqarmoq|hikoya yaratish;show off|mahorat ko'rsatmoq|namoyish qilish;tune in|efirga ulanmoq|radio/TV ko'rish;take part in|ishtirok etmoq|tadbirda qatnashish",
+  w:"PERFORM|perform~v~ijro etmoq^performance~n~ijro/chiqish^performer~n~ijrochi^performing~adj~ijro etuvchi^underperform~neg~sust ijro etmoq;ENTERTAIN|entertain~v~ko'nglini olmoq^entertainment~n~ko'ngilochar dastur^entertainer~n~san'atkor^entertaining~adj~qiziqarli^unentertaining~neg~zerikarli;ART|art~n~san'at^artist~n~rassom/san'atkor^artistic~adj~badiiy^artistically~adv~badiiy tarzda^artwork~n~san'at asari;PAINT|paint~v~chizmoq/bo'yamoq^painter~n~rassom^painting~n~kartina^painted~adj~bo'yalgan^unpainted~neg~bo'yalmagan;EXHIBIT|exhibit~v~namoyish etmoq^exhibition~n~ko'rgazma^exhibitor~n~ko'rgazma ishtirokchisi^exhibited~adj~namoyish etilgan^unexhibited~neg~ko'rsatilmagan;IMAGINE|imagine~v~tasavvur qilmoq^imagination~n~tasavvur^imaginative~adj~serfantaziya^unimaginative~neg~fantaziyasiz^imaginary~adj~xayoliy;AMUSE|amuse~v~kuldirmoq^amusement~n~kulgi/zavq^amusing~adj~kulgili^amused~adj~xursand bo'lgan^unamused~neg~kulmagan/xafa;DRAMA|drama~n~drama^dramatic~adj~dramatik^dramatically~adv~keskin tarzda^dramatist~n~dramaturg^dramatize~v~sahnalashtirmoq;PHOTOGRAPH|photograph~v~suratga olmoq^photographer~n~fotograf^photography~n~fotografiya^photographic~adj~fotografik^photogenic~adj~suratga chiroyli tushadigan;WRITE|write~v~yozmoq^writer~n~yozuvchi^writing~n~yozuv^written~adj~yozma^unwritten~neg~yozilmagan",
+  r:"Our school decided to {put on} a short {comedy} this Friday. Every {actor} worked hard to {rehearse} each {scene} on {stage}. The {plot} is based on a famous {novel}, and seats began to {book up} fast. After we {perform}ed the final act, everyone started to {applaud}. A local newspaper wrote a glowing {review}, calling our show truly {entertaining}.",
+  rq:"The school performed a documentary film.|F|Maktab hujjatli film emas, qisqa komediya ('a short comedy') sahnalashtirgan.;The actors practised their scenes beforehand.|T|Matnda 'worked hard to rehearse each scene' deyilgan.;Seats were booked up quickly.|T|Matnda 'seats began to book up fast' deyilgan.;The audience clapped at the end.|T|Matnda 'everyone started to applaud' (hamma qarsak chaldi) deyilgan.;The newspaper wrote a negative review.|F|Aksincha, 'a glowing review' (juda ijobiy taqriz) yozgan.",
+  abc:"The film had a confusing ___, so I didn't understand the ending.|plot|stage|gallery;We visited an art ___ to see paintings by local artists.|exhibition|comedy|concert;The Mona Lisa is considered a true ___.|masterpiece|review|scene;I read a positive ___ before buying tickets for the play.|review|author|sculpture;Actors need to ___ their lines many times before opening night.|rehearse|applaud|perform",
+  dd:"When does the new superhero movie ___ in cinemas?|come out;Could you ___ the music? I'm trying to study.|turn down;Our drama club is going to ___ a play next month.|put on;Over fifty students will ___ the school talent show.|take part in;I love this song—please ___ the volume!|turn up",
+  m:"documentary|a film that gives real facts about a subject;gallery|a room or building where works of art are shown;applaud|to hit your hands together to show you enjoyed a show;author|the person who wrote a book or story;character|a person in a book, film, or play",
+  wf:"The pianist gave an amazing ___ (PERFORM) last night.|performance|perform|performer|underperform;Writing fantasy stories requires great ___ (IMAGINE).|imagination|imagine|imaginary|unimaginative;He told a very ___ (AMUSE) joke that made us laugh.|amusing|amuse|amusement|unamused;She has a strong ___ (ART) talent for drawing.|artistic|art|artist|artwork;The wedding ___ (PHOTOGRAPH) took lovely pictures.|photographer|photograph|photography|photogenic"
+},
+{
+  t:"18. Feelings and Emotions", lvl:"A2-B1",
+  v:"cheerful|quvnoq|xushchaqchaq;anxious|xavotirli|tashvishlangan;confident|o'ziga ishongan|dadil;proud|faxrlangan|mamnun;disappointed|hafsalasi pir|umid uzilgan;embarrassed|uyalgan|xijolat bo'lgan;furious|g'azablangan|juda jahli chiqqan;grateful|minnatdor|rahmat aytuvchi;lonely|yolg'iz|do'stsiz his qilish;nervous|asabiy|hayajonlangan;relieved|yengil tortgan|xavotiri arigan;shocked|hayratda|kutilmagan holatdan;terrified|qo'rqib ketgan|juda qo'rqqan;delighted|juda xursand|baxtiyor;bored|zerikkan|qiziqish yo'qolgan;curious|qiziquvchan|bilishga intiluvchi;calm|vazmin|osoyishta;mood|kayfiyat|ruhiy holat;smile|tabassum qilmoq|kulimsiramoq;cry|yig'lamoq|ko'z yosh to'kmoq",
+  p:"cheer up|kayfiyatni ko'tarmoq|xursand bo'lish;calm down|tinchlanmoq|asabni bosish;freak out|vahimaga tushmoq|kuchli hayajonlanish;snap out of|o'ziga kelmoq|yomon kayfiyatdan chiqish;look forward to|intizorlik bilan kutmoq|xursand bo'lib kutish;burst out|birdan kulib/yig'lab yubormoq|hisni ushlay olmaslik;bottle up|ichida saqlamoq|dardini aytmaslik;open up|dilini ochmoq|his-tuyg'usini aytish;break down|yig'lab yubormoq|his-tuyg'uga berilib ketish;feel up to|kuchi/xohishi bo'lmoq|biror ishga tayyorlik",
+  w:"HAPPY|happy~adj~baxtli^happiness~n~baxt^happily~adv~baxtli tarzda^unhappy~neg~baxtsiz^unhappiness~neg~baxtsizlik;SAD|sad~adj~g'amgin^sadness~n~g'amginlik^sadly~adv~afsuski^sadden~v~xafa qilmoq^saddened~adj~ranjigan;ANGRY|angry~adj~jahli chiqqan^anger~n~g'azab^angrily~adv~g'azab bilan^anger~v~g'azablantirmoq^angered~adj~g'azablangan;ANXIOUS|anxious~adj~xavotirli^anxiety~n~xavotir^anxiously~adv~xavotir bilan^overanxious~adj~haddan tashqari xavotirli^unafraid~neg~qo'rqmas;CONFIDENT|confident~adj~ishonchli/dadil^confidence~n~ishonch^confidently~adv~dadil tarzda^overconfident~adj~o'ziga ortiqcha ishongan^unconfident~neg~ishonchsiz;DISAPPOINT|disappoint~v~xafa qilmoq^disappointment~n~umidsizlik^disappointed~adj~hafsalasi pir^disappointing~adj~kutilganidek emas^disappointingly~adv~afsuslanarli tarzda;EMBARRASS|embarrass~v~uyaltirmoq^embarrassment~n~xijolat^embarrassed~adj~uyalgan^embarrassing~adj~uyatli^unembarrassed~neg~uyalmagan;EXCITE|excite~v~hayajonlantirmoq^excitement~n~hayajon^excited~adj~hayajonlangan^exciting~adj~hayajonli^unexciting~neg~zerikarli;FRIGHTEN|frighten~v~qo'rqitmoq^fright~n~qo'rquv^frightened~adj~qo'rqqan^frightening~adj~qo'rqinchli^frighteningly~adv~qo'rqinchli tarzda;SURPRISE|surprise~v~hayratlantirmoq^surprise~n~kutilmagan voqea^surprised~adj~hayratlangan^surprising~adj~ajablanarli^surprisingly~adv~ajablanarlisi",
+  r:"Before my speaking test, I felt {nervous} and {anxious}. My teacher told me to {calm down} and stay {confident}. When I finished, I was so {relieved}! Later, I received a top score and felt {delighted} and {proud}. I am deeply {grateful} to my friends who always {cheer up|cheer} me {up} when I am in a bad {mood}.",
+  rq:"The writer felt completely relaxed before the test.|F|Matnda 'I felt nervous and anxious' (asabiy va xavotirli edim) deyilgan.;The teacher encouraged the writer to stay confident.|T|Matnda o'qituvchi 'stay confident' deb ruhlantirgani aytilgan.;The writer received a low score.|F|Matnda 'received a top score' (yuqori ball oldim) deyilgan.;The writer felt proud after getting the results.|T|Matnda 'felt delighted and proud' deyilgan.;Friends help improve the writer's mood.|T|Oxirgi gapda do'stlari yomon kayfiyatda doim ko'nglini ko'tarishi ('cheer me up') aytilgan.",
+  abc:"I was so ___ when I found my lost keys in my bag!|relieved|furious|lonely;She felt ___ when she forgot her friend's name.|embarrassed|proud|cheerful;My parents were ___ of me when I won the prize.|proud|bored|anxious;He was ___ with himself for missing the easy goal.|disappointed|grateful|curious;I am very ___ for all the help you gave me.|grateful|terrified|nervous",
+  dd:"I really ___ seeing my grandparents during the holidays.|look forward to;Take a deep breath and ___ before you speak.|calm down;We bought flowers to ___ our friend after a hard day.|cheer up;It's unhealthy to ___ your feelings; talk to someone.|bottle up;I don't really ___ going to a party tonight; I'm tired.|feel up to",
+  m:"furious|extremely angry about something;curious|eager to learn or know more about something;terrified|extremely frightened or scared;cheerful|happy and positive in behaviour;mood|the way you feel at a particular time",
+  wf:"She spoke ___ (CONFIDENT) in front of the whole class.|confidently|confident|confidence|unconfident;The children jumped with ___ (EXCITE) on holiday morning.|excitement|excite|excited|unexciting;___ (SURPRISE), the test was easier than we thought.|Surprisingly|Surprise|Surprised|Surprising;Losing the final match was a huge ___ (DISAPPOINT).|disappointment|disappoint|disappointed|disappointing;The storm made a ___ (FRIGHTEN) noise at night.|frightening|frighten|fright|frightened"
+},
+{
+  t:"19. City Life and Places", lvl:"A2-B1",
+  v:"square|maydon|shahar markazi;bridge|ko'prik|daryo ustidagi yo'l;skyscraper|osmono'par bino|juda baland bino;pavement|yo'lak|piyodalar yo'li;crossroads|chorraha|yo'llar kesishmasi;roundabout|aylanma yo'l|transport aylanasi;museum|muzey|tarixiy buyumlar joyi;cathedral|ibodatxona/sobor|yirik tarixiy bino;market|bozor|savdo maydoni;harbour|bandargoh|kemalar to'xtash joyi;crowded|gavjum|odam ko'p;lively|jonli/serharakat|qaynayotgan joy;historic|tarixiy|qadimiy ahamiyatli;ancient|qadimgi|juda eski;pedestrian|piyoda|yurib ketayotgan kishi;subway|metro|yerosti poyezdi;monument|yodgorlik|haykal/obida;factory|zavod|ishlab chiqarish korxonasi;park|bog'|dam olish hududi;downtown|shahar markazi|asosiy biznes hududi",
+  p:"get around|shahar bo'ylab yurmoq|transportda aylanish;drop by|yo'l-yo'lakay kirmoq|qisqa kirib o'tish;come across|duch kelmoq|tasodifan topib olish;hang around|aylanib yurmoq|bir joyda turish;knock down|buzib tashlamoq|eski binoni olish;build up|qurib kengaytirmoq|shahar rivojlanishi;slow down|sekinlashmoq|tezlikni kamaytirish;speed up|tezlashmoq|tezlikni oshirish;turn off|burilmoq|boshqa ko'chaga kirish;head for|tomon yo'l olmoq|manzilga yurish",
+  w:"HISTORY|history~n~tarix^historian~n~tarixchi^historic~adj~tarixiy (muhim)^historical~adj~tarixga oid^prehistoric~adj~ibtidoiy;CROWD|crowd~n~olomon^crowded~adj~gavjum^uncrowded~neg~bo'sh/siyrak^overcrowded~adj~haddan tashqari gavjum^crowd~v~to'planmoq;CENTRE|centre~n~markaz^central~adj~markaziy^centrally~adv~markazda^centralize~v~markazlashtirmoq^decentralize~neg~markazsizlashtirmoq;COMMERCE|commerce~n~savdo/tijorat^commercial~adj~tijoriy^commercially~adv~tijoriy jihatdan^commercialize~v~tijoratlashtirmoq^non-commercial~neg~notijoriy;INDUSTRY|industry~n~sanoat^industrial~adj~sanoatga oid^industrialize~v~sanoatlashtirmoq^industrious~adj~mehnatsevar^industrialist~n~sanoatchi;MODERN|modern~adj~zamonaviy^modernize~v~zamonaviylashtirmoq^modernization~n~modernizatsiya^modernity~n~zamonaviylik^postmodern~adj~postmodern;INHABIT|inhabit~v~yashamoq^inhabitant~n~aholi/yashovchi^inhabited~adj~odam yashaydigan^uninhabited~neg~kimsasiz^habitable~adj~yashashga yaroqli;POPULATE|populate~v~joylashmoq^population~n~aholi soni^populated~adj~aholili^overpopulated~adj~aholi zich^unpopulated~neg~aholisiz;PUBLIC|public~n~jamoatchilik^publicly~adv~oshkora^publicity~n~reklama/shov-shuv^publicize~v~e'lon qilmoq^republic~n~respublika;LOCAL|local~adj~mahalliy^locally~adv~mahalliy darajada^locality~n~hudud/joy^localize~v~mahalliylashtirmoq^locals~n~mahalliy aholi",
+  r:"Tashkent is a {lively} city where modern {skyscraper}s stand near {historic} {monument}s. It is easy to {get around} by {subway}, even when {downtown} is {crowded}. Yesterday I walked along the {pavement} and happened to {come across} a colourful {market} near the main {square}. Every {pedestrian} enjoys the clean {park}s and friendly atmosphere.",
+  rq:"Tashkent only has ancient buildings.|F|Matnda zamonaviy osmono'par binolar ('modern skyscrapers') ham borligi aytilgan.;The subway makes travelling around easy.|T|Matnda 'It is easy to get around by subway' deyilgan.;Downtown is never crowded.|F|Matnda 'even when downtown is crowded' (gavjum bo'lganda ham) deyilgan.;The writer found a market near the main square.|T|Matnda bosh maydon yonida rang-barang bozorga duch kelgani aytilgan.;Clean parks are appreciated by pedestrians.|T|Oxirgi gapda har bir piyoda toza bog'lardan zavqlanishi yozilgan.",
+  abc:"Always walk on the ___, not on the busy road.|pavement|roundabout|bridge;Registan is a famous ___ place in Samarkand.|historic|crowded|lively;Cars must stop to let every ___ cross safely.|pedestrian|skyscraper|factory;The bus is always ___ at 8 a.m. on weekdays.|crowded|ancient|downtown;We took the ___ because it is faster than driving.|subway|harbour|monument",
+  dd:"The metro is the easiest way to ___ this huge city.|get around;When I walk downtown, I often ___ lovely little bookshops.|come across;Drivers must ___ when they pass a school.|slow down;The city plans to ___ the old unsafe building.|knock down;Feel free to ___ my office if you are nearby.|drop by",
+  m:"skyscraper|a very tall modern building in a city;pedestrian|a person who is walking in a street;crossroads|a place where two roads meet and cross each other;harbour|an area of water where ships and boats stay safely;monument|a statue or building made to honour a person or event",
+  wf:"The hotel is ___ (CENTRE) located near the metro.|centrally|centre|central|centralize;That small island is completely ___ (INHABIT).|uninhabited|inhabit|inhabitant|inhabited;The city plans to ___ (MODERN) the old railway station.|modernize|modern|modernity|modernization;The ___ (POPULATE) of our city is growing rapidly.|population|populate|populated|unpopulated;We prefer buying vegetables grown ___ (LOCAL).|locally|local|locality|locals"
+},
+{
+  t:"20. Future Plans and Ambitions", lvl:"B1",
+  v:"goal|maqsad|erishiladigan marra;ambition|intilish|katta orzu;dream|orzu|kelajak istagi;plan|reja|tuzilgan tartib;opportunity|imkoniyat|qulay sharoit;challenge|sinov/qiyinchilik|yengish kerak to'siq;effort|harakat/intilish|sarflangan kuch;progress|o'sish/taraqqiyot|oldinga siljish;strategy|strategiya|aqlli reja;focus|diqqat|asosiy e'tibor;inspire|ilhomlantirmoq|kuch va g'oya berish;motivate|rag'batlantirmoq|harakatga undash;achieve|erishmoq|maqsadni zabt etish;determine|qat'iy qaror qilmoq|aniq belgilash;improve|yaxshilamoq|rivojlantirish;volunteer|ko'ngilli|bepul yordamchi;overseas|xorijda|dengiz ortida/chet elda;independent|mustaqil|o'ziga tayanadigan;patience|sabr|bardoshlilik;success|muvaffaqiyat|yuksak natija",
+  p:"aim for|maqsad qilmoq|yuqori natijaga intilish;keep up|davom ettirmoq|sur'atni saqlash;back down|chekinmoq|fikridan qaytish;press on|oldinga intilmoq|qiyinchilikda ham davom etish;plan ahead|oldindan rejalashtirmoq|kelajakni o'ylash;set out|maqsad qo'yib boshlamoq|katta ishga kirishish;work towards|sari intilmoq|maqsad uchun mehnat qilish;dream of|orzu qilmoq|kelajakni tasavvur qilish;take advantage of|foydalanib qolmoq|imkoniyatni boy bermaslik;pay off|o'z mevasini bermoq|mehnat samara berishi",
+  w:"AMBITION|ambition~n~intilish/orzu^ambitious~adj~intiluvchan^ambitiously~adv~katta maqsad bilan^unambitious~neg~intilishsiz^overambitious~adj~haddan tashqari katta rejali;MOTIVATE|motivate~v~rag'batlantirmoq^motivation~n~motivatsiya^motivated~adj~ishtiyoqli^unmotivated~neg~ishtiyoqsiz^motivational~adj~ruhlantiruvchi;INSPIRE|inspire~v~ilhomlantirmoq^inspiration~n~ilhom^inspiring~adj~ilhomlantiruvchi^inspired~adj~ilhomlangan^uninspiring~neg~ilhom bermaydigan;DETERMINE|determine~v~qat'iy qaror qilmoq^determination~n~qat'iyat^determined~adj~qat'iyatli^determinedly~adv~qat'iyat bilan^undetermined~neg~aniqlanmagan;SUCCEED|succeed~v~muvaffaqiyatga erishmoq^success~n~muvaffaqiyat^successful~adj~muvaffaqiyatli^unsuccessful~neg~omadsiz^successfully~adv~muvaffaqiyatli tarzda;ACHIEVE|achieve~v~erishmoq^achievement~n~yutuq^achiever~n~muvaffaqiyatli inson^achievable~adj~erishsa bo'ladigan^unachievable~neg~erishib bo'lmas;INDEPENDENT|independent~adj~mustaqil^independence~n~mustaqillik^independently~adv~mustaqil ravishda^dependent~neg~qaram^dependence~neg~qaramlik;PATIENT|patient~adj~sabrli^patience~n~sabr^patiently~adv~sabr bilan^impatient~neg~sabrsiz^impatiently~adv~sabrsizlik bilan;PREPARE|prepare~v~tayyorlamoq^preparation~n~tayyorgarlik^prepared~adj~tayyor^unprepared~neg~tayyorgarliksiz^preparatory~adj~tayyorlov;POSSIBLE|possible~adj~mumkin^possibility~n~imkoniyat^possibly~adv~ehtimol^impossible~neg~imkonsiz^impossibility~neg~imkonsizlik",
+  r:"Every student should {plan ahead} and set a clear {goal}. My biggest {ambition} is to study {overseas} and become {independent}. Although learning English can be a {challenge}, daily {effort} and {patience} always {pay off}. If you {take advantage of} every {opportunity} and {press on}, you will see steady {progress} and {achieve} true {success}.",
+  rq:"Setting clear goals is useful for students.|T|Matnda har bir talaba aniq maqsad qo'yishi ('set a clear goal') kerakligi aytilgan.;The writer wants to study overseas.|T|Matnda 'My biggest ambition is to study overseas' deyilgan.;Learning English requires no effort.|F|Matnda har kunlik harakat va sabr ('daily effort and patience') talab qilinishi aytilgan.;Patience and daily effort bring good results.|T|Matnda 'daily effort and patience always pay off' (albatta mevasini beradi) deyilgan.;Pressing on leads to steady progress.|T|Oxirgi gapda davom etish barqaror o'sishga ('steady progress') olib kelishi aytilgan.",
+  abc:"This internship is a golden ___ to learn new skills.|opportunity|challenge|patience;With daily practice, you will make fast ___.|progress|strategy|effort;Great teachers ___ students to believe in themselves.|inspire|achieve|volunteer;Learning a language takes time and ___.|patience|ambition|focus;She wants to work as a ___ at the animal shelter.|volunteer|goal|dream",
+  dd:"All your hard work will definitely ___ in the end!|pay off;Smart students ___ before the exam season starts.|plan ahead;You should ___ the free English club at school.|take advantage of;Even when tasks are hard, ___ and don't stop.|press on;I am going to ___ a Band 7 in my speaking test.|aim for",
+  m:"ambition|a strong desire to achieve something great;independent|able to live and make decisions without needing help;challenge|something new and difficult that tests your ability;strategy|a careful plan for achieving a long-term goal;volunteer|a person who does work without being paid",
+  wf:"She is a very ___ (AMBITION) young scientist.|ambitious|ambition|ambitiously|unambitious;Never arrive ___ (PREPARE) for an important exam.|unprepared|prepare|preparation|prepared;He waited ___ (PATIENT) for his turn at the desk.|patiently|patient|patience|impatient;Set realistic, ___ (ACHIEVE) targets for each week.|achievable|achieve|achievement|unachievable;She completed the project ___ (INDEPENDENT) without help.|independently|independent|independence|dependent"
+}
+];
+
+let curIdx = 0, curTab = 0;
+let state = {};
+
+function parseList(str){ return str.split(/;(?!\s)/).map(x=>x.split("|")); }
+function parseWF(str){
+  return str.split(";").map(row=>{
+    const [root, formsStr] = row.split("|");
+    const forms = (formsStr||"").split("^").map(f=>{
+      const [word, pos, uz] = f.split("~");
+      return {word:word||"", pos:pos||"n", uz:uz||""};
+    });
+    return {root:root||"", forms};
+  });
+}
+function shuffle(a){ const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; }
+function fmtReading(r){ return r.replace(/\{([^}]+)\}/g,(_,m)=>'<span class="hl">'+(m.includes('|')?m.split('|')[1]:m)+'</span>'); }
+
+function findVocabInfo(tp, word){
+  const list = parseList(tp.v);
+  const w = (word||"").toLowerCase();
+  const f = list.find(x=>x[0] && x[0].toLowerCase()===w);
+  return f ? '<b>"' + f[0] + '"</b> — <b>' + f[1] + '</b> (' + f[2] + ').' : '<b>"' + word + '"</b> — gap mazmuniga eng mos so\'z.';
+}
+function findPVInfo(tp, pv){
+  const list = parseList(tp.p);
+  const target = (pv||"").toLowerCase();
+  const f = list.find(x=>x[0] && x[0].toLowerCase()===target);
+  return f ? '<b>"' + f[0] + '"</b> — <b>' + f[1] + '</b> (' + f[2] + ').' : '<b>"' + pv + '"</b> — ushbu gapga mos keladigan ibora.';
+}
+function findWFInfo(tp, ans){
+  const list = parseWF(tp.w);
+  const a = (ans||"").toLowerCase();
+  for(const item of list){
+    const f = item.forms.find(x=>x.word.toLowerCase()===a || (x.word.toLowerCase()+"s")===a);
+    if(f){
+      return '<b>"' + ans + '"</b> — <b>' + (POS_UZ[f.pos]||f.pos) + '</b>, ma\'nosi: <b>' + f.uz + '</b> (o\'zak: ' + item.root + ').';
+    }
+  }
+  return '<b>"' + ans + '"</b> — ushbu gap tuzilishiga mos keladigan to\'g\'ri so\'z turkumi.';
+}
+
+function toggleFullscreen(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+  else document.exitFullscreen().catch(()=>{});
+}
+document.addEventListener("fullscreenchange", ()=>{
+  document.getElementById("fsBtn").textContent = document.fullscreenElement ? "✖ To'liq ekrandan chiqish" : "⛶ To'liq ekran";
+});
+
+function renderSidebar(){
+  const q = document.getElementById("searchBox").value.toLowerCase();
+  const box = document.getElementById("topicList");
+  box.innerHTML = TOPICS.map((tp,i)=>{
+    if(q && !tp.t.toLowerCase().includes(q)) return "";
+    return '<button class="topic-btn '+(i===curIdx?'active':'')+'" onclick="selectTopic('+i+')"><span>'+tp.t+'</span><span class="lvl">'+tp.lvl+'</span></button>';
+  }).join("");
+}
+
+function selectTopic(i){ curIdx=i; renderSidebar(); renderMain(); document.querySelector(".main").scrollIntoView({behavior:"smooth",block:"start"}); }
+function setTab(t){
+  curTab=t;
+  document.querySelectorAll(".tab").forEach((el,idx)=>el.classList.toggle("active",idx===t));
+  renderMain();
+}
+
+function renderMain(){
+  const tp = TOPICS[curIdx];
+  document.getElementById("tTitle").innerHTML = tp.t + ' <span class="lvl-badge">' + tp.lvl + '</span>';
+  const v = parseList(tp.v), p = parseList(tp.p), w = parseWF(tp.w);
+  const c = document.getElementById("content");
+
+  if(curTab===0){
+    c.innerHTML = '<div class="card"><h3>📘 Asosiy lug\'at <span class="tag tag-indigo">20 ta so\'z</span></h3>' +
+      '<table><tr><th>#</th><th>So\'z</th><th>O\'zbekcha tarjimasi</th><th>Tushuntirish</th></tr>' +
+      v.map((x,i)=>'<tr><td><b>'+(i+1)+'</b></td><td><span class="w-pill">'+x[0]+'</span></td><td><b>'+x[1]+'</b></td><td>'+x[2]+'</td></tr>').join("") +
+      '</table></div>';
+  } else if(curTab===1){
+    c.innerHTML = '<div class="card c-teal"><h3>🚀 Phrasal Verbs <span class="tag tag-teal">10 ta ibora</span></h3>' +
+      '<table><tr><th>#</th><th>Phrasal Verb</th><th>O\'zbekcha ma\'nosi</th><th>Izoh</th></tr>' +
+      p.map((x,i)=>'<tr><td><b>'+(i+1)+'</b></td><td><span class="p-pill">'+x[0]+'</span></td><td><b>'+x[1]+'</b></td><td>'+x[2]+'</td></tr>').join("") +
+      '</table></div>';
+  } else if(curTab===2){
+    c.innerHTML = '<div class="card c-amber">' +
+      '<h3>🧩 Word Formation <span class="tag tag-amber">10 ta o\'zak × 5 ta so\'z shakli</span></h3>' +
+      '<div class="wf-legend">' +
+        '<span><span class="pos pos-v">v</span> Fe\'l (Verb)</span>' +
+        '<span><span class="pos pos-n">n</span> Ot (Noun)</span>' +
+        '<span><span class="pos pos-adj">adj</span> Sifat (Adjective)</span>' +
+        '<span><span class="pos pos-adv">adv</span> Ravish (Adverb)</span>' +
+        '<span><span class="pos pos-neg">neg</span> Inkor shakl (Negative)</span>' +
+      '</div>' +
+      '<table><tr><th style="width:40px">#</th><th style="width:150px">O\'zak so\'z</th><th>5 ta so\'z turkumi va shakllari</th></tr>' +
+      w.map((item,i)=>
+        '<tr><td><b>'+(i+1)+'</b></td><td><span class="wf-root">'+item.root+'</span></td><td><div class="wf-list">' +
+        item.forms.map(f=>'<div class="wf-chip"><span class="pos pos-'+f.pos+'">'+f.pos+'</span><b>'+f.word+'</b><span class="uz">— '+f.uz+'</span></div>').join("") +
+        '</div></td></tr>'
+      ).join("") +
+      '</table></div>';
+  } else {
+    buildPractice(tp);
+  }
+}
+
+function buildPractice(tp){
+  const rq = parseList(tp.rq);
+  const abc = parseList(tp.abc).map(x=>({s:x[0], ans:x[1], opts:shuffle([x[1],x[2],x[3]])}));
+  const dd = parseList(tp.dd).map(x=>({s:x[0], ans:x[1]}));
+  const ddBank = shuffle(dd.map(x=>x.ans));
+  const mRaw = parseList(tp.m);
+  const mRight = shuffle(mRaw.map((x,idx)=>({def:x[1], origIdx:idx})));
+  const wf = parseList(tp.wf).map(x=>({s:x[0], ans:x[1], opts:shuffle([x[1],x[2],x[3],x[4]])}));
+
+  state = {
+    rq, abc, dd, ddBank, mRaw, mRight, wf,
+    rqSel:{}, abcSel:{}, wfSel:{},
+    ddPlaced:{}, pickedChip:null,
+    matchLeftSel:null, matchPairs:{}
+  };
+
+  const c = document.getElementById("content");
+  c.innerHTML =
+    '<div class="card c-sky" id="sec1">' +
+      '<h3>📖 1. Reading & Comprehension <span class="tag tag-sky">True / False • 5 savol</span></h3>' +
+      '<div class="reading-box">' + fmtReading(tp.r) + '</div>' +
+      rq.map((x,i)=>
+        '<div class="q-item">' +
+          '<div class="q-text"><b>'+(i+1)+'.</b> '+x[0]+'</div>' +
+          '<div class="opt-group">' +
+            '<button type="button" class="opt-btn" id="rq_'+i+'_T" onclick="pickOpt(\'rq\','+i+',\'T\')">True</button>' +
+            '<button type="button" class="opt-btn" id="rq_'+i+'_F" onclick="pickOpt(\'rq\','+i+',\'F\')">False</button>' +
+          '</div>' +
+          '<div class="exp-box" id="exp_rq_'+i+'"></div>' +
+        '</div>'
+      ).join("") +
+    '</div>' +
+
+    '<div class="card c-purple">' +
+      '<h3>🅰️ 2. Vocabulary in Context <span class="tag tag-purple">A / B / C • 5 savol</span></h3>' +
+      abc.map((x,i)=>
+        '<div class="q-item">' +
+          '<div class="q-text"><b>'+(i+1)+'.</b> '+x.s.replace('___','<b>________</b>')+'</div>' +
+          '<div class="opt-group">' +
+            x.opts.map((o,oi)=>'<button type="button" class="opt-btn" id="abc_'+i+'_'+oi+'" onclick="pickOpt(\'abc\','+i+','+oi+')"><b>'+['A','B','C'][oi]+')</b> '+o+'</button>').join("") +
+          '</div>' +
+          '<div class="exp-box" id="exp_abc_'+i+'"></div>' +
+        '</div>'
+      ).join("") +
+    '</div>' +
+
+    '<div class="card c-teal">' +
+      '<h3>🧲 3. Phrasal Verbs Drag & Drop <span class="tag tag-teal">Sudrab tashlang yoki bosing • 5 savol</span></h3>' +
+      '<div class="hint-note">💡 So\'zni sichqoncha bilan bo\'sh joyga sudrab tashlang <b>yoki</b> avval so\'zni, keyin bo\'sh katakni bosing. Olib tashlash uchun to\'ldirilgan katakni bosing.</div>' +
+      '<div class="bank" id="ddBank">' +
+        ddBank.map((w,i)=>'<div class="chip" id="chip_'+i+'" draggable="true" ondragstart="onDragStart(event,'+i+')" onclick="pickChip('+i+')">'+w+'</div>').join("") +
+      '</div>' +
+      dd.map((x,i)=>{
+        const parts = x.s.split("___");
+        const dz = '<span class="dropzone" id="dz_'+i+'" ondragover="onDragOver(event,'+i+')" ondragleave="onDragLeave('+i+')" ondrop="onDrop(event,'+i+')" onclick="clickZone('+i+')">...</span>';
+        const sentence = parts.length === 3 ? (parts[0]+dz+parts[1]+parts[2]) : (parts[0]+dz+(parts[1]||''));
+        return '<div class="q-item"><div class="q-text"><b>'+(i+1)+'.</b> '+sentence+'</div><div class="exp-box" id="exp_dd_'+i+'"></div></div>';
+      }).join("") +
+    '</div>' +
+
+    '<div class="card c-amber">' +
+      '<h3>🔗 4. English-to-English Matching <span class="tag tag-amber">Ma\'nosini moslashtiring • 5 juftlik</span></h3>' +
+      '<div class="hint-note">💡 Chap ustundan so\'zni tanlang, so\'ng o\'ng ustundan uning inglizcha ta\'rifini bosing.</div>' +
+      '<div class="match-grid">' +
+        '<div class="match-col">' +
+          mRaw.map((x,i)=>'<button type="button" class="m-btn" id="ml_'+i+'" onclick="clickLeft('+i+')"><span><b>'+(i+1)+'.</b> '+x[0]+'</span><span id="mlb_'+i+'"></span></button>').join("") +
+        '</div>' +
+        '<div class="match-col">' +
+          mRight.map((x,i)=>'<button type="button" class="m-btn" id="mr_'+i+'" onclick="clickRight('+i+')"><span><b>'+['A','B','C','D','E'][i]+'.</b> '+x.def+'</span><span id="mrb_'+i+'"></span></button>').join("") +
+        '</div>' +
+      '</div>' +
+      '<div class="exp-box" id="exp_match"></div>' +
+    '</div>' +
+
+    '<div class="card c-rose">' +
+      '<h3>🧩 5. Word Formation in Context <span class="tag tag-rose">To\'g\'ri so\'z turkumini tanlang (A/B/C/D) • 5 savol</span></h3>' +
+      wf.map((x,i)=>
+        '<div class="q-item">' +
+          '<div class="q-text"><b>'+(i+1)+'.</b> '+x.s.replace('___','<b>________</b>')+'</div>' +
+          '<div class="opt-group">' +
+            x.opts.map((o,oi)=>'<button type="button" class="opt-btn" id="wf_'+i+'_'+oi+'" onclick="pickOpt(\'wf\','+i+','+oi+')"><b>'+['A','B','C','D'][oi]+')</b> '+o+'</button>').join("") +
+          '</div>' +
+          '<div class="exp-box" id="exp_wf_'+i+'"></div>' +
+        '</div>'
+      ).join("") +
+    '</div>' +
+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button type="button" class="btn btn-r" onclick="checkPractice()">✅ Yakunlash va javob/izohlarni ko\'rish</button>' +
+      '<button type="button" class="btn btn-p" onclick="buildPractice(TOPICS[curIdx])">🔄 Qaytadan ishlash</button>' +
+    '</div>' +
+    '<div class="score-bar" id="scoreBar"></div>';
+}
+
+function pickOpt(type, qIdx, valOrIdx){
+  if(type==='rq'){
+    state.rqSel[qIdx] = valOrIdx;
+    ['T','F'].forEach(v=>{
+      const el = document.getElementById('rq_'+qIdx+'_'+v);
+      if(el) el.classList.toggle('selected', v===valOrIdx);
+    });
+  } else if(type==='abc'){
+    state.abcSel[qIdx] = {val:state.abc[qIdx].opts[valOrIdx], optIdx:valOrIdx};
+    [0,1,2].forEach(i=>{
+      const el = document.getElementById('abc_'+qIdx+'_'+i);
+      if(el) el.classList.toggle('selected', i===valOrIdx);
+    });
+  } else if(type==='wf'){
+    state.wfSel[qIdx] = {val:state.wf[qIdx].opts[valOrIdx], optIdx:valOrIdx};
+    [0,1,2,3].forEach(i=>{
+      const el = document.getElementById('wf_'+qIdx+'_'+i);
+      if(el) el.classList.toggle('selected', i===valOrIdx);
+    });
+  }
+}
+
+function onDragStart(e, chipIdx){ e.dataTransfer.setData("text/plain", String(chipIdx)); }
+function onDragOver(e, zIdx){ e.preventDefault(); const z=document.getElementById('dz_'+zIdx); if(z) z.classList.add("over"); }
+function onDragLeave(zIdx){ const z=document.getElementById('dz_'+zIdx); if(z) z.classList.remove("over"); }
+function onDrop(e, zIdx){
+  e.preventDefault();
+  const z=document.getElementById('dz_'+zIdx); if(z) z.classList.remove("over");
+  const chipIdx = Number(e.dataTransfer.getData("text/plain"));
+  if(!isNaN(chipIdx) && state.ddBank[chipIdx]) placeInZone(zIdx, state.ddBank[chipIdx], chipIdx);
+}
+function pickChip(chipIdx){
+  document.querySelectorAll(".chip").forEach(el=>el.classList.remove("picked"));
+  if(state.pickedChip && state.pickedChip.chipIdx === chipIdx){ state.pickedChip = null; return; }
+  state.pickedChip = {word:state.ddBank[chipIdx], chipIdx};
+  const ch = document.getElementById('chip_'+chipIdx);
+  if(ch) ch.classList.add("picked");
+}
+function clickZone(zIdx){
+  if(state.ddPlaced[zIdx]){
+    const old = state.ddPlaced[zIdx];
+    const ch = document.getElementById('chip_'+old.chipIdx);
+    if(ch) ch.classList.remove("used");
+    delete state.ddPlaced[zIdx];
+    const dz = document.getElementById('dz_'+zIdx);
+    if(dz){ dz.textContent = "..."; dz.classList.remove("filled","dz-ok","dz-err"); }
+    return;
+  }
+  if(state.pickedChip){
+    placeInZone(zIdx, state.pickedChip.word, state.pickedChip.chipIdx);
+    const ch = document.getElementById('chip_'+state.pickedChip.chipIdx);
+    if(ch) ch.classList.remove("picked");
+    state.pickedChip = null;
+  }
+}
+function placeInZone(zIdx, word, chipIdx){
+  if(state.ddPlaced[zIdx]){
+    const oldCh = document.getElementById('chip_'+state.ddPlaced[zIdx].chipIdx);
+    if(oldCh) oldCh.classList.remove("used");
+  }
+  state.ddPlaced[zIdx] = {word, chipIdx};
+  const ch = document.getElementById('chip_'+chipIdx);
+  if(ch) ch.classList.add("used");
+  const dz = document.getElementById('dz_'+zIdx);
+  if(dz){ dz.textContent = word; dz.classList.add("filled"); dz.classList.remove("dz-ok","dz-err"); }
+}
+
+function clickLeft(lIdx){
+  document.querySelectorAll("[id^='ml_']").forEach(el=>el.classList.remove("active-left"));
+  state.matchLeftSel = lIdx;
+  const el = document.getElementById('ml_'+lIdx);
+  if(el) el.classList.add("active-left");
+}
+function clickRight(rIdx){
+  if(state.matchLeftSel === null) return;
+  const lIdx = state.matchLeftSel;
+  for(const k in state.matchPairs){ if(state.matchPairs[k] === rIdx) delete state.matchPairs[k]; }
+  state.matchPairs[lIdx] = rIdx;
+  state.matchLeftSel = null;
+  renderMatchBadges();
+}
+function renderMatchBadges(){
+  document.querySelectorAll("[id^='ml_']").forEach(el=>{el.classList.remove("active-left"); el.style.borderColor="#cbd5e1";});
+  document.querySelectorAll("[id^='mr_']").forEach(el=>{el.style.borderColor="#cbd5e1";});
+  for(let i=0;i<state.mRaw.length;i++){
+    const lb=document.getElementById('mlb_'+i), rb=document.getElementById('mrb_'+i);
+    if(lb) lb.innerHTML = "";
+    if(rb) rb.innerHTML = "";
+  }
+  for(const lIdx in state.matchPairs){
+    const rIdx = state.matchPairs[lIdx];
+    const col = PAIR_COLORS[lIdx % PAIR_COLORS.length];
+    const badge = '<span class="m-badge" style="background:'+col+'">#'+(Number(lIdx)+1)+'</span>';
+    const lb=document.getElementById('mlb_'+lIdx), rb=document.getElementById('mrb_'+rIdx);
+    const ml=document.getElementById('ml_'+lIdx), mr=document.getElementById('mr_'+rIdx);
+    if(lb) lb.innerHTML = badge;
+    if(rb) rb.innerHTML = badge;
+    if(ml) ml.style.borderColor = col;
+    if(mr) mr.style.borderColor = col;
+  }
+}
+
+function showExp(id, ok, html){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.className = 'exp-box ' + (ok ? 'exp-ok' : 'exp-err');
+  el.style.display = 'block';
+  el.innerHTML = html;
+}
+
+function scrollToSec1(){
+  const s = document.getElementById("sec1");
+  if(s) s.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+
+/* Natija saytdagi "Natijalarim" va admin sahifasiga ham o'tadi */
+function saveScore(pct){
+  try{
+    const all = JSON.parse(localStorage.getItem("zea-student-tests")) || {}, key = "vm-" + (curIdx+1);
+    all[key] = Math.max(pct, all[key] || 0);
+    localStorage.setItem("zea-student-tests", JSON.stringify(all));
+  }catch(e){}
+}
+
+function checkPractice(){
+  const tp = TOPICS[curIdx];
+  let score = 0, total = 25;
+
+  // 1. Reading True/False
+  try {
+    state.rq.forEach((x,i)=>{
+      const sel = state.rqSel[i];
+      const ok = sel === x[1];
+      if(ok) score++;
+      ['T','F'].forEach(v=>{
+        const b = document.getElementById('rq_'+i+'_'+v);
+        if(!b) return;
+        b.classList.remove("correct","wrong");
+        if(v===x[1]) b.classList.add("correct");
+        else if(v===sel) b.classList.add("wrong");
+      });
+      const ansWord = x[1]==='T' ? 'True' : 'False';
+      const prefix = ok ? "✔ To'g'ri!" : ("✘ Noto'g'ri (To'g'ri javob: <b>" + ansWord + "</b>).");
+      showExp('exp_rq_'+i, ok, prefix + " <b>Izoh:</b> " + (x[2] || "Matn mazmuniga qarang."));
+    });
+  } catch(e){}
+
+  // 2. Vocabulary ABC
+  try {
+    state.abc.forEach((x,i)=>{
+      const sel = state.abcSel[i];
+      const ok = !!(sel && sel.val === x.ans);
+      if(ok) score++;
+      x.opts.forEach((o,oi)=>{
+        const b = document.getElementById('abc_'+i+'_'+oi);
+        if(!b) return;
+        b.classList.remove("correct","wrong");
+        if(o===x.ans) b.classList.add("correct");
+        else if(sel && sel.optIdx===oi) b.classList.add("wrong");
+      });
+      const prefix = ok ? "✔ To'g'ri!" : ("✘ Noto'g'ri (To'g'ri javob: <b>" + x.ans + "</b>).");
+      showExp('exp_abc_'+i, ok, prefix + " <b>Izoh:</b> " + findVocabInfo(tp, x.ans));
+    });
+  } catch(e){}
+
+  // 3. Phrasal Verbs Drag & Drop
+  try {
+    state.dd.forEach((x,i)=>{
+      const placed = state.ddPlaced[i];
+      const ok = !!(placed && placed.word === x.ans);
+      if(ok) score++;
+      const dz = document.getElementById('dz_'+i);
+      if(dz){
+        dz.classList.remove("dz-ok","dz-err");
+        dz.classList.add(ok ? "dz-ok" : "dz-err");
+      }
+      const prefix = ok ? "✔ To'g'ri!" : ("✘ Noto'g'ri (To'g'ri javob: <b>" + x.ans + "</b>).");
+      showExp('exp_dd_'+i, ok, prefix + " <b>Izoh:</b> " + findPVInfo(tp, x.ans));
+    });
+  } catch(e){}
+
+  // 4. Matching
+  try {
+    let mOk = 0;
+    let mItemsHtml = "";
+    state.mRaw.forEach((x,lIdx)=>{
+      const rIdx = state.matchPairs[lIdx];
+      const rightItem = rIdx !== undefined ? state.mRight[rIdx] : null;
+      const isRight = !!(rightItem && rightItem.origIdx === lIdx);
+      if(isRight){ mOk++; score++; }
+      const trueRIdx = state.mRight.findIndex(r=>r.origIdx === lIdx);
+      const letter = ['A','B','C','D','E'][trueRIdx];
+      mItemsHtml += '<div class="match-exp-item" style="background:'+(isRight?'#dcfce7':'#fee2e2')+'">' +
+        (isRight?'✔ ':'✘ ') + '<b>' + (lIdx+1) + ' → ' + letter + '</b>: ' + findVocabInfo(tp, x[0]) + ' <i>(' + x[1] + ')</i></div>';
+    });
+    showExp("exp_match", mOk===5, '<b>Matching natijasi: ' + mOk + '/5</b><div class="match-exp-list">' + mItemsHtml + '</div>');
+  } catch(e){}
+
+  // 5. Word Formation ABCD
+  try {
+    state.wf.forEach((x,i)=>{
+      const sel = state.wfSel[i];
+      const ok = !!(sel && sel.val === x.ans);
+      if(ok) score++;
+      x.opts.forEach((o,oi)=>{
+        const b = document.getElementById('wf_'+i+'_'+oi);
+        if(!b) return;
+        b.classList.remove("correct","wrong");
+        if(o===x.ans) b.classList.add("correct");
+        else if(sel && sel.optIdx===oi) b.classList.add("wrong");
+      });
+      const prefix = ok ? "✔ To'g'ri!" : ("✘ Noto'g'ri (To'g'ri javob: <b>" + x.ans + "</b>).");
+      showExp('exp_wf_'+i, ok, prefix + " <b>Izoh:</b> " + findWFInfo(tp, x.ans));
+    });
+  } catch(e){}
+
+  const sb = document.getElementById("scoreBar");
+  if(sb){
+    sb.style.display = "block";
+    const pct = Math.round(score/total*100);
+    saveScore(pct);
+    const msg = pct>=80 ? "A'lo natija!" : pct>=60 ? "Yaxshi harakat!" : "Izohlarni o'qib, qaytadan ishlab ko'ring!";
+    sb.innerHTML = '🏆 Umumiy natija: ' + score + ' / ' + total + ' (' + pct + '%) — ' + msg +
+      '<br><span style="font-size:13px;font-weight:500">Barcha 25 ta savolning to\'g\'ri javobi va izohi har bir mashq ostida ochildi.</span> ' +
+      '<button type="button" onclick="scrollToSec1()" style="margin-left:8px;padding:5px 10px;border:none;border-radius:8px;background:#fff;color:#4f46e5;font-weight:700;cursor:pointer">⬆️ 1-mashqdan ko\'rish</button>';
+  }
+}
+
+function printPDF(withKeys){
+  const tp = TOPICS[curIdx];
+  const v = parseList(tp.v), p = parseList(tp.p), w = parseWF(tp.w);
+  const rq = parseList(tp.rq), abc = parseList(tp.abc), dd = parseList(tp.dd), m = parseList(tp.m), wf = parseList(tp.wf);
+  const ddBank = shuffle(dd.map(x=>x[1]));
+  const mRight = shuffle(m.map((x,idx)=>({def:x[1], origIdx:idx})));
+
+  const pa = document.getElementById("printArea");
+  pa.innerHTML =
+    '<h1>' + tp.t + ' (' + tp.lvl + ')</h1>' +
+    '<p style="margin-bottom:8px;color:#475569">Zuxriddin Academy | @englishzuxriddin • Vocabulary & Context Practice</p>' +
+    '<h2>1. Vocabulary (20 words)</h2>' +
+    '<table><tr><th>#</th><th>Word</th><th>Uzbek</th><th>Explanation</th></tr>' +
+      v.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>').join("") +
+    '</table>' +
+    '<h2>2. Phrasal Verbs (10)</h2>' +
+    '<table><tr><th>#</th><th>Phrasal Verb</th><th>Uzbek</th><th>Explanation</th></tr>' +
+      p.map((x,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+x[0]+'</b></td><td>'+x[1]+'</td><td>'+x[2]+'</td></tr>').join("") +
+    '</table>' +
+    '<div class="page-break"></div>' +
+    '<h2>3. Word Formation (10 roots × 5 forms)</h2>' +
+    '<table><tr><th>#</th><th>Root</th><th>Derived Forms (v / n / adj / adv / neg)</th></tr>' +
+      w.map((item,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+item.root+'</b></td><td>'+item.forms.map(f=>'<b>'+f.word+'</b> <i>('+f.pos+')</i>: '+f.uz).join(" • ")+'</td></tr>').join("") +
+    '</table>' +
+    '<div class="page-break"></div>' +
+    '<h2>4. Reading Passage & True/False</h2>' +
+    '<div class="p-read">' + fmtReading(tp.r) + '</div>' +
+    '<ol style="margin-left:18px;margin-bottom:10px">' + rq.map(x=>'<li>'+x[0]+' — [ True / False ]</li>').join("") + '</ol>' +
+    '<h2>5. Vocabulary in Context (Circle A, B, or C)</h2>' +
+    '<ol style="margin-left:18px;margin-bottom:10px">' + abc.map(x=>{
+      const opts = shuffle([x[1],x[2],x[3]]);
+      return '<li>'+x[0].replace('___','__________')+' &nbsp; <b>A)</b> '+opts[0]+' &nbsp; <b>B)</b> '+opts[1]+' &nbsp; <b>C)</b> '+opts[2]+'</li>';
+    }).join("") + '</ol>' +
+    '<h2>6. Phrasal Verbs Gap-Fill (Choose from the box)</h2>' +
+    '<div class="p-bank">Word Bank: &nbsp; ' + ddBank.join(" &nbsp;•&nbsp; ") + '</div>' +
+    '<ol style="margin-left:18px;margin-bottom:10px">' + dd.map(x=>'<li>'+x[0].replace(/___/g,'____________')+'</li>').join("") + '</ol>' +
+    '<h2>7. English-to-English Matching</h2>' +
+    '<table><tr><th>Word</th><th>Match</th><th>Definition</th></tr>' +
+      m.map((x,i)=>'<tr><td><b>'+(i+1)+'.</b> '+x[0]+'</td><td style="text-align:center">___</td><td><b>'+['A','B','C','D','E'][i]+'.</b> '+mRight[i].def+'</td></tr>').join("") +
+    '</table>' +
+    '<h2>8. Word Formation in Context (Circle A, B, C, or D)</h2>' +
+    '<ol style="margin-left:18px;margin-bottom:10px">' + wf.map(x=>{
+      const opts = shuffle([x[1],x[2],x[3],x[4]]);
+      return '<li>'+x[0].replace('___','__________')+' &nbsp; [ '+opts.join(" / ")+' ]</li>';
+    }).join("") + '</ol>' +
+    (withKeys ? (
+      '<div class="page-break"></div>' +
+      '<h2>🔑 Answer Key & Explanations (Javoblar va izohlar)</h2>' +
+      '<p style="margin-bottom:6px"><b>Reading:</b><br>' + rq.map((x,i)=>(i+1)+'. <b>'+(x[1]==='T'?'True':'False')+'</b> — '+x[2]).join("<br>") + '</p>' +
+      '<p style="margin-bottom:6px"><b>Vocabulary ABC:</b> ' + abc.map((x,i)=>(i+1)+'. <b>'+x[1]+'</b>').join(" | ") + '</p>' +
+      '<p style="margin-bottom:6px"><b>Phrasal Verbs:</b> ' + dd.map((x,i)=>(i+1)+'. <b>'+x[1]+'</b>').join(" | ") + '</p>' +
+      '<p style="margin-bottom:6px"><b>Matching:</b> ' + m.map((_,i)=>(i+1)+'-'+['A','B','C','D','E'][mRight.findIndex(r=>r.origIdx===i)]).join(" | ") + '</p>' +
+      '<p><b>Word Formation:</b> ' + wf.map((x,i)=>(i+1)+'. <b>'+x[1]+'</b>').join(" | ") + '</p>'
+    ) : "");
+  window.print();
+}
+
+renderSidebar();
+renderMain();
+</script>
+</body>
+</html>

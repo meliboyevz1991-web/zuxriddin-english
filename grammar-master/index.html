@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grammar Master | Zuxriddin Academy</title>
+<style>
+:root{--bg:#f8fafc;--card:#fff;--txt:#0f172a;--mut:#475569;--indigo:#4f46e5;--teal:#0d9488;--amber:#d97706;--rose:#e11d48;--purple:#7c3aed;--sky:#0284c7;--ok:#16a34a;--err:#dc2626}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:linear-gradient(135deg,#eef2ff 0%,#f0fdfa 50%,#fff7ed 100%);color:var(--txt);display:flex;min-height:100vh}
+.brand-fixed{position:fixed;top:12px;right:16px;z-index:9999;background:linear-gradient(135deg,#4f46e5,#9333ea,#ec4899);color:#fff;padding:9px 16px;border-radius:14px;box-shadow:0 6px 18px rgba(79,70,229,.35);font-size:13.5px;font-weight:800;display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;text-decoration:none}
+.brand-fixed span{font-size:11.5px;font-weight:600;color:#fef08a}
+.sidebar{width:280px;background:linear-gradient(180deg,#0f172a 0%,#1e1b4b 55%,#312e81 100%);color:#e2e8f0;padding:18px 12px;overflow-y:auto;height:100vh;position:sticky;top:0;flex-shrink:0}
+.sidebar h2{font-size:18px;background:linear-gradient(90deg,#38bdf8,#f472b6,#facc15);-webkit-background-clip:text;-webkit-text-fill-color:transparent;padding:0 6px;margin-bottom:4px}
+.sidebar p{font-size:12px;color:#c7d2fe;margin-bottom:12px;padding:0 6px}
+.search{width:100%;padding:9px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.1);color:#fff;margin-bottom:12px;font-size:13px;outline:none}
+.search::placeholder{color:#cbd5e1}
+.topic-btn{width:100%;text-align:left;background:transparent;border:none;color:#e0e7ff;padding:9px 11px;border-radius:10px;cursor:pointer;font-size:13px;margin-bottom:4px;display:block;transition:.15s}
+.topic-btn:hover{background:rgba(255,255,255,.12);color:#fff}
+.topic-btn.active{background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(139,92,246,.35)}
+.main{flex:1;padding:24px 28px 70px;max-width:1120px;margin:0 auto;width:100%}
+.header{margin-bottom:18px;padding-right:200px}
+.header h1{font-size:25px;color:#1e1b4b;margin-bottom:8px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:8px}
+.btn{padding:9px 15px;border:none;border-radius:10px;cursor:pointer;font-size:13px;font-weight:700;transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.btn-p{background:linear-gradient(135deg,#4f46e5,#2563eb);color:#fff}
+.btn-s{background:linear-gradient(135deg,#0d9488,#10b981);color:#fff}
+.btn-r{background:linear-gradient(135deg,#e11d48,#f97316);color:#fff}
+.btn-fs{background:linear-gradient(135deg,#334155,#0f172a);color:#fff}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{padding:10px 18px;border-radius:12px;border:none;background:#fff;cursor:pointer;font-weight:700;color:var(--mut);font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.tab.t0.active{background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff}
+.tab.t1.active{background:linear-gradient(135deg,#e11d48,#9333ea);color:#fff}
+.card{background:var(--card);border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 4px 16px rgba(15,23,42,.06);border-top:5px solid var(--indigo)}
+.card.c-teal{border-top-color:var(--teal)}.card.c-amber{border-top-color:var(--amber)}.card.c-sky{border-top-color:var(--sky)}.card.c-purple{border-top-color:var(--purple)}.card.c-rose{border-top-color:var(--rose)}
+.card h3{font-size:17px;margin-bottom:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#1e293b}
+.tag{font-size:11px;padding:3px 9px;border-radius:99px;font-weight:700;text-transform:uppercase}
+.tag-indigo{background:#e0e7ff;color:#3730a3}.tag-teal{background:#ccfbf1;color:#115e59}.tag-amber{background:#fef3c7;color:#92400e}.tag-rose{background:#ffe4e6;color:#9f1239}.tag-purple{background:#f3e8ff;color:#6b21a8}.tag-sky{background:#e0f2fe;color:#075985}
+.bi-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lang-box{padding:15px 16px;border-radius:12px;line-height:1.7;font-size:14.5px}
+.lang-en{background:#eff6ff;border-left:4px solid #2563eb;color:#1e3a8a}
+.lang-uz{background:#f0fdf4;border-left:4px solid #16a34a;color:#14532d}
+.lang-title{font-size:11.5px;font-weight:800;text-transform:uppercase;margin-bottom:6px;opacity:.85}
+.formula-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.f-box{padding:14px;border-radius:12px;border:1px solid #e2e8f0}
+.f-pos{border-top:4px solid #16a34a;background:#f0fdf4}.f-neg{border-top:4px solid #dc2626;background:#fef2f2}.f-q{border-top:4px solid #2563eb;background:#eff6ff}
+.f-label{font-size:12px;font-weight:800;margin-bottom:6px;text-transform:uppercase}
+.f-struct{font-size:14px;font-weight:700;color:#0f172a;margin-bottom:6px}
+.f-ex{font-size:13px;color:#475569;font-style:italic}
+.rule-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.rule-item{padding:12px 15px;border-radius:10px;background:#faf5ff;border-left:4px solid #9333ea;font-size:14px;line-height:1.6}
+.sp-item{padding:12px 15px;border-radius:10px;background:#f0fdfa;border-left:4px solid #0d9488;font-size:14px;line-height:1.6}
+.sig-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.sig-pill{padding:5px 12px;border-radius:99px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;font-size:13px;font-weight:700}
+.err-list{display:flex;flex-direction:column;gap:10px}
+.err-card{padding:13px 16px;border-radius:12px;background:#fff1f2;border:1px solid #fecdd3;line-height:1.65;font-size:14px}
+.err-wrong{color:#be123c;text-decoration:line-through;font-weight:700}
+.err-right{color:#15803d;font-weight:800}
+.q-item{padding:12px 0;border-bottom:1px dashed #cbd5e1}
+.q-item:last-child{border-bottom:none}
+.q-text{font-size:15px;line-height:1.6;margin-bottom:8px}
+.opt-group{display:flex;flex-wrap:wrap;gap:8px}
+.opt-btn{padding:8px 14px;border-radius:10px;border:2px solid #cbd5e1;background:#fff;cursor:pointer;font-size:13.5px;font-weight:600;color:#334155;text-align:left}
+.opt-btn:hover{border-color:#6366f1;background:#eef2ff}
+.opt-btn.selected{border-color:#4f46e5;background:#4f46e5;color:#fff}
+.opt-btn.correct{border-color:#16a34a!important;background:#dcfce7!important;color:#14532d!important}
+.opt-btn.wrong{border-color:#dc2626!important;background:#fee2e2!important;color:#7f1d1d!important}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-radius:12px;background:#f0fdfa;border:2px dashed #14b8a6;margin-bottom:16px}
+.chip{padding:7px 14px;border-radius:99px;background:linear-gradient(135deg,#0d9488,#06b6d4);color:#fff;font-weight:700;font-size:13.5px;cursor:grab;user-select:none}
+.chip.picked{outline:3px solid #f59e0b;transform:scale(1.06)}
+.chip.used{opacity:.35;pointer-events:none}
+.dropzone{display:inline-block;min-width:110px;padding:4px 12px;margin:0 4px;border-radius:8px;border:2px dashed #0d9488;background:#f0fdfa;color:#0f766e;font-weight:700;text-align:center;cursor:pointer}
+.dropzone.filled{background:#0d9488;color:#fff;border-style:solid}
+.dropzone.dz-ok{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}
+.dropzone.dz-err{background:#dc2626!important;border-color:#dc2626!important;color:#fff!important}
+.exp-box{display:none;margin-top:9px;padding:10px 14px;border-radius:10px;font-size:13.5px;line-height:1.55;border-left:4px solid #6366f1}
+.exp-ok{background:#f0fdf4;border-left-color:#16a34a;color:#14532d}
+.exp-err{background:#fef2f2;border-left-color:#dc2626;color:#7f1d1d}
+.score-bar{margin-top:16px;padding:16px 20px;border-radius:14px;background:linear-gradient(135deg,#4f46e5,#9333ea);color:#fff;font-size:15.5px;font-weight:700;display:none;line-height:1.6}
+.hint-note{font-size:12.5px;color:#64748b;margin-bottom:10px;background:#f8fafc;padding:8px 12px;border-radius:8px;border-left:3px solid #94a3b8}
+#printArea{display:none}
+@media(max-width:850px){body{flex-direction:column}.sidebar{width:100%;height:auto;position:relative}.header{padding-right:0;margin-top:52px}.bi-grid,.formula-grid{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff}.sidebar,.main{display:none!important}
+  .brand-fixed{position:fixed;top:0;right:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea{display:block!important;padding:8px;font-size:11px;color:#0f172a}
+  #printArea h1{font-size:17px;color:#312e81;margin-bottom:4px;padding-right:180px}
+  #printArea h2{font-size:13px;margin:10px 0 5px;color:#4f46e5;border-bottom:1.5px solid #c7d2fe;padding-bottom:2px}
+  #printArea table{font-size:10.5px;margin-bottom:8px;width:100%;border-collapse:collapse}
+  #printArea th,#printArea td{padding:5px 7px;border:1px solid #cbd5e1;vertical-align:top}
+  .p-bank{border:1px dashed #0d9488;padding:6px 10px;margin-bottom:8px;font-weight:700}
+  .page-break{page-break-before:always}
+}
+
+.back-site{display:block;text-align:center;margin-bottom:14px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#facc15,#fb923c);color:#1e1b4b;font-weight:800;font-size:13.5px;text-decoration:none}
+.back-site:hover{filter:brightness(1.06)}
+a:focus-visible,button:focus-visible,input:focus-visible,.chip:focus-visible,.dropzone:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.main{min-width:0}.card{overflow-x:auto}
+@media(max-width:850px){
+  .brand-fixed{position:static;border-radius:0;flex-direction:row;justify-content:space-between;align-items:center;box-shadow:none}
+  .header{margin-top:0}.main{padding:18px 14px 50px}#topicList{max-height:190px;overflow-y:auto}.card{padding:16px 14px}
+}
+@media print{.back-site{display:none}}
+</style>
+</head>
+<body>
+
+<a class="brand-fixed" href="https://t.me/englishzuxriddin" target="_blank" rel="noopener">
+  Zuxriddin Academy
+  <span>@englishzuxriddin</span>
+</a>
+
+<aside class="sidebar">
+  <a class="back-site" href="/#general/grammar">← Saytga qaytish</a>
+  <h2>Grammar Master</h2>
+  <p>20 ta mavzu • Chuqur tahlil • 300 mashq</p>
+  <input class="search" id="searchBox" placeholder="Mavzu qidirish..." oninput="renderSidebar()">
+  <div id="topicList"></div>
+</aside>
+
+<main class="main">
+  <div class="header">
+    <h1 id="tTitle"></h1>
+    <div class="actions">
+      <button type="button" class="btn btn-fs" id="fsBtn" onclick="toggleFullscreen()">⛶ To'liq ekran</button>
+      <button type="button" class="btn btn-p" onclick="printPDF(false)">📄 PDF / Chop etish (O'quvchi)</button>
+      <button type="button" class="btn btn-s" onclick="printPDF(true)">🔑 PDF / Chop etish (Javoblar bilan)</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab t0 active" onclick="setTab(0)">📘 1. Chuqur Qoida va Formulalar (EN / UZ)</button>
+    <button type="button" class="tab t1" onclick="setTab(1)">🎯 2. Amaliy Mashqlar (15 savol)</button>
+  </div>
+
+  <div id="content"></div>
+</main>
+
+<div id="printArea"></div>
+
+<script>
+const TOPICS = [
+{
+  t:"1. Present Simple",
+  en:"The Present Simple describes regular habits, repeated routines, permanent states, scientific/general truths, and fixed future timetables (trains, flights, lessons). Unlike Present Continuous, it is NOT used for actions happening at the exact moment of speaking.",
+  uz:"Present Simple (Hozirgi oddiy zamon) har kunlik takrorlanuvchi odatlar, doimiy yashash/ishlash holatlari, tabiiy va ilmiy haqiqatlar hamda rasmiy jadvallar (poyezd, samolyot, dars vaqti) uchun ishlatiladi. Ayni soniyada bo'layotgan ish uchun ishlatilmaydi.",
+  f:["S + V1 (he/she/it + V-s/es)|She works in Tashkent.","S + do/does + not + V1|He doesn't drink coffee.","Do/Does + S + V1?|Does she speak English?"],
+  u:["<b>Habits & Routines (Odatlar):</b> I wake up at 6:30 and drink green tea every morning.","<b>Permanent States (Doimiy holatlar):</b> My parents live in Samarkand and work at a university.","<b>General Truths (Umumiy faktlar):</b> Water boils at 100°C. The Earth orbits the Sun.","<b>Fixed Timetables (Rasmiy jadvallar):</b> The train to Bukhara leaves at 8:15 tomorrow morning."],
+  sp:["<b>-s / -es / -ies imlosi:</b> -ch, -sh, -ss, -x, -o bilan tugasa <b>-es</b> (watch → watches, go → goes); undosh + y bo'lsa <b>-ies</b> (study → studies); unli + y bo'lsa faqat <b>-s</b> (play → plays).","<b>Chastota ravishlari o'rni:</b> always, usually, often, never asosiy fe'ldan OLDIN (She <b>always arrives</b> early), lekin 'to be' fe'lidan KEYIN keladi (He <b>is always</b> polite).","<b>'To be' alohida qoidasi:</b> am/is/are bor gapda 'do/does' ishlatilmaydi (Are you ready? — Do you be ready EMAS)."],
+  sig:"always, usually, often, sometimes, rarely, seldom, never, every day/week, on Mondays, twice a week",
+  err:["She don't like tea.|She doesn't like tea.|He/She/It bilan 'does' ishlatiladi va asosiy fe'ldan -s tushib qoladi.","Does he works here?|Does he work here?|'Does' yordamchi fe'li -s ni o'ziga oladi, asosiy fe'l V1 ('work') bo'ladi."],
+  mc:"My sister ___ English at a language centre.|teaches|teach|teaching|taught|'My sister' (she) bilan -ch dan keyin -es qo'shiladi: teaches.;Water ___ at 0°C.|freezes|freeze|is freezing|froze|Tabiiy faktlar doim Present Simple da bo'ladi.;___ your parents live in Samarkand?|Do|Does|Are|Is|'Parents' ko'plik bo'lgani uchun 'Do' ishlatiladi.;He ___ play football on weekdays.|doesn't|don't|isn't|aren't|'He' bilan inkor shakl 'doesn't + V1'.;The bus to Bukhara ___ at 8:00 a.m.|leaves|leave|leaving|left|Aniq jadval uchun Present Simple ishlatiladi.",
+  dd:"She ___ to school by metro every morning.|goes|'She' bilan 'go' -> 'goes'.;They ___ usually eat fast food.|don't|'They' bilan inkor yordamchi fe'l 'don't'.;___ he know your phone number?|Does|3-shaxs birlik so'roq gapda 'Does'.;The sun ___ in the east.|rises|Umumiy haqiqat, 3-shaxs birlikda 'rises'.;I ___ my homework after dinner.|do|'I' bilan asosiy fe'l V1 holatda qoladi.",
+  ec:"To'g'ri gapni tanlang:|Does he work on Saturdays?|Does he works on Saturdays?|Do he work on Saturdays?|'Does' kelganda asosiy fe'lga -s qo'shilmaydi.;To'g'ri gapni tanlang:|She never drinks coffee.|She never drink coffee.|She doesn't never drink coffee.|'Never' o'zi inkor beradi va 'she' bilan 'drinks' keladi.;To'g'ri gapni tanlang:|Where do they live?|Where they live?|Where does they live?|So'roq gapda 'Where + do + they + V1' tartibi kerak.;To'g'ri gapni tanlang:|My dad doesn't watch TV.|My dad don't watch TV.|My dad doesn't watches TV.|'My dad' (he) bilan 'doesn't + V1' ishlatiladi.;To'g'ri gapni tanlang:|He is always late.|He always is late.|He always late.|'Always' ravishi 'to be' (is) dan keyin keladi."
+},
+{
+  t:"2. Present Continuous",
+  en:"The Present Continuous describes actions happening at the exact moment of speaking, temporary situations happening around now, changing/developing trends, and definite personal future arrangements.",
+  uz:"Present Continuous (Hozirgi davomiy zamon) ayni gapirilayotgan soniyada davom etayotgan ishlar, vaqtinchalik holatlar (shu hafta/oyda), o'zgarib borayotgan jarayonlar va aniq kelishilgan shaxsiy rejalar uchun ishlatiladi.",
+  f:["S + am/is/are + V-ing|They are studying now.","S + am/is/are + not + V-ing|He isn't sleeping.","Am/Is/Are + S + V-ing?|Are you listening?"],
+  u:["<b>Happening Right Now (Ayni damda):</b> Look! It is snowing outside.","<b>Temporary Situations (Vaqtinchalik):</b> I am staying at my aunt's house this week.","<b>Changing Trends (O'zgarishlar):</b> Your English is getting better every day.","<b>Future Arrangements (Kelishilgan rejalar):</b> We are meeting the manager at 3 p.m. today."],
+  sp:["<b>-ing imlo qoidalari:</b> -e tushib qoladi (make → making); qisqa unli + bitta undosh bo'lsa undosh ikkilanadi (run → running, sit → sitting); -ie → -ying (lie → lying).","<b>Stative Verbs (Holat fe'llari):</b> know, believe, understand, love, hate, want, need, own, remember kabi fe'llar odatda Continuous da ishlatilmaydi (I know — I am knowing EMAS).","<b>'Always + V-ing' (Jahl chiqaruvchi odat):</b> He is always losing his keys! (U doim kalitini yo'qotib yuradi!)."],
+  sig:"now, right now, at the moment, currently, Look!, Listen!, today, this week/month",
+  err:["I am knowing the answer.|I know the answer.|'Know' holat fe'li (stative verb) bo'lgani uchun -ing olmaydi.","He working in the office now.|He is working in the office now.|'To be' (am/is/are) yordamchi fe'lini tushirib qoldirish xato."],
+  mc:"Listen! Someone ___ the piano upstairs.|is playing|plays|play|played|'Listen!' ayni damdagi harakatni bildiradi: is + V-ing.;We ___ for our exam at the moment.|are preparing|prepare|prepares|prepared|'At the moment' Present Continuous signal so'zidir.;She ___ a new novel this week.|is reading|reads|read|reading|Vaqtinchalik jarayon ('this week') uchun is + V-ing.;I ___ this song very much!|love|am loving|loving|is loving|'Love' holat fe'li, shuning uchun Present Simple ishlatiladi.;Why ___ you wearing a coat? It's warm!|are|do|is|am|'You' bilan 'are + V-ing' ishlatiladi.",
+  dd:"Look! The children ___ in the yard.|are running|'Look!' + ko'plik uchun 'are + V-ing'.;Be quiet! The baby ___.|is sleeping|Hozir sodir bo'layotgan ish: 'is sleeping'.;I ___ working from home today.|am|'I' bilan 'am' yordamchi fe'li keladi.;They ___ watching TV; they are studying.|aren't|Inkor ma'no, ko'plik uchun 'aren't'.;___ she talking on the phone?|Is|3-shaxs birlik so'roq gap 'Is' bilan boshlanadi.",
+  ec:"To'g'ri gapni tanlang:|He is writing an email right now.|He writing an email right now.|He writes an email right now.|Continuous da 'is' yordamchi fe'lini tushirib bo'lmaydi.;To'g'ri gapni tanlang:|I want a cup of tea.|I am wanting a cup of tea.|I wanting a cup of tea.|'Want' holat fe'li, Continuous shaklga kirmaydi.;To'g'ri gapni tanlang:|Are they coming to the party?|Do they coming to the party?|Is they coming to the party?|'They' bilan 'Are + V-ing' ishlatiladi.;To'g'ri gapni tanlang:|She isn't listening to music.|She doesn't listening to music.|She not listening to music.|Inkor shakl 'isn't + V-ing' bo'ladi.;To'g'ri gapni tanlang:|What are you doing now?|What do you doing now?|What you are doing now?|So'roq so'zdan keyin 'are + subject' keladi."
+},
+{
+  t:"3. Past Simple",
+  en:"The Past Simple is used for actions that started and finished at a definite time in the past, past habits, and a chain of completed events in a story.",
+  uz:"Past Simple (O'tgan oddiy zamon) o'tmishda aniq bir vaqtda boshlanib tugallangan ish-harakatlar, o'tmishdagi odatlar va hikoyalardagi ketma-ket sodir bo'lgan voqealar uchun ishlatiladi.",
+  f:["S + V2 (ed / irregular)|We visited Khiva last year.","S + didn't + V1|She didn't go to work.","Did + S + V1?|Did you see him?"],
+  u:["<b>Completed Past Action (Tugallangan ish):</b> I bought a new phone two days ago.","<b>Sequence of Events (Ketma-ketlik):</b> He opened the door, turned on the light, and sat down.","<b>Past States (O'tgan holat):</b> When I was a child, we lived near a river.","<b>Verb 'To be' (was / were):</b> I/he/she/it → <b>was</b>; we/you/they → <b>were</b>."],
+  sp:["<b>-ed imlo qoidalari:</b> -e bilan tugasa faqat -d (live → lived); undosh + y → -ied (try → tried); qisqa unli + undosh → ikkilanadi (stop → stopped, plan → planned).","<b>Noto'g'ri fe'llar (Irregular):</b> go → went, buy → bought, see → saw, send → sent, lose → lost — bularni yodlash shart.","<b>'Was/Were' bilan 'Did' kelmaydi:</b> Were you tired? (Did you be tired EMAS)."],
+  sig:"yesterday, last night/week/year, two days ago, in 2020, when I was young, the other day",
+  err:["Did you went to school?|Did you go to school?|'Did' kelganda asosiy fe'l V1 ('go') ga qaytadi.","They didn't be at home.|They weren't at home.|'Be' fe'lining o'tgan inkori 'wasn't / weren't' bo'ladi."],
+  mc:"We ___ a great movie last night.|watched|watch|watching|were watch|'Last night' tugagan vaqt: V2 ('watched').;She ___ her keys on the bus yesterday.|lost|lose|losed|losing|'Lose' noto'g'ri fe'l, V2 shakli 'lost'.;They ___ at home yesterday evening.|weren't|didn't be|wasn't|didn't|'Be' fe'lining ko'plik inkori 'weren't'.;___ you enjoy the concert?|Did|Were|Do|Was|Asosiy fe'l ('enjoy') bilan so'roq 'Did'.;He ___ buy the jacket because it was costly.|didn't|wasn't|don't|not|O'tgan zamon inkori: didn't + V1.",
+  dd:"I ___ to Samarkand in 2024.|went|'Go' fe'lining V2 shakli 'went'.;She ___ finish her project on time.|didn't|O'tgan zamon inkori 'didn't + V1'.;___ the weather sunny yesterday?|Was|'Weather' birlik ot, sifat bilan 'Was'.;We ___ very happy to see you.|were|'We' bilan 'be' fe'lining o'tgan shakli 'were'.;He ___ me a message an hour ago.|sent|'Send' noto'g'ri fe'l, V2 shakli 'sent'.",
+  ec:"To'g'ri gapni tanlang:|Did she call you yesterday?|Did she called you yesterday?|Was she call you yesterday?|'Did' dan keyin fe'l V1 ('call') bo'lishi shart.;To'g'ri gapni tanlang:|He didn't eat breakfast.|He didn't ate breakfast.|He wasn't eat breakfast.|'Didn't' dan keyin V1 ('eat') keladi.;To'g'ri gapni tanlang:|Where were you last night?|Where did you be last night?|Where was you last night?|'You' bilan 'were' ishlatiladi.;To'g'ri gapni tanlang:|I bought a new book yesterday.|I buyed a new book yesterday.|I bought a new book ago.|'Buy' ning V2 shakli 'bought'.;To'g'ri gapni tanlang:|They saw a famous actor.|They seen a famous actor.|They did saw a famous actor.|Past Simple da V2 ('saw') ishlatiladi."
+},
+{
+  t:"4. Past Continuous",
+  en:"The Past Continuous describes an action that was in progress at a specific time in the past, a background scene in a story, or a longer action interrupted by a shorter Past Simple event.",
+  uz:"Past Continuous (O'tgan davomiy zamon) o'tmishdagi aniq bir soatda davom etayotgan jarayonni, hikoyadagi fon manzarasini yoki boshqa qisqa harakat (Past Simple) bilan bo'lingan uzoq ish-harakatni ifodalaydi.",
+  f:["S + was/were + V-ing|I was reading at 8 p.m.","S + wasn't/weren't + V-ing|They weren't sleeping.","Was/Were + S + V-ing?|Was it raining?"],
+  u:["<b>Specific Past Moment (Aniq o'tgan payt):</b> At 9 p.m. yesterday, I was studying.","<b>Interrupted Action (Bo'lingan harakat):</b> I was cooking <b>when</b> the phone rang.","<b>Parallel Actions (Bir vaqtda):</b> <b>While</b> I was reading, he was listening to music.","<b>Story Background (Hikoya foni):</b> The sun was shining and birds were singing."],
+  sp:["<b>When vs While:</b> Odatda <b>While</b> dan keyin uzoq davomiy jarayon (Past Continuous), <b>When</b> dan keyin esa qisqa to'satdan bo'lgan harakat (Past Simple) keladi.","<b>Was vs Were:</b> I / he / she / it → <b>was</b>; we / you / they → <b>were</b>.","<b>Holat fe'llari:</b> Past Continuous da ham know, want, need kabi fe'llar ishlatilmaydi."],
+  sig:"at 5 p.m. yesterday, while, when, as, all day yesterday, this time last week",
+  err:["While I watched TV, he called.|While I was watching TV, he called.|'While' dan keyin davomiy jarayon (was watching) keladi.","They was playing football.|They were playing football.|Ko'plik ('They') bilan 'were' ishlatiladi."],
+  mc:"At 7 p.m. yesterday, we ___ dinner.|were having|had|have|are having|Aniq o'tgan soat ('At 7 p.m. yesterday') -> Past Continuous.;I ___ home when it started to rain.|was walking|walked|walk|am walking|Uzoq jarayon ('was walking') qisqa ish bilan bo'lindi.;While she ___, her brother was playing chess.|was cooking|cooked|cooks|is cooking|Bir vaqtda davom etgan ikki harakat: While + Past Continuous.;What ___ you doing at midnight?|were|was|did|are|'You' bilan 'were + V-ing' ishlatiladi.;They ___ listening when the teacher explained.|weren't|didn't|wasn't|aren't|'They' bilan inkor: 'weren't + V-ing'.",
+  dd:"He ___ a bike when he fell.|was riding|Bo'lingan davomiy harakat: 'was riding'.;They ___ football all afternoon.|were playing|Ko'plik ('They') + 'all afternoon' -> 'were playing'.;I ___ sleeping when you called.|wasn't|'I' bilan inkor 'wasn't'.;___ it snowing this morning?|Was|'It' bilan so'roq 'Was'.;While we ___ waiting, the bus arrived.|were|'We' bilan 'were' yordamchi fe'li.",
+  ec:"To'g'ri gapni tanlang:|I was driving when you called.|I drove when you were calling.|I was drive when you called.|Uzoq jarayon 'was driving', to'satdan bo'lgan ish 'called'.;To'g'ri gapni tanlang:|Were they studying at 10 p.m.?|Was they studying at 10 p.m.?|Did they studying at 10 p.m.?|'They' bilan 'Were + V-ing' ishlatiladi.;To'g'ri gapni tanlang:|She wasn't working yesterday morning.|She didn't working yesterday morning.|She not was working yesterday morning.|Inkor shakl 'wasn't + V-ing'.;To'g'ri gapni tanlang:|While I was reading, he slept.|While I reading, he slept.|While I am reading, he slept.|O'tgan zamonda 'was' yordamchi fe'li shart.;To'g'ri gapni tanlang:|What was he saying?|What he was saying?|What did he saying?|So'roq tartibi: What + was + S + V-ing."
+},
+{
+  t:"5. Present Perfect",
+  en:"The Present Perfect connects the past to the present. It is used for life experiences (without saying when), recent actions with a present result, and states that began in the past and still continue now.",
+  uz:"Present Perfect (Hozirgi tugallangan zamon) o'tmishni hozir bilan bog'laydi. Qachon bo'lgani muhim bo'lmagan hayotiy tajribalar, natijasi hozir ko'rinib turgan yaqin ishlar va o'tmishdan hozirgacha davom etayotgan holatlar uchun ishlatiladi.",
+  f:["S + have/has + V3|I have visited London.","S + haven't/hasn't + V3|He hasn't finished yet.","Have/Has + S + V3?|Have you ever tried sushi?"],
+  u:["<b>Life Experience (Tajriba):</b> Have you ever been to Dubai? I have never flown.","<b>Present Result (Hozirgi natija):</b> I have lost my keys (shuning uchun hozir uyga kira olmayapman).","<b>Unfinished Time (Tugamagan vaqt):</b> I have drunk three cups of tea <b>today</b>.","<b>Duration with Stative Verbs:</b> We have known each other <b>for</b> 10 years / <b>since</b> 2016."],
+  sp:["<b>Been vs Gone:</b> 'He has <b>been</b> to Paris' = borib qaytgan. 'He has <b>gone</b> to Paris' = ketgan, hali o'sha yerda.","<b>Since vs For:</b> <b>Since</b> + boshlanish nuqtasi (since 2019, since Monday); <b>For</b> + vaqt miqdori (for 3 years, for two hours).","<b>Just / Already / Yet:</b> 'Just' va 'already' have/has dan keyin, 'yet' esa inkor va so'roq gap OXIRIDA keladi."],
+  sig:"ever, never, just, already, yet, since, for, recently, so far, today, this year",
+  err:["I have seen him yesterday.|I saw him yesterday.|Aniq o'tgan vaqt ('yesterday', 'last week', 'in 2020') bilan Present Perfect ishlatilmaydi!","She has lived here since 5 years.|She has lived here for 5 years.|Vaqt davomiyligi ('5 years') bilan 'since' emas, 'for' keladi."],
+  mc:"I ___ already finished my homework.|have|has|had|am|'I' bilan 'have + V3' ishlatiladi.;She has lived in Tashkent ___ 2019.|since|for|ago|from|Boshlanish nuqtasi (2019) bilan 'since' keladi.;Have you ___ been to Samarkand?|ever|never|yet|just|So'roq gapda tajriba so'rash uchun 'ever' ishlatiladi.;He ___ called me yet.|hasn't|haven't|didn't|isn't|'Yet' inkor Present Perfect ('hasn't + V3') bilan keladi.;We have known each other ___ ten years.|for|since|during|in|Vaqt davomiyligi ('ten years') bilan 'for' keladi.",
+  dd:"She has ___ left the office.|just|'Hozirgina' ma'nosida 'just' have/has va V3 orasida keladi.;Have they ___ the new movie?|seen|'See' fe'lining V3 shakli 'seen'.;I have ___ tried skydiving, and I don't want to.|never|Inkor ma'noli tajriba: 'have never + V3'.;He ___ broken his phone screen.|has|'He' bilan 'has + V3' ishlatiladi.;We haven't decided ___.|yet|'Hali' ma'nosida 'yet' inkor gap oxirida keladi.",
+  ec:"To'g'ri gapni tanlang:|I have never eaten sushi.|I haven't never eaten sushi.|I have never ate sushi.|'Never' bilan 'have' bo'ladi va V3 ('eaten') ishlatiladi.;To'g'ri gapni tanlang:|She went to Bukhara last week.|She has gone to Bukhara last week.|She has went to Bukhara last week.|'Last week' aniq o'tgan vaqt, shuning uchun Past Simple.;To'g'ri gapni tanlang:|Has he finished his work yet?|Have he finished his work yet?|Did he finished his work yet?|'He' bilan 'Has + V3' ishlatiladi.;To'g'ri gapni tanlang:|I have known her for 3 years.|I know her for 3 years.|I have known her since 3 years.|Davomiylik bilan 'have known + for' keladi.;To'g'ri gapni tanlang:|They have just arrived.|They just have arrived.|They have arrived just.|'Just' yordamchi fe'l va V3 orasida turadi."
+},
+{
+  t:"6. Present Perfect Continuous",
+  en:"The Present Perfect Continuous emphasizes the DURATION of an activity that began in the past and is still continuing, or an activity that has just stopped and left a visible physical result.",
+  uz:"Present Perfect Continuous o'tmishda boshlanib hozirgacha davom etayotgan ish-harakatning DAVOMIYLIGIGA (qancha vaqtdan beri) yoki hozirgina tugab, ko'rinib turgan jismoniy natija qoldirgan jarayonga urg'u beradi.",
+  f:["S + have/has + been + V-ing|I have been studying for 2 hours.","S + haven't/hasn't + been + V-ing|He hasn't been sleeping well.","Have/Has + S + been + V-ing?|How long have you been waiting?"],
+  u:["<b>Ongoing Duration (Davomiylik):</b> She has been working at this school since 2020.","<b>Visible Result (Ko'rinadigan natija):</b> You are sweating! Have you been running?","<b>Temporary Repeated Actions:</b> I have been going to the gym a lot lately.","<b>Asking Duration:</b> How long have you been learning English?"],
+  sp:["<b>Present Perfect vs Continuous:</b> 'I have read 3 books' (natija/son muhim → Simple). 'I have been reading for 2 hours' (vaqt/jarayon muhim → Continuous).","<b>Stative Verbs:</b> know, like, own, be kabi fe'llar bilan bu zamon ishlatilmaydi (I have known him for 5 years — I have been knowing EMAS)."],
+  sig:"how long, for two hours, since morning, all day, lately, recently",
+  err:["I am studying English for 3 years.|I have been studying English for 3 years.|O'tmishdan hozirgacha davom etgan vaqt ('for 3 years') uchun Present Continuous ishlatilmaydi.","We have been knowing him for years.|We have known him for years.|'Know' holat fe'li, Continuous shaklga kirmaydi."],
+  mc:"How long ___ you been learning English?|have|has|are|were|'You' bilan 'have + been + V-ing'.;It ___ been raining all morning.|has|have|is|was|'It' bilan 'has + been + V-ing'.;My hands are dirty because I ___ in the garden.|have been working|work|worked|am working|Hozirgi ko'rinadigan natija sababi: have been + V-ing.;She has been ___ for the bus for 20 minutes.|waiting|waited|wait|waits|'Been' dan keyin V-ing ('waiting') keladi.;They ___ been living here very long.|haven't|hasn't|aren't|didn't|'They' bilan inkor: 'haven't been + V-ing'.",
+  dd:"I have been ___ this book since Monday.|reading|Davomiy jarayon: have been + V-ing ('reading').;He ___ been feeling tired lately.|has|'He' bilan 'has' yordamchi fe'li.;How long have you ___ waiting here?|been|Formula: have/has + been + V-ing.;We have been driving ___ three hours.|for|Vaqt miqdori ('three hours') bilan 'for'.;She has been teaching ___ 2018.|since|Aniq boshlanish yili ('2018') bilan 'since'.",
+  ec:"To'g'ri gapni tanlang:|I have been waiting for an hour.|I am waiting for an hour.|I have waiting for an hour.|'For an hour' davomiyligi uchun 'have been + V-ing' kerak.;To'g'ri gapni tanlang:|How long has she been working here?|How long is she working here?|How long has she working here?|'How long' bilan 'has + S + been + V-ing'.;To'g'ri gapni tanlang:|He has been running, so he is tired.|He has been run, so he is tired.|He have been running, so he is tired.|'He' bilan 'has been + V-ing'.;To'g'ri gapni tanlang:|They haven't been sleeping well.|They hasn't been sleeping well.|They haven't sleeping well.|'They' bilan 'haven't been + V-ing'.;To'g'ri gapni tanlang:|We have known him for years.|We have been knowing him for years.|We are knowing him for years.|'Know' holat fe'li, Continuous shaklga kirmaydi."
+},
+{
+  t:"7. Past Perfect",
+  en:"The Past Perfect ('the past before the past') is used to show clearly which of two past actions happened FIRST. It is also used with 'by + past time' and in reported speech.",
+  uz:"Past Perfect (O'tgan tugallangan zamon — 'o'tmishdan oldingi o'tmish') o'tmishda sodir bo'lgan ikki voqeadan qaysi biri OLDINROQ yuz berganini aniq ko'rsatish uchun ishlatiladi.",
+  f:["S + had + V3|The train had left when I arrived.","S + hadn't + V3|She hadn't seen him before.","Had + S + V3?|Had you finished by 6 p.m.?"],
+  u:["<b>Earlier Past Action (Oldingi harakat):</b> When we arrived at the cinema, the film <b>had already started</b>.","<b>By + Past Time:</b> By 2020, he had written three books.","<b>Past Cause (O'tgan sabab):</b> She was exhausted because she <b>had worked</b> all night.","<b>Before/After:</b> After they had eaten, they went for a walk."],
+  sp:["<b>Barcha shaxslar uchun bir xil:</b> I, you, he, she, it, we, they — hammasi bilan faqat <b>had + V3</b> ishlatiladi.","<b>Qisqartma 'd:</b> 'I'd finished' = 'I had finished' (V3 bilan); 'I'd go' = 'I would go' (V1 bilan).","<b>Bitta o'tgan ish bo'lsa:</b> Past Perfect ishlatilmaydi, oddiy Past Simple ishlatiladi."],
+  sig:"before, after, by the time, already, just, never, by 2015, until",
+  err:["When I arrived, the bus already left.|When I arrived, the bus had already left.|Oldinroq sodir bo'lgan ish (avtobus ketishi) Past Perfect ('had left') da bo'ladi.","She hadn't study for the test.|She hadn't studied for the test.|'Had / hadn't' dan keyin doim V3 ('studied') keladi."],
+  mc:"By the time we arrived, the concert ___.|had started|started|has started|was starting|'By the time + Past Simple' bilan oldingi ish Past Perfect da.;She didn't want to eat because she ___ already had lunch.|had|has|was|did|O'tgan zamondagi sabab: 'had + V3'.;___ you ever visited London before 2022?|Had|Have|Did|Were|O'tgan yildan ('before 2022') oldingi tajriba: 'Had + S + V3'.;I realized I ___ forgotten my wallet at home.|had|have|was|did|Oldinroq bo'lgan unutish harakati: 'had forgotten'.;They ___ finished the task before the deadline.|hadn't|haven't|didn't|weren't|'Before' bilan oldingi tugallanmagan ish: 'hadn't + V3'.",
+  dd:"The plane had ___ before we reached the gate.|taken off|'Take off' ning V3 shakli 'taken off'.;He was happy because he ___ passed the test.|had|O'tgan zamondagi sabab: 'had + V3'.;She ___ never seen snow before that trip.|had|'Before that trip' -> Past Perfect.;By 8 o'clock, I had ___ all my emails.|sent|'Send' ning V3 shakli 'sent'.;___ they left before the rain started?|Had|Past Perfect so'roq shakli 'Had' bilan boshlanadi.",
+  ec:"To'g'ri gapni tanlang:|When I got home, he had gone out.|When I got home, he has gone out.|When I had got home, he went out.|Oldinroq sodir bo'lgan harakat ('had gone out') Past Perfect da.;To'g'ri gapni tanlang:|She hadn't studied, so she failed.|She hadn't study, so she failed.|She didn't had studied, so she failed.|'Hadn't' dan keyin V3 ('studied') keladi.;To'g'ri gapni tanlang:|Had you met him before?|Did you had met him before?|Have you met him before yesterday?|Past Perfect so'roq: 'Had + S + V3'.;To'g'ri gapni tanlang:|By 10 p.m., they had finished.|By 10 p.m., they have finished.|By 10 p.m., they had finish.|'By + o'tgan vaqt' -> 'had + V3'.;To'g'ri gapni tanlang:|I knew I had seen her before.|I knew I saw her before.|I knew I have seen her before.|'Knew' (o'tgan zamon) dan oldingi voqea: 'had seen'."
+},
+{
+  t:"8. Future Simple (will)",
+  en:"We use 'will' for spontaneous decisions made at the moment of speaking, promises, offers, requests, and predictions based on personal opinion or belief rather than physical evidence.",
+  uz:"'Will' (Kelajak oddiy zamon) ayni gapirayotgan paytda qabul qilingan tezkor qarorlar, va'dalar, yordam takliflari, iltimoslar va shaxsiy fikrga asoslangan taxminlar uchun ishlatiladi.",
+  f:["S + will ('ll) + V1|I will help you.","S + won't (will not) + V1|He won't be late.","Will + S + V1?|Will you open the door?"],
+  u:["<b>Instant Decision (Tezkor qaror):</b> The phone is ringing. I'll answer it!","<b>Promise (Va'da):</b> I promise I won't tell anyone your secret.","<b>Offer (Taklif):</b> That bag looks heavy. I'll carry it for you.","<b>Opinion Prediction (Taxmin):</b> I think Uzbekistan will win the match."],
+  sp:["<b>Modal qoidasi:</b> 'Will' barcha shaxslar bilan o'zgarmaydi (He will — He wills EMAS) va undan keyin 'to' qo'yilmaydi (will go — will to go EMAS).","<b>Shall I / Shall we:</b> Taklif berishda 'I' va 'We' bilan 'Shall' ishlatiladi (Shall we go to the park?).","<b>Inkor qisqartma:</b> will + not = <b>won't</b>."],
+  sig:"I think, I believe, I hope, probably, maybe, perhaps, I promise, tomorrow, next week",
+  err:["I will to call you later.|I will call you later.|'Will' dan keyin 'to' ishlatilmaydi, to'g'ridan-to'g'ri V1 keladi.","He willn't come.|He won't come.|'Will not' ning to'g'ri qisqartmasi 'won't'."],
+  mc:"Don't worry, I ___ help you with your bags.|will|am|going|did|Shu zahoti berilgan taklif uchun 'will + V1'.;I think it ___ rain tomorrow.|will|is|was|does|'I think' bilan taxmin qilishda 'will' ishlatiladi.;She ___ tell anyone your secret, I promise.|won't|don't|isn't|not|Va'da berishda inkor shakl 'won't + V1'.;___ you open the door, please?|Will|Do|Are|Shall|Iltimos qilishda 'Will you + V1?' ishlatiladi.;Maybe they ___ arrive late tonight.|will|are|have|were|'Maybe' bilan kelajak taxmini: 'will + V1'.",
+  dd:"I'm thirsty. I ___ get some water.|will|Tezkor qaror uchun 'will'.;He ___ forget your birthday.|won't|'Will not' qisqartmasi 'won't'.;___ we have flying cars in 2050?|Will|Kelajak haqidagi savol 'Will' bilan boshlanadi.;I promise I will ___ you tonight.|call|'Will' dan keyin V1 ('call') keladi.;She will probably ___ the exam.|pass|'Probably' bilan 'will + V1'.",
+  ec:"To'g'ri gapni tanlang:|I will call you tomorrow.|I will to call you tomorrow.|I will calling you tomorrow.|'Will' dan keyin 'to' yoki '-ing' emas, V1 keladi.;To'g'ri gapni tanlang:|He won't come to the meeting.|He doesn't will come to the meeting.|He willn't come to the meeting.|'Will not' ning qisqa shakli 'won't'.;To'g'ri gapni tanlang:|Will she pass the test?|Will she passes the test?|Does she will pass the test?|'Will' dan keyin fe'lga -s qo'shilmaydi.;To'g'ri gapni tanlang:|I think they will win.|I think they winning.|I think they are win.|Taxmin ('I think') bilan 'will + V1'.;To'g'ri gapni tanlang:|It's cold. I'll close the window.|It's cold. I close the window.|It's cold. I'll closing the window.|Tezkor qaror uchun 'I'll + V1' ishlatiladi."
+},
+{
+  t:"9. Be going to",
+  en:"We use 'be going to' for future plans and intentions that were already decided BEFORE the moment of speaking, and for predictions based on clear physical evidence we can see or hear now.",
+  uz:"'Be going to' gapirishdan OLDIN o'ylab qo'yilgan rejalar va niyatlar hamda hozir ko'rib/eshitib turgan aniq dalilga asoslangan kelajak bashoratlari uchun ishlatiladi.",
+  f:["S + am/is/are + going to + V1|I am going to study abroad.","S + am/is/are + not + going to + V1|He isn't going to buy it.","Am/Is/Are + S + going to + V1?|Are you going to travel?"],
+  u:["<b>Prior Plans (Oldindan reja):</b> We have saved money; we are going to buy a car.","<b>Personal Intentions (Niyat):</b> I'm going to learn Spanish next year.","<b>Evidence Prediction (Dalilli bashorat):</b> Look at those dark clouds! It's going to rain.","<b>Immediate Danger:</b> Watch out! You are going to drop that glass!"],
+  sp:["<b>Will vs Going to:</b> Oldindan reja qilingan bo'lsa <b>going to</b>, ayni hozir qaror qilsa <b>will</b> ishlatiladi.","<b>'Going to go' qisqarishi:</b> Odatda 'I'm going to go to the park' o'rniga qisqaroq 'I'm going to the park' deyiladi.","<b>Og'zaki nutqda:</b> 'going to' ko'pincha 'gonna' deb talaffuz qilinadi, lekin rasmiy yozuvda faqat 'going to' yoziladi."],
+  sig:"Look at..., Watch out!, next month, this weekend, I've decided, plans",
+  err:["I going to visit my uncle.|I am going to visit my uncle.|'Be' fe'lini (am/is/are) tushirib qoldirish xato!","It is going to raining.|It is going to rain.|'Going to' dan keyin doim V1 ('rain') keladi."],
+  mc:"Look at those black clouds! It ___ rain.|is going to|will|rains|is|Aniq ko'rinib turgan dalil ('black clouds') -> 'is going to'.;We have saved money; we ___ buy a laptop.|are going to|will|going to|are|Oldindan rejalashtirilgan niyat -> 'are going to'.;___ she going to join our club?|Is|Does|Will|Are|'She' bilan so'roq 'Is + S + going to'.;Watch out! You ___ drop that glass!|are going to|will|drop|dropping|Hozir yuz berishi aniq bo'lgan holat -> 'are going to'.;They ___ going to move to another city.|aren't|don't|won't|isn't|'They' bilan inkor 'aren't going to'.",
+  dd:"I ___ going to learn Spanish next year.|am|'I' bilan 'am going to'.;She is going to ___ a doctor.|become|'Going to' dan keyin V1 ('become') keladi.;Look! That car is ___ crash!|going to|Aniq dalilga ko'ra bashorat: 'going to'.;Are they going ___ visit us?|to|Formula: be + going + to + V1.;He ___ going to sell his old bike.|isn't|'He' bilan inkor 'isn't'.",
+  ec:"To'g'ri gapni tanlang:|She is going to travel to Italy.|She going to travel to Italy.|She is go to travel to Italy.|Formula: 'is + going to + V1'.;To'g'ri gapni tanlang:|Are you going to watch the game?|Do you going to watch the game?|Are you going watch the game?|'Are + you + going to + V1' to'g'ri tartib.;To'g'ri gapni tanlang:|It is going to snow soon.|It is going to snowing soon.|It will going to snow soon.|'Going to' dan keyin V1 ('snow') keladi.;To'g'ri gapni tanlang:|We aren't going to stay late.|We don't going to stay late.|We aren't going stay late.|Inkor: 'aren't + going to + V1'.;To'g'ri gapni tanlang:|What are you going to do?|What you are going to do?|What do you going to do?|So'roq so'zdan keyin 'are + subject' keladi."
+},
+{
+  t:"10. Used to",
+  en:"We use 'used to + V1' for past habits, repeated actions, or long-term states that were true in the past but have completely stopped and are NO LONGER true today.",
+  uz:"'Used to + V1' o'tmishda muntazam bo'lgan, lekin HOZIR butunlay to'xtagan odatlar va holatlarni ('ilgari ... qilar edim / bo'lar edi') ifodalash uchun ishlatiladi.",
+  f:["S + used to + V1|I used to live in a village.","S + didn't use to + V1|He didn't use to like fish.","Did + S + use to + V1?|Did you use to play chess?"],
+  u:["<b>Past Habits (Eski odatlar):</b> She used to walk to school, but now she takes the metro.","<b>Past States (Eski holatlar):</b> There used to be an old cinema on this street.","<b>Past Appearance/Personality:</b> He used to be very shy when he was a boy.","<b>No Present Form:</b> Hozirgi odat uchun 'use to' ishlatilmaydi, 'usually' ishlatiladi!"],
+  sp:["<b>Inkor va so'roqda -d tushadi:</b> didn't <b>use to</b>, Did you <b>use to</b>? (didn't used to EMAS).","<b>'Used to' vs 'Be used to':</b> 'I <b>used to</b> wake up early' (ilgari uyg'onar edim). 'I <b>am used to</b> waking up early' (erta uyg'onishga ko'nikkanman — + V-ing)."],
+  sig:"when I was young, years ago, in the past, not anymore, now",
+  err:["Did you used to live here?|Did you use to live here?|'Did' kelganda 'used' emas, 'use to' yoziladi.","I use to drink tea every day.|I usually drink tea every day.|Hozirgi zamondagi odat uchun 'use to' emas, 'usually' ishlatiladi."],
+  mc:"I ___ play football every day when I was a kid.|used to|use to|am used to|was used to|O'tmishdagi darak odat uchun 'used to + V1'.;She ___ use to drink coffee, but now she does.|didn't|wasn't|doesn't|not|Inkor shakl: 'didn't + use to + V1'.;___ you use to have long hair?|Did|Do|Were|Have|So'roq shakl: 'Did + S + use to + V1?'.;There ___ be a big park in this street.|used to|use to|was used to|using to|O'tmishdagi holat: 'There used to be'.;He used to ___ in London, didn't he?|live|lived|living|lives|'Used to' dan keyin V1 ('live') keladi.",
+  dd:"My dad ___ to work in a bank.|used|Darak gapda 'used to'.;I didn't ___ to like vegetables.|use|'Didn't' dan keyin 'use' (-d siz) yoziladi.;___ they use to live near you?|Did|So'roq gap 'Did' bilan boshlanadi.;She used to ___ a red bicycle.|have|'Used to' dan keyin V1 ('have').;We used to go fishing ___ summer.|every|O'tmishdagi takroriy odat: 'every summer'.",
+  ec:"To'g'ri gapni tanlang:|He didn't use to wear glasses.|He didn't used to wear glasses.|He wasn't use to wear glasses.|'Didn't' dan keyin 'use to' (-d siz) keladi.;To'g'ri gapni tanlang:|Did you use to play the piano?|Did you used to play the piano?|Do you used to play the piano?|So'roq gapda 'Did + S + use to + V1'.;To'g'ri gapni tanlang:|I used to live in Bukhara.|I use to live in Bukhara.|I used to lived in Bukhara.|Darak gapda 'used to + V1' ishlatiladi.;To'g'ri gapni tanlang:|There used to be a school here.|There use to be a school here.|There was used to be a school here.|O'tmish holati: 'There used to be'.;To'g'ri gapni tanlang:|She used to be very shy.|She used to being very shy.|She used be very shy.|'Used to' dan keyin 'be' (V1) keladi."
+},
+{
+  t:"11. Modals: Can / Could / Be able to",
+  en:"We use 'can', 'could', and 'be able to' to express general ability, specific past achievements, permission, and polite requests across present, past, and future tenses.",
+  uz:"'Can', 'could' va 'be able to' hozirgi, o'tgan va kelajak zamonlardagi qobiliyat, imkoniyat, ruxsat so'rash va muloyim iltimoslarni ifodalash uchun ishlatiladi.",
+  f:["S + can/could + V1|She can swim very well.","S + can't/couldn't + V1|I couldn't sleep last night.","S + will be able to + V1|You will be able to drive."],
+  u:["<b>Present Ability:</b> I can speak three languages fluently.","<b>General Past Ability:</b> When he was 5, he could read newspapers.","<b>Future Ability:</b> Next year, I will be able to travel abroad.","<b>Polite Requests:</b> Could you open the window, please? (Can dan muloyimroq)."],
+  sp:["<b>'Will can' XATO:</b> 'Can' ning kelajak va Present Perfect shakli yo'q, shuning uchun <b>will be able to</b> va <b>have been able to</b> ishlatiladi.","<b>Bir martalik qiyin yutuq:</b> O'tmishda bitta aniq vaziyatni uddalashda 'could' emas, <b>was/were able to</b> (yoki managed to) ishlatiladi (The fire was big, but everyone was able to escape)."],
+  sig:"ability, polite request (Could you...?), in the future (will be able to)",
+  err:["I will can speak English soon.|I will be able to speak English soon.|'Will' va 'can' yonma-yon kelmaydi; kelajak uchun 'will be able to' kerak.","He cans drive a car.|He can drive a car.|Modal fe'llarga 3-shaxsda -s qo'shilmaydi."],
+  mc:"___ you help me carry this box, please?|Could|Are|Do|Able|Muloyim iltimos uchun 'Could you + V1?' ishlatiladi.;Next year, I ___ speak fluent English.|will be able to|will can|can to|could|Kelajakdagi qobiliyat: 'will be able to'.;When I was six, I ___ ride a bike.|couldn't|can't|won't|don't|O'tgan zamon qobiliyatsizligi: 'couldn't'.;She ___ play the guitar very well.|can|cans|can to|is can|Modal 'can' 3-shaxsda o'zgarmaydi va 'to' olmaydi.;Were you ___ to find the station easily?|able|can|could|may|'Be able to' tuzilmasi: Were you able to + V1.",
+  dd:"I ___ swim when I was ten.|could|O'tgan zamondagi qobiliyat: 'could'.;Sorry, I ___ come to your party tonight.|can't|Hozirgi/yaqin imkonsizlik: 'can't'.;Soon, robots will be ___ to do chores.|able|'Will be able to' tuzilmasi.;___ I borrow your pen for a moment?|Can|Ruxsat so'rash: 'Can I + V1?'.;She can ___ four languages.|speak|'Can' dan keyin V1 ('speak') keladi.",
+  ec:"To'g'ri gapni tanlang:|He can drive a car.|He cans drive a car.|He can to drive a car.|Modal fe'lga -s va 'to' qo'shilmaydi.;To'g'ri gapni tanlang:|She will be able to join us.|She will can join us.|She will able to join us.|Kelajak uchun 'will be able to' shart.;To'g'ri gapni tanlang:|Could you open the window?|Could you to open the window?|Could you opening the window?|'Could' dan keyin V1 ('open') keladi.;To'g'ri gapni tanlang:|I couldn't understand the film.|I didn't could understand the film.|I couldn't understood the film.|'Couldn't' bilan 'did' kelmaydi va fe'l V1 bo'ladi.;To'g'ri gapni tanlang:|We are able to finish today.|We are able finish today.|We able to finish today.|'Are + able + to + V1' to'liq formula."
+},
+{
+  t:"12. Modals: Must / Have to / Should",
+  en:"We use 'must' and 'have to' for rules and obligation, 'mustn't' for strict prohibition, 'don't have to' for lack of necessity, and 'should' for giving advice or recommendations.",
+  uz:"'Must' va 'have to' majburiyat va qoidalar uchun, 'mustn't' qat'iy taqiq, 'don't have to' zarurat yo'qligi ('shart emas'), 'should' esa maslahat berish uchun ishlatiladi.",
+  f:["S + must / have to + V1|You must wear a seatbelt.","S + mustn't / don't have to + V1|You mustn't smoke here.","S + should / shouldn't + V1|You should rest more."],
+  u:["<b>Internal vs External Obligation:</b> 'I must study' (o'z qarorim) vs 'I have to wear a uniform' (maktab qoidasi).","<b>Prohibition (Taqiq):</b> You <b>mustn't</b> use your phone in the exam (mumkin emas!).","<b>No Necessity (Shart emas):</b> You <b>don't have to</b> pay; it's free.","<b>Advice (Maslahat):</b> You should drink more water and sleep early."],
+  sp:["<b>O'tgan va kelajak majburiyat:</b> 'Must' ning o'tgan va kelajak shakli yo'q — <b>had to</b> va <b>will have to</b> ishlatiladi.","<b>'Have to' so'roq va inkori:</b> 'Do/Does/Did' bilan yasaladi (Do we have to go? — Have we to go EMAS)."],
+  sig:"rules, advice, necessary, forbidden, not allowed, free",
+  err:["You mustn't come if you are busy.|You don't have to come if you are busy.|'Mustn't' taqiq, 'shart emas' degani 'don't have to'.","You should to see a doctor.|You should see a doctor.|'Should' dan keyin 'to' ishlatilmaydi."],
+  mc:"Entrance is free, so you ___ buy a ticket.|don't have to|mustn't|shouldn't|can't|Shart emas (zarurat yo'q) -> 'don't have to'.;You ___ use your phone during the exam. It's forbidden!|mustn't|don't have to|should|have to|Qat'iy taqiq ('forbidden') -> 'mustn't'.;You look tired. You ___ go to bed early.|should|mustn't|don't have to|have|Maslahat berish uchun 'should + V1'.;She ___ wear a uniform at her school.|has to|have to|must to|shoulds|'She' bilan 'has to + V1' ishlatiladi.;___ I take an umbrella? It looks cloudy.|Should|Have|Must to|Do must|Maslahat so'rash: 'Should I + V1?'.",
+  dd:"Drivers ___ stop at a red light.|must|Qat'iy qoida: 'must'.;You ___ eat too much sugar; it's unhealthy.|shouldn't|Inkor maslahat: 'shouldn't'.;He ___ to wake up at 6 a.m. for work.|has|'He' bilan 'has to'.;We ___ have to work on Sundays.|don't|Zarurat yo'qligi: 'don't have to'.;Students ___ cheat in tests. It is strictly forbidden!|mustn't|Taqiq: 'mustn't'.",
+  ec:"To'g'ri gapni tanlang:|You should see a doctor.|You should to see a doctor.|You should seeing a doctor.|'Should' dan keyin 'to' emas, V1 keladi.;To'g'ri gapni tanlang:|She has to study tonight.|She have to study tonight.|She must to study tonight.|'She' bilan 'has to', 'must' bilan 'to' kelmaydi.;To'g'ri gapni tanlang:|You don't have to cook; I ordered pizza.|You mustn't cook; I ordered pizza.|You haven't to cook; I ordered pizza.|'Shart emas' ma'nosida 'don't have to' to'g'ri.;To'g'ri gapni tanlang:|Do we have to wear a tie?|Have we to wear a tie?|Must we to wear a tie?|'Have to' so'rog'i 'Do/Does' bilan yasaladi.;To'g'ri gapni tanlang:|You mustn't touch that wire!|You don't must touch that wire!|You mustn't to touch that wire!|'Must' ning inkori 'mustn't + V1'."
+},
+{
+  t:"13. Zero & First Conditionals",
+  en:"Zero Conditional expresses scientific facts and rules that are ALWAYS true. First Conditional expresses real, likely future situations and their probable results.",
+  uz:"Zero Conditional har doim to'g'ri bo'ladigan tabiiy qonuniyatlar uchun, First Conditional esa kelajakda yuz berishi real bo'lgan shart va uning natijasi uchun ishlatiladi.",
+  f:["Zero: If + Present Simple, Present Simple|If you heat ice, it melts.","First: If + Present Simple, will + V1|If it rains, we will stay home.","Unless = If ... not|Unless you hurry, you'll be late."],
+  u:["<b>Zero (Ilmiy fakt):</b> If you mix blue and yellow, you get green.","<b>First (Real kelajak):</b> If she studies hard, she will pass the test.","<b>Modal in Result:</b> First Conditional da 'will' o'rniga 'can/may/should' ham kelishi mumkin (If you finish early, you can go).","<b>Unless (Agar ... masa):</b> Unless it rains, we will have a picnic."],
+  sp:["<b>ENG MUHIM QOIDA:</b> 'If' (yoki 'unless', 'when', 'as soon as') qismida kelajak ma'nosi bo'lsa ham HECH QACHON 'will' ishlatilmaydi — faqat Present Simple keladi!","<b>Vergul qoidasi:</b> Gap 'If' bilan boshlansa o'rtada vergul qo'yiladi; 'If' o'rtada kelsa vergul qo'yilmaydi."],
+  sig:"if, unless, when, as soon as, provided that",
+  err:["If it will rain, I will stay home.|If it rains, I will stay home.|'If' li shart qismida 'will' ishlatilmaydi.","Unless you don't hurry, we'll be late.|Unless you hurry, we'll be late.|'Unless' o'zi inkor ('if not'), unga 'don't' qo'shilmaydi."],
+  mc:"If you ___ hard, you will pass the exam.|study|will study|studied|studying|'If' qismida Present Simple ('study') ishlatiladi.;If you freeze water, it ___ into ice.|turns|will turn|turned|turning|Tabiiy fakt (Zero Conditional): Present Simple.;We ___ go to the park if it doesn't rain.|will|would|are|did|First Conditional asosiy qismi: 'will + V1'.;___ you leave now, you will miss the bus.|Unless|If|When|Because|'Unless' = 'agar ... qilmasang' ('if you don't').;What will you do if you ___ the job?|get|will get|got|getting|'If' qismida Present Simple ('get') keladi.",
+  dd:"If she ___ me, I will answer.|calls|3-shaxs birlik: Present Simple ('calls').;If you don't water plants, they ___.|die|Zero Conditional (umumiy fakt): 'die'.;We will be late ___ we take a taxi.|unless|'Unless' = agar taksi olmasak.;If I have time, I ___ visit you.|will|First Conditional natija qismi: 'will'.;If he ___ study, he will fail.|doesn't|Present Simple inkor ('he'): 'doesn't'.",
+  ec:"To'g'ri gapni tanlang:|If it rains, I'll take a taxi.|If it will rain, I'll take a taxi.|If it rained, I'll take a taxi.|'If' qismida 'will' ishlatilmaydi, Present Simple kerak.;To'g'ri gapni tanlang:|If you heat water, it boils.|If you heat water, it will boiling.|If you will heat water, it boils.|Zero Conditional: Present Simple + Present Simple.;To'g'ri gapni tanlang:|She'll be happy if you come.|She'll be happy if you will come.|She be happy if you come.|'If' qismida 'come' (Present Simple) bo'ladi.;To'g'ri gapni tanlang:|Unless you hurry, we'll be late.|Unless you don't hurry, we'll be late.|Unless you will hurry, we'll be late.|'Unless' o'zi inkor, shuning uchun 'don't' qo'shilmaydi.;To'g'ri gapni tanlang:|If he wins, he will celebrate.|If he win, he will celebrate.|If he wins, he celebrates will.|'He' bilan 'wins' va asosiy qismda 'will celebrate'."
+},
+{
+  t:"14. Second Conditional",
+  en:"The Second Conditional is used for imaginary, unlikely, or impossible situations in the present or future, and for giving polite advice ('If I were you...').",
+  uz:"Second Conditional hozirgi yoki kelajakdagi xayoliy, amalga oshishi qiyin yoki imkonsiz vaziyatlar hamda 'o'rningda bo'lganimda...' deb maslahat berish uchun ishlatiladi.",
+  f:["If + Past Simple, would + V1|If I won a million, I would travel.","If + S + didn't + V1, wouldn't + V1|If I didn't work, I'd be bored.","What would you do if + Past Simple?|If I were you, I'd accept."],
+  u:["<b>Unreal Present (Xayoliy hozir):</b> If I had a car, I would drive to work (lekin hozir mashinam yo'q).","<b>Unlikely Future (Ehtimoli kam):</b> If I won the lottery, I would build a school.","<b>Giving Advice (Maslahat):</b> If I were you, I would take that job.","<b>Could / Might:</b> Natija qismida 'would' o'rniga 'could' (qila olardim) ham keladi."],
+  sp:["<b>'If I were' qoidasi:</b> Second Conditional da barcha birlik shaxslar (I, he, she, it) bilan 'was' o'rniga <b>were</b> ishlatish eng to'g'ri va rasmiy shakl hisoblanadi.","<b>'If' qismida 'would' YO'Q:</b> Xuddi First Conditional dagi kabi, 'If' qismida 'would' ishlatilmaydi, faqat Past Simple keladi."],
+  sig:"If I were you, imagine, suppose, unreal situations",
+  err:["If I would have money, I would buy it.|If I had money, I would buy it.|'If' qismida 'would' emas, Past Simple ('had') ishlatiladi.","If I am you, I would rest.|If I were you, I would rest.|Maslahat qolipi doim 'If I were you, I would...' bo'ladi."],
+  mc:"If I ___ you, I would apologize to her.|were|am|will be|would be|Maslahat uchun 'If I were you' qolipi ishlatiladi.;If he ___ more time, he would learn French.|had|has|would have|will have|'If' qismida Past Simple ('had') kerak.;What ___ you do if you found a wallet?|would|will|did|do|Second Conditional asosiy qismi: 'would + V1'.;If we lived near the sea, we ___ swim daily.|would|will|can|did|Xayoliy vaziyat natijasi: 'would + V1'.;She wouldn't be tired if she ___ earlier.|slept|sleeps|would sleep|will sleep|'If' qismida Past Simple ('slept').",
+  dd:"If I ___ a bird, I would fly.|were|Second Conditional da 'I' bilan 'were' ishlatiladi.;I ___ buy a big house if I were rich.|would|Natija qismi: 'would + V1'.;If she ___ his number, she would call him.|knew|'Know' ning Past Simple shakli 'knew'.;He ___ be angry if you told the truth.|wouldn't|Inkor natija: 'wouldn't + V1'.;If they didn't live so far, we would ___ them.|visit|'Would' dan keyin V1 ('visit') keladi.",
+  ec:"To'g'ri gapni tanlang:|If I had wings, I would fly.|If I would have wings, I would fly.|If I have wings, I would fly.|'If' qismida Past Simple ('had'), natijada 'would'.;To'g'ri gapni tanlang:|If I were you, I would rest.|If I am you, I would rest.|If I were you, I will rest.|'If I were you' bilan 'would + V1' keladi.;To'g'ri gapni tanlang:|She would help if she could.|She would help if she can.|She will help if she could.|Past Simple ('could') bilan 'would' moslashadi.;To'g'ri gapni tanlang:|What would you buy if you won?|What you would buy if you won?|What would you buy if you win?|So'roq tartibi: What + would + you + V1.;To'g'ri gapni tanlang:|If he didn't smoke, he'd feel better.|If he doesn't smoke, he'd feel better.|If he wouldn't smoke, he'd feel better.|Second Conditional inkori: 'didn't + V1'."
+},
+{
+  t:"15. Passive Voice (Present & Past)",
+  en:"We use the Passive Voice when the action itself or the object is more important than the person who performs it, or when the doer is unknown or obvious.",
+  uz:"Passive Voice (Majhul nisbat) ish-harakatni KIM bajargani emas, balki harakatning O'ZI yoki u qilingan narsa muhim bo'lganda, yoki bajaruvchi noma'lum bo'lganda ishlatiladi.",
+  f:["Present: am/is/are + V3|English is spoken worldwide.","Past: was/were + V3|The phone was invented in 1876.","Agent: by + person / with + tool|Written by Navoi / cut with a knife."],
+  u:["<b>Present Passive (Doimiy faktlar):</b> Cotton is grown in Uzbekistan. Bread is baked daily.","<b>Past Passive (Tarixiy voqealar):</b> Registan was built centuries ago.","<b>Unknown Doer (Noma'lum shaxs):</b> My bicycle was stolen last night.","<b>Active → Passive:</b> Active dagi to'ldiruvchi Passive da EGA ga aylanadi (Ali wrote the letter → The letter was written by Ali)."],
+  sp:["<b>By vs With:</b> Ishni bajargan SHAXS oldidan <b>by</b> (painted <b>by</b> Da Vinci), ishlatilgan ASBOB/MATERIAL oldidan <b>with</b> (cut <b>with</b> a knife) keladi.","<b>V3 shart:</b> Passive Voice da asosiy fe'l HECH QACHON V1 yoki V2 bo'lmaydi — doim <b>V3 (Past Participle)</b> bo'ladi."],
+  sig:"by, is made of, was built, was invented, is spoken, were sent",
+  err:["This house built in 1990.|This house was built in 1990.|Uy o'zini qurmaydi, shuning uchun 'be + V3' ('was built') kerak.","Apples is sold here.|Apples are sold here.|Ko'plik ot ('Apples') bilan 'are + V3' ishlatiladi."],
+  mc:"English ___ spoken in many countries.|is|are|was|be|'English' birlik ot, hozirgi zamon: 'is + V3'.;This bridge ___ built in 1985.|was|were|is|did|O'tgan yil ('1985') + birlik ot -> 'was built'.;The emails ___ sent yesterday morning.|were|was|are|did|Ko'plik ('emails') + o'tgan zamon -> 'were sent'.;The Mona Lisa was painted ___ Leonardo da Vinci.|by|with|from|of|Ishni bajargan shaxs oldidan 'by' ishlatiladi.;These cars ___ made in Uzbekistan.|are|is|was|be|Ko'plik ('cars') + hozirgi zamon -> 'are made'.",
+  dd:"Coffee is ___ in Brazil.|grown|'Grow' fe'lining V3 shakli 'grown'.;My bike ___ stolen last night.|was|Birlik + o'tgan zamon -> 'was'.;The rooms ___ cleaned every day.|are|Ko'plik + 'every day' -> 'are'.;The letter was ___ by my friend.|written|'Write' ning V3 shakli 'written'.;Were the windows ___ yesterday?|broken|'Break' ning V3 shakli 'broken'.",
+  ec:"To'g'ri gapni tanlang:|The museum was opened in 2010.|The museum opened in 2010 by them.|The museum was open in 2010.|Majhul nisbat: 'was + V3' ('was opened').;To'g'ri gapni tanlang:|Bread is baked in a bakery.|Bread is bake in a bakery.|Bread are baked in a bakery.|'Bread' sanalmaydigan birlik ot: 'is + V3'.;To'g'ri gapni tanlang:|The film was directed by Nolan.|The film directed by Nolan.|The film was directing by Nolan.|Past Passive: 'was + V3 + by'.;To'g'ri gapni tanlang:|Apples are sold at the market.|Apples is sold at the market.|Apples are sell at the market.|Ko'plik ot bilan 'are + V3' ('sold').;To'g'ri gapni tanlang:|When was this city founded?|When did this city founded?|When was this city found?|So'roq Passive: 'When + was + S + V3'."
+},
+{
+  t:"16. Reported Speech",
+  en:"Reported Speech (Indirect Speech) is used to tell someone what another person said without quoting their exact words. When the reporting verb is in the past ('said', 'told'), tenses shift one step back.",
+  uz:"Reported Speech (O'zlashtirma gap) birovning aytgan gapini qo'shtirnoqsiz yetkazish uchun ishlatiladi. Bosh gap o'tgan zamonda ('said', 'told') bo'lsa, ergash gapdagi zamonlar bir pog'ona o'tmishga suriladi.",
+  f:["Present Simple → Past Simple|'I work' → He said he worked.","Present Cont. → Past Cont.|'I'm eating' → She said she was eating.","will → would / can → could|'I'll help' → He said he would help."],
+  u:["<b>Past Simple / Present Perfect → Past Perfect:</b> 'I saw him' → She said she <b>had seen</b> him.","<b>Say vs Tell:</b> 'He <b>said</b> (that) he was busy' vs 'He <b>told me</b> (that) he was busy'.","<b>Pronoun Shift (Olmoshlar):</b> I → he/she, we → they, my → his/her.","<b>Time & Place Shift:</b> today → that day, tomorrow → the next day, yesterday → the day before, here → there."],
+  sp:["<b>'That' ni tushirish mumkin:</b> 'He said that he was tired' va 'He said he was tired' — ikkalasi ham 100% to'g'ri.","<b>Buyruq gaplar (Commands):</b> 'Open the door!' → He told me <b>to open</b> the door. (Inkor: <b>not to open</b>)."],
+  sig:"said that, told me that, explained that, promised that, asked if",
+  err:["He said me that he was busy.|He told me that he was busy.|'Say' dan keyin to'g'ridan-to'g'ri odam ('me') kelmaydi; 'told me' ishlatiladi.","She told that she was ready.|She said that she was ready.|'Tell' dan keyin albatta kimga aytilgani ('me/us/him') ko'rsatilishi shart."],
+  mc:"She said that she ___ tired.|was|is|am|will be|'I am tired' -> Reported Speech da 'was' ga o'tadi.;He ___ me that he lived in Tashkent.|told|said|spoke|talked|Odam ('me') ko'rsatilganda 'told' ishlatiladi.;They said they ___ help us the next day.|would|will|can|are|'Will' -> Reported Speech da 'would' bo'ladi.;Ali said he ___ speak three languages.|could|can|will|may|'Can' -> Reported Speech da 'could' bo'ladi.;She said she was ___ dinner then.|cooking|cook|cooked|cooks|'Am cooking' -> 'was cooking' ga o'zgaradi.",
+  dd:"He ___ that the exam was easy.|said|Odam ko'rsatilmagan, shuning uchun 'said'.;She told ___ that she was moving.|me|'Tell' dan keyin shaxs ('me') keladi.;They said they ___ visited Bukhara.|had|Past Simple / Present Perfect -> 'had + V3'.;He promised he ___ call me later.|would|'Will' -> 'would'.;She said she ___ like spicy food.|didn't|'Don't' -> 'didn't' ga o'tadi.",
+  ec:"To'g'ri gapni tanlang:|He told me he was ready.|He said me he was ready.|He told that he was ready.|'Told + me' to'g'ri, 'said me' xato.;To'g'ri gapni tanlang:|She said she worked at a bank.|She said she works at a bank yesterday.|She said me she worked at a bank.|'Said' o'tgan zamonda, zamon ham 'worked' bo'ladi.;To'g'ri gapni tanlang:|They said they would come.|They said they will come yesterday.|They told they would come.|'Will' -> 'would' ga o'tadi.;To'g'ri gapni tanlang:|He said he couldn't swim.|He said he can't swim yesterday.|He said he couldn't swam.|'Couldn't' dan keyin V1 ('swim') keladi.;To'g'ri gapni tanlang:|She told us she was studying.|She said us she was studying.|She told us she is studying yesterday.|'Told us' + Past Continuous ('was studying')."
+},
+{
+  t:"17. Relative Clauses",
+  en:"Relative Clauses join two sentences together and give essential or extra information about a person, thing, place, or possession using relative pronouns (who, which, that, where, whose).",
+  uz:"Relative Clauses (Aniqlovchi ergash gaplar) ikkita gapni birlashtirib, shaxs, narsa, joy yoki egalik haqida aniqroq ma'lumot berish uchun ishlatiladi.",
+  f:["People: who / that|The teacher who helped me is kind.","Things: which / that|The book which I read was great.","Places / Possession: where / whose|The city where I was born."],
+  u:["<b>Who (Odamlar):</b> A doctor is a person <b>who</b> treats sick people.","<b>Which (Narsa/Hayvon):</b> This is the phone <b>which</b> I bought yesterday.","<b>Where (Joylar):</b> That's the cafe <b>where</b> we met (= in which we met).","<b>Whose (Egalik):</b> I met a girl <b>whose</b> brother is a pilot (uning akasi)."],
+  sp:["<b>'Where' vs 'Which' (Joylar bilan):</b> Agar joy ICHIDA ish bo'lsa <b>where</b> (The hotel <b>where</b> we stayed); agar joyni o'zi ta'riflansa <b>which/that</b> (The hotel <b>which</b> has a pool).","<b>Ortiqcha olmosh XATO:</b> 'The car that I bought <b>it</b>' — XATO! 'it' yozilmaydi, chunki 'that' uning o'rnini bosadi."],
+  sig:"who, which, that, where, whose, when",
+  err:["The man which called you is here.|The man who called you is here.|Odamlar uchun 'which' emas, 'who' yoki 'that' ishlatiladi.","The book that I read it was great.|The book that I read was great.|'That/which' bor bo'lganda 'it' ni takrorlash xato."],
+  mc:"That is the student ___ won the scholarship.|who|which|where|whose|Odam ('student') uchun 'who' ishlatiladi.;This is the laptop ___ I bought yesterday.|which|who|where|whose|Narsa ('laptop') uchun 'which' ishlatiladi.;Samarkand is the city ___ I was born.|where|which|who|whose|Joy ('city' ichida) uchun 'where' ishlatiladi.;I met a girl ___ brother is a famous pilot.|whose|who|which|where|Egalik ('uning akasi') uchun 'whose' ishlatiladi.;A bakery is a shop ___ sells fresh bread.|that|where|who|whose|Do'kon ega vazifasida ('sells') kelganda 'that/which'.",
+  dd:"The woman ___ lives next door is a nurse.|who|Odam uchun 'who'.;The film, ___ we watched last night, was funny.|which|Narsa ('film') uchun 'which'. Verguldan keyin 'that' ishlatilmaydi.;This is the park ___ we play football.|where|Joy ('parkda') uchun 'where'.;That's the boy ___ bike was stolen.|whose|Egalik ('uning velosipedi') uchun 'whose'.;Everything ___ he said was true.|that|'Everything', 'all', 'something' dan keyin 'that' ishlatiladi.",
+  ec:"To'g'ri gapni tanlang:|The teacher who teaches us is kind.|The teacher which teaches us is kind.|The teacher where teaches us is kind.|Odam uchun 'who' ishlatiladi.;To'g'ri gapni tanlang:|This is the hotel where we stayed.|This is the hotel which we stayed.|This is the hotel who we stayed.|Joy ichidagi harakat uchun 'where' kerak.;To'g'ri gapni tanlang:|The car that he bought is fast.|The car that he bought it is fast.|The car who he bought is fast.|'That' bor bo'lganda 'it' ni qayta yozish xato.;To'g'ri gapni tanlang:|He is the man whose car is red.|He is the man who car is red.|He is the man which car is red.|Egalik uchun 'whose' ishlatiladi.;To'g'ri gapni tanlang:|A dictionary is a book which explains words.|A dictionary is a book who explains words.|A dictionary is a book where explains words.|Kitob (narsa) uchun 'which' ishlatiladi."
+},
+{
+  t:"18. Comparatives & Superlatives",
+  en:"We use Comparatives to compare two people or things, Superlatives to compare one against a whole group (3+), and 'as ... as' to show equality.",
+  uz:"Qiyosiy daraja (Comparative) ikki narsani solishtirish uchun, Orttirma daraja (Superlative) uch va undan ko'p narsa ichidan eng ustunini ko'rsatish uchun, 'as ... as' esa tenglikni bildirish uchun ishlatiladi.",
+  f:["Short adj: -er than / the -est|taller than / the tallest","Long adj: more ... than / the most ...|more expensive / the most expensive","Irregular: good / bad / far|better-the best / worse-the worst"],
+  u:["<b>Short Adjectives (1 bo'g'in):</b> fast → faster than → the fastest.","<b>2 syllables ending in -y:</b> happy → happier → the happiest; easy → easier.","<b>Long Adjectives (2+ bo'g'in):</b> interesting → more interesting → the most interesting.","<b>Equality (Tenglik):</b> My bag is <b>as heavy as</b> yours. (Inkor: not as ... as)."],
+  sp:["<b>Imlo qoidasi:</b> Qisqa unli + undosh bo'lsa ikkilanadi (big → bigger → the biggest; hot → hotter).","<b>Kuchaytiruvchilar:</b> Qiyosiy darajadan oldin 'very' emas, <b>much / a lot / far</b> ishlatiladi (much better — very better EMAS).","<b>'The' artikli:</b> Orttirma daraja oldidan doim <b>the</b> (yoki my/his) qo'yiladi."],
+  sig:"than, the ... in the world, the ... of all, as ... as, much + -er",
+  err:["She is more taller than me.|She is taller than me.|Qisqa sifatga bir vaqtda ham 'more', ham '-er' qo'shilmaydi!","This is best day of my life.|This is the best day of my life.|Orttirma daraja oldidan 'the' artikli shart."],
+  mc:"This phone is ___ expensive than that one.|more|most|er|as|Uzun sifat ('expensive') + 'than' -> 'more expensive'.;Uzbekistan has ___ plov in the world!|the best|better|the goodest|most good|'Good' ning orttirma darajasi 'the best'.;Today is ___ than yesterday.|colder|coldest|more cold|the colder|Qisqa sifat ('cold') + 'than' -> 'colder'.;She is the ___ student in our class.|most intelligent|more intelligent|intelligentest|intelligent|Uzun sifat + 'in our class' -> 'the most intelligent'.;His car isn't as ___ as mine.|fast|faster|fastest|more fast|'As + oddiy sifat + as' qolipi.",
+  dd:"A plane is ___ than a train.|faster|Qisqa sifat qiyosiy darajasi: 'faster'.;This is the ___ movie I've ever seen.|worst|'Bad' ning orttirma darajasi: 'worst'.;English is ___ useful than ever.|more|Uzun sifat ('useful') + 'than' -> 'more'.;He is the ___ player on the team.|tallest|Qisqa sifat orttirma darajasi: 'tallest'.;My house is ___ big as yours.|as|Tenglik qolipi: 'as ... as'.",
+  ec:"To'g'ri gapni tanlang:|He is taller than his brother.|He is more taller than his brother.|He is tallest than his brother.|'More' va '-er' birga ishlatilmaydi.;To'g'ri gapni tanlang:|This is the best day of my life.|This is best day of my life.|This is the most good day of my life.|Orttirma darajada 'the' shart va 'good' -> 'the best'.;To'g'ri gapni tanlang:|Your idea is better than mine.|Your idea is gooder than mine.|Your idea is more better than mine.|'Good' ning qiyosiy shakli 'better'.;To'g'ri gapni tanlang:|Maths is more difficult than art.|Maths is difficulter than art.|Maths is most difficult than art.|Uzun sifat ('difficult') bilan 'more ... than'.;To'g'ri gapni tanlang:|She runs as fast as him.|She runs as faster as him.|She runs so faster as him.|'As ... as' orasida oddiy sifat ('fast') turadi."
+},
+{
+  t:"19. Countable & Uncountable Nouns",
+  en:"Countable nouns have singular and plural forms (an apple, two apples). Uncountable nouns represent substances, liquids, or abstract ideas, have NO plural form, and always take a singular verb.",
+  uz:"Sanaladigan otlar birlik va ko'plik shaklga ega bo'ladi. Sanalmaydigan otlar esa moddalar, suyuqliklar va mavhum tushunchalar bo'lib, 'a/an' va '-s' olmaydi hamda doim BIRLIK fe'l bilan keladi.",
+  f:["Some / Any|some apples (+) / any milk (-, ?)","Many / Much|many friends (C) / much time (U)","A few / A little|a few books (C) / a little sugar (U)"],
+  u:["<b>Common Uncountable Traps:</b> advice, information, furniture, luggage, news, money, homework, traffic — bularga HECH QACHON -s qo'shilmaydi!","<b>Some in Questions:</b> Iltimos va taklif so'roqlarida 'any' emas, <b>some</b> ishlatiladi (Would you like some tea?).","<b>A lot of / Lots of:</b> Ham sanaladigan, ham sanalmaydigan otlar bilan darak gapda ishlatiladi.","<b>Units (O'lchov so'zlari):</b> a piece of advice, a bottle of water, a loaf of bread."],
+  sp:["<b>'Few' vs 'A few' / 'Little' vs 'A little':</b> <b>a few / a little</b> = yetarli, ijobiy (biroz bor); <b>few / little</b> = juda kam, salbiy (deyarli yo'q).","<b>'News' tuzog'i:</b> Oxiri -s bilan tugasa ham, 'news' BIRLIK sanalmaydigan ot: The news <b>is</b> great!"],
+  sig:"some, any, much, many, a lot of, a few, a little, how much, how many",
+  err:["He gave me a good advice.|He gave me some good advice.|'Advice' sanalmaydigan ot, 'a' artikli bilan ishlatilmaydi (yoki 'a piece of advice').","The news are very exciting.|The news is very exciting.|'News' doim birlik fe'l ('is') bilan ishlatiladi."],
+  mc:"How ___ money do you need?|much|many|few|a|'Money' sanalmaydigan ot -> 'How much'.;There aren't ___ chairs in the room.|any|some|much|a little|Inkor gapda ko'plik ot bilan 'any' ishlatiladi.;She gave me very useful ___.|information|informations|an information|many information|'Information' sanalmaydi, -s va 'an' olmaydi.;I have ___ close friends in Tashkent.|a few|a little|much|any|Sanaladigan ko'plik ('friends') uchun 'a few'.;Could I have ___ water, please?|some|any|many|a few|Iltimos/taklif so'roqlarida 'some' ishlatiladi.",
+  dd:"How ___ languages do you speak?|many|Sanaladigan ko'plik ('languages') -> 'many'.;There is only a ___ milk left.|little|Sanalmaydigan ('milk') -> 'a little'.;We don't have ___ time left.|much|Sanalmaydigan inkor gap -> 'much'.;I bought ___ fresh apples.|some|Darak gapda 'some' ishlatiladi.;The news ___ very good today.|is|'News' sanalmaydigan birlik ot -> 'is'.",
+  ec:"To'g'ri gapni tanlang:|I need some advice.|I need an advice.|I need many advices.|'Advice' sanalmaydigan ot, 'some advice' to'g'ri.;To'g'ri gapni tanlang:|How many people were there?|How much people were there?|How many peoples were there?|'People' sanaladigan ko'plik -> 'How many'.;To'g'ri gapni tanlang:|There isn't any sugar in my tea.|There isn't some sugar in my tea.|There aren't any sugar in my tea.|'Sugar' birlik, inkor gapda 'isn't any'.;To'g'ri gapni tanlang:|He has a lot of luggage.|He has many luggages.|He has a luggage.|'Luggage' sanalmaydi, 'a lot of luggage' to'g'ri.;To'g'ri gapni tanlang:|She has a few questions.|She has a little questions.|She has much questions.|'Questions' sanaladigan ko'plik -> 'a few'."
+},
+{
+  t:"20. Gerund vs. Infinitive",
+  en:"When two verbs appear together, the second verb takes either the Gerund (V-ing) or the Infinitive (to + V1) depending on the first verb, preposition, or adjective.",
+  uz:"Gapda ikkita fe'l ketma-ket kelganda, ikkinchi fe'l birinchi fe'l, predlog yoki sifatga qarab Gerund (V-ing) yoki Infinitive (to + V1) shaklida ishlatiladi.",
+  f:["Verb + V-ing (Gerund)|enjoy, finish, mind, avoid, suggest, keep","Verb + to + V1 (Infinitive)|want, decide, hope, plan, promise, offer","Preposition + V-ing / Adj + to + V1|good at swimming / happy to help"],
+  u:["<b>As a Subject (Gap egasi):</b> <b>Swimming</b> is great for your health (Gerund).","<b>After Prepositions (Predlogdan keyin):</b> He is interested <b>in learning</b> English. Thank you <b>for helping</b>.","<b>Purpose (Maqsad bildirish):</b> I went to the library <b>to study</b> (Infinitive).","<b>After Adjectives (Sifatdan keyin):</b> It is easy <b>to understand</b> this rule."],
+  sp:["<b>Ma'nosi o'zgaradigan fe'llar:</b> 'Stop smoking' (chekishni tashlash) vs 'Stop to smoke' (chekib olish uchun to'xtash). 'Remember locking' (qulflaganini eslash) vs 'Remember to lock' (qulflashni unutmaslik).","<b>'Would like / Would love':</b> Oddiy 'like/love' dan farqli, 'would like' dan keyin doim <b>to + V1</b> keladi (I'd like to order tea)."],
+  sig:"enjoy, avoid, suggest, mind (-ing) | want, decide, hope, promise, would like (to + V1)",
+  err:["I enjoy to play chess.|I enjoy playing chess.|'Enjoy' fe'lidan keyin har doim V-ing (Gerund) keladi.","She is good at to sing.|She is good at singing.|Har qanday predlog ('at, in, on, for, about') dan keyin doim V-ing keladi."],
+  mc:"I really enjoy ___ to podcasts.|listening|to listen|listen|listened|'Enjoy' dan keyin V-ing ('listening') keladi.;She decided ___ a new laptop.|to buy|buying|buy|bought|'Decide' dan keyin 'to + V1' ('to buy') keladi.;He is very good at ___ football.|playing|to play|play|played|Predlog ('at') dan keyin doim V-ing keladi.;It is important ___ English every day.|to practise|practising|practise|practised|Sifat ('important') dan keyin 'to + V1' keladi.;They promised ___ on time.|to arrive|arriving|arrive|arrived|'Promise' dan keyin 'to + V1' ('to arrive') keladi.",
+  dd:"I hope ___ you again soon.|to see|'Hope' + to + V1 ('to see').;She finished ___ her essay.|writing|'Finish' + V-ing ('writing').;Thank you for ___ me!|helping|Predlog ('for') + V-ing ('helping').;We plan ___ to Khiva in spring.|to travel|'Plan' + to + V1 ('to travel').;Would you mind ___ the window?|closing|'Mind' + V-ing ('closing').",
+  ec:"To'g'ri gapni tanlang:|He suggested going to the cinema.|He suggested to go to the cinema.|He suggested go to the cinema.|'Suggest' dan keyin V-ing ('going') keladi.;To'g'ri gapni tanlang:|I want to become a teacher.|I want becoming a teacher.|I want become a teacher.|'Want' dan keyin 'to + V1' keladi.;To'g'ri gapni tanlang:|She is interested in painting.|She is interested in to paint.|She is interested to painting.|Predlog ('in') dan keyin V-ing ('painting') keladi.;To'g'ri gapni tanlang:|It's easy to learn this rule.|It's easy learning to this rule.|It's easy learn this rule.|Sifat ('easy') dan keyin 'to + V1' keladi.;To'g'ri gapni tanlang:|He avoided answering the question.|He avoided to answer the question.|He avoided answer the question.|'Avoid' dan keyin V-ing ('answering') keladi."
+}
+];
+
+let curIdx = 0, curTab = 0, state = {};
+function parseList(s){ return s.split(/;(?!\s)/).map(x=>x.split("|")); }
+function shuffle(a){ const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; }
+
+/* To'liq ekran (Fullscreen) funksiyasi */
+function toggleFullscreen(){
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen().catch(()=>{});
+  } else {
+    document.exitFullscreen().catch(()=>{});
+  }
+}
+document.addEventListener("fullscreenchange", ()=>{
+  const btn = document.getElementById("fsBtn");
+  if(btn) btn.textContent = document.fullscreenElement ? "✖ To'liq ekrandan chiqish" : "⛶ To'liq ekran";
+});
+
+function renderSidebar(){
+  const q = document.getElementById("searchBox").value.toLowerCase();
+  document.getElementById("topicList").innerHTML = TOPICS.map((tp,i)=>{
+    if(q && !tp.t.toLowerCase().includes(q)) return "";
+    return '<button type="button" class="topic-btn '+(i===curIdx?'active':'')+'" onclick="selectTopic('+i+')">'+tp.t+'</button>';
+  }).join("");
+}
+
+function selectTopic(i){ curIdx=i; renderSidebar(); renderMain(); document.querySelector(".main").scrollIntoView({behavior:"smooth",block:"start"}); }
+function setTab(t){
+  curTab=t;
+  document.querySelectorAll(".tab").forEach((el,idx)=>el.classList.toggle("active",idx===t));
+  renderMain();
+}
+
+function renderMain(){
+  const tp = TOPICS[curIdx];
+  document.getElementById("tTitle").textContent = tp.t;
+  const c = document.getElementById("content");
+  const L = curIdx<10 ? ['➕ Darak (+)','➖ Inkor (-)','❓ So\'roq (?)'] : ['1-qolip','2-qolip','3-qolip'];
+
+  if(curTab===0){
+    const f0=tp.f[0].split("|"), f1=tp.f[1].split("|"), f2=tp.f[2].split("|");
+    c.innerHTML =
+      '<div class="card c-sky">' +
+        '<h3>📖 Mavzuning chuqur tushuntirishi <span class="tag tag-sky">English & O\'zbekcha</span></h3>' +
+        '<div class="bi-grid">' +
+          '<div class="lang-box lang-en"><div class="lang-title">🇬🇧 English Explanation</div>'+tp.en+'</div>' +
+          '<div class="lang-box lang-uz"><div class="lang-title">🇺🇿 O\'zbekcha tushuntirish</div>'+tp.uz+'</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<h3>📐 Asosiy Formulalar <span class="tag tag-indigo">Structure</span></h3>' +
+        '<div class="formula-grid">' +
+          '<div class="f-box f-pos"><div class="f-label" style="color:#15803d">'+L[0]+'</div><div class="f-struct">'+f0[0]+'</div><div class="f-ex">'+f0[1]+'</div></div>' +
+          '<div class="f-box f-neg"><div class="f-label" style="color:#b91c1c">'+L[1]+'</div><div class="f-struct">'+f1[0]+'</div><div class="f-ex">'+f1[1]+'</div></div>' +
+          '<div class="f-box f-q"><div class="f-label" style="color:#1d4ed8">'+L[2]+'</div><div class="f-struct">'+f2[0]+'</div><div class="f-ex">'+f2[1]+'</div></div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card c-purple">' +
+        '<h3>💡 Ishlatilish o\'rinlari <span class="tag tag-purple">Detailed Usage</span></h3>' +
+        '<ul class="rule-list">' + tp.u.map(r=>'<li class="rule-item">🔹 '+r+'</li>').join("") + '</ul>' +
+      '</div>' +
+
+      '<div class="card c-teal">' +
+        '<h3>📌 Maxsus qoidalar, imlo va istisnolar <span class="tag tag-teal">Special Notes</span></h3>' +
+        '<ul class="rule-list">' + tp.sp.map(s=>'<li class="sp-item">⚡ '+s+'</li>').join("") + '</ul>' +
+      '</div>' +
+
+      '<div class="card c-amber">' +
+        '<h3>⏱ Signal so\'zlar (Kalit so\'zlar) <span class="tag tag-amber">Keywords</span></h3>' +
+        '<div class="sig-wrap">' + tp.sig.split(",").map(s=>'<span class="sig-pill">'+s.trim()+'</span>').join("") + '</div>' +
+      '</div>' +
+
+      '<div class="card c-rose">' +
+        '<h3>⚠️ Eng ko\'p uchraydigan xatolar <span class="tag tag-rose">Common Mistakes</span></h3>' +
+        '<div class="err-list">' + tp.err.map(item=>{
+          const er = item.split("|");
+          return '<div class="err-card"><div>❌ <span class="err-wrong">'+er[0]+'</span></div><div>✅ <span class="err-right">'+er[1]+'</span></div><div style="margin-top:5px;color:#475569"><b>Izoh:</b> '+er[2]+'</div></div>';
+        }).join("") + '</div>' +
+      '</div>' +
+
+      '<button type="button" class="btn btn-r" onclick="setTab(1)">🎯 Amaliy mashqlarga o\'tish (15 savol) →</button>';
+  } else {
+    buildPractice(tp);
+  }
+}
+
+function buildPractice(tp){
+  const mc = parseList(tp.mc).map(x=>({s:x[0], ans:x[1], opts:shuffle([x[1],x[2],x[3],x[4]]), exp:x[5]}));
+  const dd = parseList(tp.dd).map(x=>({s:x[0], ans:x[1], exp:x[2]}));
+  const ddBank = shuffle(dd.map(x=>x.ans));
+  const ec = parseList(tp.ec).map(x=>({s:x[0], ans:x[1], opts:shuffle([x[1],x[2],x[3]]), exp:x[4]}));
+
+  state = {mc, dd, ddBank, ec, mcSel:{}, ecSel:{}, ddPlaced:{}, pickedChip:null};
+
+  document.getElementById("content").innerHTML =
+    '<div class="card c-purple" id="gSec1">' +
+      '<h3>🅰️ 1. Grammar in Context <span class="tag tag-purple">A / B / C / D • 5 savol</span></h3>' +
+      mc.map((x,i)=>
+        '<div class="q-item">' +
+          '<div class="q-text"><b>'+(i+1)+'.</b> '+x.s.replace('___','<b>________</b>')+'</div>' +
+          '<div class="opt-group">' +
+            x.opts.map((o,oi)=>'<button type="button" class="opt-btn" id="mc_'+i+'_'+oi+'" onclick="pickOpt(\'mc\','+i+','+oi+')"><b>'+['A','B','C','D'][oi]+')</b> '+o+'</button>').join("") +
+          '</div>' +
+          '<div class="exp-box" id="exp_mc_'+i+'"></div>' +
+        '</div>'
+      ).join("") +
+    '</div>' +
+
+    '<div class="card c-teal">' +
+      '<h3>🧲 2. Gap-Fill Drag & Drop <span class="tag tag-teal">Sudrab tashlang yoki bosing • 5 savol</span></h3>' +
+      '<div class="hint-note">💡 So\'zni bo\'sh katakka sudrab tashlang <b>yoki</b> avval so\'zni, keyin bo\'sh katakni bosing. Olib tashlash uchun to\'ldirilgan katakni bosing.</div>' +
+      '<div class="bank">' +
+        ddBank.map((w,i)=>'<div class="chip" id="chip_'+i+'" draggable="true" ondragstart="onDragStart(event,'+i+')" onclick="pickChip('+i+')">'+w+'</div>').join("") +
+      '</div>' +
+      dd.map((x,i)=>{
+        const dz = '<span class="dropzone" id="dz_'+i+'" ondragover="onDragOver(event,'+i+')" ondragleave="onDragLeave('+i+')" ondrop="onDrop(event,'+i+')" onclick="clickZone('+i+')">...</span>';
+        return '<div class="q-item"><div class="q-text"><b>'+(i+1)+'.</b> '+x.s.replace('___',dz)+'</div><div class="exp-box" id="exp_dd_'+i+'"></div></div>';
+      }).join("") +
+    '</div>' +
+
+    '<div class="card c-rose">' +
+      '<h3>✅ 3. Spot the Correct Sentence <span class="tag tag-rose">To\'g\'ri gapni tanlang • 5 savol</span></h3>' +
+      ec.map((x,i)=>
+        '<div class="q-item">' +
+          '<div class="q-text"><b>'+(i+1)+'.</b> '+x.s+'</div>' +
+          '<div class="opt-group" style="flex-direction:column;align-items:stretch">' +
+            x.opts.map((o,oi)=>'<button type="button" class="opt-btn" id="ec_'+i+'_'+oi+'" onclick="pickOpt(\'ec\','+i+','+oi+')"><b>'+['A','B','C'][oi]+')</b> '+o+'</button>').join("") +
+          '</div>' +
+          '<div class="exp-box" id="exp_ec_'+i+'"></div>' +
+        '</div>'
+      ).join("") +
+    '</div>' +
+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">' +
+      '<button type="button" class="btn btn-r" onclick="checkPractice()">✅ Yakunlash va javob/izohlarni ko\'rish</button>' +
+      '<button type="button" class="btn btn-p" onclick="buildPractice(TOPICS[curIdx])">🔄 Qaytadan ishlash</button>' +
+    '</div>' +
+    '<div class="score-bar" id="scoreBar"></div>';
+}
+
+function pickOpt(type, qIdx, optIdx){
+  if(type==='mc'){
+    state.mcSel[qIdx] = {val:state.mc[qIdx].opts[optIdx], optIdx};
+    [0,1,2,3].forEach(i=>{const e=document.getElementById('mc_'+qIdx+'_'+i); if(e) e.classList.toggle('selected', i===optIdx);});
+  } else {
+    state.ecSel[qIdx] = {val:state.ec[qIdx].opts[optIdx], optIdx};
+    [0,1,2].forEach(i=>{const e=document.getElementById('ec_'+qIdx+'_'+i); if(e) e.classList.toggle('selected', i===optIdx);});
+  }
+}
+
+function onDragStart(e, idx){ e.dataTransfer.setData("text/plain", String(idx)); }
+function onDragOver(e, z){ e.preventDefault(); }
+function onDragLeave(z){}
+function onDrop(e, z){
+  e.preventDefault();
+  const idx = Number(e.dataTransfer.getData("text/plain"));
+  if(!isNaN(idx) && state.ddBank[idx]) placeInZone(z, state.ddBank[idx], idx);
+}
+function pickChip(idx){
+  document.querySelectorAll(".chip").forEach(el=>el.classList.remove("picked"));
+  if(state.pickedChip && state.pickedChip.idx===idx){ state.pickedChip=null; return; }
+  state.pickedChip = {word:state.ddBank[idx], idx};
+  const ch = document.getElementById('chip_'+idx); if(ch) ch.classList.add("picked");
+}
+function clickZone(z){
+  if(state.ddPlaced[z]){
+    const old = state.ddPlaced[z];
+    const ch = document.getElementById('chip_'+old.idx); if(ch) ch.classList.remove("used");
+    delete state.ddPlaced[z];
+    const dz = document.getElementById('dz_'+z); if(dz){ dz.textContent="..."; dz.classList.remove("filled","dz-ok","dz-err"); }
+    return;
+  }
+  if(state.pickedChip){
+    placeInZone(z, state.pickedChip.word, state.pickedChip.idx);
+    const ch = document.getElementById('chip_'+state.pickedChip.idx); if(ch) ch.classList.remove("picked");
+    state.pickedChip = null;
+  }
+}
+function placeInZone(z, word, idx){
+  if(state.ddPlaced[z]){ const o=document.getElementById('chip_'+state.ddPlaced[z].idx); if(o) o.classList.remove("used"); }
+  state.ddPlaced[z] = {word, idx};
+  const ch = document.getElementById('chip_'+idx); if(ch) ch.classList.add("used");
+  const dz = document.getElementById('dz_'+z); if(dz){ dz.textContent=word; dz.classList.add("filled"); dz.classList.remove("dz-ok","dz-err"); }
+}
+
+function showExp(id, ok, html){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.className = 'exp-box ' + (ok ? 'exp-ok' : 'exp-err');
+  el.style.display = 'block';
+  el.innerHTML = html;
+}
+
+
+/* Natija saytdagi "Natijalarim" va admin sahifasiga ham o'tadi */
+function saveScore(pct){
+  try{
+    const all = JSON.parse(localStorage.getItem("zea-student-tests")) || {}, key = "gm-" + (curIdx+1);
+    all[key] = Math.max(pct, all[key] || 0);
+    localStorage.setItem("zea-student-tests", JSON.stringify(all));
+  }catch(e){}
+}
+
+function checkPractice(){
+  let score = 0, total = 15;
+
+  try {
+    state.mc.forEach((x,i)=>{
+      const sel = state.mcSel[i];
+      const ok = !!(sel && sel.val === x.ans);
+      if(ok) score++;
+      x.opts.forEach((o,oi)=>{
+        const b = document.getElementById('mc_'+i+'_'+oi);
+        if(!b) return;
+        b.classList.remove("correct","wrong");
+        if(o===x.ans) b.classList.add("correct");
+        else if(sel && sel.optIdx===oi) b.classList.add("wrong");
+      });
+      showExp('exp_mc_'+i, ok, (ok ? "✔ To'g'ri!" : "✘ Noto'g'ri (To'g'ri javob: <b>"+x.ans+"</b>).") + " <b>Izoh:</b> " + x.exp);
+    });
+  } catch(e){}
+
+  try {
+    state.dd.forEach((x,i)=>{
+      const p = state.ddPlaced[i];
+      const ok = !!(p && p.word === x.ans);
+      if(ok) score++;
+      const dz = document.getElementById('dz_'+i);
+      if(dz){ dz.classList.remove("dz-ok","dz-err"); dz.classList.add(ok ? "dz-ok" : "dz-err"); }
+      showExp('exp_dd_'+i, ok, (ok ? "✔ To'g'ri!" : "✘ Noto'g'ri (To'g'ri javob: <b>"+x.ans+"</b>).") + " <b>Izoh:</b> " + x.exp);
+    });
+  } catch(e){}
+
+  try {
+    state.ec.forEach((x,i)=>{
+      const sel = state.ecSel[i];
+      const ok = !!(sel && sel.val === x.ans);
+      if(ok) score++;
+      x.opts.forEach((o,oi)=>{
+        const b = document.getElementById('ec_'+i+'_'+oi);
+        if(!b) return;
+        b.classList.remove("correct","wrong");
+        if(o===x.ans) b.classList.add("correct");
+        else if(sel && sel.optIdx===oi) b.classList.add("wrong");
+      });
+      showExp('exp_ec_'+i, ok, (ok ? "✔ To'g'ri!" : "✘ Noto'g'ri (To'g'ri javob: <b>"+x.ans+"</b>).") + " <b>Izoh:</b> " + x.exp);
+    });
+  } catch(e){}
+
+  const sb = document.getElementById("scoreBar");
+  if(sb){
+    const pct = Math.round(score/total*100);
+    saveScore(pct);
+    sb.style.display = "block";
+    sb.innerHTML = '🏆 Umumiy natija: ' + score + ' / ' + total + ' (' + pct + '%) — ' +
+      (pct>=80 ? "A'lo natija!" : pct>=60 ? "Yaxshi harakat!" : "Izohlarni o'qib, qaytadan ishlab ko'ring!") +
+      ' <button type="button" onclick="document.getElementById(\'gSec1\').scrollIntoView({behavior:\'smooth\'})" style="margin-left:10px;padding:5px 10px;border:none;border-radius:8px;background:#fff;color:#4f46e5;font-weight:700;cursor:pointer">⬆️ 1-mashqdan ko\'rish</button>';
+  }
+}
+
+function printPDF(withKeys){
+  const tp = TOPICS[curIdx];
+  const f0=tp.f[0].split("|"), f1=tp.f[1].split("|"), f2=tp.f[2].split("|");
+  const mc=parseList(tp.mc), dd=parseList(tp.dd), ec=parseList(tp.ec);
+  const ddBank = shuffle(dd.map(x=>x[1]));
+
+  document.getElementById("printArea").innerHTML =
+    '<h1>'+tp.t+' — Grammar Master</h1>' +
+    '<p style="margin-bottom:8px;color:#475569">Zuxriddin Academy | @englishzuxriddin</p>' +
+    '<h2>1. Explanation (EN / UZ)</h2>' +
+    '<table><tr><th>English</th><th>O\'zbekcha</th></tr><tr><td>'+tp.en+'</td><td>'+tp.uz+'</td></tr></table>' +
+    '<h2>2. Formulas</h2>' +
+    '<table><tr>'+(curIdx<10?['Positive (+)','Negative (-)','Question (?)']:['Pattern 1','Pattern 2','Pattern 3']).map(h=>'<th>'+h+'</th>').join('')+'</tr>' +
+      '<tr><td><b>'+f0[0]+'</b><br><i>'+f0[1]+'</i></td><td><b>'+f1[0]+'</b><br><i>'+f1[1]+'</i></td><td><b>'+f2[0]+'</b><br><i>'+f2[1]+'</i></td></tr>' +
+    '</table>' +
+    '<h2>3. Detailed Usage & Special Rules</h2>' +
+    '<ul style="margin-left:16px;margin-bottom:6px">'+tp.u.map(r=>'<li>'+r+'</li>').join("")+'</ul>' +
+    '<ul style="margin-left:16px;margin-bottom:6px">'+tp.sp.map(s=>'<li>'+s+'</li>').join("")+'</ul>' +
+    '<p><b>Keywords:</b> '+tp.sig+'</p>' +
+    '<p style="margin-top:4px"><b>Common Mistakes:</b><br>'+tp.err.map(item=>{const e=item.split("|"); return '❌ '+e[0]+' → ✅ <b>'+e[1]+'</b> ('+e[2]+')';}).join("<br>")+'</p>' +
+    '<div class="page-break"></div>' +
+    '<h2>4. Grammar in Context (Circle A, B, C, or D)</h2>' +
+    '<ol style="margin-left:18px;margin-bottom:10px">' + mc.map(x=>{
+      const o=shuffle([x[1],x[2],x[3],x[4]]);
+      return '<li>'+x[0].replace('___','________')+' &nbsp; [ A) '+o[0]+' | B) '+o[1]+' | C) '+o[2]+' | D) '+o[3]+' ]</li>';
+    }).join("") + '</ol>' +
+    '<h2>5. Gap-Fill (Choose from the box)</h2>' +
+    '<div class="p-bank">Word Bank: &nbsp; '+ddBank.join(" &nbsp;•&nbsp; ")+'</div>' +
+    '<ol style="margin-left:18px;margin-bottom:10px">' + dd.map(x=>'<li>'+x[0].replace('___','__________')+'</li>').join("") + '</ol>' +
+    '<h2>6. Spot the Correct Sentence (Circle A, B, or C)</h2>' +
+    '<ol style="margin-left:18px;margin-bottom:10px">' + ec.map(x=>{
+      const o=shuffle([x[1],x[2],x[3]]);
+      return '<li><b>A)</b> '+o[0]+' &nbsp; <b>B)</b> '+o[1]+' &nbsp; <b>C)</b> '+o[2]+'</li>';
+    }).join("") + '</ol>' +
+    (withKeys ? (
+      '<div class="page-break"></div><h2>🔑 Answer Key & Explanations</h2>' +
+      '<p><b>1. Context:</b><br>'+mc.map((x,i)=>(i+1)+'. <b>'+x[1]+'</b> — '+x[5]).join("<br>")+'</p>' +
+      '<p style="margin-top:6px"><b>2. Gap-Fill:</b><br>'+dd.map((x,i)=>(i+1)+'. <b>'+x[1]+'</b> — '+x[2]).join("<br>")+'</p>' +
+      '<p style="margin-top:6px"><b>3. Correct Sentence:</b><br>'+ec.map((x,i)=>(i+1)+'. <b>'+x[1]+'</b> — '+x[4]).join("<br>")+'</p>'
+    ) : "");
+  window.print();
+}
+
+renderSidebar();
+renderMain();
+</script>
+</body>
+</html>
