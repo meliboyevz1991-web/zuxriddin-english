@@ -1,0 +1,117 @@
+(() => {
+'use strict';
+const VIDEOS = window.ZA_VIDEOS, QUIZ_COUNT = Object.keys(window.ZA_QUIZZES).length, LESSONS = window.ZA_LESSONS;
+const box = document.getElementById('admin'), out = document.getElementById('logout');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const TOKEN = 'zea-admin-token';
+let students = [], query = '', openKey = '';
+
+document.documentElement.dataset.theme = (() => { try { return JSON.parse(localStorage.getItem('zea-student-theme')) || 'light'; } catch { return 'light'; } })();
+
+const MESSAGES = {
+  password: 'Parol noto‘g‘ri.',
+  auth: 'Kirish muddati tugadi. Parolni qayta kiriting.',
+  setup: 'Admin paroli hali yaratilmagan. Uni sinov havolasidagi admin sahifasida yarating.',
+  exists: 'Parol allaqachon yaratilgan. Sahifani yangilab, shu parol bilan kiring.',
+  short: 'Parol kamida 10 ta belgidan iborat bo‘lsin.',
+  429: 'Urinishlar juda ko‘p. Bir daqiqadan keyin qayta urinib ko‘ring.'
+};
+async function api(body) {
+  let res, data = {};
+  try {
+    res = await fetch('/api/admin', {method: 'POST', headers: {'content-type': 'application/json', authorization: 'Bearer ' + (sessionStorage.getItem(TOKEN) || '')}, body: JSON.stringify(body)});
+    data = await res.json();
+  } catch {}
+  if (!res?.ok || data.error) throw Object.assign(new Error(MESSAGES[data.error] || MESSAGES[res?.status] || 'Serverga ulanib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.'), {code: data.error});
+  return data;
+}
+
+function loginView(message = '') {
+  out.hidden = true;
+  box.innerHTML = `<form class="login-card"><h1>Admin sifatida kirish</h1><label>Parol<input type="password" name="password" autocomplete="current-password" required autofocus></label><p class="form-error" role="alert">${esc(message)}</p><button class="action">Kirish</button></form>`;
+  const form = box.querySelector('form');
+  form.password.focus();
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const b = form.querySelector('button');
+    b.disabled = true;
+    try {
+      sessionStorage.setItem(TOKEN, (await api({action: 'login', password: form.password.value})).token);
+      load();
+    } catch (err) { form.querySelector('.form-error').textContent = err.message; b.disabled = false; }
+  };
+}
+
+function setupView() {
+  out.hidden = true;
+  box.innerHTML = '<form class="login-card"><h1>Admin parolini yarating</h1><p>Kamida 10 ta belgi. Uni yozib qo‘ying: keyin admin sahifasiga shu parol bilan kirasiz.</p><label>Yangi parol<input type="password" name="password" autocomplete="new-password" minlength="10" maxlength="200" required></label><label>Parolni takrorlang<input type="password" name="again" autocomplete="new-password" required></label><p class="form-error" role="alert"></p><button class="action">Saqlash va kirish</button></form>';
+  const form = box.querySelector('form'), error = form.querySelector('.form-error');
+  form.password.focus();
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (form.password.value !== form.again.value) { error.textContent = 'Ikki parol bir xil emas.'; return; }
+    const b = form.querySelector('button');
+    b.disabled = true;
+    try {
+      await api({action: 'setup', password: form.password.value});
+      sessionStorage.setItem(TOKEN, (await api({action: 'login', password: form.password.value})).token);
+      load();
+    } catch (err) { error.textContent = err.message; b.disabled = false; }
+  };
+}
+async function start() {
+  try { const s = await api({action: 'status'}); s.canSetup ? setupView() : loginView(s.ready ? '' : MESSAGES.setup); }
+  catch (err) { loginView(err.message); }
+}
+
+async function load() {
+  out.hidden = false;
+  box.innerHTML = '<p class="note">O‘quvchilar yuklanmoqda…</p>';
+  try { students = (await api({action: 'list'})).students.sort((a, b) => b.seen.localeCompare(a.seen)); listView(); }
+  catch (err) { if (err.code) { sessionStorage.removeItem(TOKEN); loginView(err.message); } else { box.innerHTML = `<p class="note">${esc(err.message)}</p><p><button class="action" id="retry">Qayta urinish</button></p>`; document.getElementById('retry').onclick = load; } }
+}
+
+const pad = n => String(n).padStart(2, '0');
+const when = s => { const d = new Date(s); return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const size = o => Object.keys(o || {}).length;
+const average = s => { const v = Object.values(s.tests || {}); return v.length ? Math.round(v.reduce((a, b) => a + b) / v.length) + '%' : '—'; };
+const fold = s => s.toLowerCase().replace(/[‘’ʻʼ`´′]/g, "'");
+
+function details(s) {
+  const title = id => { const v = VIDEOS.find(x => x.id === id); return v ? `${v.l} · ${v.t}` : id; };
+  const rows = Object.entries(s.tests || {}).map(([id, p]) => `<li><span>${esc(title(id))}</span><b class="${p >= 70 ? 'good' : 'low'}">${p}%</b></li>`).join('');
+  const untested = Object.keys(s.videos || {}).filter(id => !(id in (s.tests || {}))).map(id => `<li><span>${esc(title(id))}</span></li>`).join('');
+  const lessons = Object.entries(s.progress || {}).map(([id, p]) => { const l = LESSONS.find(x => x.id === id); return `<li><span>${esc(l ? `${l.level} · ${l.title}` : id)}</span><b class="${p.score >= 80 ? 'good' : 'low'}">${p.score}%</b></li>`; }).join('');
+  const part = (name, items) => `<section><h3>${name}</h3>${items ? `<ul>${items}</ul>` : '<p class="muted">Hali yo‘q.</p>'}</section>`;
+  return `<div class="student-detail">${part('Grammar testlari', rows)}${part('Ko‘rgan, test ishlanmagan videolar', untested)}${part('Matnli darslar', lessons)}</div><div class="detail-foot"><span class="muted">Birinchi kirgan: ${when(s.created)}</span><button type="button" class="action danger" data-delete="${s.key}">O‘quvchini o‘chirish</button></div>`;
+}
+
+function listView() {
+  const day = Date.now() - 7 * 864e5, active = students.filter(s => Date.parse(s.seen) > day).length;
+  box.innerHTML = `<div class="page-head"><div><h1>O‘quvchilar</h1><p>${students.length} ta o‘quvchi, oxirgi 7 kunda ${active} tasi kirgan.</p></div><button type="button" class="action secondary" id="refresh">Yangilash</button></div>
+  ${students.length ? '<input type="search" id="search" class="search" placeholder="Ism yoki familiya bo‘yicha qidirish" aria-label="O‘quvchini qidirish"><div class="table-wrap"><table class="students"><thead><tr><th>O‘quvchi</th><th>Videolar</th><th>Testlar</th><th>O‘rtacha ball</th><th>Matnli dars</th><th>Oxirgi kirish</th></tr></thead><tbody id="rows"></tbody></table></div>' : '<div class="empty-panel"><h2>Hali o‘quvchi yo‘q</h2><p>O‘quvchilar saytga ism va familiya bilan kirsa, shu yerda ko‘rinadi.</p></div>'}`;
+  document.getElementById('refresh').onclick = load;
+  const search = document.getElementById('search');
+  if (!search) return;
+  search.value = query;
+  search.oninput = () => { query = search.value; rows(); };
+  rows();
+}
+function rows() {
+  const shown = students.filter(s => fold(`${s.first} ${s.last} ${s.first}`).includes(fold(query.trim())));
+  document.getElementById('rows').innerHTML = shown.map(s => `<tr><td><button type="button" class="name" data-open="${s.key}" aria-expanded="${s.key === openKey}">${esc(s.first)} ${esc(s.last)}</button></td><td>${size(s.videos)} / ${VIDEOS.length}</td><td>${size(s.tests)} / ${QUIZ_COUNT}</td><td>${average(s)}</td><td>${size(s.progress)} / ${LESSONS.length}</td><td>${when(s.seen)}</td></tr>${s.key === openKey ? `<tr class="open"><td colspan="6">${details(s)}</td></tr>` : ''}`).join('') || '<tr><td colspan="6">Bunday o‘quvchi topilmadi.</td></tr>';
+}
+box.addEventListener('click', async e => {
+  const open = e.target.closest('[data-open]'), del = e.target.closest('[data-delete]');
+  if (open) { openKey = openKey === open.dataset.open ? '' : open.dataset.open; rows(); box.querySelector(`[data-open="${open.dataset.open}"]`)?.focus(); }
+  if (del) {
+    const s = students.find(x => x.key === del.dataset.delete);
+    if (!confirm(`${s.first} ${s.last} va uning hamma natijalari o‘chirilsinmi? Buni qaytarib bo‘lmaydi.`)) return;
+    del.disabled = true;
+    try { await api({action: 'delete', key: s.key}); students = students.filter(x => x !== s); openKey = ''; listView(); }
+    catch (err) { alert(err.message); del.disabled = false; }
+  }
+});
+out.onclick = () => { sessionStorage.removeItem(TOKEN); students = []; loginView(); };
+sessionStorage.getItem(TOKEN) ? load() : start();
+})();

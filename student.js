@@ -9,7 +9,10 @@ const $ = id => document.getElementById(id);
 const main = $('main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const read = (k, f) => { try { return JSON.parse(localStorage.getItem(k)) ?? f; } catch { return f; } };
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const SYNCED = ['zea-student-progress', 'zea-student-videos', 'zea-student-tests'];
+const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+// Dars natijasi o'zgarsa, uni serverga ham yuboramiz
+const save = (k, v) => { store(k, v); if (SYNCED.includes(k)) later(); };
 
 let progress = read('zea-student-progress', {});
 let last = read('zea-student-last', '');
@@ -158,7 +161,8 @@ const youtube = () => ytReady ||= new Promise(done => {
 function bindVideo(v) {
   const quiz = QUIZZES[v.id] ? makeQuiz(v) : null;
   const setSeen = on => {
-    if (on) watched[v.id] = new Date().toISOString(); else delete watched[v.id];
+    if (on) { watched[v.id] = new Date().toISOString(); unseen = unseen.filter(id => id !== v.id); } else { delete watched[v.id]; if (user && !unseen.includes(v.id)) unseen.push(v.id); }
+    store('zea-student-unseen', unseen);
     save('zea-student-videos', watched);
     const b = $('markSeen');
     b.innerHTML = seenLabel(v);
@@ -353,10 +357,10 @@ function bindLesson(l) {
 
 function progressPage() {
   const seen = VIDEOS.filter(v => watched[v.id]);
-  return head('Natijalarim', 'Natijalar shu qurilma brauzerida saqlanadi.', '#home') + stats()
+  return head('Natijalarim', user ? `${user.first} ${user.last}. Natijalaringiz hisobingizda saqlanadi.` : 'Natijalar hozir faqat shu qurilmada. Saqlab qolish uchun ism va familiya bilan kiring.', '#home') + stats()
     + `<h2 class="section-title">Ko‘nikmalar bo‘yicha</h2><div class="panel-student">${Object.keys(SKILLS).filter(k => videosOf(k).length).map(k => { const vs = videosOf(k), n = vs.filter(v => watched[v.id]).length; return `<a class="skill-line" href="#general/${k}"><b>${SKILLS[k][0]}</b>${meter(percent(n, vs.length))}<span>${n} / ${vs.length}</span></a>`; }).join('')}</div>`
     + (seen.length ? `<h2 class="section-title">Ko‘rilgan videolar</h2><div class="video-grid">${seen.map(v => videoCard(v, 0)).join('')}</div>` : '')
-    + `<h2 class="section-title">Ishlangan darslar</h2>${LESSONS.some(l => progress[l.id]) ? list(LESSONS.filter(l => progress[l.id])) : '<p class="note">Hali dars ishlanmagan.</p>'}<p class="note">Akkaunt va qurilmalararo sinxronlash hozircha yo‘q.</p>`;
+    + `<h2 class="section-title">Ishlangan darslar</h2>${LESSONS.some(l => progress[l.id]) ? list(LESSONS.filter(l => progress[l.id])) : '<p class="note">Hali dars ishlanmagan.</p>'}`;
 }
 
 /* ---------- Sahifani chizish ---------- */
@@ -432,5 +436,121 @@ main.addEventListener('click', e => {
   speechSynthesis.speak(u);
 });
 window.addEventListener('hashchange', () => { if (location.hash === '#main') main.focus(); else render(); });
+
+/* ---------- O'quvchi kirishi va natijani serverda saqlash ---------- */
+let user = read('zea-student-user', null);
+let unseen = read('zea-student-unseen', []);
+let syncTimer = null, syncing = null, dirty = false;
+
+async function send(body) {
+  const res = await fetch('/api/student', {method: 'POST', keepalive: JSON.stringify(body).length < 60000, headers: {'content-type': 'application/json'}, body: JSON.stringify(body)});
+  const data = await res.json();
+  if (!res.ok) throw Object.assign(new Error(data.error), {code: data.error});
+  return data;
+}
+const snapshot = who => ({first: who.first, last: who.last, progress, videos: watched, tests, unseen});
+function apply(data, removed) {
+  // So'rov ketayotganda ishlangan yangi natijalar yo'qolmasin
+  const videos = {...data.videos, ...watched};
+  removed.forEach(id => { if (!watched[id]) delete videos[id]; });
+  unseen = unseen.filter(id => !removed.includes(id));
+  unseen.forEach(id => delete videos[id]);
+  watched = videos;
+  tests = {...data.tests};
+  for (const [k, v] of Object.entries(read('zea-student-tests', {}))) tests[k] = Math.max(v, tests[k] || 0);
+  const mine = progress;
+  progress = {...data.progress};
+  for (const [k, v] of Object.entries(mine)) if (v.score > (progress[k]?.score ?? -1)) progress[k] = v;
+  keep();
+}
+const keep = () => { [progress, watched, tests].forEach((v, i) => store(SYNCED[i], v)); store('zea-student-unseen', unseen); };
+
+function sync() {
+  if (!user) return Promise.resolve(true);
+  if (syncing) { dirty = true; return syncing; }
+  clearTimeout(syncTimer);
+  dirty = false;
+  const who = user, removed = [...unseen];
+  return syncing = send(snapshot(who)).then(data => {
+    if (user !== who) return true;
+    const before = JSON.stringify([progress, watched, tests]);
+    apply(data, removed);
+    if (before !== JSON.stringify([progress, watched, tests])) refresh();
+    return true;
+  }).catch(err => {
+    if (err.code === 'unknown' && user === who) { user = null; store('zea-student-user', null); accountButton(); askName(); }
+    return false;
+  }).finally(() => { syncing = null; if (dirty) later(); });
+}
+const later = () => { if (!user) return; dirty = true; clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1500); };
+// Video yoki test ochiq bo'lsa sahifani qayta chizmaymiz: dars uzilib qoladi
+function refresh() { if (['video', 'lesson'].includes(route()[0])) updateSide(); else render(); }
+
+function accountButton() {
+  const b = $('account');
+  b.innerHTML = user ? `<span class="avatar" aria-hidden="true">${esc(user.first[0].toUpperCase())}</span><span class="account-name">${esc(user.first)}</span>` : 'Kirish';
+  b.setAttribute('aria-label', user ? `${user.first} ${user.last}, hisob` : 'Kirish');
+}
+function toast(text) {
+  $('toast').textContent = text;
+  $('toast').classList.add('show');
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => $('toast').classList.remove('show'), 6000);
+}
+
+function askName() {
+  const d = $('login');
+  d.innerHTML = `<form class="login-card"><h2>Xush kelibsiz!</h2><p>Ism va familiyangizni yozing. Natijalaringiz saqlanib boradi.</p><label>Ism<input name="first" autocomplete="given-name" maxlength="30" required></label><label>Familiya<input name="last" autocomplete="family-name" maxlength="30" required></label><p class="form-error" role="alert"></p><button class="action">Kirish</button><button type="button" class="link-button" id="asGuest">Hozircha kirmasdan ko‘rish</button><p class="muted small">Har safar bir xil yozing. Ism, familiya va natijalaringizni o‘qituvchi ko‘radi.</p></form>`;
+  const form = d.querySelector('form');
+  $('asGuest').onclick = () => d.close();
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const b = form.querySelector('.action'), error = form.querySelector('.form-error');
+    b.disabled = true;
+    error.textContent = '';
+    try {
+      const removed = [...unseen];
+      const data = await send({...snapshot({first: form.first.value, last: form.last.value}), login: true});
+      user = {first: data.first, last: data.last};
+      store('zea-student-user', user);
+      apply(data, removed);
+      accountButton();
+      d.close();
+      refresh();
+      toast(data.isNew ? `Salom, ${user.first}! Siz uchun yangi hisob ochildi.` : `Yana ko‘rishganimizdan xursandmiz, ${user.first}! Natijalaringiz joyida.`);
+    } catch (err) {
+      error.textContent = err.code === 'name' ? 'Ism va familiyani harflar bilan to‘liq yozing.' : 'Hozir ulanib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
+    }
+    b.disabled = false;
+  };
+  if (!d.open) d.showModal();
+}
+function accountView() {
+  const d = $('login');
+  d.innerHTML = `<div class="login-card"><h2>${esc(user.first)} ${esc(user.last)}</h2><p>Natijalaringiz avtomatik saqlanadi. Boshqa qurilmada ham shu ism va familiya bilan kiring.</p><p class="form-error" role="alert"></p><button type="button" class="action" id="closeAccount">Davom etish</button><button type="button" class="action secondary" id="signOut">Chiqish</button></div>`;
+  $('closeAccount').onclick = () => d.close();
+  $('signOut').onclick = async () => {
+    $('signOut').disabled = true;
+    // Keyingi o'quvchiga qolib ketmasligi uchun tozalaymiz, lekin avval serverga saqlaymiz
+    if (syncing) await syncing;
+    if (!await sync()) { d.querySelector('.form-error').textContent = 'Natijalar hali saqlanmadi. Internetni tekshirib, qayta urinib ko‘ring.'; $('signOut').disabled = false; return; }
+    clearTimeout(syncTimer);
+    dirty = false;
+    user = null; progress = {}; watched = {}; tests = {}; unseen = []; last = ''; lastVideo = '';
+    keep();
+    ['zea-student-user', 'zea-student-last', 'zea-student-last-video'].forEach(k => localStorage.removeItem(k));
+    accountButton();
+    location.hash = 'home';
+    render();
+    askName();
+  };
+  d.showModal();
+}
+$('account').onclick = () => user ? accountView() : askName();
+$('login').addEventListener('close', () => { try { sessionStorage.setItem('zea-login-seen', '1'); } catch {} });
+document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) sync(); });
+accountButton();
 render();
+if (user) sync();
+else { let asked; try { asked = sessionStorage.getItem('zea-login-seen'); } catch {} if (!asked) askName(); }
 })();
