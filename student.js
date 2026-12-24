@@ -1208,10 +1208,10 @@ function examPage(k) {
   const xs = ieltsItems(k), next = xs.find(x => !done(x)) || xs[0], first = LESSONS.filter(l => l.id === IELTS[k][1]);
   const block = (title, html) => `<h2 class="section-title">${title}</h2>${html}`;
   return banner(k, IELTS[k][0], `<a class="action sun" href="#${k === 'reading' ? 'reading' : 'video'}/${next.id}">${icon('play')} ${xs.some(done) ? 'Davom ettirish' : 'Boshlash'}</a>`).replace(/^<a.*?<\/a>/, '<a class="backlink" href="#ielts">← IELTS</a>')
+    + (k === 'reading' ? block('Passage testlari', tiles([1, 2].map(n => { const did = Object.keys(tests).filter(t => t.startsWith(`ir${n}-`)).length; return {href: `/ielts-passage-${n}/`, k: n === 1 ? 'k-listening' : 'k-grammar', pic: `<b class="cover">P${n}</b>`, title: `Reading Passage ${n}`, p: 'Har biri 20 daqiqa: matn, savollar, o‘zbekcha izoh va lug‘at.', left: '24 ta test', right: did ? `${did} bajarildi` : '', pct: percent(did, 24)}; }), 'pair')) : '')
     + (k === 'reading' ? block('Strategiya va mashqlar', `<div class="lesson-list">${xs.map((r, i) => readRow(r, i + 1)).join('')}</div>`) : block('Videodarslar', `<div class="video-grid">${xs.map((v, i) => videoCard(v, i + 1)).join('')}</div>`))
     + (k === 'writing' ? block('Insho qo‘llanmalari', `<div class="lesson-list">${ieltsGuides().map(guideRow).join('')}</div>`) : '')
-    + (first.length ? block('Qisqa kirish darsi', list(first)) : '')
-    + (k === 'reading' ? block('Qo‘shimcha', tiles([{href: '/mindset2-reading/', k: 'k-reading', pic: art('reading'), title: 'Reading practice', p: 'Mindset 2 mashqlari.'}, {href: '/books/ielts-reading-starter.pdf', k: 'k-listening', pic: cover('PDF'), title: 'Reading Starter', p: 'Reading bo‘yicha qo‘llanma.'}])) : '')
+    + (first.length && k !== 'reading' ? block('Qisqa kirish darsi', list(first)) : '')
     + (k === 'writing' ? block('Qo‘shimcha', tiles([{href: '/books/ielts-writing-task2.pdf', k: 'k-writing', pic: cover('PDF'), title: 'Writing Task 2', p: 'Insho yozish qo‘llanmasi.'}])) : '');
 }
 

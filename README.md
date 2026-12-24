@@ -23,6 +23,7 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 - Grammatika tushuntirishlari va mashqlari: grammar.js (hamma 51 mavzu; mashqlar A0 da 10, A1 da 12, A2 da 15, B1 da 16, B2 da 18, C1 da 20 ta). Natija ex-<mavzu id> kaliti bilan saqlanadi.
 - Grammar Master va Vocabulary Master (/grammar-master/, /vocabulary-master/): o‘qituvchi tuzgan alohida sahifalar, har birida 20 mavzu (A2–B1). Natija gm-<n> va vm-<n> kaliti bilan saqlanadi. Savollar qatorida ajratkich `;`, undan keyin bo‘sh joy bo‘lmasligi kerak.
 - Multilevel Full Mock 1 va Reading Mock 1 (/multilevel-mock-1/, /multilevel-reading-1/): o‘qituvchi bergan testlar. Ball `real-multilevel-…` kalitlari bilan, Writing esa yozma ishlar qatorida saqlanadi.
+- IELTS Reading Passage 1 va 2 (/ielts-passage-1/, /ielts-passage-2/): o‘qituvchi bergan 24 tadan test. Ball `ir1-<n>` va `ir2-<n>` kalitlari bilan saqlanadi.
 - 14 Smart Textbook/Club bo‘limi: arxivdan tanlangan materiallar bilan.
 - Listening: A1, KET, PET, FCE, CAE uchun qisqa original brauzer ovozli mashqlar; Cambridge rasmiy tayyorlov havolalari. Rasmiy MP3 testlar nusxalanmagan.
 - Daraja aniqlash testi (placement.js): har darajada 7 savol, 5 tasi to‘g‘ri bo‘lsa keyingi darajaga o‘tadi. Natijadan shaxsiy o‘qish rejasi tuziladi, admin sahifasida ham ko‘rinadi.
