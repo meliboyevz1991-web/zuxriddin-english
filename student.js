@@ -9,6 +9,8 @@ const WORDS = window.ZA_WORDS || {};
 const READING = window.ZA_READING || [];
 const WRITING = window.ZA_WRITING || {};
 const GUIDES = window.ZA_GUIDES || [];
+const SPEAKING = window.ZA_SPEAKING || {};
+const MULTI = window.ZA_MULTI || {};
 const $ = id => document.getElementById(id);
 const main = $('main');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -28,6 +30,8 @@ const fixPlacement = p => p && {...p, level: p.level === 'C2' ? 'C1' : p.level, 
 let placement = fixPlacement(read('zea-student-placement', null));
 let writings = read('zea-student-writings', {});
 let drafts = read('zea-student-drafts', {});
+let spoken = read('zea-student-spoken', {});
+let closeSpeaker = null;
 let timer = null;
 let shownPage = null;
 
@@ -128,7 +132,7 @@ function skillPage(key, level) {
     if (!vs.length && !ts.length) return '';
     return `<section class="level-group"><div class="level-head">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${vs.length ? `<div class="video-grid">${vs.map(v => videoCard(v, all.indexOf(v) + 1)).join('')}</div>` : ''}${key === 'writing' ? guideGroups(l) : ''}${key === 'listening' && EXTERNAL[l] ? `<a class="lesson-row ext-link" href="#listening/${l}"><span class="lesson-num">${icon('listening')}</span><span class="grow"><b>${EXTERNAL[l][1]} formatidagi testlar</b><small>${EXTERNAL[l][2]} ta to‘liq test, audiosi va javoblari bilan</small></span><span class="row-go">Ochish</span></a>` : ''}${ts.length ? `<h3 class="sub-title">Matnli dars va mini-testlar</h3>${list(ts)}` : ''}</section>`;
   }).join('');
-  return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har bir videodan keyin 12 savollik test bor.', listening: ' Videoni tinglang, keyin tushunganingizni testda tekshiring.', writing: ' Har birida video, mashqlar va o‘qituvchi tekshiradigan yozma topshiriq bor.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
+  return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har bir videodan keyin 12 savollik test bor.', listening: ' Videoni tinglang, keyin tushunganingizni testda tekshiring.', speaking: ' Har birida video va gapirish mashqlari: ovozingizni yozib, namuna bilan solishtirasiz.', writing: ' Har birida video, mashqlar va o‘qituvchi tekshiradigan yozma topshiriq bor.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
     + `<div class="path-bar"><div class="path-progress"><span><b>${seen}</b> / ${all.length} videodars ko‘rildi</span>${meter(percent(seen, all.length))}</div>${levelChips('general/' + key, level)}</div>`
     + (groups || '<p class="note">Bu daraja uchun video hali yo‘q. Boshqa darajani tanlang.</p>');
 }
@@ -144,7 +148,7 @@ function videoPage(v) {
     <div class="watch-head"><div><h1>${esc(v.t)}</h1><p>${esc(v.uz)}</p></div><button type="button" class="action${watched[v.id] ? ' done' : ''}" id="markSeen" aria-pressed="${!!watched[v.id]}">${seenLabel(v)}</button></div>
     <div class="watch-tags">${levelBadge(v.l)}<b>${LEVEL_NAMES[LEVELS.indexOf(v.l)]} daraja</b></div>
     ${WORDS[v.id] ? wordsPanel(v) : ''}
-    ${QUIZZES[v.id] || WRITING[v.id] ? '<section class="quiz" id="quiz" aria-label="Mavzu testi"></section>' : ''}${WRITING[v.id] ? writeTaskHtml(v.id, parseWriting(v.id)) : ''}${GUIDES.filter(g => g.v === v.id).map(g => `<div class="lesson-list guide-link">${guideRow(g)}</div>`).join('')}
+    ${QUIZZES[v.id] || WRITING[v.id] || SPEAKING[v.id] ? '<section class="quiz" id="quiz" aria-label="Mavzu testi"></section>' : ''}${WRITING[v.id] ? writeTaskHtml(v.id, parseWriting(v.id)) : ''}${GUIDES.filter(g => g.v === v.id).map(g => `<div class="lesson-list guide-link">${guideRow(g)}</div>`).join('')}
     <div class="watch-nav">${prev ? `<a class="action secondary" href="#video/${prev.id}">← Oldingi dars</a>` : '<span></span>'}${next ? `<a class="action secondary" id="nextLesson" href="#video/${next.id}">Keyingi dars →</a>` : `<a class="action secondary" href="#general/${v.s}">Bo‘limga qaytish</a>`}</div>
     <p class="muted small">Video muallifi: <span id="channel">${esc(v.c)}</span> (YouTube). Video ochilmasa, <a id="ytLink" href="https://www.youtube.com/watch?v=${v.v}" target="_blank" rel="noopener noreferrer">YouTube’da ko‘ring</a>.</p>
   </div>
@@ -202,7 +206,7 @@ function bindVideo(v) {
     if (player?.pauseVideo) player.pauseVideo(); else frame.src = embed(v.v);
   };
   $('miniClose').onclick = stopReplay;
-  const quiz = QUIZZES[v.id] ? makeQuiz(v, replay, stopReplay) : WRITING[v.id] ? makeWriting(v) : null;
+  const quiz = QUIZZES[v.id] ? makeQuiz(v, replay, stopReplay) : WRITING[v.id] ? makeWriting(v) : SPEAKING[v.id] ? makeSpeaking(v, () => player?.pauseVideo?.()) : null;
   if (WRITING[v.id]) bindWriteTask(v.id, parseWriting(v.id));
   const setSeen = on => {
     if (on) { watched[v.id] = new Date().toISOString(); unseen = unseen.filter(id => id !== v.id); } else { delete watched[v.id]; if (user && !unseen.includes(v.id)) unseen.push(v.id); }
@@ -727,6 +731,265 @@ function guidePage(g) {
 }
 const writingRows = () => Object.entries(writings).map(([id, w]) => [writingTitle(id), w]).filter(([x]) => x).sort((a, b) => b[1].date.localeCompare(a[1].date)).map(([x, w]) => `<a class="lesson-row" href="${x.url}"><span class="lesson-num${w.review ? ' done' : ''}">${w.review ? w.review.mark : icon('writing')}</span><span class="grow"><b>${esc(x.t)}</b><small>${x.l} · ${w.review ? `baho ${w.review.mark} / 5${w.review.note ? ', izoh bor' : ''}` : w.pending ? 'hali yuborilmagan' : 'o‘qituvchi hali o‘qimagan'}</small></span><span class="row-go">Ochish</span></a>`).join('');
 
+/* ---------- Speaking: ovoz yozish, taymer va namuna javob ---------- */
+const TIMES = [[30, '30 soniya'], [45, '45 soniya'], [60, '1 daqiqa'], [120, '2 daqiqa']];
+const spClock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+function parseSpeaking(id) {
+  const o = {rule: '', say: [], items: []};
+  SPEAKING[id].split('\n').forEach((line, i) => {
+    const s = line.slice(2), m = line.match(/^(\d+) (.*)$/);
+    if (!i) o.rule = line;
+    else if (line[0] === '~') o.say = s.split('|');
+    else if (line[0] === '=') { const [en, uz] = s.split('|'); o.items.push({repeat: true, en, uz}); }
+    else if (line[0] === '?') { const [en, sample, uz = ''] = s.split('|'); o.items.push({en, sample: [sample], uz}); }
+    else if (m) { const [en, sample] = m[2].split('|'); o.items.push({en, sample: [sample], sec: +m[1], prep: /^Part 2/.test(en) ? 60 : 0}); }
+  });
+  return o;
+}
+// Eng tabiiy eshitiladigan inglizcha ovozni tanlaymiz; uzun matn gaplarga bo'linadi, aks holda Chrome yarmida to'xtaydi
+const bestVoice = () => {
+  const vs = (window.speechSynthesis?.getVoices() || []).filter(v => /^en[-_]/i.test(v.lang)), score = v => (/natural/i.test(v.name) ? 8 : 0) + (/google/i.test(v.name) ? 4 : 0) + (/GB/.test(v.lang) ? 2 : 0) + (v.localService ? 1 : 0);
+  return vs.filter(v => v.localService || navigator.onLine).sort((a, b) => score(b) - score(a))[0];
+};
+let queue = [];
+window.speechSynthesis?.getVoices();
+function sayAloud(text, done) {
+  if (!window.speechSynthesis) { toast('Bu brauzerda ovoz chiqarib o‘qish yo‘q.'); return done(); }
+  speechSynthesis.cancel();
+  const voice = bestVoice(), mine = queue = (text.match(/[^.!?…]+[.!?…]*["”’]*\s*/g) || [text]).map(s => {
+    const u = new SpeechSynthesisUtterance(s.trim());
+    u.lang = voice?.lang.replace('_', '-') || 'en-GB';
+    u.rate = .92;
+    if (voice) u.voice = voice;
+    return u;
+  });
+  let started = false;
+  const end = () => { if (queue !== mine) return; queue = []; done(); if (!started) toast('Qurilmada inglizcha ovoz topilmadi. Saytni Chrome yoki Edge brauzerida ochib ko‘ring.'); };
+  mine.at(-1).onend = end;
+  mine.forEach(u => { u.onstart = () => { started = true; }; u.onerror = e => { if (['interrupted', 'canceled'].includes(e.error) || queue !== mine) return; end(); speechSynthesis.cancel(); }; speechSynthesis.speak(u); });
+}
+
+function makeSpeaker(box, items, {say = [], pause = () => {}, finish, after = 'Keyingisi', id}) {
+  let at = 0, count = 0, run = 0, tick = null, rec = null, stream = null, url = '', own = null, sec = 0, prepOn = true, audio = null;
+  const halt = () => {
+    run++;
+    clearInterval(tick);
+    if (rec && rec.state !== 'inactive') { rec.onstop = null; rec.stop(); }
+    rec = null;
+    stream?.getTracks().forEach(t => t.stop());
+    stream = null;
+    own?.pause();
+    own = null;
+    queue = [];
+    window.speechSynthesis?.cancel();
+    box.querySelectorAll('.is-on').forEach(b => { b.classList.remove('is-on'); b.querySelector('span').textContent = b.dataset.label; });
+  };
+  const close = () => { halt(); if (url) URL.revokeObjectURL(url); url = ''; audio?.close().catch(() => {}); audio = null; };
+  const beep = (freq, n = 1) => {
+    try {
+      audio ||= new (window.AudioContext || window.webkitAudioContext)();
+      audio.resume?.();
+      for (let i = 0; i < n; i++) { const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .22; o.frequency.value = freq; g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .18); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .2); }
+    } catch {}
+  };
+  // Tinglash tugmasi: bosilsa o'qiydi, yana bosilsa to'xtaydi
+  const listen = (b, start) => {
+    const on = b.classList.contains('is-on');
+    halt();
+    if (on) return;
+    pause();
+    b.classList.add('is-on');
+    b.querySelector('span').textContent = 'To‘xtatish';
+    start(() => { b.classList.remove('is-on'); b.querySelector('span').textContent = b.dataset.label; });
+  };
+  const button = (key, label, ico, cls = '') => `<button type="button" class="sp-btn ${cls}" data-do="${key}" data-label="${label}">${icon(ico)}<span>${label}</span></button>`;
+
+  function ask() {
+    close();
+    const q = items[at];
+    sec = q.sec || 0;
+    prepOn = !!q.prep;
+    box.className = 'quiz playing speak';
+    box.scrollTop = 0;
+    const [, ...points] = q.en.split('\n'), title = points.length ? q.title : q.en;
+    box.innerHTML = `<div class="quiz-top"><span>${at + 1} / ${items.length}</span>${meter(percent(at, items.length))}${ZA_FULL.button}</div>
+    <p class="sp-kind">${q.kind || (q.repeat ? 'Tinglang va takrorlang' : 'Savolga ovoz chiqarib javob bering')}</p>
+    ${q.img ? `<div class="sp-pics">${q.img.map((src, i) => `<figure><img src="${esc(src)}" alt="${esc(q.cap[i])}" referrerpolicy="no-referrer"><figcaption lang="en">${'AB'[i]}: ${esc(q.cap[i])}</figcaption></figure>`).join('')}</div>` : ''}
+    <h2 class="quiz-q sp-q${title.length > 90 ? ' long' : ''}" lang="en" tabindex="-1">${esc(title)}</h2>
+    ${points.length ? `<ol class="sp-points" lang="en">${points.map(p => `<li>${esc(p.replace(/^\d+\.\s*/, ''))}</li>`).join('')}</ol>` : ''}
+    ${q.for ? `<div class="sp-sides" lang="en"><div><b>For</b><ul>${q.for.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><b>Against</b><ul>${q.against.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>` : ''}
+    ${q.uz ? q.sec ? `<details class="sp-more"><summary>Tarjimasi</summary><p>${esc(q.uz).replace(/\n/g, '<br>')}</p></details>` : `<p class="sp-uz">${esc(q.uz)}</p>` : ''}
+    <div class="sp-row">${button('hear', q.repeat ? 'Gapni tinglash' : 'Savolni tinglash', 'sound')}</div>
+    ${say.length && !q.repeat ? `<details class="sp-more"><summary>Yordam beradigan iboralar</summary><ul class="sp-say" lang="en">${say.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}
+    <div class="sp-stage" id="spStage"></div><div id="spSample" class="sp-sample" hidden></div>
+    <div class="quiz-say"><span id="spNote" role="status"></span><div class="sp-foot">${q.repeat ? '' : button('sample', 'Namunani ko‘rish', 'reading', 'ghost')}<button type="button" class="action" data-do="next">${at + 1 < items.length ? 'Keyingisi' : after}</button></div></div>`;
+    ready();
+    if (at || count) box.querySelector('h2').focus({preventScroll: true});
+    if (at && (box.getBoundingClientRect().top < 64 || box.getBoundingClientRect().top > innerHeight * .5)) box.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+  const stage = html => { const s = $('spStage'); if (s) s.innerHTML = html; };
+  const note = t => { const s = $('spNote'); if (s) s.textContent = t; };
+  function ready() {
+    const q = items[at];
+    stage(`${q.sec ? `<div class="sp-times" role="group" aria-label="Gapirish vaqti">${TIMES.map(([s, t]) => `<button type="button" data-sec="${s}" aria-pressed="${s === sec}">${t}</button>`).join('')}</div>` : ''}
+    ${q.prep ? `<label class="sp-prep"><input type="checkbox" id="spPrep"${prepOn ? ' checked' : ''}> Avval ${q.prep >= 60 ? '1 daqiqa' : q.prep + ' soniya'} tayyorlanaman</label>` : ''}
+    <button type="button" class="sp-mic" data-do="start">${icon('speaking')}<span>${url ? 'Qayta gapirish' : q.repeat ? 'Takrorlash' : 'Gapirishni boshlash'}</span></button>
+    ${url ? `<div class="sp-row">${button('own', 'O‘zimni eshitish', 'play', 'sun')}${q.repeat ? button('hear', 'Namuna bilan solishtirish', 'sound') : ''}</div>` : ''}`);
+  }
+  const ring = (label, total, action, text, live) => stage(`<div class="sp-ring${live ? ' live' : ''}"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><circle class="fill" id="spFill" cx="60" cy="60" r="54" pathLength="100"/></svg><b id="spLeft" role="timer">${spClock(total)}</b></div><p class="sp-state">${label}</p><button type="button" class="sp-btn sun big" data-do="${action}">${text}</button>`);
+  // Vaqtni soat bo'yicha hisoblaymiz: sahifa sekinlashsa ham taymer to'g'ri qoladi
+  function countdown(total, up, done) {
+    const s = $('spStage').getBoundingClientRect();
+    if (s.top < 70 || s.bottom > innerHeight) $('spStage').scrollIntoView({behavior: 'smooth', block: 'center'});
+    const mine = run, start = performance.now();
+    let last = -1;
+    const step = () => {
+      if (mine !== run || !box.isConnected) return clearInterval(tick);
+      const gone = (performance.now() - start) / 1000, left = Math.max(0, Math.ceil(total - gone));
+      $('spFill').style.strokeDashoffset = Math.min(100, gone / total * 100);
+      if (left !== last) { last = left; $('spLeft').textContent = spClock(up ? Math.min(total, Math.floor(gone)) : left); box.querySelector('.sp-ring').classList.toggle('hurry', !up && left <= 5); }
+      if (gone >= total) { clearInterval(tick); done(); }
+    };
+    clearInterval(tick);
+    tick = setInterval(step, 100);
+    step();
+  }
+  async function start() {
+    const q = items[at];
+    if ($('spPrep')) prepOn = $('spPrep').checked;
+    halt();
+    pause();
+    note('');
+    const mine = run;
+    beep(1, 0);
+    stage('<p class="sp-state">Mikrofonga ruxsat bering…</p>');
+    let got = null;
+    try { got = await navigator.mediaDevices.getUserMedia({audio: true}); } catch {}
+    if (mine !== run || !box.isConnected) { got?.getTracks().forEach(t => t.stop()); return; }
+    stream = got && window.MediaRecorder ? got : null;
+    if (!stream) note('Mikrofon ochilmadi, ovozingiz yozilmaydi. Shunday ham gapirib mashq qilavering.');
+    if (q.prep && prepOn) { ring('Tayyorlaning', q.prep, 'talk', 'Hozir gapiraman'); countdown(q.prep, false, talk); } else talk();
+  }
+  function talk() {
+    const q = items[at], total = sec || (q.repeat ? 15 : 60), chunks = [];
+    clearInterval(tick);
+    if (stream) {
+      try {
+        rec = new MediaRecorder(stream);
+        rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        rec.onstop = () => {
+          if (chunks.length) { if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(new Blob(chunks, {type: chunks[0].type || rec?.mimeType})); }
+          halt();
+          ready();
+        };
+        rec.start();
+      } catch { rec = null; note('Ovoz yozilmadi, lekin mashqni davom ettiravering.'); }
+    }
+    beep(880);
+    ring(rec ? 'Yozilyapti, gapiring!' : 'Gapiring!', total, 'stop', 'Tugatdim', true);
+    if (!sec) $('spLeft').textContent = '0:00';
+    countdown(total, !sec, () => { beep(520, 2); if (navigator.vibrate) navigator.vibrate(200); stop(true); });
+  }
+  function stop(over) {
+    clearInterval(tick);
+    const q = items[at];
+    count++;
+    q.said = true;
+    spoken[id || q.id] = 1;
+    store('zea-student-spoken', spoken);
+    note(over && sec ? 'Vaqt tugadi. Barakalla!' : 'Barakalla!');
+    if (!q.repeat) sample(true);
+    if (rec && rec.state !== 'inactive') rec.stop(); else { halt(); ready(); }
+  }
+  function sample(open) {
+    const s = $('spSample'), q = items[at], b = box.querySelector('[data-do=sample]');
+    s.hidden = !open;
+    b.querySelector('span').textContent = b.dataset.label = open ? 'Namunani yashirish' : 'Namunani ko‘rish';
+    if (open && !s.innerHTML) s.innerHTML = `<div class="sp-sample-top"><b>Namuna javob</b>${button('read', 'Tinglash', 'sound')}</div><div lang="en">${q.sample.map(p => `<p>${esc(p)}</p>`).join('')}</div>${q.sec ? '<small>Yodlamang: fikrini oling va o‘z hayotingizdan gapiring.</small>' : ''}`;
+  }
+  box.onclick = e => {
+    const time = e.target.closest('[data-sec]'), b = e.target.closest('[data-do]'), q = items[at];
+    if (time) { sec = +time.dataset.sec; box.querySelectorAll('[data-sec]').forEach(x => x.setAttribute('aria-pressed', String(x === time))); return; }
+    if (!b) return;
+    const what = b.dataset.do;
+    if (what === 'start') start();
+    else if (what === 'talk') talk();
+    else if (what === 'stop') stop();
+    else if (what === 'hear') { if (rec || stream) return; listen(b, done => sayAloud(q.en.includes('\n') ? `${q.title}. ${q.en.split('\n').slice(1).map(x => x.replace(/^\d+\.\s*/, '')).join('. ')}` : q.en, done)); }
+    else if (what === 'read') { if (rec || stream) return; listen(b, done => sayAloud(q.sample.join(' '), done)); }
+    else if (what === 'own') listen(b, done => { own = new Audio(url); own.onended = own.onerror = done; own.play().catch(done); });
+    else if (what === 'sample') sample($('spSample').hidden);
+    else if (what === 'next') { close(); if (at + 1 < items.length) { at++; ask(); } else finish(count); }
+  };
+  return {begin: () => { at = 0; count = 0; items.forEach(q => delete q.said); ask(); }, close};
+}
+
+// Video ostidagi gapirish mashqi
+function makeSpeaking(v, pause) {
+  const box = $('quiz'), {rule, say, items} = parseSpeaking(v.id), timed = items.some(q => q.sec);
+  const speaker = makeSpeaker(box, items, {say, pause, id: v.id, after: 'Tugatish', finish: n => {
+    box.className = 'quiz result';
+    box.innerHTML = `${ZA_FULL.button}<span class="quiz-ico sp-big">${icon('speaking')}</span><h2 tabindex="-1">${n ? 'Barakalla!' : 'Endi ovoz chiqarib ko‘ring!'}</h2><p class="quiz-score">${n ? `${items.length} ta mashqdan <b>${items.filter(q => q.said).length}</b> tasida gapirdingiz.` : 'Gapirish faqat gapirib o‘rganiladi. Uyalmang, sizni hech kim eshitmaydi.'}</p><p class="quiz-rule"><b>Eslab qoling:</b> ${esc(rule)}</p><div class="actions"><button type="button" class="action sun" id="spAgain">Yana gapirish</button></div>`;
+    $('spAgain').onclick = speaker.begin;
+    box.querySelector('h2').focus({preventScroll: true});
+    box.scrollIntoView({behavior: 'smooth', block: 'center'});
+    if (n) confetti(box);
+  }});
+  closeSpeaker = speaker.close;
+  return {intro() {
+    speaker.close();
+    box.className = 'quiz';
+    if (!watched[v.id] && !spoken[v.id]) {
+      box.classList.add('locked');
+      box.innerHTML = `<span class="quiz-ico">${icon('lock')}</span><div class="grow"><h2>${items.length} ta gapirish mashqi</h2><p>Videoni oxirigacha ko‘ring, mashqlar o‘zi ochiladi.</p></div><button type="button" class="action secondary" data-unlock>Ko‘rib bo‘ldim</button>`;
+      return;
+    }
+    box.innerHTML = `<span class="quiz-ico">${icon('speaking')}</span><div class="grow"><h2>Endi gapirib ko‘ramiz!</h2><p>${timed ? 'Taymerni tanlab gapiring, ovozingizni eshiting va namuna bilan solishtiring.' : 'Tinglang, takrorlang va sodda savollarga javob bering.'} Ovozingiz faqat shu qurilmada qoladi.</p></div><button type="button" class="action sun" id="spStart">${spoken[v.id] ? 'Yana gapirish' : 'Boshlash'}</button>${ZA_FULL.button}`;
+    $('spStart').onclick = speaker.begin;
+  }};
+}
+
+/* ---------- Multilevel: Writing, Speaking, Listening, Reading ---------- */
+const PARTS = {
+  '1.1': ['Part 1.1', 'Shaxsiy savollar', '30 soniya', 'O‘zingiz haqingizda qisqa savollar. Javob, sabab va kichik misol yetadi.', ['It depends, really.', 'To be honest, …', 'I’d say …', 'Mostly because …', 'For example, …', 'I used to …, but now …']],
+  '1.2': ['Part 1.2', 'Rasmlarni solishtirish', '45 va 30 soniya', 'Ikki rasmni solishtirasiz, keyin shu mavzuda ikki savolga javob berasiz.', ['In the first picture, …, while in the second one …', 'It looks like …', 'They might be …', 'The main difference is …', 'On the other hand, …', 'Personally, I’d choose …']],
+  '2': ['Part 2', 'Mavzu bo‘yicha gapirish', '2 daqiqa', '1 daqiqa tayyorlanib, uchta savol bo‘yicha 2 daqiqa gapirasiz.', ['I’d like to talk about …', 'What I remember most is …', 'It taught me that …', 'Looking back, …', 'As for society, …', 'I think that’s why …']],
+  '3': ['Part 3', 'Bahs: yoqlash va qarshi chiqish', '2 daqiqa', 'Fikrning ikki tomonini aytib, oxirida o‘z xulosangizni bildirasiz.', ['Let me start with the good side.', 'The best argument for it is …', 'On the other hand, …', 'But it isn’t that simple.', 'So I only partly agree.', 'What I’d suggest is …']]
+};
+const partOf = id => Object.keys(PARTS).find(p => (MULTI[p] || []).some(x => x.id === id));
+function multiPage(a, b) {
+  const basics = id => { const l = LESSONS.filter(x => x.id === id); return l.length ? `<h2 class="section-title">Boshlang‘ich dars</h2>${list(l)}` : ''; };
+  const rows = (title, xs) => xs.length ? `<h2 class="section-title">${title}</h2><div class="lesson-list">${xs.join('')}</div>` : '';
+  const row = (url, t, sub, done, n) => `<a class="lesson-row" href="${url}"><span class="lesson-num${done ? ' done' : ''}">${done ? icon('check') : n}</span><span class="grow"><b>${esc(t)}</b><small>${esc(sub)}</small></span><span class="row-go">Ochish</span></a>`;
+  const levels = ['B1', 'B2', 'C1'];
+  if (a === 'speaking') {
+    const part = PARTS[b] ? b : partOf(b), x = part && MULTI[part].find(x => x.id === b);
+    if (x) {
+      const i = MULTI[part].indexOf(x), prev = MULTI[part][i - 1], next = MULTI[part][i + 1];
+      return `<a class="backlink" href="#multilevel/speaking/${part}">← Multilevel Speaking · ${PARTS[part][0]}</a><div class="page-head"><div><h1>${part === '1.1' ? `${i + 1}-savol` : `<span lang="en">${esc(x.t)}</span>`}</h1><p>${esc(part === '1.1' ? PARTS[part][1] : x.uz)}</p></div></div><section class="quiz" id="quiz" aria-label="Gapirish mashqi"></section>
+      <div class="watch-nav">${prev ? `<a class="action secondary" href="#multilevel/speaking/${prev.id}">← Oldingi</a>` : '<span></span>'}${next ? `<a class="action secondary" href="#multilevel/speaking/${next.id}">Keyingi →</a>` : `<a class="action secondary" href="#multilevel/speaking">Qismlarga qaytish</a>`}</div>${x.img ? '<p class="muted small">Rasmlar: Unsplash.</p>' : ''}`;
+    }
+    if (part) {
+      const [t, uz, time, about] = PARTS[part];
+      return head(`${t}: ${uz}`, about, '#multilevel/speaking', `<a class="action sun" href="#multilevel/speaking/${MULTI[part][Math.floor(Math.random() * MULTI[part].length)].id}">Tasodifiy savol</a>`) + `<div class="lesson-list">${MULTI[part].map((x, i) => row('#multilevel/speaking/' + x.id, x.t, `${part === '1.1' ? x.q[0][2] : x.uz} · ${time}`, spoken[x.id], i + 1)).join('')}</div>`;
+    }
+    return head('Multilevel Speaking', 'Imtihondagi to‘rt qism: savol, taymer, ovoz yozish va tabiiy namuna javob.', '#multilevel') + '<div class="four-cards">' + grid(Object.entries(PARTS).map(([p, [t, uz, time, about]]) => card('#multilevel/speaking/' + p, `${t}. ${uz}`, about, `${MULTI[p].length} ta mavzu · ${time}`, 'speaking'))) + '</div>' + basics('multi29');
+  }
+  if (a === 'writing') return head('Multilevel Writing', 'Xat va insho yozish mashqlari.', '#multilevel') + grid([card('/writing/multilevel.html', 'Writing Studio', 'Imtihon topshiriqlari bo‘yicha yozish mashqlari.', 'Mashq', 'writing')]) + rows('Xat va insho qo‘llanmalari', GUIDES.filter(g => !/ielts|cae|CAE/i.test(g.t)).map(guideRow)) + basics('multi28');
+  if (a === 'listening') return head('Multilevel Listening', 'Tinglab tushunish: B1 dan C1 gacha.', '#multilevel') + rows('Testli darslar', VIDEOS.filter(v => v.s === 'listening' && levels.includes(v.l) && QUIZZES[v.id]).map((v, i) => row('#video/' + v.id, v.t, `${v.l} · ${v.uz}`, tests[v.id] >= PASS, i + 1))) + basics('multi26');
+  if (a === 'reading') return head('Multilevel Reading', 'O‘qib tushunish: strategiya, matn va mashqlar, B1 dan C1 gacha.', '#multilevel') + rows('Darslar', READING.filter(r => levels.includes(r.l)).map((r, i) => row('#reading/' + r.id, r.s, `${r.l} · ${r.t}`, tests[r.id] >= PASS, i + 1))) + basics('multi27');
+  return head('Multilevel', 'Milliy sertifikat uchun mustaqil tayyorgarlik.', '#home') + '<div class="four-cards">' + grid([card('#multilevel/writing', 'Writing', 'Xat va insho: tushuntirish, namuna va yozma topshiriq.', 'Yozish', 'writing'), card('#multilevel/speaking', 'Speaking', '121 ta savol, taymer, ovoz yozish va namuna javoblar.', 'Gapirish', 'speaking'), card('#multilevel/listening', 'Listening', 'Videolar va tushunishni tekshiradigan testlar.', 'Tinglash', 'listening'), card('#multilevel/reading', 'Reading', 'Strategiyalar, matnlar va mashqlar.', 'O‘qish', 'reading')]) + '</div>';
+}
+function bindMulti(id) {
+  const part = partOf(id), x = part && MULTI[part].find(x => x.id === id);
+  if (!x || !$('quiz')) return;
+  const all = MULTI[part], next = all[all.indexOf(x) + 1];
+  const items = x.q.map(([sec, en, uz, sample]) => ({id: x.id, title: x.t, en, uz, sec, sample, prep: {'1.1': 5, '1.2': 0}[part] ?? 60, kind: `${PARTS[part][0]} · ${PARTS[part][1]}`, img: x.img, cap: x.cap, for: x.for, against: x.against}));
+  const speaker = makeSpeaker($('quiz'), items, {say: PARTS[part][4], after: next ? 'Keyingi mavzu' : 'Tugatish', finish: () => { location.hash = '#multilevel/speaking/' + (next ? next.id : part); }});
+  closeSpeaker = speaker.close;
+  speaker.begin();
+}
+
 /* ---------- Boshqa bo'limlar ---------- */
 const BOOKS = [['Primary Grade 1', '/primary-grade1/'], ['Primary Grade 2', '/primary-grade2/'], ['Primary Grade 3', '/primary-grade3/'], ['Primary Grade 4', '/primary-grade4/'], ['Primary Grade 5', '/primary-grade5/'], ['Smart Textbook 5', '/smart-textbook-grade5/'], ['Smart Textbook 6', '/smart-textbook-grade6/'], ['Smart Textbook 7', '/smart-textbook-grade7/'], ['Smart Textbook 9', '/smart-textbook-grade9/'], ['Smart Textbook 10', '/smart-textbook-grade10/'], ['Smart Textbook 11', '/smart-textbook-grade11/'], ['Smart Audio Textbook', '/smart-audio-textbook/'], ['Smart Club', '/smart-club/'], ['Smart Club 5–6', '/smart-club-56/']];
 const CAMBRIDGE = [['A1', 'Beginner Listening', ''], ['A2', 'KET · A2 Key', 'key'], ['B1', 'PET · B1 Preliminary', 'preliminary'], ['B2', 'FCE · B2 First', 'first'], ['C1', 'CAE · C1 Advanced', 'advanced']];
@@ -772,14 +1035,12 @@ function homePage() {
   <h2 class="section-title">Imtihon va qo‘shimcha materiallar</h2>${grid([card('#ielts', 'IELTS', 'Foundation, Reading, Writing, Listening va Speaking.', 'Imtihon', 'ielts'), card('#multilevel', 'Multilevel', 'Milliy sertifikatga mustaqil tayyorlanish.', 'B1–C1', 'multilevel'), card('#listening', 'Listening Library', 'Beginner, KET, PET, FCE va CAE.', 'A1–C1', 'listening'), card('#textbooks', 'Smart Textbook', 'Interaktiv maktab darsliklari.', '14 bo‘lim', 'textbooks'), card('#tests', 'Interactive Tests', 'Mustaqil testlar va javoblar tahlili.', '31 to‘plam', 'tests')])}`;
 }
 
-function examPage(is) {
-  return head(is ? 'IELTS' : 'Multilevel', is ? 'Foundation bosqichidan imtihon tayyorgarligigacha' : 'Milliy sertifikat uchun mustaqil tayyorgarlik', '#home')
+function examPage() {
+  return head('IELTS', 'Foundation bosqichidan imtihon tayyorgarligigacha', '#home')
     + '<p class="note">Ingliz tilini umuman bilmasangiz, avval <a href="#general/grammar/A0">General English A0</a> dan boshlang. Natijalar rasmiy imtihon ballari emas.</p><h2 class="section-title">Boshlang‘ich darslar</h2>'
-    + list(LESSONS.filter(l => l.skill === (is ? 'ielts' : 'multi')))
+    + list(LESSONS.filter(l => l.skill === 'ielts'))
     + '<h2 class="section-title">Qo‘shimcha materiallar</h2>'
-    + grid(is
-      ? [card('/mindset2-reading/', 'Reading practice', 'Arxivdagi Mindset 2 mashqlari.', 'Reading', 'reading'), card('/books/ielts-reading-starter.pdf', 'Reading Starter', 'PDF qo‘llanma.', 'PDF', 'file'), card('/books/ielts-writing-task2.pdf', 'Writing Task 2', 'PDF qo‘llanma.', 'PDF', 'file')]
-      : [card('/writing/multilevel.html', 'Writing', 'Arxivdagi yozma mashqlar.', 'Mashq', 'writing'), card('/speaking/multilevel.html', 'Speaking', 'Arxivdagi gapirish mashqlari.', 'Mashq', 'speaking'), card('/books/cefr-b1-practice.pdf', 'CEFR B1', 'PDF mashqlar.', 'PDF', 'file'), card('/books/cefr-a2-practice.pdf', 'CEFR A2', 'PDF mashqlar.', 'PDF', 'file')]);
+    + grid([card('/mindset2-reading/', 'Reading practice', 'Arxivdagi Mindset 2 mashqlari.', 'Reading', 'reading'), card('/books/ielts-reading-starter.pdf', 'Reading Starter', 'PDF qo‘llanma.', 'PDF', 'file'), card('/books/ielts-writing-task2.pdf', 'Writing Task 2', 'PDF qo‘llanma.', 'PDF', 'file')]);
 }
 
 function listeningPage(level) {
@@ -856,6 +1117,8 @@ function updateSide() {
 function render() {
   clearInterval(timer);
   writePanel = null;
+  closeSpeaker?.();
+  closeSpeaker = null;
   document.documentElement.classList.remove('replay');
   if (window.speechSynthesis) speechSynthesis.cancel();
   let [r, a, b] = route();
@@ -877,7 +1140,8 @@ function render() {
   else if (r === 'general' && (!a || LEVELS.includes(a))) h = head('General English', a ? `${a} · ${LEVEL_NAMES[LEVELS.indexOf(a)]} daraja. Endi ko‘nikmani tanlang.` : 'Darajani belgilang, keyin ko‘nikmani tanlang.', '#home') + `<div class="path-bar">${levelChips('general', a)}</div>` + skillGrid(a);
   else if (r === 'general' && SKILLS[a]) h = skillPage(a, LEVELS.includes(b) ? b : '');
   else if (video) { h = videoPage(video); lastVideo = video.id; save('zea-student-last-video', lastVideo); }
-  else if (r === 'ielts' || r === 'multilevel') h = examPage(r === 'ielts');
+  else if (r === 'multilevel') h = multiPage(a, b);
+  else if (r === 'ielts') h = examPage();
   else if (r === 'listening') h = listeningPage(a);
   else if (r === 'textbooks') h = head('Smart Textbook', 'Interaktiv darsliklar. Ayrim audio va media tashqi manbaga bog‘liq.', '#home') + grid(BOOKS.map(([t, u]) => card(u, t, 'Interaktiv darslik va mashqlar.', 'Darslik', 'textbooks')));
   else if (r === 'tests') h = head('Interactive Tests', 'Filtrlar, taymer va javoblar tahlili.', '#home') + grid([card('/tests.html', 'Test kutubxonasi', 'Daraja va ko‘nikma bo‘yicha testlarni tanlang.', '31 to‘plam', 'tests')]);
@@ -889,6 +1153,7 @@ function render() {
 
   main.innerHTML = h || head('Sahifa topilmadi', 'Asosiy sahifaga qayting.', '#home');
   if (video) bindVideo(video);
+  if (r === 'multilevel' && a === 'speaking') bindMulti(b);
   if (guide) bindWriteTask(guide.id, {min: guide.min});
   if (r === 'placement') bindPlacement();
   if (text) bindReading(text);
@@ -1037,9 +1302,9 @@ function accountView() {
     if (!await sync()) { d.querySelector('.form-error').textContent = 'Natijalar hali saqlanmadi. Internetni tekshirib, qayta urinib ko‘ring.'; $('signOut').disabled = false; return; }
     clearTimeout(syncTimer);
     dirty = false;
-    user = null; progress = {}; watched = {}; tests = {}; unseen = []; opened = []; placement = null; writings = {}; drafts = {}; last = ''; lastVideo = '';
+    user = null; progress = {}; watched = {}; tests = {}; unseen = []; opened = []; placement = null; writings = {}; drafts = {}; spoken = {}; last = ''; lastVideo = '';
     keep();
-    ['zea-student-user', 'zea-student-last', 'zea-student-last-video', 'zea-placement-asked', 'zea-student-opened', 'zea-student-drafts'].forEach(k => localStorage.removeItem(k));
+    ['zea-student-user', 'zea-student-last', 'zea-student-last-video', 'zea-placement-asked', 'zea-student-opened', 'zea-student-drafts', 'zea-student-spoken'].forEach(k => localStorage.removeItem(k));
     accountButton();
     location.hash = 'home';
     render();
