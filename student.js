@@ -974,8 +974,19 @@ const CERT = `<svg class="ml-cert" viewBox="0 0 420 300" aria-hidden="true">
 <rect x="14" y="238" width="78" height="62" rx="12" fill="#6d35ea"/><rect x="98" y="206" width="78" height="94" rx="12" fill="#c81d96"/><text x="53" y="278" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">B1</text><text x="137" y="262" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">B2</text></svg>`;
 const mlBanner = (key, sub, extra = '') => banner(key, sub, extra).replace(/^<a.*?<\/a>/, '<a class="backlink" href="#multilevel">← Multilevel</a>');
 const ORDER = ['1.1', '1.2', '2', '3'];
+// Writing: bitta xat asosida Part 1.1 va 1.2, keyin Task 2 blog post (savollar multi-writing.js da)
+const MW = window.ZA_MULTI_WRITING || [], MW_HELP = window.ZA_MULTI_HELP || {};
+const MW_KINDS = [['both', 'Discuss both views', 'Ikki tomonlama fikr'], ['better', 'Is it better … or …?', 'Qaysi biri yaxshiroq'], ['should', 'Should …?', 'Shunday bo‘lishi kerakmi'], ['pros', 'Advantages and disadvantages', 'Afzallik va kamchiliklar']];
+const helpHtml = k => MW_HELP[k] ? `<ol class="mw-help">${MW_HELP[k][1].map(([uz, en]) => `<li><b>${esc(uz)}</b><span lang="en">${esc(en)}</span></li>`).join('')}</ol>` : '';
+function multiWriting() {
+  const next = MW.find(x => !x.tasks.some(t => writings[t.id])) || MW[0], part = (no, title, what, time) => `<div class="mw-part"><b class="ml-num">${no}</b><span><strong>${title}</strong><em>${what}</em><small>${time}</small></span></div>`;
+  return mlBanner('writing', 'Yangi format: bitta xat asosida ikkita email va bitta blog post.', `<a class="action sun" href="#multilevel/writing/${next.id}">${icon('writing')} ${next.no}-variantni boshlash</a>`)
+    + `<div class="mw-parts k-writing">${part('1.1', 'Do‘stga email', 'His-tuyg‘u va taklif, norasmiy uslubda', 'taxminan 50 so‘z')}${part('1.2', 'Rahbariyatga email', 'O‘sha vaziyat, rasmiy uslubda', '120–150 so‘z')}${part('2', 'Blog post', 'Fikr, sabab va misollar', '180–200 so‘z')}</div>
+    <h2 class="section-title">Andozalar</h2><div class="mw-helps">${Object.keys(MW_HELP).sort((a, b) => /^\d/.test(b) - /^\d/.test(a)).map(k => `<details class="mw-box"><summary>${esc(MW_HELP[k][0])}</summary>${helpHtml(k)}</details>`).join('')}</div>`
+    + MW_KINDS.map(([k, en, uz]) => `<h2 class="section-title">Task 2: <span lang="en">${en}</span> <small class="mw-uz">${uz}</small></h2><div class="lesson-list">${MW.filter(x => x.kind === k).map(x => { const n = x.tasks.filter(t => writings[t.id]).length; return `<a class="lesson-row" href="#multilevel/writing/${x.id}"><span class="lesson-num${n === 3 ? ' done' : ''}">${n === 3 ? icon('check') : x.no}</span><span class="grow"><b lang="en">${esc(x.t)} <span class="mw-plus">+</span> ${esc(x.topic)}</b><small>${esc(x.uz)} haqidagi xat va blog post${n ? ` · ${n} / 3 yozildi` : ''}</small></span><span class="row-go">Ochish</span></a>`; }).join('')}</div>`).join('');
+}
 const ML = {
-  writing: () => { const xs = GUIDES.filter(g => !/ielts|cae/i.test(g.t)); return [xs, xs.filter(g => writings[g.id]).length, 'xat va insho turi', 'yozildi']; },
+  writing: () => [MW, MW.filter(x => x.tasks.some(t => writings[t.id])).length, 'imtihon varianti', 'yozildi'],
   listening: () => { const xs = VIDEOS.filter(v => v.s === 'listening' && ['B1', 'B2', 'C1'].includes(v.l) && QUIZZES[v.id]); return [xs, xs.filter(v => tests[v.id] >= PASS).length, 'testli dars', 'topshirildi']; },
   reading: () => { const xs = READING.filter(r => ['B1', 'B2', 'C1'].includes(r.l)); return [xs, xs.filter(r => tests[r.id] >= PASS).length, 'matn va mashq', 'topshirildi']; }
 };
@@ -983,7 +994,7 @@ const saidIn = p => MULTI[p].filter(x => spoken[x.id]).length;
 const partRow = (p, full) => { const [t, uz, time, about] = PARTS[p], n = saidIn(p); return `<a class="ml-part" href="#multilevel/speaking/${p}"><b class="ml-num">${p}</b><span class="grow"><strong>${esc(uz)}</strong>${full ? `<em>${esc(about)}</em>` : ''}<small>${time}${full || n ? ` · ${n ? `${n} / ` : ''}${MULTI[p].length} ta mavzu${n ? ' aytildi' : ''}` : ` · ${MULTI[p].length} ta mavzu`}</small></span>${icon('play')}</a>`; };
 function multiHome() {
   const all = ORDER.flatMap(p => MULTI[p]), next = all.find(x => !spoken[x.id]) || all[0], began = all.some(x => spoken[x.id]);
-  const about = {writing: 'Shikoyat xatidan bahsli inshogacha: tushuntirish, namuna va o‘qituvchi bahosi.', listening: 'Suhbat, intervyu va ma’ruzalarni tinglab, tushunganingizni tekshiring.', reading: 'Har bir savol turi uchun strategiya, yangi matn va mashq.'};
+  const about = {writing: 'Yangi format: Part 1.1, Part 1.2 va blog post. Namuna va o‘qituvchi bahosi bilan.', listening: 'Suhbat, intervyu va ma’ruzalarni tinglab, tushunganingizni tekshiring.', reading: 'Har bir savol turi uchun strategiya, yangi matn va mashq.'};
   return hero('multilevel', 'Multilevel', 'Milliy sertifikat imtihoniga to‘rt ko‘nikma bo‘yicha tayyorlaning: gapiring, yozing, tinglang, o‘qing.', `<a class="action sun" href="#multilevel/speaking/${next.id}">${icon('speaking')} ${began ? 'Gapirishni davom ettirish' : 'Gapirishdan boshlash'}</a>`, CERT) + `
   <div class="ml-grid"><section class="ml-speaking k-speaking"><a class="ml-top" href="#multilevel/speaking"><span><h2>Speaking</h2><p>121 ta savol. Taymer bilan gapiring, ovozingizni eshiting, namuna bilan solishtiring.</p></span>${art('speaking')}</a><div class="ml-parts">${ORDER.map(p => partRow(p)).join('')}</div></section>
   <div class="ml-side">${['writing', 'listening', 'reading'].map(k => { const [xs, n, what, did] = ML[k](); return tile({href: '#multilevel/' + k, k: 'k-' + k, pic: art(k), title: SKILLS[k][0], p: about[k], left: `${xs.length} ta ${what}`, right: n ? `${n} tasi ${did}` : '', pct: percent(n, xs.length)}); }).join('')}</div></div><h2 class="section-title">Imtihon sinovi</h2>${examTiles('multilevel')}`;
@@ -1005,7 +1016,7 @@ function multiPage(a, b) {
     }
     return mlBanner('speaking', 'Imtihondagi to‘rt qism: savol, taymer, ovoz yozish va tabiiy namuna javob.') + `<div class="ml-parts wide k-speaking">${ORDER.map(p => partRow(p, true)).join('')}</div>` + basics('multi29');
   }
-  if (a === 'writing') return mlBanner('writing', 'Xat va insho turlari: tushuntirish, tabiiy namuna va yozma topshiriq.', `<a class="action sun" href="/writing/multilevel.html">${icon('writing')} Imtihon topshiriqlari</a>`) + rows('Xat va insho qo‘llanmalari', ML.writing()[0].map(guideRow)) + basics('multi28');
+  if (a === 'writing') return multiWriting();
   if (a === 'listening') return mlBanner('listening', 'Tinglab tushunish: B1 dan C1 gacha.') + `<h2 class="section-title">Testli darslar</h2><div class="video-grid">${ML.listening()[0].map((v, i) => videoCard(v, i + 1)).join('')}</div>` + basics('multi26');
   if (a === 'reading') return mlBanner('reading', 'O‘qib tushunish: strategiya, matn va mashqlar, B1 dan C1 gacha.') + rows('Darslar', ML.reading()[0].map((r, i) => row('#reading/' + r.id, r.s, `${r.l} · ${r.t}`, tests[r.id] >= PASS, i + 1))) + basics('multi27');
   return multiHome();
@@ -1187,7 +1198,7 @@ function render() {
   const video = r === 'video' && VIDEOS.find(x => x.id === a);
   const text = r === 'reading' && READING.find(x => x.id === a);
   const guide = r === 'guide' && GUIDES.find(x => x.id === a);
-  const exam = ['ielts', 'multilevel'].includes(r) && ['practice', 'mock'].includes(a) || r === 'ielts' && a === 'real';
+  const exam = ['ielts', 'multilevel'].includes(r) && ['practice', 'mock'].includes(a) || r === 'ielts' && a === 'real' || r === 'multilevel' && a === 'writing' && MW.some(x => x.id === b);
   const section = lesson ? lesson.skill : ['video', 'reading', 'guide'].includes(r) ? 'general' : r;
   // Imtihon bo'limidan ochilgan dars o'sha bo'limga qaytaradi
   if (['ielts', 'multilevel'].includes(r)) hub = SKILLS[a] ? [r, a] : null;
@@ -1396,7 +1407,7 @@ const EXAM_RULE = {
 let examTimer = null, examAudio = null;
 const closeExam = () => { clearInterval(examTimer); examAudio?.(); examAudio = null; };
 const examKey = (r, id) => id === 'mock' ? `mock-${r}-1` : 'exam-' + id;
-const examFind = (r, id) => EXAM[r]?.practice.find(x => x.id === id);
+const examFind = (r, id) => EXAM[r]?.practice.find(x => x.id === id) || r === 'multilevel' && MW.find(x => x.id === id);
 const letterOf = i => String.fromCharCode(65 + i);
 const tidyAnswer = s => s.toLowerCase().replace(/[‘’ʻʼ`´′]/g, "'").replace(/[‐‑–—]/g, '-').replace(/^£/, '').replace(/\s+/g, ' ').replace(/[.,;]+$/, '').trim();
 
@@ -1608,14 +1619,15 @@ function examTest(box, {skill, parts, run, plays = 0, ends = 0, keep = () => {},
 const examTable = t => `<div class="ex-table"><table lang="en"><caption>${esc(t[0][0])}</caption><tr><td></td>${t[0].slice(1).map(x => `<th scope="col">${esc(x)}</th>`).join('')}</tr>${t.slice(1).map(r => `<tr>${r.map((x, i) => i ? `<td>${esc(x)}</td>` : `<th scope="row">${esc(x)}</th>`).join('')}</tr>`).join('')}</table></div>`;
 const examBars = ({title, sets, rows}) => { const max = 25; return `<figure class="ex-bars" lang="en"><figcaption>${esc(title)}</figcaption><p class="ex-key">${sets.map((s, i) => `<span><i class="b${i}"></i>${esc(s)}</span>`).join('')}</p>${rows.map(([name, ...v]) => `<div class="ex-bar"><b>${esc(name)}</b><div>${v.map((n, i) => `<span><i class="b${i}" style="width:${n / max * 100}%"></i>${n}</span>`).join('')}</div></div>`).join('')}</figure>`; };
 const examTask = t => `${t.table ? examTable(t.table) : ''}${t.bars ? examBars(t.bars) : ''}<p class="write-q" lang="en">${esc(t.task)}</p>`;
+const examHelp = t => t.help ? `<details><summary>Andoza</summary>${helpHtml(t.help)}</details>` : '';
 const examLetter = w => w.letter ? `<div class="ex-letter-box" lang="en"><p>${esc(w.intro)}</p><blockquote>${w.letter.split('\n').map(x => `<p>${esc(x)}</p>`).join('')}</blockquote></div>` : '';
 const examStatus = id => { const w = writings[id]; return !w ? '<p class="write-status">Bu topshiriq yozilmagan.</p>' : `<p class="write-status">${!w.pending ? `Yuborildi: ${new Date(w.date).toLocaleDateString('ru-RU')}. ${w.review ? '' : 'O‘qituvchi o‘qib chiqsa, bahosi shu yerda ko‘rinadi.'}` : user ? 'Saqlandi. Internet bo‘lishi bilan o‘qituvchiga yuboriladi.' : 'Matn shu qurilmada saqlandi. O‘qituvchiga yuborish uchun ism va familiya bilan kiring.'}</p>${w.review ? reviewCard(w.review) : ''}`; };
 const examSample = t => `<details class="write-sample"><summary>Namuna bilan solishtirish</summary><div lang="en">${t.sample.map(p => `<p>${esc(p)}</p>`).join('')}</div></details>`;
 const examWorks = w => w.tasks.map(t => `<section class="write-task ex-work"><h3>${esc(t.t.replace(/^.*: /, ''))}</h3>${writings[t.id] ? `<details><summary>Mening matnim, ${wordsIn(writings[t.id].text)} so‘z</summary><p class="ex-mine" lang="en">${esc(writings[t.id].text)}</p></details>` : ''}<div data-status="${t.id}">${examStatus(t.id)}</div>${examSample(t)}</section>`).join('');
 function examWrite(box, {w, ends = 0, old = true, finish}) {
   box.className = 'ex-test read-task k-writing';
-  box.innerHTML = `<div class="read-bar"><span class="read-time" id="exTime" role="timer"></span>${ZA_FULL.button}</div>${examLetter(w)}${w.tasks.map((t, i) => `<section class="write-task"><h2>${esc(t.t.replace(/^.*: /, ''))} <small>${esc(t.about)}</small></h2>${examTask(t)}<label for="exw${i}">Matningiz</label><textarea id="exw${i}" data-task="${i}" lang="en" rows="${t.min > 100 ? 13 : 6}" maxlength="5000" spellcheck="false" placeholder="Shu yerga inglizcha yozing…">${esc(drafts[t.id] ?? (old && writings[t.id]?.text || ''))}</textarea><p class="ex-words" id="exc${i}"></p></section>`).join('')}<p class="read-warn" id="exWarn" role="alert"></p><button type="button" class="action" id="exDone">Topshirish va yuborish</button>`;
-  const area = i => $('exw' + i), count = i => { const n = wordsIn(area(i).value); $('exc' + i).textContent = `${n} ta so‘z · kamida ${w.tasks[i].min} ta`; $('exc' + i).classList.toggle('enough', n >= w.tasks[i].min); return n; };
+  box.innerHTML = `<div class="read-bar"><span class="read-time" id="exTime" role="timer"></span>${ZA_FULL.button}</div>${examLetter(w)}${w.tasks.map((t, i) => `<section class="write-task"><h2>${esc(t.t.replace(/^.*: /, ''))} <small>${esc(t.about)}</small></h2>${examTask(t)}${ends ? '' : examHelp(t)}<label for="exw${i}">Matningiz</label><textarea id="exw${i}" data-task="${i}" lang="en" rows="${t.min > 100 ? 13 : 6}" maxlength="5000" spellcheck="false" placeholder="Shu yerga inglizcha yozing…">${esc(drafts[t.id] ?? (old && writings[t.id]?.text || ''))}</textarea><p class="ex-words" id="exc${i}"></p></section>`).join('')}<p class="read-warn" id="exWarn" role="alert"></p><button type="button" class="action" id="exDone">${ends ? 'Topshirish va yuborish' : 'Yuborish va namunani ko‘rish'}</button>`;
+  const area = i => $('exw' + i), count = i => { const n = wordsIn(area(i).value); $('exc' + i).textContent = `${n} ta so‘z · ${w.tasks[i].goal || `kamida ${w.tasks[i].min} ta`}`; $('exc' + i).classList.toggle('enough', n >= w.tasks[i].min); return n; };
   let warned = false, over = false;
   const submit = () => {
     if (over) return;
@@ -1636,7 +1648,8 @@ function examWrite(box, {w, ends = 0, old = true, finish}) {
   box.onclick = null;
   box.oninput = e => { const i = e.target.dataset.task; if (i === undefined) return; drafts[w.tasks[i].id] = e.target.value; store('zea-student-drafts', drafts); count(i); };
   $('exDone').onclick = () => {
-    const short = w.tasks.filter((t, i) => count(i) < t.min);
+    const n = w.tasks.map((_, i) => count(i)), short = w.tasks.filter((t, i) => n[i] < t.min && (ends || n[i]));
+    if (!n.some(Boolean) && !ends) { $('exWarn').textContent = 'Avval kamida bitta topshiriqni yozing.'; area(0).focus(); return; }
     if (short.length && !warned) { warned = true; $('exWarn').textContent = `So‘zlar yetarli emas: ${short.map(t => t.t.replace(/^.*: /, '')).join(', ')}. To‘ldiring yoki shunday topshirish uchun tugmani yana bosing.`; return; }
     submit();
   };
@@ -1698,9 +1711,9 @@ const examSave = (r, run) => { const all = read('zea-student-exam', {}); if (run
 const examDone = x => { const k = 'exam-' + x.id; return x.skill === 'writing' ? x.tasks.some(t => writings[t.id]) : x.skill === 'speaking' ? !!spoken[k] : k in tests; };
 function examPageHtml(r, a, b) {
   if (a === 'real') return realPage();
-  const name = EXAM_NAME[r], x = a === 'practice' && examFind(r, b);
+  const name = EXAM_NAME[r], x = (a === 'practice' || a === 'writing') && examFind(r, b);
   if (a === 'mock') return `<a class="backlink" href="#${r}">← ${name}</a><div class="page-head"><div><h1>${name} ${r === 'ielts' ? 'o‘quv mock testi' : 'Mock test'}</h1><p>${r === 'ielts' ? 'Imtihon shaklida biz tuzgan test' : 'To‘liq imtihon'}: Listening, Reading, Writing va Speaking.</p></div></div><section id="exam"></section>`;
-  if (x) return `<a class="backlink" href="#${r}/practice">← ${name} · Practice tests</a><div class="page-head"><div><h1 lang="en">${esc(x.t)}</h1><p>${x.min ? `Tavsiya etilgan vaqt: ${x.min} daqiqa. Vaqt tugasa ham davom etasiz.` : x.parts ? 'Shoshilmay ishlang, oxirida javoblar tahlili chiqadi.' : x.tasks ? 'Matningizni yozing, namuna bilan solishtiring va o‘qituvchi bahosini oling.' : 'Taymer bilan gapiring, ovozingizni eshiting va namuna bilan solishtiring.'}</p></div></div><section id="exam"></section>`;
+  if (x) return `<a class="backlink" href="#${r}/${a}">← ${name} · ${x.no ? 'Writing' : 'Practice tests'}</a><div class="page-head"><div><h1>${x.no ? `${x.no}-variant: ` : ''}<span lang="en">${esc(x.t)}</span></h1><p>${x.min ? `Tavsiya etilgan vaqt: ${x.min} daqiqa. Vaqt tugasa ham davom etasiz.` : x.parts ? 'Shoshilmay ishlang, oxirida javoblar tahlili chiqadi.' : x.tasks ? 'Matningizni yozing, namuna bilan solishtiring va o‘qituvchi bahosini oling.' : 'Taymer bilan gapiring, ovozingizni eshiting va namuna bilan solishtiring.'}</p></div></div><section id="exam"></section>`;
   let n = 0;
   return `<a class="backlink" href="#${r}">← ${name}</a><div class="page-head"><div><h1>${name} Practice tests</h1><p>Ko‘nikmani tanlab, alohida qismlarni mashq qiling.</p></div></div>${EXAM_STEPS.map(s => { const xs = EXAM[r].practice.filter(p => p.skill === s); return xs.length ? `<h2 class="section-title">${SKILLS[s][0]}</h2><div class="lesson-list">${xs.map(p => { n++; const k = 'exam-' + p.id, done = examDone(p); return `<a class="lesson-row" href="#${r}/practice/${p.id}"><span class="lesson-num${done ? ' done' : ''}">${done ? icon('check') : n}</span><span class="grow"><b lang="en">${esc(p.t.replace(/^\w+:? /, m => /^Listening|^Reading|^Writing|^Speaking/.test(m) ? '' : m).replace(/^./, c => c.toUpperCase()))}</b><small>${p.parts ? `${examQuestions(p.parts).length} savol` : p.tasks ? `${p.tasks.length} ta yozma topshiriq, o‘qituvchi tekshiradi` : p.random ? 'har safar yangi savollar' : `${p.speaking.length} savol, taymer va namuna bilan`}</small></span><span class="row-go">${k in tests ? tests[k] + '%' : 'Ochish'}</span></a>`; }).join('')}</div>` : ''; }).join('')}`;
 }
@@ -1709,7 +1722,7 @@ function bindExam(r, a, b) {
   const box = $('exam');
   if (!box) return;
   if (a === 'mock') return bindMock(box, r);
-  const x = examFind(r, b), again = '<button type="button" class="action secondary" id="exAgain">Qayta ishlash</button>', list = `<a class="action sun" href="#${r}/practice">Boshqa testlar</a>`;
+  const x = examFind(r, b), again = '<button type="button" class="action secondary" id="exAgain">Qayta ishlash</button>', nextSet = x.no && MW[x.no], list = nextSet ? `<a class="action sun" href="#multilevel/writing/${nextSet.id}">Keyingi variant</a>` : `<a class="action sun" href="#${r}/${a}">${x.no ? 'Hamma variantlar' : 'Boshqa testlar'}</a>`;
   const key = 'exam-' + x.id;
   if (x.parts) {
     const run = {answers: {}};
@@ -1802,7 +1815,7 @@ function bindMock(box, r) {
   else pause();
 }
 // "Yozma ishlarim" ro'yxati uchun
-const examWork = id => { for (const r in EXAM) { const t = EXAM[r].mock.writing.tasks.find(x => x.id === id); if (t) return {t: t.t, l: EXAM_NAME[r], url: `#${r}/mock`}; const p = EXAM[r].practice.find(x => x.tasks?.some(y => y.id === id)); if (p) return {t: p.tasks.find(y => y.id === id).t, l: EXAM_NAME[r], url: `#${r}/practice/${p.id}`}; } };
+const examWork = id => { const s = MW.find(x => x.tasks.some(t => t.id === id)); if (s) return {t: s.tasks.find(t => t.id === id).t, l: 'Multilevel', url: '#multilevel/writing/' + s.id}; for (const r in EXAM) { const t = EXAM[r].mock.writing.tasks.find(x => x.id === id); if (t) return {t: t.t, l: EXAM_NAME[r], url: `#${r}/mock`}; const p = EXAM[r].practice.find(x => x.tasks?.some(y => y.id === id)); if (p) return {t: p.tasks.find(y => y.id === id).t, l: EXAM_NAME[r], url: `#${r}/practice/${p.id}`}; } };
 
 accountButton();
 render();

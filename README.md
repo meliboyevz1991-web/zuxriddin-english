@@ -18,6 +18,7 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 - IELTS: 6 ko‘nikma (#ielts/<ko‘nikma>), darslar umumiy ro‘yxatdan saralanadi (student.js, `IELTS`).
 - IELTS va Multilevel ichida Practice tests va Mock test (#ielts/practice, #ielts/mock, #multilevel/practice, #multilevel/mock). Savollar original: exam-ielts.js, exam-multi.js; format exam-ielts.js boshida. Audio brauzer ovozida o‘qiladi. Mock javoblari va tugash vaqti `zea-student-exam` da saqlanadi. Ball jadvali taxminiy (student.js, `BANDS`, `multiLevel`).
 - Haqiqiy IELTS testlari (#ielts/real): faqat ielts.org, British Council va IDP sahifalariga havolalar (student.js, `REAL_FULL`, `REAL_TASKS`). Savollar nusxalanmaydi. Havola ishlamay qolsa, yangisi ielts.org dagi "Academic sample test questions" sahifasida.
+- Multilevel Writing (#multilevel/writing): yangi format, 12 variant. Bitta xat, Part 1.1 (~50 so‘z), Part 1.2 (120–150), Task 2 blog post (180–200). Savol, namuna va andozalar multi-writing.js da, hammasi original.
 - 14 Smart Textbook/Club bo‘limi: arxivdan tanlangan materiallar bilan.
 - Listening: A1, KET, PET, FCE, CAE uchun qisqa original brauzer ovozli mashqlar; Cambridge rasmiy tayyorlov havolalari. Rasmiy MP3 testlar nusxalanmagan.
 - Daraja aniqlash testi (placement.js): har darajada 7 savol, 5 tasi to‘g‘ri bo‘lsa keyingi darajaga o‘tadi. Natijadan shaxsiy o‘qish rejasi tuziladi, admin sahifasida ham ko‘rinadi.
