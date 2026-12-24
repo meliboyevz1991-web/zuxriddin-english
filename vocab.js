@@ -916,6 +916,97 @@ probable → probability → improbable|ehtimolli → ehtimollik → ehtimoldan 
 predict → prediction → unpredictable|bashorat qilmoq → bashorat → oldindan aytib bo‘lmas|The weather is unpredictable.`
 };
 Object.assign(window.ZA_QUIZZES, {
+'vocabulary-hobbies-and-free-time': `Mashg‘ulot nomi ko‘pincha -ing bilan keladi: enjoy cooking, go fishing, be good at drawing.
+My grandmother grows beautiful roses. She loves ___.|gardening|fishing|camping
+We slept in a tent by the lake. ___ is so much fun!|Camping|Reading|Drawing
+Bring your walking boots. We’re going ___ in the mountains.|hiking|painting|cooking
+He always has a book in his bag because he loves ___.|reading|hiking|fishing
+They sat by the river all day and caught three big ones. They love ___.|fishing|gardening|drawing
+My brother ___ the guitar in a band.|plays|makes|does
+She always ___ photos when she travels.|takes|makes|does
+Grandpa ___ stamps. He has more than 500!|collects|plays|listens
+Do you want to ___ chess? I have a board.|play|do|go
+I ___ to music while I’m running.|listen|hear|play
+After school we usually ___ out with friends in the park.|hang|take|collect
+He made a delicious dinner for us. He’s really good at ___.|cooking|camping|painting`,
+'vocabulary-sports': `go + -ing: go swimming, go skiing; play + to‘pli o‘yin: play football; do + boshqalar: do gymnastics, do boxing.
+We ___ swimming at the pool every Saturday.|go|play|do
+She ___ gymnastics after school.|does|plays|goes
+There’s a lot of snow in the mountains. Let’s go ___!|skiing|swimming|running
+The ___ gave him a red card, and he left the field.|referee|coach|player
+Our ___ trains us three times a week.|coach|match|referee
+There are eleven players in a football ___.|team|match|goal
+Ronaldo ___ a goal in the last minute.|scored|won|lost
+We played badly and ___ the match 3–0.|lost|won|scored
+If we ___ this match, we will be the champions.|win|lose|score
+The ___ starts at six, so don’t be late.|match|player|goal
+You need a good bike and a helmet for ___.|cycling|wrestling|swimming
+The two men wore big gloves and hit each other. It was a ___ match.|boxing|skiing|running`,
+'vocabulary-transport-and-travel': `by car, by bus, by train, lekin on foot. get on / off a bus, get in / out of a car.
+We usually go to school ___ bus.|by|on the|with
+Hurry up, or we’ll ___ the bus!|miss|lose|leave
+The plane leaves in two hours, so we must go to the ___ now.|airport|station|ship
+The train arrives at the ___ at half past nine.|station|airport|bridge
+You can’t get on the train without a ___.|ticket|luggage|passenger
+At the border they asked to see my ___.|passport|ticket|luggage
+My ___ is very heavy. Can you help me carry it?|luggage|passport|passenger
+The ___ is under the city, so there is no traffic.|underground|bicycle|ship
+They crossed the ocean by ___.|ship|bus|bicycle
+All ___ must wear a seat belt.|passengers|stations|tickets
+He rides his ___ to work to keep fit.|bicycle|car|plane
+Our ___ landed in Istanbul at midnight.|plane|bus|train`,
+'vocabulary-places-in-town': `at the station, in the park, turn left at the crossroads, across the bridge.
+I need some medicine. Is there a ___ near here?|chemist’s|bakery|library
+You can borrow books from the ___.|library|market|bakery
+I want to send a parcel. Where is the ___?|post office|hospital|park
+The bread from this ___ is always fresh.|bakery|museum|chemist’s
+He broke his leg, so they took him to ___.|hospital|the library|the market
+Stop! The ___ are red.|traffic lights|crossroads|bridges
+Turn left at the ___, then go straight on.|crossroads|traffic|bakery
+We walked across the ___ over the river.|bridge|square|park
+Children are playing football in the ___.|park|library|hospital
+You can buy cheap fruit from farmers at the ___.|market|post office|library
+There is a beautiful fountain in the main ___.|square|bridge|chemist’s
+Please be quiet! We are in the ___.|library|market|square`,
+'vocabulary-describing-people': `be + sifat: She is tall. have + soch, ko‘z: She has curly hair. look like + kim: He looks like his dad.
+He can touch the ceiling! He’s very ___.|tall|short|young
+My sister ___ long, straight hair.|has|is|wears
+Her hair isn’t straight; it’s ___.|curly|slim|tall
+Grandpa has a long white ___ on his chin.|beard|moustache|hair
+I can’t read this without my ___.|glasses|beard|freckles
+You ___ like your mother. You have the same eyes!|look|are|see
+My grandmother is 85. Many ___ people live in her street.|elderly|young|slim
+What does your new teacher look ___?|like|as|at
+He does a lot of sport and eats well, so he is ___.|slim|elderly|short
+She has small brown ___ on her nose.|freckles|glasses|beards
+She isn’t tall. She’s quite ___.|short|slim|fair
+He ___ glasses and has a moustache.|wears|has on to|puts`,
+'vocabulary-feelings-and-emotions': `-ed: men nima his qilaman (I’m bored); -ing: narsa qanday (The film is boring).
+I didn’t sleep last night, so I’m very ___.|tired|excited|proud
+There’s nothing to do here. I’m ___.|bored|boring|scared
+We’re going to the sea tomorrow! The children are so ___.|excited|worried|sad
+My exam starts in five minutes. I feel ___.|nervous|calm|jealous
+He won the competition, and his parents were very ___ of him.|proud|scared|bored
+Turn on the light, please. I’m ___ of the dark.|scared|proud|jealous
+It’s midnight and she isn’t home yet. I’m ___.|worried|happy|bored
+Dad was ___ because I broke his phone.|angry|happy|excited
+Nobody told me about the party. I was really ___!|surprised|proud|calm
+He has no friends in this city and feels ___.|lonely|excited|surprised
+She has a new bike, and her brother is ___ because he wants one too.|jealous|proud|calm
+Don’t shout. Stay ___ and tell me what happened.|calm|nervous|angry`,
+'vocabulary-shopping-and-money': `borrow from – birovdan olmoq; lend to – birovga bermoq. pay in cash, pay by card.
+These jeans are only $5! They’re really ___.|cheap|expensive|big
+I can’t buy that car. It’s too ___.|expensive|cheap|small
+If you want to return the shoes, you need the ___.|receipt|change|size
+I gave him $10 for a $7 book, and he gave me $3 ___.|change|discount|price
+Students get a 10% ___ in this shop.|discount|receipt|change
+Can I ___ on this jacket? Where are the fitting rooms?|try|put to|take
+What ___ do you wear? – Medium.|size|price|change
+Could you ___ me some money? I’ll give it back tomorrow.|lend|borrow|spend
+Can I ___ your pen for a minute?|borrow|lend|save
+I want to buy a laptop, so I ___ some money every month.|save|spend|lend
+He ___ all his money on computer games.|spends|saves|pays
+I haven’t got my card. Can I pay in ___?|cash|receipt|discount`,
 'vocabulary-personality-adjectives': `Inkor old qo‘shimchalar: dis- (dishonest), im- (impatient), un- (unkind), ir- (irresponsible).
 Ali always shares what he has. He is very ___.|generous|selfish|shy
 She never changes her mind, even when she is wrong. She is ___.|stubborn|patient|reliable
@@ -1107,8 +1198,8 @@ We’ve done enough. Let’s call it a ___.|day|night over|week
 I see him once in a blue ___.|moon|sky|sun
 It was a secret, but Ann let the ___ out of the bag.|cat|dog|bird
 She was going to jump, but she got cold ___.|feet|hands|legs
-“To be on cloud nine” nimani anglatadi?|juda xursand bo‘lmoq|samolyotda uchmoq|charchamoq
-“You’re pulling my leg!” qachon aytiladi?|hazillashayotganini sezganda|oyoq og‘riganda|yordam so‘raganda
+She got into her dream university, and she’s been on cloud ___ all week.|nine|seven|ten
+You met the president in a lift? Come on, you’re pulling my ___!|leg|arm|hair
 He was in ___ water after he broke the window.|hot|deep blue|cold
 I forgave him many times, but this was the last ___.|straw|stone|nail`,
 'vocabulary-crime-and-law': `steal something, rob a person or a bank. accuse of, arrest for, charge with.
@@ -1191,7 +1282,7 @@ These are only ___ findings; more work is needed.|preliminary|subsequent|signifi
 The report ___ the impact of tourism on the area.|assesses|imposes|consists`,
 'vocabulary-advanced-adjectives-and-synonyms': `Kuchli sifatlar bilan very emas, absolutely ishlatiladi: absolutely exhausted.
 I’m ___ exhausted.|absolutely|very|a bit
-Qaysi biri “very angry” degani?|furious|tedious|candid
+When he found out they had lied to him for years, he was ___.|furious|tedious|gorgeous
 Her notes are perfect. She’s extremely ___.|meticulous|obsolete|vivid
 DVDs have become ___ since streaming appeared.|obsolete|crucial|resilient
 The service was ___. We’ll never go back.|appalling|gorgeous|fascinating
@@ -1200,7 +1291,7 @@ To be ___, I didn’t like the film.|candid|vivid|immense
 The work was so ___ that he almost fell asleep.|tedious|fascinating|meticulous
 She recovered quickly. She’s very ___.|resilient|obsolete|appalling
 He gave a ___ description; I could almost see the place.|vivid|tedious|candid of
-Qaysi birikma noto‘g‘ri?|very gorgeous|absolutely gorgeous|really gorgeous
+The view from the top was ___ gorgeous.|absolutely|very|a bit
 The project requires an ___ amount of money.|immense|exhausted|obsolete`,
 'vocabulary-thinking-and-knowledge': `in two minds about, ignorant of, insight into, assumption that…
 I’m in two ___ about accepting the offer.|minds|heads|thoughts
@@ -1320,7 +1411,7 @@ Finding this flat was a ___ of luck.|stroke|hit|kick
 With no brakes, a crash was ___.|inevitable|improbable|foreseeable of
 His moods are completely ___.|unpredictable|prediction|predict`
 });
-// A0-A2: so'z va tarjima bo'yicha savollar. Har urinishda ro'yxatdan 12 tasi tanlanadi.
+// A0-A1: so'z va tarjima bo'yicha savollar. Har urinishda ro'yxatdan 12 tasi tanlanadi.
 for (const [id, text] of Object.entries(window.ZA_WORDS)) {
   if (window.ZA_QUIZZES[id]) continue;
   const words = text.split('\n').filter(r => !r.startsWith('#')).map(r => r.split('|'));

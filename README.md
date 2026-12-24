@@ -9,7 +9,7 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 - A0–C2 Grammar va Vocabulary: to‘liq Destination kursi emas, original boshlang‘ich materiallar.
 - General English: Grammar, Vocabulary, Listening, Speaking, Writing bo‘yicha 214 mavzuli videodars (YouTube, sayt ichidagi pleyerda), daraja filtri bilan. Ro‘yxat videos.js faylida. Reading bo‘limi hali bo‘sh.
 - Grammar: 59 mavzuning har birida 12 savollik test (quizzes.js), video tugagach ochiladi.
-- Vocabulary: 54 mavzu (A0–C2), har birida video, so‘zlar ro‘yxati va 12 savollik test (vocab.js). Matnlar original, kitobdan ko‘chirilmagan.
+- Vocabulary: 54 mavzu (A0–C2), har birida video, so‘zlar ro‘yxati va 12 savollik test (vocab.js). A0–A1 testlari so‘z va tarjima, A2–C2 testlari gap ichida ishlatish bo‘yicha. Matnlar original, kitobdan ko‘chirilmagan.
 - IELTS, Multilevel va 14 Smart Textbook/Club bo‘limi: arxivdan tanlangan materiallar bilan.
 - Listening: A1, KET, PET, FCE, CAE uchun qisqa original brauzer ovozli mashqlar; Cambridge rasmiy tayyorlov havolalari. Rasmiy MP3 testlar nusxalanmagan.
 - Kirish: o‘quvchi ism va familiya yozadi (parolsiz). Natijalar Netlify Blobs’da saqlanadi (netlify/functions/student.mjs); kirmaganlarda faqat brauzerda.

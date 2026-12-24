@@ -184,8 +184,8 @@ They ___ at home on Sundays.|are usually|usually are be|usually
 Do you ___ play chess?|often|never often|much
 “Every day” ga yaqin so‘z qaysi?|always|rarely|never`,
 'grammar-countable-and-uncountable-nouns-some-any': `Sanaladigan otlar bilan many, a few; sanalmaydiganlar bilan much, a little. Darak gapda some, inkor va savolda odatda any.
-Qaysi ot sanalmaydi?|water|apple|chair
-Qaysi ot sanaladi?|egg|rice|milk
+The soup is too thick. Add ___ water.|a little|a few|many
+There is an ___ in the fridge. You can have it for breakfast.|egg|rice|milk
 How ___ sugar do you need?|much|many|few
 How ___ books have you got?|many|much|little
 There is ___ bread on the table.|some|a|many
@@ -213,9 +213,9 @@ To‘g‘ri gapni toping.|Ali and Vali were friends.|Ali and Vali was friends.|A
 I ___ my friend yesterday.|visited|visit|visiting
 She ___ to school last week.|went|goed|goes
 We ___ pizza last night.|ate|eated|eat
-study → o‘tgan zamon shakli|studied|studyed|studed
-stop → o‘tgan zamon shakli|stopped|stoped|stopt
-buy → o‘tgan zamon shakli|bought|buyed|brought
+She ___ hard for the exam last week.|studied|studyed|studies
+The bus ___ in front of the school five minutes ago.|stopped|stoped|stops
+We ___ some bread on the way home yesterday.|bought|buyed|buy
 He ___ come to the party.|didn’t|wasn’t|doesn’t came
 Did you ___ the film?|see|saw|seen
 Where ___ you go last summer?|did|were|do
@@ -240,9 +240,9 @@ My brother is ___ than me.|taller|tallest|more tall
 This is ___ building in the city.|the tallest|taller|the most tall
 English is ___ than maths for me.|easier|easyer|more easy
 This book is ___ than that one.|more interesting|interestinger|most interesting
-good → qiyosiy daraja|better|gooder|best
-bad → orttirma daraja|the worst|the baddest|the worse
-big → qiyosiy daraja|bigger|biger|more big
+This phone is ___ than my old one, so I use it every day.|better|gooder|best
+It was ___ film I have ever seen. We left after ten minutes.|the worst|the baddest|worse
+We need a ___ house because we have three children now.|bigger|biggest|more big
 It was the ___ day of my life.|happiest|happier|most happy
 Tom is as tall ___ Ben.|as|than|like
 A car is faster ___ a bike.|than|then|as
@@ -285,7 +285,7 @@ We have lived here ___ 2015.|since|for|from
 I have known him ___ ten years.|for|since|during
 She has ___ gone out. You missed her by a minute.|just|yet|ever
 How long ___ you worked here?|have|did|are
-write → 3-shakli|written|wrote|writed
+She has ___ three books, and a new one is coming out soon.|written|wrote|writed
 To‘g‘ri gapni toping.|He has lost his keys, so he can’t get in.|He has lose his keys, so he can’t get in.|He have lost his keys, so he can’t get in.`,
 'grammar-present-perfect-or-past-simple': `Tugagan aniq vaqt (yesterday, in 2010, ago) – Past Simple. Vaqti aytilmagan yoki hozirgacha davom etgan ish – Present Perfect.
 I ___ him yesterday.|saw|have seen|have saw
@@ -324,7 +324,7 @@ If you mix blue and yellow, you ___ green.|get|got|would get
 We won’t go unless the weather ___ better.|gets|will get|won’t get
 I’ll tell her when I ___ her.|see|will see|saw
 If he ___ hurry, he’ll be late.|doesn’t|won’t|didn’t
-“Unless” nimani anglatadi?|if not|if only|even if
+We’ll miss the train ___ we leave right now.|unless|if|when
 To‘g‘ri gapni toping.|If you don’t eat, you’ll be hungry.|If you won’t eat, you’ll be hungry.|If you don’t eat, you would hungry.`,
 'grammar-second-conditional': `If + Past Simple, would + fe’l: hozir yoki kelajakdagi xayoliy vaziyat. To be ko‘pincha hamma shaxsda were bo‘ladi.
 If I ___ rich, I would travel the world.|were|am|will be
@@ -337,7 +337,7 @@ He would help you if you ___ him.|asked|ask|would ask
 Where ___ you live if you could choose any country?|would|will|did
 If I knew the answer, I ___ you.|would tell|told|will tell
 Maslahat: If I ___ you, I’d take a taxi.|were|am|would be
-“If I had wings, I would fly.” Bu qanday vaziyat?|xayoliy|doim to‘g‘ri fakt|o‘tmishda bo‘lgan voqea
+I haven’t got wings, but if I had them, I ___ to you right now.|would fly|will fly|flew
 To‘g‘ri gapni toping.|If it weren’t so cold, we’d go out.|If it wouldn’t be so cold, we’d go out.|If it isn’t so cold, we’d went out.`,
 'grammar-passive-voice': `To be (kerakli zamonda) + fe’lning 3-shakli. Bajaruvchi by bilan aytiladi.
 English ___ in many countries.|is spoken|speaks|is speaking
@@ -402,7 +402,7 @@ He told me he ___ his passport.|had lost|has lose|loses
 They ___ each other for years before they got married.|had known|have known|know
 I realised that I ___ my wallet at home.|had left|have left|leave
 The house was quiet. Everyone ___ to bed.|had gone|has gone|goes
-Avval nima bo‘lgan? “When she called, I had finished.”|ishim tugagan|u qo‘ng‘iroq qilgan|ikkalasi bir vaqtda
+When we got to the cinema, the film ___, so we missed the beginning.|had already started|already starts|has already started
 To‘g‘ri gapni toping.|We hadn’t met before that day.|We hadn’t meet before that day.|We haven’t met before that day last year.`,
 'grammar-third-and-mixed-conditionals': `Third: if + had + 3-shakl, would have + 3-shakl (o‘tmishni o‘zgartirib bo‘lmaydi). Aralash: o‘tmishdagi shart, hozirgi natija: would + fe’l.
 If I ___ harder, I would have passed.|had studied|studied|would study
@@ -414,7 +414,7 @@ Aralash: If I had taken that job, I ___ rich now.|would be|would have been now|w
 Aralash: If she ___ breakfast, she wouldn’t be hungry now.|had eaten|ate yet|has eaten
 What ___ you have done if you had been there?|would|will|had
 If he weren’t so shy, he ___ to her yesterday.|would have spoken|will speak|had spoken
-“If I had known, I would have come.” Aslida nima bo‘lgan?|Bilmaganman va kelmaganman|Bilganman va kelganman|Bilganman, lekin kelmaganman
+Nobody told me about the party. If I had known, I ___.|would have come|would come yesterday|had come
 ___ I known, I would have called you.|Had|If|Have
 To‘g‘ri gapni toping.|If they had asked, we’d have said yes.|If they would have asked, we’d have said yes.|If they had asked, we’d had said yes.`,
 'grammar-modals-of-deduction': `Must – deyarli aniq, might/could – ehtimol, can’t – mumkin emas. O‘tmish uchun: must/might/can’t have + 3-shakl.
@@ -428,7 +428,7 @@ That ___ be the postman. He always comes at this time.|must|can’t|mustn’t
 She didn’t answer. She ___ asleep.|may have been|may been|can have be
 They got full marks. They ___ studied hard.|must have|can’t have|must
 This ___ be Ali’s coat. It’s far too small for him.|can’t|must|might
-Must have done ma’nosi qaysi?|O‘tmish haqida ishonchli taxmin|O‘tmishdagi majburiyat|Kelajakdagi reja
+The ground is wet this morning. It ___ during the night.|must have rained|must rain|can’t have rained
 To‘g‘ri gapni toping.|He could have missed the bus.|He could has missed the bus.|He could have miss the bus.`,
 'grammar-inversion': `Inkor yoki cheklovchi so‘z gap boshida kelsa, yordamchi fe’l egadan oldin turadi: Never have I seen…
 Never ___ such a beautiful place.|have I seen|I have seen|I saw
@@ -518,7 +518,7 @@ It’s ___ to swim today.|too cold|cold enough too|enough cold
 Is your tea ___?|sweet enough|enough sweet|sweet too many
 She is ___ tired to work.|too|enough|too much
 Are there ___ chairs for everyone?|enough|too|too much
-“U futbol o‘ynash uchun yetarlicha tez” qaysi biri?|He is fast enough to play.|He is enough fast to play.|He is too fast to play.
+He runs very fast, so he is ___ to play for the school team.|good enough|enough good|too good
 The coffee is too hot ___.|to drink|drinking|for drink it
 To‘g‘ri gapni toping.|The box is light enough to carry.|The box is enough light to carry.|The box is light enough for carry.`,
 'grammar-used-to': `used to + fe’l: ilgari bo‘lgan, hozir yo‘q odat yoki holat. Inkor: didn’t use to. Savol: Did you use to…?
@@ -528,7 +528,7 @@ We ___ to live in a village, but now we live in the city.|used|use|were used
 He didn’t ___ to like vegetables.|use|used|using
 Did you ___ to walk to school?|use|used|uses
 There ___ a cinema here, but it closed.|used to be|use to be|used to being
-“He used to smoke.” Bu nimani anglatadi?|Ilgari chekkan, hozir chekmaydi|Hozir ham chekadi|Hech qachon chekmagan
+He ___ smoke, but he stopped five years ago.|used to|is used to|uses to
 What games ___ you use to play?|did|do|were
 My grandfather ___ tell us stories every night.|would|will|is used to
 Qaysi gapda would ishlatib bo‘lmaydi (holat)?|I used to have a dog.|I used to visit her on Sundays.|I used to read before bed.
@@ -570,7 +570,7 @@ Ilgarigi odat: I ___ live in London.|used to|am used to|get used to
 We ___ used to the cold when we lived in Norway.|got|get to|were get
 Are you used to ___ spicy food?|eating|eat|ate
 They ___ used to working at night. They hate it.|aren’t|don’t|didn’t
-“I’m used to cooking” nimani anglatadi?|Ovqat pishirishga ko‘nikkanman|Ilgari ovqat pishirardim|Ovqat pishirishni yomon ko‘raman
+I’ve cooked for my family for ten years, so I ___ cooking for many people.|am used to|used to|use to
 I can’t get used to ___ glasses.|wearing|wear|wore
 To‘g‘ri gapni toping.|She has got used to living alone.|She has got used to live alone.|She has get used to living alone.`,
 'grammar-future-continuous-and-future-perfect': `will be + -ing: kelajakdagi ma’lum paytda davom etadi. will have + 3-shakl: kelajakdagi muddatgacha tugab bo‘ladi (by).
@@ -584,7 +584,7 @@ At midnight everyone ___.|will be sleeping|will have sleep|is slept
 In May we will have ___ married for ten years.|been|be|being
 She won’t ___ finished by then.|have|be|has
 Will you ___ using the car tonight?|be|have|been
-“Soat 6 gacha tugatib bo‘laman” qaysi biri?|I’ll have finished by six.|I’ll be finishing at six.|I finish until six.
+You can have the computer at six. I ___ my work by then.|will have finished|will be finishing|finish
 To‘g‘ri gapni toping.|This time next week we’ll be lying on the beach.|This time next week we’ll have lie on the beach.|This time next week we’ll lying on the beach.`,
 'grammar-i-wish-and-if-only': `Hozirgi afsus: wish + Past Simple. O‘tmishdagi afsus: wish + had + 3-shakl. Birovning odatidan norozilik: wish + would.
 I wish I ___ a bigger flat. (hozir yo‘q)|had|have|will have
@@ -595,8 +595,8 @@ I wish you ___ make so much noise.|wouldn’t|won’t|don’t
 If only we ___ the last bus!|hadn’t missed|haven’t missed|don’t miss
 He wishes he ___ taller.|were|is|be
 I wish I ___ that. Now she’s angry.|hadn’t said|didn’t said|haven’t said
-“I wish I knew.” Aslida qanday?|Bilmayman|Bilaman|Bilgan edim
-“If only I had taken a map.” Aslida nima bo‘lgan?|Xarita olmaganman|Xarita olganman|Xarita olaman
+“Where’s Tom?” “I wish I ___, but I have no idea.”|knew|know|had known
+We’re lost! If only we ___ a map with us this morning.|had taken|took|have taken
 We wish we ___ to your party, but we were ill.|could have come|can come|could came
 To‘g‘ri gapni toping.|I wish I didn’t have to work today.|I wish I don’t have to work today.|I wish I wouldn’t had to work today.`,
 'grammar-causative-have-something-done': `have / get + narsa + 3-shakl: ishni o‘zingiz emas, boshqa odam qiladi. have somebody do, get somebody to do.
@@ -605,7 +605,7 @@ She is having her car ___.|repaired|repair|to repair
 We ___ the house painted last year.|had|did|were
 Where do you get your clothes ___?|cleaned|clean|to clean
 He needs to have his eyes ___.|tested|test|to test
-“Sochimni oldirdim” (sartarosh oldi) qaysi biri?|I had my hair cut.|I cut my hair myself.|I had cut hair my.
+I went to the hairdresser’s yesterday and ___.|had my hair cut|cut my hair myself|had cut my hair
 They’re going to ___ a pool built.|have|be|make it
 I’ll have my assistant ___ you.|call|to call|called
 I got my brother ___ me.|to help|help|helped
@@ -632,8 +632,8 @@ You needn’t have ___ an umbrella. It didn’t rain.|taken|took|take
 You ___ worry. Everything is fine.|needn’t|needn’t to|don’t need
 She needn’t ___ bought milk; we had plenty.|have|had|has
 We didn’t need to ___, so we saved the money.|pay|paid|have pay
-“You needn’t have waited.” Nima bo‘lgan?|Kutgan, lekin keraksiz bo‘lgan|Kutmagan|Kutishi shart bo‘lgan
-“I didn’t need to buy a ticket because Ann had one for me.” Eng tabiiy ma’nosi?|Chipta sotib olmaganman|Ikkita chipta olganman|Chipta olishim shart edi
+You ___ for me, but thank you. It was kind of you to stay.|needn’t have waited|didn’t need wait|mustn’t have waited
+Ann had a spare ticket, so I ___ one and saved £20.|didn’t need to buy|needn’t have bought|mustn’t buy
 You ___ to come if you’re busy.|don’t need|needn’t|mustn’t
 Taqiq bildiring: You ___ touch that wire. It’s dangerous!|mustn’t|needn’t|don’t need to
 Thanks for the flowers, but you really ___ have.|needn’t|don’t need|mustn’t
@@ -648,7 +648,7 @@ I didn’t know then that we ___ become best friends.|would|will|are
 She was ___ the next morning, so she packed her bag.|leaving|leave|left to
 The meeting ___ to start at nine, but it was cancelled.|was|would|has
 Later he ___ to become president.|was|would|did
-“I was going to buy it.” Odatda bu nimani bildiradi?|Reja bo‘lgan, lekin amalga oshmagan|Sotib olgan|Ertaga sotib oladi
+I ___ that jacket, but someone else took the last one.|was going to buy|am going to buy|would have bought it
 I thought it was going to ___, so I took a coat.|rain|raining|rained
 To‘g‘ri gapni toping.|We knew the journey would take hours.|We knew the journey will took hours.|We knew the journey would taking hours.`,
 'grammar-ellipsis-and-substitution': `Takrordan qochish: so / not (I think so), do / did, one / ones, so do I / neither do I, to (I’d love to).
@@ -673,7 +673,7 @@ There ___ to be a link between the two.|appears|appear it|is appear
 This is, to some ___, true.|extent|size|amount of
 The data ___ that sleep affects memory.|suggest|prove for ever|are suggest
 It could be ___ that schools need more funding.|argued|argue|arguing
-Qaysi so‘z hedging EMAS?|definitely|perhaps|possibly
+We need more data, but the results are ___ linked to age.|possibly|definitely|undoubtedly
 It is ___ believed that exercise improves mood.|generally|always must|certain
 Ehtiyotkor qilib yozing: “Social media harms teenagers.”|Social media may harm some teenagers.|Social media harms all teenagers.|Social media certainly harms teenagers.
 To‘g‘ri gapni toping.|This would seem to indicate a problem.|This would seems indicate a problem.|This would to seem indicate a problem.`,
@@ -717,11 +717,11 @@ Try ___ he might, he couldn’t open it.|as|so|than
 Among the guests ___ two ministers.|were|was|they were
 To‘g‘ri gapni toping.|Away ran the thief.|Away ran he.|Away did the thief ran.`,
 'grammar-nominalisation': `Fe’l yoki sifatni otga aylantirish: decide – decision, fail – failure, able – ability. Matn ixcham va rasmiyroq bo‘ladi.
-decide → ot|decision|decidement|deciding of
-fail → ot|failure|failment|failation
-able → ot|ability|ableness|abling
-grow → ot|growth|growment|growness
-refuse → ot|refusal|refusement|refusion
+After hours of discussion, the committee finally reached a ___.|decision|decidement|decide
+The ___ of the engine caused the accident.|failure|failment|failing of
+Her ___ to learn languages quickly impressed everyone.|ability|ableness|able
+The rapid ___ of the city has led to housing problems.|growth|growment|grown
+His ___ to answer the question made the police suspicious.|refusal|refusement|refuse
 “They arrived late” → Their late ___|arrival|arrivement|arrive
 The ___ of the law caused protests.|introduction|introduce|introducing it
 There has been a sharp ___ in prices.|rise|raising|rose
