@@ -1187,7 +1187,7 @@ function render() {
   const video = r === 'video' && VIDEOS.find(x => x.id === a);
   const text = r === 'reading' && READING.find(x => x.id === a);
   const guide = r === 'guide' && GUIDES.find(x => x.id === a);
-  const exam = ['ielts', 'multilevel'].includes(r) && ['practice', 'mock'].includes(a);
+  const exam = ['ielts', 'multilevel'].includes(r) && ['practice', 'mock'].includes(a) || r === 'ielts' && a === 'real';
   const section = lesson ? lesson.skill : ['video', 'reading', 'guide'].includes(r) ? 'general' : r;
   // Imtihon bo'limidan ochilgan dars o'sha bo'limga qaytaradi
   if (['ielts', 'multilevel'].includes(r)) hub = SKILLS[a] ? [r, a] : null;
@@ -1665,16 +1665,41 @@ function examSpeak(box, speaking, id, finish) {
 }
 
 /* Sahifalar */
+// Haqiqiy IELTS testlari: rasmiy saytlarga havolalar. Savollar mualliflik huquqi bilan himoyalangan, shuning uchun nusxa olinmaydi.
+const REAL_PLAYER = id => `https://ielts.inspera.com/player/?assessmentRunId=${id}&context=exam`;
+const REAL_DEMO = id => `https://demo-ielts.inspera.com/player/?assessmentRunId=${id}&context=exam`;
+const REAL_FILES = {listening: 'https://ielts.org/cdn/computer-delivered-sample-tests-listening/ielts-listening-computer-delivered-', reading: 'https://ielts.org/cdn/computer-delivered-sample-tests-academic-reading/ielts-academic-reading-computer-delivered-'};
+const REAL_FULL = [
+  ['listening', '4 ta audio, 40 savol', 'taxminan 30 daqiqa', 'Audio bir marta eshitiladi, to‘xtatib yoki orqaga qaytarib bo‘lmaydi.', REAL_DEMO(131012334), 'Javoblar', 'https://assets.ctfassets.net/unrdeg6se4ke/8gOk8aDHMcnNLLxthyKt0/36be49c5e37d33f8b70606d0bd2af1d7/IELTS_familiarisation_test_Listening_answers.pdf'],
+  ['reading', '3 ta matn, 40 savol', '60 daqiqa', 'Academic Reading. Har bir matnga 20 daqiqadan ajrating.', REAL_DEMO(131013388), 'Javoblar', 'https://assets.ctfassets.net/unrdeg6se4ke/2ggjbjdFDSU7xXTp7Eqxjp/ef3ce074fbb5d9e47db8ee4b3ad45cb0/IELTS_familiarisation_test_Reading_answers.pdf'],
+  ['writing', '2 ta topshiriq', '60 daqiqa', 'Task 1: kamida 150 so‘z, Task 2: kamida 250 so‘z.', REAL_DEMO(131013741), 'Baholangan namunalar', 'https://ielts.org/cdn/computer-delivered-sample-tests-academic-writing/ielts-academic-writing-example-responses-to-parts-1-and-2-with-band-scores-and-examiner-comments.pdf'],
+  ['speaking', 'Part 1, 2 va 3', '11–14 daqiqa', 'Rasmiy savollar PDF faylda. Taymer qo‘yib, ovoz chiqarib javob bering.', 'https://ielts.org/cdn/ielts-downloadable-assets/ielts-sample-tests/ielts-speaking-sample-tasks-2023.pdf']
+];
+const REAL_TASKS = {
+  listening: [['Multiple choice (one answer)', 189697549, 'multiple-choice-one-answer'], ['Multiple choice (more than one answer)', 189696950, 'multiple-choice-more-than-one-answer'], ['Plan, map, diagram labelling', 189695339, 'plan-map-diagram-labelling'], ['Note completion', 189696078, 'note-completion'], ['Table completion', 189652254, 'table-completion'], ['Flow-chart completion', 189697842, 'flow-chart-completion'], ['Sentence completion', 189694885, 'sentence-completion'], ['Short-answer questions', 189694459, 'short-answer']],
+  reading: [['True / False / Not Given', 189698592, 'identifying-information-true-flase-not-given'], ['Multiple choice (one answer)', 189731922, 'multiple-choice-one-answer'], ['Multiple choice (more than one answer)', 189731586, 'multiple-choice-more-than-one-answer'], ['Matching features', 189732026, 'matching-features'], ['Matching sentence endings', 189730855, 'matching-sentence-endings'], ['Note completion', 189731313, 'note-completion'], ['Table completion', 189698337, 'table-completion'], ['Sentence completion', 189731169, 'sentence-completion'], ['Summary completion (words from the text)', 189698831, 'summary-completion-selecting-words-from-text'], ['Summary completion (from a list)', 189699146, 'summary-completion-selecting-from-list-of-words-or-phrases']]
+};
+const realPage = () => {
+  const out = (url, text, cls) => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${text}<span class="sr-only"> (yangi oynada)</span></a>`;
+  return `<a class="backlink" href="#ielts">← IELTS</a><div class="page-head"><div><h1>Haqiqiy IELTS testlari</h1><p>Imtihonni o‘tkazadigan tashkilotlarning rasmiy, bepul testlari. Yangi oynada, haqiqiy imtihon ekranida ochiladi.</p></div></div>
+  <h2 class="section-title">To‘liq rasmiy test (Academic)</h2><div class="real-full">${REAL_FULL.map(([s, what, time, tip, url, label, file]) => `<section class="k-${s}"><h3>${icon(s)} ${SKILLS[s][0]}</h3><b>${what} · ${time}</b><p>${tip}</p><div class="actions">${out(url, s === 'speaking' ? 'Savollarni ochish' : 'Testni boshlash', 'action sun')}${file ? out(file, label, 'real-file') : ''}</div></section>`).join('')}</div>
+  <p class="note">Bu testlarda taymer yurmaydi: vaqtni telefoningizda o‘zingiz qo‘ying. Bo‘limlarni ketma-ket ishlasangiz, to‘liq mock test bo‘ladi. Ekran kompyuter uchun qilingan, telefonda noqulay bo‘lishi mumkin.</p>
+  ${Object.keys(REAL_TASKS).map(s => `<h2 class="section-title">${SKILLS[s][0]}: savol turlari bo‘yicha rasmiy mashqlar</h2><div class="lesson-list">${REAL_TASKS[s].map(([t, id, f], i) => `<div class="lesson-row real-row"><span class="lesson-num">${i + 1}</span><span class="grow"><b lang="en">${esc(t)}</b><small>${out(REAL_FILES[s] + f + '-answer-key.pdf', 'Javoblar', '')}${s === 'listening' ? out(REAL_FILES[s] + f + '-transcript.pdf', 'Audio matni', '') : ''}</small></span>${out(REAL_PLAYER(id), 'Ochish', 'row-go')}</div>`).join('')}</div>`).join('')}
+  <h2 class="section-title">Yana rasmiy testlar</h2><div class="lesson-list">${[['British Council: IELTS familiarisation test', 'Ochish uchun ism va email so‘raydi', 'https://cdielts.gelielts.com/'], ['British Council: Academic practice tests', 'To‘rt ko‘nikma bo‘yicha mashqlar', 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic'], ['IDP: Academic practice tests', 'Audio, savollar va javob fayllari', 'https://ielts.idp.com/bangladesh/prepare/ielts-academic-practice-test']].map(([t, p, url]) => `<div class="lesson-row real-row"><span class="grow"><b lang="en">${esc(t)}</b><small>${p}</small></span>${out(url, 'Ochish', 'row-go')}</div>`).join('')}</div>`;
+};
+
 const examTiles = r => tiles([
+  ...(r === 'ielts' ? [{href: '#ielts/real', k: 'k-real', pic: '<b class="cover">IELTS</b>', title: 'Haqiqiy IELTS testlari', p: 'Rasmiy to‘liq test: haqiqiy imtihon ekrani, audiosi va javoblari bilan.', left: 'To‘liq test va 18 ta mashq'}] : []),
   {href: `#${r}/practice`, k: 'k-practice', pic: art('tests'), title: 'Practice tests', p: 'Har ko‘nikma bo‘yicha alohida testlar. Vaqt bosimisiz, javoblar tahlili bilan.', left: `${EXAM[r].practice.length} ta test`},
-  {href: `#${r}/mock`, k: 'k-mock', pic: `<b class="cover">${r === 'ielts' ? '9.0' : 'C1'}</b>`, title: 'Mock test', p: 'To‘liq imtihon: to‘rt bo‘lim ketma-ket, taymer va taxminiy ball bilan.', left: examSaved(r) ? (examSaved(r).step >= 4 ? 'Natijangiz tayyor' : 'Davom ettirish mumkin') : 'Taxminan 2 soat 45 daqiqa'}
+  {href: `#${r}/mock`, k: 'k-mock', pic: `<b class="cover">${r === 'ielts' ? '9.0' : 'C1'}</b>`, title: r === 'ielts' ? 'O‘quv mock testi' : 'Mock test', p: (r === 'ielts' ? 'Imtihon shaklida biz tuzgan test' : 'To‘liq imtihon') + ': to‘rt bo‘lim ketma-ket, taymer va taxminiy ball bilan.', left: examSaved(r) ? (examSaved(r).step >= 4 ? 'Natijangiz tayyor' : 'Davom ettirish mumkin') : 'Taxminan 2 soat 45 daqiqa'}
 ], 'pair');
 const examSaved = r => read('zea-student-exam', {})[r];
 const examSave = (r, run) => { const all = read('zea-student-exam', {}); if (run) all[r] = run; else delete all[r]; store('zea-student-exam', all); };
 const examDone = x => { const k = 'exam-' + x.id; return x.skill === 'writing' ? x.tasks.some(t => writings[t.id]) : x.skill === 'speaking' ? !!spoken[k] : k in tests; };
 function examPageHtml(r, a, b) {
+  if (a === 'real') return realPage();
   const name = EXAM_NAME[r], x = a === 'practice' && examFind(r, b);
-  if (a === 'mock') return `<a class="backlink" href="#${r}">← ${name}</a><div class="page-head"><div><h1>${name} Mock test</h1><p>To‘liq imtihon: Listening, Reading, Writing va Speaking.</p></div></div><section id="exam"></section>`;
+  if (a === 'mock') return `<a class="backlink" href="#${r}">← ${name}</a><div class="page-head"><div><h1>${name} ${r === 'ielts' ? 'o‘quv mock testi' : 'Mock test'}</h1><p>${r === 'ielts' ? 'Imtihon shaklida biz tuzgan test' : 'To‘liq imtihon'}: Listening, Reading, Writing va Speaking.</p></div></div><section id="exam"></section>`;
   if (x) return `<a class="backlink" href="#${r}/practice">← ${name} · Practice tests</a><div class="page-head"><div><h1 lang="en">${esc(x.t)}</h1><p>${x.min ? `Tavsiya etilgan vaqt: ${x.min} daqiqa. Vaqt tugasa ham davom etasiz.` : x.parts ? 'Shoshilmay ishlang, oxirida javoblar tahlili chiqadi.' : x.tasks ? 'Matningizni yozing, namuna bilan solishtiring va o‘qituvchi bahosini oling.' : 'Taymer bilan gapiring, ovozingizni eshiting va namuna bilan solishtiring.'}</p></div></div><section id="exam"></section>`;
   let n = 0;
   return `<a class="backlink" href="#${r}">← ${name}</a><div class="page-head"><div><h1>${name} Practice tests</h1><p>Ko‘nikmani tanlab, alohida qismlarni mashq qiling.</p></div></div>${EXAM_STEPS.map(s => { const xs = EXAM[r].practice.filter(p => p.skill === s); return xs.length ? `<h2 class="section-title">${SKILLS[s][0]}</h2><div class="lesson-list">${xs.map(p => { n++; const k = 'exam-' + p.id, done = examDone(p); return `<a class="lesson-row" href="#${r}/practice/${p.id}"><span class="lesson-num${done ? ' done' : ''}">${done ? icon('check') : n}</span><span class="grow"><b lang="en">${esc(p.t.replace(/^\w+:? /, m => /^Listening|^Reading|^Writing|^Speaking/.test(m) ? '' : m).replace(/^./, c => c.toUpperCase()))}</b><small>${p.parts ? `${examQuestions(p.parts).length} savol` : p.tasks ? `${p.tasks.length} ta yozma topshiriq, o‘qituvchi tekshiradi` : p.random ? 'har safar yangi savollar' : `${p.speaking.length} savol, taymer va namuna bilan`}</small></span><span class="row-go">${k in tests ? tests[k] + '%' : 'Ochish'}</span></a>`; }).join('')}</div>` : ''; }).join('')}`;

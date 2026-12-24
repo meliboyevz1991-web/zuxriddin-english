@@ -17,6 +17,7 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 - Vocabulary: 49 mavzu (A0–C1), har birida video, so‘zlar ro‘yxati va 12 savollik test (vocab.js). A0–A1 testlari so‘z va tarjima, A2–C1 testlari gap ichida ishlatish bo‘yicha. Matnlar original, kitobdan ko‘chirilmagan.
 - IELTS: 6 ko‘nikma (#ielts/<ko‘nikma>), darslar umumiy ro‘yxatdan saralanadi (student.js, `IELTS`).
 - IELTS va Multilevel ichida Practice tests va Mock test (#ielts/practice, #ielts/mock, #multilevel/practice, #multilevel/mock). Savollar original: exam-ielts.js, exam-multi.js; format exam-ielts.js boshida. Audio brauzer ovozida o‘qiladi. Mock javoblari va tugash vaqti `zea-student-exam` da saqlanadi. Ball jadvali taxminiy (student.js, `BANDS`, `multiLevel`).
+- Haqiqiy IELTS testlari (#ielts/real): faqat ielts.org, British Council va IDP sahifalariga havolalar (student.js, `REAL_FULL`, `REAL_TASKS`). Savollar nusxalanmaydi. Havola ishlamay qolsa, yangisi ielts.org dagi "Academic sample test questions" sahifasida.
 - 14 Smart Textbook/Club bo‘limi: arxivdan tanlangan materiallar bilan.
 - Listening: A1, KET, PET, FCE, CAE uchun qisqa original brauzer ovozli mashqlar; Cambridge rasmiy tayyorlov havolalari. Rasmiy MP3 testlar nusxalanmagan.
 - Daraja aniqlash testi (placement.js): har darajada 7 savol, 5 tasi to‘g‘ri bo‘lsa keyingi darajaga o‘tadi. Natijadan shaxsiy o‘qish rejasi tuziladi, admin sahifasida ham ko‘rinadi.
