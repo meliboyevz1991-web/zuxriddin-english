@@ -15,7 +15,8 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 - Multilevel: faqat Writing, Speaking, Listening, Reading. Speaking: 121 savol, Part 1.1, 1.2, 2, 3 (multilevel.js; savollar Zuxriddin Academy Speaking botidan, namuna javoblar qayta yozilgan, rasmlar Unsplash havolalari).
 - Grammar: 51 mavzuning har birida 12 savollik test (quizzes.js), video tugagach ochiladi.
 - Vocabulary: 49 mavzu (A0–C1), har birida video, so‘zlar ro‘yxati va 12 savollik test (vocab.js). A0–A1 testlari so‘z va tarjima, A2–C1 testlari gap ichida ishlatish bo‘yicha. Matnlar original, kitobdan ko‘chirilmagan.
-- IELTS va 14 Smart Textbook/Club bo‘limi: arxivdan tanlangan materiallar bilan.
+- IELTS: 6 ko‘nikma (#ielts/<ko‘nikma>), darslar umumiy ro‘yxatdan saralanadi (student.js, `IELTS`).
+- 14 Smart Textbook/Club bo‘limi: arxivdan tanlangan materiallar bilan.
 - Listening: A1, KET, PET, FCE, CAE uchun qisqa original brauzer ovozli mashqlar; Cambridge rasmiy tayyorlov havolalari. Rasmiy MP3 testlar nusxalanmagan.
 - Daraja aniqlash testi (placement.js): har darajada 7 savol, 5 tasi to‘g‘ri bo‘lsa keyingi darajaga o‘tadi. Natijadan shaxsiy o‘qish rejasi tuziladi, admin sahifasida ham ko‘rinadi.
 - Kirish: o‘quvchi ism va familiya yozadi (parolsiz). Natijalar Netlify Blobs’da saqlanadi (netlify/functions/student.mjs); kirmaganlarda faqat brauzerda.

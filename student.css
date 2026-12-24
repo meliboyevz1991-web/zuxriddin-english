@@ -492,3 +492,27 @@ html.quiz-full{overflow:hidden}
 .banner{flex-direction:row;align-items:center;padding:18px;border-radius:20px}.banner .art{width:104px}.banner h1{font-size:28px}.banner p{font-size:15px}
 .ml-tile{grid-template-columns:100px minmax(0,1fr)}.ml-text{padding:11px 14px;min-height:92px}.ml-tiles,.ml-side,.ml-grid{gap:11px}.wide .ml-part{padding:12px 10px;gap:12px}.wide .ml-num{font-size:25px;min-width:44px}}
 .ml-tiles+.note{margin-top:20px}
+
+/* Rang-barang premium qatlam: to'liq rangli kartochkalar, sarlavhalar va ro'yxatlar */
+main{--k1:#5a2be0;--k2:#a24bff}
+.k-placement,.k-tests{--k1:#a81a35;--k2:#ef4f66}
+.ml-tile{grid-template-columns:minmax(0,1fr) 112px;border:0;color:#fff;background:radial-gradient(120px 120px at 100% 0,#ffffff38 0,#ffffff00 70%),linear-gradient(105deg,var(--k1) 52%,var(--k2) 125%);box-shadow:0 8px 18px -8px color-mix(in srgb,var(--k1) 70%,transparent);transition:transform .2s,box-shadow .2s}
+.ml-tile:hover{transform:translateY(-3px);box-shadow:0 14px 26px -10px var(--k1)}
+.ml-tile[class*=" lv"],.ml-tile[class^="lv"]{--k1:var(--c2);--k2:var(--c)}
+.ml-art{order:2;background:none;padding:10px 12px 10px 0}.ml-text{padding:14px 6px 14px 18px;min-height:112px}
+.ml-text h3 small,.ml-text p{color:#ffffffe6}.ml-text .skill-foot span+span{color:#fff}.ml-text .meter{background:#ffffff40}.ml-text .meter i{background:#ffd23f}
+.cover{display:grid;place-items:center;min-width:66px;height:80px;padding:0 9px;border-radius:7px 12px 12px 7px;background:#fff;color:var(--k1);font-size:27px;transform:rotate(5deg);box-shadow:inset 6px 0 0 #ffd23f,0 6px 12px #0000002e;transition:transform .2s}.ml-tile:hover .cover{transform:rotate(-2deg)}
+#main .page-head{color:#fff;background:radial-gradient(90% 170% at 95% 0,var(--k2) 0,var(--k1) 58%);border-radius:22px;padding:18px clamp(18px,3vw,32px)}#main .page-head h1{font-size:clamp(25px,2.7vw,34px)}#main .page-head p{color:#ffffffe6;margin:5px 0 0;max-width:70ch}
+#main.k-listening .page-head,#main.k-writing .page-head,#main.k-speaking .page-head,#main.k-reading .page-head,#main.k-vocabulary .page-head{background:linear-gradient(110deg,var(--k1) 62%,var(--k2) 135%)}
+.banner{background:radial-gradient(260px 260px at 96% 0,#ffffff30 0,#ffffff00 70%),linear-gradient(110deg,var(--k1) 55%,var(--k2) 115%)}
+.lesson-num:not(.done){color:#fff;background:var(--k1)}
+.lesson-list>.lesson-row:nth-child(6n+1),.ml-part:nth-child(4n+1){--n1:#5a2be0}.lesson-list>.lesson-row:nth-child(6n+2),.ml-part:nth-child(4n+2){--n1:#c4126f}.lesson-list>.lesson-row:nth-child(6n+3),.ml-part:nth-child(4n+3){--n1:#007a86}.lesson-list>.lesson-row:nth-child(6n+4),.ml-part:nth-child(4n+4){--n1:#c23a00}.lesson-list>.lesson-row:nth-child(6n+5){--n1:#0b56c4}.lesson-list>.lesson-row:nth-child(6n){--n1:#08783f}
+.lesson-list>.lesson-row .lesson-num:not(.done){background:var(--n1);width:40px;height:40px;border-radius:13px;font-size:16px}.lesson-list>.lesson-row:hover{border-color:var(--n1)}
+.lesson-row .row-go{color:var(--fg);background:var(--primary-soft);border-radius:20px;padding:6px 14px}
+.ml-num{display:grid;place-items:center;min-width:0;width:50px;height:46px;border-radius:14px;background:var(--n1);color:#fff;font-size:21px}.ml-part>.ico{color:var(--fg)}.wide .ml-num{width:62px;min-width:0;height:58px;border-radius:17px;font-size:25px}
+.level-head{background:linear-gradient(100deg,var(--c2),var(--c) 70%);color:#fff;border-radius:18px;padding:9px 18px 9px 10px}.level-head h2{color:#fff;font-size:21px}.level-head .level-count{color:#fff}.level-head .level-badge,html[data-theme=dark] .level-head .level-badge{background:#fff;color:var(--c2);box-shadow:none}
+.place-card{border:0;color:#1f1550;background:linear-gradient(105deg,#ffd95e 30%,#ffab5e);border-radius:20px;padding:16px 22px}.place-card p{color:#3c2f6b}.place-card .action.sun{background:#3a1fa8;color:#fff}.place-card .action.secondary{background:#fff;color:#1f1550;border-color:#fff}
+.path-bar .meter i{background:linear-gradient(90deg,var(--k1),var(--k2))}
+@media(max-width:640px){.ml-tile{grid-template-columns:minmax(0,1fr) 100px}.ml-text{padding:13px 4px 13px 16px;min-height:98px}.wide .ml-num{width:50px;height:46px;font-size:21px}#main .page-head{border-radius:18px;padding:16px 18px}}
+@media(prefers-reduced-motion:reduce){.ml-tile,.cover{transition:none}}
+.s1{--s:linear-gradient(120deg,#ff9ccb,#ffc4e0)}.s2{--s:linear-gradient(120deg,#ffcf3f,#ffe48a)}.s3{--s:linear-gradient(120deg,#6fe0ac,#b4f0d3)}.s4{--s:linear-gradient(120deg,#8fc1ff,#c6dfff)}
