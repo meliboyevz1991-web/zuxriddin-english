@@ -121,7 +121,7 @@ function skillPage(key, level) {
     if (!vs.length && !ts.length) return '';
     return `<section class="level-group"><div class="level-head">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${vs.length ? `<div class="video-grid">${vs.map(v => videoCard(v, all.indexOf(v) + 1)).join('')}</div>` : ''}${ts.length ? `<h3 class="sub-title">Matnli dars va mini-testlar</h3>${list(ts)}` : ''}</section>`;
   }).join('');
-  return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har bir videodan keyin 12 savollik test bor.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
+  return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har bir videodan keyin 12 savollik test bor.', listening: ' Videoni tinglang, keyin tushunganingizni testda tekshiring.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
     + `<div class="path-bar"><div class="path-progress"><span><b>${seen}</b> / ${all.length} videodars ko‘rildi</span>${meter(percent(seen, all.length))}</div>${levelChips('general/' + key, level)}</div>`
     + (groups || '<p class="note">Bu daraja uchun video hali yo‘q. Boshqa darajani tanlang.</p>');
 }
@@ -132,7 +132,7 @@ function videoPage(v) {
   const i = queue.indexOf(v), prev = queue[i - 1], next = queue[i + 1];
   return `<a class="backlink" href="#general/${v.s}/${v.l}">← ${SKILLS[v.s][0]} · ${v.l}</a>
   <div class="watch k-${v.s}"><div class="watch-main">
-    <div class="player"><iframe id="player" title="${esc(v.t)}" src="${embed(v.v)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="player-slot"><div class="player"><iframe id="player" title="${esc(v.t)}" src="${embed(v.v)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><button type="button" class="mini-close" id="miniClose">Videoni yopish</button></div></div>
     ${v.v2 ? `<div class="filter lang" role="group" aria-label="Tushuntirish tili"><button type="button" class="chip" data-video="${v.v}" data-channel="${esc(v.c)}" aria-pressed="true">Inglizcha · ${esc(v.d)}</button><button type="button" class="chip" data-video="${v.v2}" data-channel="${esc(v.c2)}" aria-pressed="false">O‘zbekcha tushuntirish · ${esc(v.d2)}</button></div>` : ''}
     <div class="watch-head"><div><h1>${esc(v.t)}</h1><p>${esc(v.uz)}</p></div><button type="button" class="action${watched[v.id] ? ' done' : ''}" id="markSeen" aria-pressed="${!!watched[v.id]}">${seenLabel(v)}</button></div>
     <div class="watch-tags">${levelBadge(v.l)}<b>${LEVEL_NAMES[LEVELS.indexOf(v.l)]} daraja</b></div>
@@ -181,7 +181,21 @@ function bindWords() {
 
 function bindVideo(v) {
   bindWords();
-  const quiz = QUIZZES[v.id] ? makeQuiz(v) : null;
+  let player = null;
+  const frame = $('player'), root = document.documentElement;
+  // Javob aytilgan joyni qayta tinglash: video test ustida kichik oynada ochiladi
+  const replay = at => {
+    root.classList.add('replay');
+    if (innerWidth <= 560 && !root.classList.contains('quiz-full') && $('quiz').classList.contains('playing')) $('quiz').scrollIntoView({behavior: 'smooth', block: 'end'});
+    if (player?.seekTo) { player.seekTo(at, true); player.playVideo(); } else frame.src = `${embed(v.v)}&autoplay=1&start=${at}`;
+  };
+  const stopReplay = () => {
+    if (!root.classList.contains('replay')) return;
+    root.classList.remove('replay');
+    if (player?.pauseVideo) player.pauseVideo(); else frame.src = embed(v.v);
+  };
+  $('miniClose').onclick = stopReplay;
+  const quiz = QUIZZES[v.id] ? makeQuiz(v, replay, stopReplay) : null;
   const setSeen = on => {
     if (on) { watched[v.id] = new Date().toISOString(); unseen = unseen.filter(id => id !== v.id); } else { delete watched[v.id]; if (user && !unseen.includes(v.id)) unseen.push(v.id); }
     store('zea-student-unseen', unseen);
@@ -200,12 +214,13 @@ function bindVideo(v) {
   quiz?.intro();
   $('quiz')?.addEventListener('click', e => { if (e.target.closest('[data-unlock]')) setSeen(true); });
 
-  let player = null;
-  const frame = $('player');
   youtube().then(YT => {
     if (!frame.isConnected) return;
     player = new YT.Player(frame, {events: {onStateChange: e => {
       if (e.data !== YT.PlayerState.ENDED || !frame.isConnected) return;
+      if (root.classList.contains('replay')) return stopReplay();
+      // Test ishlanayotgan bo‘lsa, uni qayta boshlamaymiz
+      if ($('quiz')?.classList.contains('playing')) return;
       if (!watched[v.id]) setSeen(true);
       if (document.fullscreenElement) document.exitFullscreen();
       ($('words') ? $('words').scrollIntoView({behavior: 'smooth', block: 'start'}) : $('quiz')?.scrollIntoView({behavior: 'smooth', block: 'center'}));
@@ -227,10 +242,18 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const k = Math.f
 const starsFor = p => p >= 90 ? 3 : p >= PASS ? 2 : p >= 50 ? 1 : 0;
 const starRow = p => `<span class="stars" role="img" aria-label="3 tadan ${starsFor(p)} yulduz">${[1, 2, 3].map(n => `<i class="${n <= starsFor(p) ? 'on' : ''}">${icon('star')}</i>`).join('')}</span>`;
 
-function makeQuiz(v) {
+const clock = s => { const [m, sec] = s.split(':'); return m * 60 + +sec; };
+function makeQuiz(v, replay, stopReplay) {
   const box = $('quiz');
   const [rule, ...rows] = QUIZZES[v.id].trim().split('\n');
-  const pool = rows.map(row => { const [q, ...options] = row.split('|'); return {q, answer: options[0], options}; });
+  const pool = rows.map(row => {
+    const [text, ...options] = row.split('|');
+    const time = v.s === 'listening' && text.match(/^(\d+:\d\d) (.+)$/);
+    return {q: time ? time[2] : text, at: time ? clock(time[1]) : null, answer: options[0], options};
+  });
+  const until = window.ZA_LISTEN_UNTIL?.[v.id];
+  const again = s => s === null ? '' : `<button type="button" class="action ghost-light" data-replay="${s}">${icon('play')} Shu joyni qayta tinglash</button>`;
+  box.onclick = e => { const b = e.target.closest('[data-replay]'); if (b) replay(+b.dataset.replay); };
   // So‘z ro‘yxatidan tuzilgan testlarda savol ko‘p: har urinishda 12 tasi olinadi
   const pick = () => pool.length > 12 ? shuffle([...pool]).slice(0, 12) : pool;
   let questions = pick();
@@ -242,15 +265,16 @@ function makeQuiz(v) {
     box.className = 'quiz';
     if (!watched[v.id] && best === undefined) {
       box.classList.add('locked');
-      box.innerHTML = `<span class="quiz-ico">${icon('lock')}</span><div class="grow"><h2>${questions.length} savollik test</h2><p>Videoni oxirigacha ko‘ring, test o‘zi ochiladi.</p></div><button type="button" class="action secondary" data-unlock>Ko‘rib bo‘ldim</button>`;
+      box.innerHTML = `<span class="quiz-ico">${icon('lock')}</span><div class="grow"><h2>${questions.length} savollik test</h2><p>${until ? `Savollar videoning birinchi ${until} daqiqasidan. Shu joygacha tinglab, testni oching.` : 'Videoni oxirigacha ko‘ring, test o‘zi ochiladi.'}</p></div><button type="button" class="action secondary" data-unlock>Ko‘rib bo‘ldim</button>`;
       return;
     }
-    box.innerHTML = `${best === undefined ? `<span class="quiz-ico">${icon('tests')}</span>` : starRow(best)}<div class="grow"><h2>${best === undefined ? 'Endi o‘zingizni sinang!' : `Eng yaxshi natijangiz: ${best}%`}</h2><p>${esc(v.t)} · ${v.l} daraja · ${questions.length} savol</p></div><button type="button" class="action sun" id="quizStart">${best === undefined ? 'Testni boshlash' : 'Qayta ishlash'}</button>${ZA_FULL.button}`;
+    box.innerHTML = `${best === undefined ? `<span class="quiz-ico">${icon('tests')}</span>` : starRow(best)}<div class="grow"><h2>${best === undefined ? 'Endi o‘zingizni sinang!' : `Eng yaxshi natijangiz: ${best}%`}</h2><p>${esc(v.t)} · ${v.l} daraja · ${questions.length} savol${until ? ` · videoning birinchi ${until} daqiqasidan` : ''}</p></div><button type="button" class="action sun" id="quizStart">${best === undefined ? 'Testni boshlash' : 'Qayta ishlash'}</button>${ZA_FULL.button}`;
     $('quizStart').onclick = () => { questions = pick(); at = 0; right = 0; mistakes = []; ask(); };
   }
 
   function ask() {
-    const {q, answer, options} = questions[at];
+    stopReplay();
+    const {q, answer, options, at: heard} = questions[at];
     box.className = 'quiz playing';
     box.scrollTop = 0;
     box.innerHTML = `<div class="quiz-top"><span>${at + 1} / ${questions.length}</span>${meter(percent(at, questions.length))}<span class="quiz-right">${icon('star')} ${right}</span>${ZA_FULL.button}</div><h2 class="quiz-q" tabindex="-1">${fill(q)}</h2><div class="tiles">${shuffle([...options]).map((o, i) => `<button type="button" class="tile t${i}">${o === '–' ? 'artikl kerak emas' : esc(o)}</button>`).join('')}</div><div class="quiz-say" aria-live="polite"></div>`;
@@ -258,9 +282,9 @@ function makeQuiz(v) {
     const tiles = [...box.querySelectorAll('.tile')];
     tiles.forEach(b => b.onclick = () => {
       const ok = b.textContent === label;
-      if (ok) right++; else mistakes.push([q, label, b.textContent]);
+      if (ok) right++; else mistakes.push([q, label, b.textContent, heard]);
       tiles.forEach(x => { x.disabled = true; x.classList.add(x.textContent === label ? 'good' : x === b ? 'wrong' : 'dim'); });
-      box.querySelector('.quiz-say').innerHTML = `<b class="${ok ? 'yes' : 'no'}">${ok ? 'To‘g‘ri!' : `To‘g‘ri javob: ${esc(label)}`}</b><button type="button" class="action" id="quizNext">${at + 1 < questions.length ? 'Keyingi savol' : 'Natijani ko‘rish'}</button>`;
+      box.querySelector('.quiz-say').innerHTML = `<b class="${ok ? 'yes' : 'no'}">${ok ? 'To‘g‘ri!' : `To‘g‘ri javob: ${esc(label)}`}</b>${again(heard)}<button type="button" class="action" id="quizNext">${at + 1 < questions.length ? 'Keyingi savol' : 'Natijani ko‘rish'}</button>`;
       $('quizNext').onclick = () => { if (++at < questions.length) ask(); else finish(); };
       $('quizNext').focus({preventScroll: true});
     });
@@ -269,13 +293,14 @@ function makeQuiz(v) {
   }
 
   function finish() {
+    stopReplay();
     const p = percent(right, questions.length), next = $('nextLesson');
     tests[v.id] = Math.max(p, tests[v.id] || 0);
     save('zea-student-tests', tests);
     updateSide();
     box.className = 'quiz result';
     box.scrollTop = 0;
-    box.innerHTML = `${ZA_FULL.button}${starRow(p)}<h2 tabindex="-1">${p >= 90 ? 'Ajoyib natija!' : p >= PASS ? 'Barakalla, mavzuni o‘zlashtirdingiz!' : 'Yana bir urinib ko‘ring!'}</h2><p class="quiz-score">${questions.length} tadan <b>${right}</b> ta to‘g‘ri · ${p}%</p><p class="quiz-rule"><b>${v.s === 'vocabulary' ? 'Eslab qoling' : 'Qoida'}:</b> ${esc(rule)}</p>${mistakes.length ? `<div class="mistakes"><h3>Xatolar ustida ishlash</h3>${mistakes.map(([q, a, given]) => `<div><p>${fill(q)}</p><span class="no">${esc(given)}</span> → <span class="yes">${esc(a)}</span></div>`).join('')}</div>` : ''}<div class="actions"><button type="button" class="action secondary" id="quizAgain">Qayta ishlash</button>${next ? `<a class="action sun" href="${next.getAttribute('href')}">Keyingi dars →</a>` : ''}</div>`;
+    box.innerHTML = `${ZA_FULL.button}${starRow(p)}<h2 tabindex="-1">${p >= 90 ? 'Ajoyib natija!' : p >= PASS ? 'Barakalla, mavzuni o‘zlashtirdingiz!' : 'Yana bir urinib ko‘ring!'}</h2><p class="quiz-score">${questions.length} tadan <b>${right}</b> ta to‘g‘ri · ${p}%</p><p class="quiz-rule"><b>${{vocabulary: 'Eslab qoling', listening: 'Maslahat'}[v.s] || 'Qoida'}:</b> ${esc(rule)}</p>${mistakes.length ? `<div class="mistakes"><h3>Xatolar ustida ishlash</h3>${mistakes.map(([q, a, given, heard]) => `<div><p>${fill(q)}</p><span class="no">${esc(given)}</span> → <span class="yes">${esc(a)}</span>${heard === null ? '' : `<button type="button" class="chip" data-replay="${heard}">Qayta tinglash</button>`}</div>`).join('')}</div>` : ''}<div class="actions"><button type="button" class="action secondary" id="quizAgain">Qayta ishlash</button>${next ? `<a class="action sun" href="${next.getAttribute('href')}">Keyingi dars →</a>` : ''}</div>`;
     $('quizAgain').onclick = () => { questions = pick(); at = 0; right = 0; mistakes = []; ask(); };
     box.scrollIntoView({behavior: 'smooth', block: 'start'});
     box.querySelector('h2').focus({preventScroll: true});
@@ -523,6 +548,7 @@ function updateSide() {
 
 function render() {
   clearInterval(timer);
+  document.documentElement.classList.remove('replay');
   if (window.speechSynthesis) speechSynthesis.cancel();
   let [r, a, b] = route();
   // Eski havolalar: #general/A1/grammar -> #general/grammar/A1

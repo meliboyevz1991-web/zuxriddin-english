@@ -8,6 +8,7 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 - 35 original boshlang‘ich dars / 89 mini-test savoli; 31 test to‘plami (ayrim savollar darslardan qayta ishlatiladi).
 - A0–C2 Grammar va Vocabulary: to‘liq Destination kursi emas, original boshlang‘ich materiallar.
 - General English: Grammar, Vocabulary, Listening, Speaking, Writing bo‘yicha 214 mavzuli videodars (YouTube, sayt ichidagi pleyerda), daraja filtri bilan. Ro‘yxat videos.js faylida.
+- Listening: 26 videoda videoning o‘z matnidan tuzilgan test (listen.js), javobni videoning kerakli joyidan qayta tinglash mumkin. Imtihon videolariga (KET, PET, FCE va boshqalar) test qo‘shilmagan.
 - Reading: 21 dars (A0–C1), har birida strategiya, original matn va IELTS uslubidagi mashq (reading.js). Matnlar kitobdan ko‘chirilmagan.
 - Grammar: 59 mavzuning har birida 12 savollik test (quizzes.js), video tugagach ochiladi.
 - Vocabulary: 54 mavzu (A0–C2), har birida video, so‘zlar ro‘yxati va 12 savollik test (vocab.js). A0–A1 testlari so‘z va tarjima, A2–C2 testlari gap ichida ishlatish bo‘yicha. Matnlar original, kitobdan ko‘chirilmagan.

@@ -392,3 +392,15 @@ html.quiz-full{overflow:hidden}
 @media(max-width:900px){.read-cols{grid-template-columns:minmax(0,1fr);gap:0}.passage,.quiz-full .passage{position:static;max-height:none;padding-right:0;border-bottom:2px solid var(--stroke)}.passage mark{scroll-margin:120px}}
 @media(max-width:560px){.rq{padding:12px 6px;gap:9px}.rq-options.short label{flex-direction:column;justify-content:center;gap:4px;padding:8px 4px;text-align:center;font-size:15px}.strategy .action,.read-questions>.action{width:100%}.read-bar{gap:12px}}
 .rq+.rq{margin-top:8px}.back-to-question{margin:0 0 16px}
+
+/* Listening testi: javob aytilgan joy kichik oynada qayta tinglanadi */
+.player-slot{aspect-ratio:16/9;min-width:0}.mini-close{display:none}
+.quiz-say .action.ghost-light{background:#ffffff24;color:#fff;box-shadow:none;margin-left:auto}.quiz-say .action.ghost-light:hover{background:#ffffff3d}
+.mistakes [data-replay]{margin-left:12px}
+.replay .player{position:fixed;right:18px;bottom:18px;z-index:110;width:380px;aspect-ratio:auto;display:flex;flex-direction:column}
+.replay .player iframe{aspect-ratio:16/9;height:auto}
+.replay .mini-close{display:block;border:0;background:#1f1550;color:#fff;font-weight:650;font-size:15px;min-height:44px}.replay .mini-close:hover{background:#33266c}
+.replay.quiz-full #quiz{padding-bottom:290px}
+@media(max-width:560px){.replay .player{right:8px;left:8px;bottom:8px;width:auto}.replay #quiz.playing,.replay #quiz.result{scroll-margin-bottom:270px}}
+.quiz-full #quiz.playing>*{flex:none}
+@media(max-width:560px){.replay.quiz-full .tile{min-height:52px}.replay.quiz-full .playing .quiz-q{font-size:23px!important;padding:12px 0}.replay.quiz-full .quiz-say{padding-top:10px}}
