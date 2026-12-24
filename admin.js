@@ -92,6 +92,7 @@ for (const [r, name] of [['ielts', 'IELTS'], ['multilevel', 'Multilevel']]) {
   for (const p of e.practice) EXAM_NAMES['exam-' + p.id] = `${name} practice: ${p.t}`;
   for (const t of [...e.mock.writing.tasks, ...e.practice.flatMap(p => p.tasks || [])]) { EXAM_NAMES[t.id] = t.t; EXAM_TASKS[t.id] = t.task; }
 }
+for (const v of VIDEOS) if (v.s === 'grammar') EXAM_NAMES['ex-' + v.id] = `${v.l} · Grammar mashqlari: ${v.t}`;
 for (const x of window.ZA_MULTI_LEARN) EXAM_NAMES[x.id] = `Multilevel Writing darsi: ${x.t}`;
 for (const x of window.ZA_MULTI_WRITING) for (const t of x.tasks) { EXAM_NAMES[t.id] = `${t.t} (${x.t})`; EXAM_TASKS[t.id] = (t.help[0] === '1' ? `${x.intro}\n${x.letter}\n\n` : '') + t.task; }
 const title = id => { if (EXAM_NAMES[id]) return EXAM_NAMES[id]; const v = VIDEOS.find(x => x.id === id), r = READING.find(x => x.id === id), g = GUIDES.find(x => x.id === id); return g ? `${g.l} · Writing: ${g.t}` : v ? `${v.l} · ${v.t}` : r ? `${r.l} · Reading: ${r.t}` : id; };

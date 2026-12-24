@@ -20,6 +20,7 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 - Haqiqiy IELTS testlari (#ielts/real): faqat ielts.org, British Council va IDP sahifalariga havolalar (student.js, `REAL_FULL`, `REAL_TASKS`). Savollar nusxalanmaydi. Havola ishlamay qolsa, yangisi ielts.org dagi "Academic sample test questions" sahifasida.
 - Multilevel Writing (#multilevel/writing): yangi format, 12 variant. Bitta xat, Part 1.1 (~50 so‘z), Part 1.2 (120–150), Task 2 blog post (180–200). Savol, namuna va andozalar multi-writing.js da, hammasi original.
 - Yozishni o‘rgatadigan 10 ta dars (#multilevel/writing/mw-learn-1…): multi-learn.js. 1 soatlik vaqt rejasi, tarjimali namuna, iboralar va 8 savolli mashq.
+- Grammatika tushuntirishlari va mashqlari: grammar.js (A0–A2, 24 mavzu; mashqlar A0 da 10, A1 da 12, A2 da 15 ta). Natija ex-<mavzu id> kaliti bilan saqlanadi.
 - 14 Smart Textbook/Club bo‘limi: arxivdan tanlangan materiallar bilan.
 - Listening: A1, KET, PET, FCE, CAE uchun qisqa original brauzer ovozli mashqlar; Cambridge rasmiy tayyorlov havolalari. Rasmiy MP3 testlar nusxalanmagan.
 - Daraja aniqlash testi (placement.js): har darajada 7 savol, 5 tasi to‘g‘ri bo‘lsa keyingi darajaga o‘tadi. Natijadan shaxsiy o‘qish rejasi tuziladi, admin sahifasida ham ko‘rinadi.

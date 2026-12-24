@@ -141,7 +141,7 @@ function skillPage(key, level) {
     if (!vs.length && !ts.length) return '';
     return `<section class="level-group"><div class="level-head lv${LEVELS.indexOf(l)}">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${vs.length ? `<div class="video-grid">${vs.map(v => videoCard(v, all.indexOf(v) + 1)).join('')}</div>` : ''}${key === 'writing' ? guideGroups(l) : ''}${key === 'listening' && EXTERNAL[l] ? `<a class="lesson-row ext-link" href="#listening/${l}"><span class="lesson-num">${icon('listening')}</span><span class="grow"><b>${EXTERNAL[l][1]} formatidagi testlar</b><small>${EXTERNAL[l][2]} ta to‘liq test, audiosi va javoblari bilan</small></span><span class="row-go">Ochish</span></a>` : ''}${ts.length ? `<h3 class="sub-title">Matnli dars va mini-testlar</h3>${list(ts)}` : ''}</section>`;
   }).join('');
-  return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har bir videodan keyin 12 savollik test bor.', listening: ' Videoni tinglang, keyin tushunganingizni testda tekshiring.', speaking: ' Har birida video va gapirish mashqlari: ovozingizni yozib, namuna bilan solishtirasiz.', writing: ' Har birida video, mashqlar va o‘qituvchi tekshiradigan yozma topshiriq bor.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
+  return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har birida video va 12 savollik test bor. A0, A1 va A2 mavzularida o‘zbekcha tushuntirish va qo‘shimcha mashqlar ham bor.', listening: ' Videoni tinglang, keyin tushunganingizni testda tekshiring.', speaking: ' Har birida video va gapirish mashqlari: ovozingizni yozib, namuna bilan solishtirasiz.', writing: ' Har birida video, mashqlar va o‘qituvchi tekshiradigan yozma topshiriq bor.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
     + `<div class="path-bar"><div class="path-progress"><span><b>${seen}</b> / ${all.length} videodars ko‘rildi</span>${meter(percent(seen, all.length))}</div>${levelChips('general/' + key, level)}</div>`
     + (groups || '<p class="note">Bu daraja uchun video hali yo‘q. Boshqa darajani tanlang.</p>');
 }
@@ -157,6 +157,7 @@ function videoPage(v) {
     <div class="watch-head"><div><h1>${esc(v.t)}</h1><p>${esc(v.uz)}</p></div><button type="button" class="action${watched[v.id] ? ' done' : ''}" id="markSeen" aria-pressed="${!!watched[v.id]}">${seenLabel(v)}</button></div>
     <div class="watch-tags">${levelBadge(v.l)}<b>${LEVEL_NAMES[LEVELS.indexOf(v.l)]} daraja</b></div>
     ${WORDS[v.id] ? wordsPanel(v) : ''}
+    ${GRAMMAR[v.id] ? grammarHtml(v) : ''}
     ${QUIZZES[v.id] || WRITING[v.id] || SPEAKING[v.id] ? '<section class="quiz" id="quiz" aria-label="Mavzu testi"></section>' : ''}${WRITING[v.id] ? writeTaskHtml(v.id, parseWriting(v.id)) : ''}${GUIDES.filter(g => g.v === v.id).map(g => `<div class="lesson-list guide-link">${guideRow(g)}</div>`).join('')}
     <div class="watch-nav">${prev ? `<a class="action secondary" href="#video/${prev.id}">← Oldingi dars</a>` : '<span></span>'}${next ? `<a class="action secondary" id="nextLesson" href="#video/${next.id}">Keyingi dars →</a>` : `<a class="action secondary" href="#general/${v.s}">Bo‘limga qaytish</a>`}</div>
     <p class="muted small">Video muallifi: <span id="channel">${esc(v.c)}</span> (YouTube). Video ochilmasa, <a id="ytLink" href="https://www.youtube.com/watch?v=${v.v}" target="_blank" rel="noopener noreferrer">YouTube’da ko‘ring</a>.</p>
@@ -201,6 +202,7 @@ function bindWords() {
 
 function bindVideo(v) {
   bindWords();
+  if (GRAMMAR[v.id]) bindGrammar(v);
   let player = null;
   const frame = $('player'), root = document.documentElement;
   // Javob aytilgan joyni qayta tinglash: video test ustida kichik oynada ochiladi
@@ -215,7 +217,7 @@ function bindVideo(v) {
     if (player?.pauseVideo) player.pauseVideo(); else frame.src = embed(v.v);
   };
   $('miniClose').onclick = stopReplay;
-  const quiz = QUIZZES[v.id] ? makeQuiz(v, replay, stopReplay) : WRITING[v.id] ? makeWriting(v) : SPEAKING[v.id] ? makeSpeaking(v, () => player?.pauseVideo?.()) : null;
+  const quiz = QUIZZES[v.id] ? makeQuiz(GRAMMAR[v.id] ? {...v, open: true} : v, replay, stopReplay) : WRITING[v.id] ? makeWriting(v) : SPEAKING[v.id] ? makeSpeaking(v, () => player?.pauseVideo?.()) : null;
   if (WRITING[v.id]) bindWriteTask(v.id, parseWriting(v.id));
   const setSeen = on => {
     if (on) { watched[v.id] = new Date().toISOString(); unseen = unseen.filter(id => id !== v.id); } else { delete watched[v.id]; if (user && !unseen.includes(v.id)) unseen.push(v.id); }
@@ -338,6 +340,73 @@ function confetti(box) {
   c.innerHTML = Array.from({length: 60}, (_, i) => `<i class="lv${i % 7}" style="left:${Math.random() * 100}%;animation-delay:${Math.random() * .6}s;animation-duration:${1.8 + Math.random() * 1.4}s"></i>`).join('');
   box.append(c);
   setTimeout(() => c.remove(), 4200);
+}
+
+/* ---------- Grammatika: yozma tushuntirish va mashqlar (grammar.js) ---------- */
+const GRAMMAR = window.ZA_GRAMMAR || {};
+function parseGrammar(id) {
+  const o = {about: '', use: [], table: [], avoid: [], parts: []};
+  GRAMMAR[id].split('\n').forEach((line, i) => {
+    const c = line[0], s = line.slice(2);
+    if (!i) o.about = line;
+    else if (c === '+') o.use.push(s.split('|'));
+    else if (c === '|') o.table.push(line.slice(1).split('|'));
+    else if (c === 'x') o.avoid.push(s.split('|'));
+    else if (c === '=') o.parts.push([s, []]);
+    else { const [q, a, ...wrong] = s.split('|'); o.parts.at(-1)[1].push({type: c, q, right: a.split(' / '), wrong}); }
+  });
+  return o;
+}
+const gramSize = g => g.parts.reduce((n, p) => n + p[1].length, 0);
+function grammarHtml(v) {
+  const g = parseGrammar(v.id), [top, ...body] = g.table, best = tests['ex-' + v.id];
+  return `<article class="gram" aria-label="Mavzu tushuntirishi"><h2>Mavzuni tushunib olamiz</h2><p class="gram-about">${esc(g.about)}</p>
+  <h3>Qachon ishlatiladi</h3><ul class="gram-use">${g.use.map(([t, en, uz]) => `<li><b>${esc(t)}</b><span lang="en">${esc(en)}</span><em>${esc(uz)}</em></li>`).join('')}</ul>
+  <h3>Jadval</h3><div class="gram-table"><table><thead><tr>${top.map(c => `<th scope="col">${esc(c.trim())}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <h3>Ko‘p uchraydigan xatolar</h3><div class="guide-avoid">${g.avoid.map(([no, yes, why]) => `<div><p class="no">${esc(no)}</p><p class="yes">${esc(yes)}</p><small>${esc(why)}</small></div>`).join('')}</div>
+  <div class="gram-go"><button type="button" class="action sun" id="gramStart">Mavzuni tushundim, testga o‘tish</button><small>${gramSize(g)} ta mashq${best === undefined ? '' : ` · eng yaxshi natijangiz: ${best}%`}</small></div></article><section class="gram-test" id="gramTest" aria-label="Mashqlar" hidden></section>`;
+}
+// Qisqa va to'liq shakllar bir xil hisoblanadi: don't = do not, I'm = I am
+const gramNorm = s => bare(s).replace(/,/g, '').replace(/\bcannot\b|\bcan't/g, 'can not').replace(/\bwon't/g, 'will not').replace(/n't\b/g, ' not').replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\b(he|she|it|that|there|what|who|where|let)'s\b/g, (m, w) => w === 'let' ? m : w + ' is').replace(/\s+/g, ' ').trim();
+function bindGrammar(v) {
+  const box = $('gramTest'), g = parseGrammar(v.id), items = g.parts.flatMap(p => p[1]), mark = q => esc(q).replace(/\*(.+?)\*/g, '<u>$1</u>');
+  function draw() {
+    let n = 0;
+    box.innerHTML = `<h2 tabindex="-1">Mashqlar <small>${items.length} ta</small></h2>${g.parts.map(([title, qs]) => `<h3>${esc(title)}</h3><ol start="${n + 1}">${qs.map(q => {
+      const i = n++;
+      if (q.type === '?') return `<li data-q="${i}"><p lang="en" id="gq${i}">${mark(q.q).replace('___', '<span class="blank"></span>')}</p><div class="gram-opts" role="group" aria-labelledby="gq${i}">${shuffle([q.right[0], ...q.wrong]).map(o => `<button type="button" class="chip" data-o="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</div><div class="gram-say"></div></li>`;
+      const input = `<input type="text" lang="en" aria-label="${i + 1}-javob" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="140"`;
+      return `<li data-q="${i}"><p lang="en">${q.type === '_' ? mark(q.q).replace('___', `${input} class="gram-gap">`) : mark(q.q)}</p>${q.type === '_' ? '' : `${input} class="gram-line" placeholder="Gapni to‘liq yozing">`}<div class="gram-say"></div></li>`;
+    }).join('')}</ol>`).join('')}<p class="read-warn" id="gramWarn" role="alert"></p><div id="gramEnd"><button type="button" class="action" id="gramCheck">Tekshirish</button></div>`;
+    let warned = false;
+    const li = i => box.querySelector(`[data-q="${i}"]`), given = i => items[i].type === '?' ? li(i).querySelector('[aria-pressed=true]')?.dataset.o || '' : li(i).querySelector('input').value.trim();
+    box.onclick = e => { const b = e.target.closest('[data-o]'); if (b) { b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('gramWarn').textContent = ''; } };
+    box.onkeydown = e => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); const xs = [...box.querySelectorAll('input')]; (xs[xs.indexOf(e.target) + 1] || $('gramCheck'))?.focus(); } };
+    $('gramCheck').onclick = () => {
+      const empty = items.map((_, i) => i).filter(i => !given(i));
+      if (empty.length === items.length) { $('gramWarn').textContent = 'Avval mashqlarni bajaring.'; return; }
+      if (empty.length && !warned) { warned = true; $('gramWarn').textContent = `${empty.length} ta mashq javobsiz: ${empty.map(i => i + 1).join(', ')}. To‘ldiring yoki shunday tekshirish uchun tugmani yana bosing.`; return; }
+      let right = 0;
+      items.forEach((q, i) => {
+        const a = given(i), ok = q.type === '?' ? a === q.right[0] : !!a && q.right.some(r => gramNorm(r) === gramNorm(a));
+        if (ok) right++;
+        li(i).classList.add(ok ? 'good' : 'bad');
+        li(i).querySelectorAll('button, input').forEach(x => { x.disabled = true; });
+        li(i).querySelector('.gram-say').innerHTML = ok ? '<b class="yes">To‘g‘ri</b>' : `<b class="no">To‘g‘ri javob: <span lang="en">${esc(q.right[0] === '–' ? '– (hech narsa kerak emas)' : q.right[0])}</span></b>`;
+      });
+      const p = percent(right, items.length), key = 'ex-' + v.id;
+      tests[key] = Math.max(p, tests[key] || 0);
+      save('zea-student-tests', tests);
+      $('gramWarn').textContent = '';
+      $('gramEnd').innerHTML = `<div class="gram-result" tabindex="-1">${starRow(p)}<div class="grow"><b>${items.length} tadan ${right} ta to‘g‘ri · ${p}%</b><small>${p >= PASS ? 'Mavzuni yaxshi tushunibsiz. Endi yakuniy testni ishlang.' : 'Qizil javoblarni ko‘rib chiqing, tushuntirishni yana o‘qing va qayta ishlang.'}</small></div><button type="button" class="action secondary" id="gramAgain">Qayta ishlash</button>${$('quiz') ? '<button type="button" class="action sun" id="gramNext">Yakuniy testga o‘tish</button>' : ''}</div>`;
+      $('gramAgain').onclick = open;
+      if ($('gramNext')) $('gramNext').onclick = () => { $('quiz').scrollIntoView({behavior: 'smooth', block: 'center'}); $('quizStart')?.focus({preventScroll: true}); };
+      $('gramEnd').firstChild.focus({preventScroll: true});
+      if (p >= PASS) confetti($('gramEnd').firstChild);
+    };
+  }
+  const open = () => { draw(); box.hidden = false; box.scrollIntoView({behavior: 'smooth', block: 'start'}); box.querySelector('h2').focus({preventScroll: true}); };
+  $('gramStart').onclick = () => box.hidden ? open() : box.scrollIntoView({behavior: 'smooth', block: 'start'});
 }
 
 /* ---------- Reading: strategiya, matn va mashq ---------- */
