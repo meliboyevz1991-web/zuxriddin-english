@@ -568,3 +568,15 @@ main{--k1:#5a2be0;--k2:#a24bff}
 .gram-gap.wide{width:290px}
 .watch-main,.gram,.gram-test{min-width:0}.gram-test ol{grid-template-columns:minmax(0,1fr)}
 @media(max-width:560px){.gram-gap.wide{width:100%}}
+.top-left,#crumb{min-width:0}.top-right{flex:none}
+.motto{--g:linear-gradient(90deg,#5a2be0,#c81d96 35%,#d9480f 68%,#c81d96);display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font:600 23px/1.2 var(--fun)}
+html[data-theme=dark] .motto{--g:linear-gradient(90deg,#b79bff,#ff8ad4 35%,#ffb066 68%,#ff8ad4)}
+.motto>span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.motto i{font-style:normal;padding:3px 0;background:var(--g) 0 0/520px 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.motto>span:first-child i:last-child{background-position-x:-190px}.motto>span:last-child i{background-position-x:-290px}
+.motto b{display:grid;place-items:center;min-width:42px;height:32px;padding:0 8px;border-radius:11px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 55%);color:#fff;font-weight:700;font-size:19px;box-shadow:0 3px 0 var(--c2)}
+.motto .lv0{transform:rotate(-5deg)}.motto .lv5{transform:rotate(4deg)}
+.at-home .student-top:after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:linear-gradient(90deg,#0a8f4f,#008392,#0b63d8,#6d35ea,#c81d96,#d5293f,#ff9b3d)}
+@media(prefers-reduced-motion:no-preference){.motto b{animation:motto .6s cubic-bezier(.3,1.6,.5,1) backwards}.motto .lv5{animation-delay:.18s}@keyframes motto{from{transform:scale(.2) rotate(-25deg);opacity:0}}}
+@media(max-width:700px){.motto{font-size:15.5px;gap:3px 6px}.motto>span{gap:5px}.motto i{padding:1px 0;background-size:300px 100%}.motto>span:first-child i:last-child{background-position-x:-120px}.motto>span:last-child i{background-position-x:-110px}.motto b{min-width:28px;height:21px;padding:0 5px;border-radius:7px;font-size:13px;box-shadow:0 2px 0 var(--c2)}.top-left{gap:10px}}
+@media(max-width:350px){.student-top{padding-inline:10px}.top-left,.top-right{gap:7px}.motto{font-size:12px}.motto>span{gap:4px}.motto b{min-width:24px;height:19px;padding:0 4px;font-size:12px}}
