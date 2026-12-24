@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CEFR Reading Full Mock Test - ✈️ @meliboyevzblog</title>
+    <style>
+        /* WATERMARK */
+        body::before {
+            content: "zmeliboyev";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.04); 
+            z-index: -1; 
+            pointer-events: none; 
+            white-space: nowrap;
+            letter-spacing: 5px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eaf2f8;
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 96%;
+            max-width: 1350px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+            overflow: hidden;
+            margin: 15px auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ----- BOSH EKRAN ----- */
+        #start-screen {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .title-box h1 {
+            color: #0b5ed7;
+            font-size: 2.4em;
+            margin: 0 0 10px 0;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .info-cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #0b5ed7;
+            border: 1px solid #dee2e6;
+        }
+
+        .student-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .student-input:focus { outline: none; border-color: #0b5ed7; }
+
+        .btn-start {
+            background-color: #2ecc71;
+            color: white;
+            padding: 15px 45px;
+            font-size: 1.25em;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+        }
+        .btn-start:hover { background-color: #27ae60; }
+
+        /* ----- TEST EKRANI ----- */
+        #test-screen {
+            display: none;
+            flex-direction: column;
+            height: 92vh;
+        }
+
+        .test-header {
+            background-color: #0b5ed7;
+            color: white;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .part-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn:hover { background: rgba(255,255,255,0.35); }
+        .tab-btn.active { background: #ffffff; color: #0b5ed7; }
+
+        .timer {
+            background-color: #e74c3c;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            letter-spacing: 1px;
+        }
+
+        /* PART SLIDES */
+        .part-slide {
+            display: none;
+            flex: 1;
+            overflow: hidden;
+        }
+        .part-slide.active {
+            display: flex;
+        }
+
+        /* PART 1: SINGLE COLUMN */
+        .single-layout {
+            width: 100%;
+            padding: 35px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .single-box {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            line-height: 2;
+            font-size: 1.15em;
+            text-align: justify;
+        }
+
+        /* PARTS 2-5: SPLIT SCREEN */
+        .split-layout {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .left-pane, .right-pane {
+            flex: 1;
+            padding: 25px 30px;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        .left-pane {
+            background-color: #fdfefe;
+            border-right: 3px solid #dee2e6;
+            line-height: 1.75;
+            font-size: 1.05em;
+        }
+
+        .right-pane {
+            background-color: #f4f7f9;
+        }
+
+        .instruction-banner {
+            background: #eef5ff;
+            border-left: 5px solid #0b5ed7;
+            padding: 12px 18px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.98em;
+            line-height: 1.5;
+        }
+
+        /* PART 2 AD CARDS */
+        .ad-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+        .ad-num {
+            font-weight: 900;
+            font-size: 1.2em;
+            color: #0b5ed7;
+            min-width: 28px;
+            padding-top: 10px;
+        }
+        .ad-box {
+            flex: 1;
+            border: 3px solid #2c3e50;
+            padding: 14px 18px;
+            background: #fff;
+            text-align: center;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.15);
+            line-height: 1.5;
+        }
+
+        /* QUESTION BLOCKS */
+        .q-card {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e9ecef;
+        }
+
+        .q-title {
+            font-weight: 600;
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+
+        .inline-input {
+            width: 145px;
+            padding: 4px 10px;
+            font-size: 0.95em;
+            font-weight: bold;
+            color: #0b5ed7;
+            border: none;
+            border-bottom: 2px solid #2c3e50;
+            background: #eef5ff;
+            text-align: center;
+            border-radius: 4px 4px 0 0;
+            margin: 0 4px;
+        }
+        .inline-input:focus { outline: none; border-bottom-color: #0b5ed7; background: #dceaff; }
+
+        .select-ans {
+            padding: 8px 12px;
+            font-size: 1em;
+            font-weight: bold;
+            border: 2px solid #bdc3c7;
+            border-radius: 6px;
+            background: white;
+            color: #2c3e50;
+            cursor: pointer;
+            min-width: 90px;
+        }
+        .select-ans:focus { outline: none; border-color: #0b5ed7; }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fff;
+        }
+        .radio-label:hover { background: #f1f5f9; border-color: #adb5bd; }
+
+        .list-box {
+            background: #fff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            border: 2px solid #0b5ed7;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        /* REVIEW STYLES */
+        .correct-field { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724 !important; }
+        .incorrect-field { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24 !important; }
+        .key-hint {
+            display: none;
+            color: #27ae60;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-left: 8px;
+        }
+
+        /* FOOTER */
+        .test-footer {
+            padding: 12px 30px;
+            background-color: #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #bdc3c7;
+        }
+
+        .btn-nav {
+            padding: 10px 24px;
+            font-size: 1.05em;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            transition: 0.2s;
+        }
+        .btn-prev { background-color: #7f8c8d; }
+        .btn-prev:hover { background-color: #636e72; }
+        .btn-next { background-color: #0b5ed7; }
+        .btn-next:hover { background-color: #0947a5; }
+        .btn-submit { background-color: #e74c3c; }
+        .btn-submit:hover { background-color: #c0392b; }
+
+        /* ----- NATIJA EKRANI ----- */
+        #result-screen {
+            display: none;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 8px solid #0b5ed7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6em;
+            font-weight: bold;
+            margin: 20px auto;
+            color: #2c3e50;
+        }
+        .score-circle span { font-size: 0.35em; color: #7f8c8d; }
+
+        .level-badge {
+            display: inline-block;
+            padding: 6px 20px;
+            background: #f39c12;
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .btn-telegram {
+            display: inline-block;
+            margin: 20px 10px 0 10px;
+            padding: 14px 30px;
+            background-color: #0088cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .btn-review {
+            display: inline-block;
+            margin: 20px 10px 0 10px;
+            padding: 14px 30px;
+            background-color: #34495e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+
+        @media (max-width: 850px) {
+            .split-layout { flex-direction: column; }
+            .left-pane { border-right: none; border-bottom: 3px solid #dee2e6; height: 48%; flex: none; }
+            .right-pane { height: 52%; flex: none; }
+        }
+
+        .back-site { display:inline-block; margin-bottom:22px; padding:9px 16px; border-radius:12px; background:linear-gradient(90deg,#facc15,#fb923c); color:#1e1b4b; font-weight:800; text-decoration:none; }
+        @media (max-width: 850px) {
+            .container { width:100%; margin:0; border-radius:0; }
+            #test-screen { height:100vh; height:100dvh; }
+            .test-header { padding:8px 10px; } .part-tabs { gap:5px; } .tab-btn { padding:6px 9px; font-size:12px; }
+            .single-layout { padding:12px; } .single-box { padding:16px; font-size:1em; text-align:left; }
+            .left-pane, .right-pane { padding:14px; } .ad-box { min-width:0; overflow-wrap:anywhere; }
+            .test-footer { padding:8px 10px; } .test-footer > span { display:none; } .btn-nav { padding:9px 12px; font-size:14px; }
+            #start-screen { padding:30px 16px; } .title-box h1 { font-size:1.7em; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- BOSHLANG'ICH EKRAN -->
+    <div id="start-screen">
+        <a class="back-site" href="/#multilevel">← Saytga qaytish</a>
+        <div class="title-box">
+            <h1>📖 CEFR Reading Full Mock Test</h1>
+            <p class="subtitle">Manba: ✈️ @meliboyevzblog | Tuzuvchi: Meliboyev Zuxriddin</p>
+        </div>
+
+        <div class="info-cards">
+            <div class="info-card">📄 Qismlar: 5 ta</div>
+            <div class="info-card">❓ Savollar: 35 ta</div>
+            <div class="info-card">⏱ Vaqt: 60 daqiqa</div>
+            <div class="info-card">🎯 Baholash: B1 - C1</div>
+        </div>
+
+        <input type="text" id="studentName" class="student-input" placeholder="Familiya va Ismingizni kiriting..." autocomplete="off">
+        <br>
+        <button class="btn-start" onclick="startTest()">🚀 Testni Boshlash</button>
+    </div>
+
+    <!-- TEST EKRANI -->
+    <div id="test-screen">
+        <div class="test-header">
+            <div class="part-tabs">
+                <button type="button" class="tab-btn active" onclick="goToPart(0)">Part 1 (1-6)</button>
+                <button type="button" class="tab-btn" onclick="goToPart(1)">Part 2 (7-14)</button>
+                <button type="button" class="tab-btn" onclick="goToPart(2)">Part 3 (15-20)</button>
+                <button type="button" class="tab-btn" onclick="goToPart(3)">Part 4 (21-29)</button>
+                <button type="button" class="tab-btn" onclick="goToPart(4)">Part 5 (30-35)</button>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;"><span class="timer" id="timer-display">60:00</span><button type="button" class="tab-btn" onclick="toggleFull()">⛶ To'liq ekran</button></div>
+        </div>
+
+        <!-- ==================== PART 1 (SINGLE VIEW) ==================== -->
+        <div class="part-slide active" id="part-0">
+            <div class="single-layout">
+                <div class="single-box">
+                    <div class="instruction-banner">
+                        <b>PART 1 (Questions 1–6)</b><br>
+                        Read the text. Fill in each gap with <b>ONE word</b>. You must use a word which is somewhere in the rest of the text.
+                    </div>
+                    <p>
+                        A leading poet and writer from Scotland has called for warnings to be put on books written by artificial intelligence (AI). Peter Mackay became Scotland's national 
+                        <b>(1)</b> <input type="text" class="inline-input" id="q1" autocomplete="off"><span class="key-hint" id="hint-1">[POET]</span> 
+                        in December last year. He is concerned about the damage AI could do to the publishing industry. He wants food packaging-style health warnings on all AI-generated books. He told the BBC: "I have got huge concerns about AI in terms of the creation of new literature and the creation of new 
+                        <b>(2)</b> <input type="text" class="inline-input" id="q2" autocomplete="off"><span class="key-hint" id="hint-2">[BOOKS]</span>, 
+                        partly because, as a writer, it could be disastrous for new people who are in the profession." He added: "It's very hard to make a living as a 
+                        <b>(3)</b> <input type="text" class="inline-input" id="q3" autocomplete="off"><span class="key-hint" id="hint-3">[WRITER]</span> 
+                        anyway, and [now] you are having to compete with [all the] knowledge of every book written."
+                    </p>
+                    <p>
+                        Mr Mackay wants all new books to have a special symbol that shows whether AI or a person wrote it. He said the 
+                        <b>(4)</b> <input type="text" class="inline-input" id="q4" autocomplete="off"><span class="key-hint" id="hint-4">[SYMBOL]</span> 
+                        could be like those used on food packaging. He believes the public needs to know about the level of AI input in a book. One idea is that information could show if a book is "100 percent AI-free or 100 
+                        <b>(5)</b> <input type="text" class="inline-input" id="q5" autocomplete="off"><span class="key-hint" id="hint-5">[PERCENT]</span> 
+                        organically produced". Mr Mackay's call comes just before the USA and UK refused to sign an international agreement on AI to keep it "clean" and "ethical". US Vice President JD Vance said too much regulation of AI could "kill a transformative industry just as it's taking off". He 
+                        <b>(6)</b> <input type="text" class="inline-input" id="q6" autocomplete="off"><span class="key-hint" id="hint-6">[SAID]</span> 
+                        "pro-growth AI policies" were more important than safety.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PART 2 (SPLIT SCREEN) ==================== -->
+        <div class="part-slide" id="part-1">
+            <div class="split-layout">
+                <!-- CHAP TOMON: E'LONLAR (7-14) -->
+                <div class="left-pane">
+                    <h3 style="margin-top:0; color:#0b5ed7;">Advertisements (Texts 7–14)</h3>
+
+                    <div class="ad-card">
+                        <div class="ad-num">7</div>
+                        <div class="ad-box">
+                            <b>NEW! A Project with special low prices opening offers!</b><br>
+                            Join the property boom in Porto - a genuine investment opportunity<br>
+                            2 bedroom properties from just £63,000. Huge 204 sq m villas for less than £100,000. Call today for a FREE colour brochure.<br>
+                            <b>0845 108 1590 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Property Unities</b>
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-num">8</div>
+                        <div class="ad-box">
+                            <b>The beach at your doorstep and a luxury resort in your backyard - that's The Algarve.<br>
+                            Individual luxurious beachfront homes from just £430,000<br>
+                            headlands international 845 900 54 54</b>
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-num">9</div>
+                        <div class="ad-box">
+                            <b>Land for the Private investor - build the home of your dreams.</b><br><br>
+                            <b>Unique investment opportunity in Andalucia, Spain from under £15,000 with title deeds</b><br>
+                            www.fortunaest.com<br>
+                            00 34 952 922 400
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-num">10</div>
+                        <div class="ad-box">
+                            <i>THE COURTYARD MALDON - ESSEX</i><br>
+                            Just 14 spacious 2 bedroomed cottages and apartments within an exclusive managed environment for the over-fifties.<br>
+                            Outstanding Golf, Sailing and Countryside<br>
+                            Find a new Freedom here at The Courtyard<br>
+                            Guide Price from £285,000<br>
+                            call: 01277 690660
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-num">11</div>
+                        <div class="ad-box">
+                            <b>Woking, Surrey<br>
+                            Beautiful grade II listed 6 bedroomed house set near canal, secluded but close to all amenities<br>
+                            Guide Price: £650,000<br>
+                            Langmans 01483 766219</b>
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-num">12</div>
+                        <div class="ad-box">
+                            <b><i>Oryx Real Estate</i></b> - house finding specialist in Dubai<br>
+                            Helping hundreds of investors find their dream home<br>
+                            <b>Isn't it time you found yours</b><br>
+                            <i>www.oryxrealestate.com<br>
+                            tel: +971 351 5770</i>
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-num">13</div>
+                        <div class="ad-box">
+                            <b><i>‘Brent Fox View’ Lewdown, Devon</i></b><br>
+                            <i><b>Three and Four bedroomed Bungalows with high specifications south facing and uninterrupted views of Dartmoor<br>
+                            Prices from: £175,000<br>
+                            www.SunnybanksHomes.co.uk &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; tel: 01752 843407</b></i>
+                        </div>
+                    </div>
+
+                    <div class="ad-card">
+                        <div class="ad-num">14</div>
+                        <div class="ad-box">
+                            <b>St. Tropez peninsular - Golf in a secure environment<br>
+                            The Domaine du Gassin Golf Country Club<br>
+                            60 villas and 73 townhouses with prices from: euro 613,000<br>
+                            KnightFrank +33 (0) 4 94 43 28 63</b>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- O'NG TOMON: SAVOLLAR (7-14) -->
+                <div class="right-pane">
+                    <div class="instruction-banner">
+                        <b>PART 2 (Questions 7–14)</b><br>
+                        Read the texts 7–14 and the statements A–J. Decide which text matches with the situation described in the statements. Each statement can be used ONCE only. There are TWO extra statements.
+                    </div>
+
+                    <div class="list-box">
+                        <b>Statements:</b><br>
+                        <b>A)</b> Building in Spain? Contact this company<br>
+                        <b>B)</b> You need more bedrooms<br>
+                        <b>C)</b> You need a mobile house near canals<br>
+                        <b>D)</b> Properties near a country club<br>
+                        <b>E)</b> A luxury resort home<br>
+                        <b>F)</b> Middle East dreams can be found here<br>
+                        <b>G)</b> These villas are near the beach<br>
+                        <b>H)</b> A large expensive listed property<br>
+                        <b>I)</b> All on one level near the “moors”<br>
+                        <b>J)</b> A French villa with a golf course
+                    </div>
+
+                    <div id="part2-questions"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PART 3 (SPLIT SCREEN) ==================== -->
+        <div class="part-slide" id="part-2">
+            <div class="split-layout">
+                <!-- CHAP TOMON: PARAGRAFLAR I-VI -->
+                <div class="left-pane">
+                    <h3 style="margin-top:0; color:#0b5ed7;">British Leisure & Holidays (Paragraphs I–VI)</h3>
+                    <p><b>I.</b> Gardening is a well-known favourite. As the weather in Britain is rather mild, British people manage to do gardening almost all the year round. Sometimes this can be just weeding and sometimes, serious vegetable and fruit growing. In fact, the British can always find plenty to do in either a small or a big garden. Every Sunday morning (except for winter) they come out to mow their lawns. The British see an untidy lawn, not only as a sign of laziness, but also as disrespect to the others.</p>
+                    <p><b>II.</b> Walking is also very popular. Ask any British person if they have a pair of walking boots and the answer will probably be yes. Except for dry summer days, the beautiful British countryside is muddy, so you need a good pair of walking boots to enjoy your walk. Walking as a leisure activity has a long tradition in England. You can buy a variety of maps and guides to walking routes. Organized walking with a group of like-minded people and a good guide is also very popular.</p>
+                    <p><b>III.</b> And, of course, the famous British eccentricity is the cause of such sports as extreme ironing. Extreme ironing is a serious sport where teams of people compete at who can do their ironing in more extreme conditions (for example, under the water or riding a bicycle). Extreme ironing is now an international sport with serious competitions and organized events.</p>
+                    <p><b>IV.</b> Of course, not all British people keep fit by engaging in extreme sports. Many go to the gym, swimming pool or fitness classes. However, it has to be said that the British are not the sportiest nation in the world. You see, watching TV often gets in the way. Increasingly, British people spend their free time watching TV. The only comforting thing is that they are not on their own — most of the world seems to be doing the same!</p>
+                    <p><b>V.</b> As far as actually going away on holiday, many British people choose to spend their holidays abroad, preferably somewhere warm and dry. Spain, France and Greece are regular countries due to convenient location and kind climate. It’s a good idea to have a change of scenery and see new places without too much trouble.</p>
+                    <p><b>VI.</b> Unlike the popular belief, winter is a very busy time for companies selling holidays. People get so fed up with bad weather and stress that they just cannot wait to get away. Some people also buy holidays for the summer or even next year during the festive season as it can work out significantly cheaper than buying closer to the time of travel.</p>
+                </div>
+
+                <!-- O'NG TOMON: HEADINGS & SAVOLLAR 15-20 -->
+                <div class="right-pane">
+                    <div class="instruction-banner">
+                        <b>PART 3 (Questions 15–20)</b><br>
+                        Read the text and choose the correct heading for each paragraph from the list of headings below. There are more headings than paragraphs.
+                    </div>
+
+                    <div class="list-box">
+                        <b>List of Headings:</b><br>
+                        <b>A)</b> Planning can be better<br>
+                        <b>B)</b> Sad, but true<br>
+                        <b>C)</b> Looking for the advantages of a mild climate<br>
+                        <b>D)</b> Very unusual indeed<br>
+                        <b>E)</b> Sad figures<br>
+                        <b>F)</b> An important social duty<br>
+                        <b>G)</b> A good way to discover local sights<br>
+                        <b>H)</b> Muddy walking routes
+                    </div>
+
+                    <div id="part3-questions"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PART 4 (SPLIT SCREEN) ==================== -->
+        <div class="part-slide" id="part-3">
+            <div class="split-layout">
+                <!-- CHAP TOMON: THE RAIN FOREST -->
+                <div class="left-pane">
+                    <h3 style="margin-top:0; color:#0b5ed7;">THE RAIN FOREST</h3>
+                    <p>A rain forest is a thick jungle which gets an unusually large amount of rain. Rain forests cover about 6% of the earth's surface. They hold about one-half of the world's plant and animal types. The four layers of a rain forest are the emergent layer, canopy layer, understory layer and forest floor.</p>
+                    <p>The emergent layer is made up of very tall trees up to 200 feet high. They are usually evergreens. There is good sunlight there. The canopy layer forms a roof over the 2 remaining layers. Animals like snakes, toucans, and tree frogs live in this layer. Not much sun reaches the next layer, the understory layer. Plants then have to grow larger leaves to try to reach the sun. Jaguars, leopards and many insects live here. The final layer, the forest floor, has almost no plants. Many leaves decay quickly there due to the darkness. Giant anteaters live in this layer.</p>
+                    <p>Rainforests are found in five major areas of the world. Central America is famous for its brightly colored birds. The Amazon jungle in South America is the world's largest rainforest. It has the greatest variety of plants and animals of any other place on earth. Central Africa contains the world's second largest rainforest. The rainforests of Asia stretch from India in the west to the islands of Java and Borneo in the Pacific Ocean in the east. Australia's rainforests are very dense and lush.</p>
+                    <p>Fifty million tribal peoples live in the rainforests of the world. Much of their living space is being destroyed by logging, mining, and slash and burn farmers. These people are losing their food and shelter. Three of the larger tribes are the Pygmies, the Huli, and the Yanomani. Pygmies live in Central Africa. The Huli live in Papua New Guinea in the Pacific Ocean. The Yanomani live in South America.</p>
+                    <p>The plants that live in the rainforests provide shelter and food for the animals. They also participate in gas exchanges, and provide much of the world's oxygen supply. Plants compete for sunlight on the ground so some plants live on the branches of other plants. Aerial plants can get food from the air itself using air roots.</p>
+                    <p>Some interesting animals live in the rainforest. Spider monkeys are very large, almost two feet tall. They like to hang upside down from a tree with four limbs and a tail. They look like a spider and travel at a very high speed through the trees. These monkeys have only four fingers and no thumb. Spider monkeys eat fruits and seeds from high up in the canopy. Unfortunately, hunters are killing many of these monkeys so they may become extinct.</p>
+                    <p>Toucans are colorful birds with short and thick necks. The bright colors on their bill help attract a mate. Their bills are sharp and can tear off pieces of big fruit. They eat lizards and small birds and live in holes in trees. Toucans live in the canopy layer in South and Central America. They are important because they help to scatter the seed from the fruit they eat. A poison-arrow frog is found in Central and South America too. Its poison is very powerful and can cause paralysis or death. One of these frogs has enough poison to kill one hundred people. Native hunters put the poison on the tips of their arrows.</p>
+                    <p>In summary, rain forests cover about one-sixth of the earth. They receive abundant rainfall each year and the foliage is thick. The rain forests contain many of the plant and animal species of the world. They have four layers. Each layer has its own characteristics, plants, and animals.</p>
+                </div>
+
+                <!-- O'NG TOMON: SAVOLLAR 21-29 -->
+                <div class="right-pane">
+                    <div class="instruction-banner">
+                        <b>PART 4 (Questions 21–29)</b><br>
+                        For questions 21–24, choose the correct answer A, B, C, or D.<br>
+                        For questions 25–29, decide if the statements agree with the text (Yes / No / No Information).
+                    </div>
+                    <div id="part4-questions"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== PART 5 (SPLIT SCREEN) ==================== -->
+        <div class="part-slide" id="part-4">
+            <div class="split-layout">
+                <!-- CHAP TOMON: MAN OR MACHINE -->
+                <div class="left-pane">
+                    <h3 style="margin-top:0; color:#0b5ed7;">MAN OR MACHINE</h3>
+                    <p>During July 2003, the Museum of Science in Cambridge, Massachusetts exhibited what Honda calls ‘the world’s most advanced humanoid robot’, ASIMO (the Advanced Step in Innovative Mobility). Honda’s brainchild is on tour in North America and delighting audiences wherever it goes. After 17 years in the making, ASIMO stands at four feet tall, weighs around 115 pounds and looks like a child in an astronaut’s suit. Though it is difficult to see ASIMO’s face at a distance, on closer inspection it has a smile and two large ‘eyes’ that conceal cameras. The robot cannot work autonomously – its actions are ‘remote-controlled’ by scientists through the computer in its backpack. Yet watching ASIMO perform at a show in Massachusetts it seemed uncannily human. The audience cheered as ASIMO walked forwards and backwards, side to side and up and downstairs. After the show, a number of people told me that they would like robots to play more of a role in daily life – one even said that the robot would be like ‘another person’.</p>
+                    <p>While the Japanese have made huge strides in solving some of the engineering problems of human kinetics and bipedal movements, for the past 10 years scientists at MIT’s former Artificial Intelligence (AI) lab (recently renamed the Computer Science and Artificial Intelligence Laboratory, CSAIL) have been making robots that can behave like humans and interact with humans. One of MIT’s robots, Kismet, is an anthropomorphic head and has two eyes (complete with eyelids), ears, a mouth, and eyebrows. It has several facial expressions, including happy, sad, frightened and disgusted. Human interlocutors are able to read some of the robot’s facial expressions, and often change their behavior towards the machine as a result – for example, playing with it when it appears ‘sad’. Kismet is now in MIT’s museum, but the ideas developed here continue to be explored in new robots. Cog (short for Cognition) is another pioneering project from MIT’s former AI lab. Cog has a head, eyes, two arms, hands and a torso – and its proportions were originally measured from the body of a researcher in the lab. The work on Cog has been used to test theories of embodiment and developmental robotics, particularly getting a robot to develop intelligence by responding to its environment via sensors, and to learn through these types of interactions.</p>
+                    <p>MIT is getting furthest down the road to creating human-like and interactive robots. Some scientists argue that ASIMO is a great engineering feat but not an intelligent machine – because it is unable to interact autonomously with unpredictabilities in its environment in meaningful ways, and learn from experience. Robots like Cog and Kismet and new robots at MIT’s CSAIL and media lab, however, are beginning to do this.</p>
+                    <p>These are exciting developments. Creating a machine that can walk, make gestures and learn from its environment is an amazing achievement. And watch this space: these achievements are likely rapidly to be improved upon. Humanoid robots could have a plethora of uses in society, helping to free people from everyday tasks. In Japan, for example, there is an aim to create robots that can do the tasks similar to an average human and also act in more sophisticated situations as firefighters, astronauts or medical assistants to the elderly in the workplace and in homes – partly in order to counterbalance the effects of an ageing population.</p>
+                    <p>Such robots say much about the way in which we view humanity, and they bring out the best and worst of us. On one hand, these developments express human creativity – our ability to invent, experiment, and to extend our control over the world. On the other hand, the aim to create a robot like a human being is spurred on by dehumanized ideas – by the sense that human companionship can be substituted by machines; that humans lose their humanity when they interact with technology; or that we are a little more than surface and ritual behaviors, that can be simulated with metal and electrical circuits.</p>
+                </div>
+
+                <!-- O'NG TOMON: SAVOLLAR 30-35 -->
+                <div class="right-pane">
+                    <div class="instruction-banner">
+                        <b>PART 5 (Questions 30–35)</b><br>
+                        For questions 30–33, fill in the missing information (Write no more than <b>ONE WORD and/or A NUMBER</b>).<br>
+                        For questions 34–35, choose the correct answer A, B, C, or D.
+                    </div>
+
+                    <div class="q-card" style="line-height: 2; font-size: 1.05em;">
+                        <b>Summary Completion (30–33):</b><br>
+                        In 2003, Massachusetts displayed a robot named ASIMO which was invented by Honda, after a period of 
+                        <b>(30)</b> <input type="text" class="inline-input" id="q30" autocomplete="off"><span class="key-hint" id="hint-30">[17 YEARS]</span> 
+                        in the making. The operating information is stored in the computer in its 
+                        <b>(31)</b> <input type="text" class="inline-input" id="q31" autocomplete="off"><span class="key-hint" id="hint-31">[BACKPACK]</span> 
+                        so that scientists can control ASIMO’s movement. While Japan is making great progress, MIT is developing robots that are human-like and can 
+                        <b>(32)</b> <input type="text" class="inline-input" id="q32" autocomplete="off"><span class="key-hint" id="hint-32">[INTERACT]</span> 
+                        with humans. What is special about Kismet is that it has different 
+                        <b>(33)</b> <input type="text" class="inline-input" id="q33" autocomplete="off"><span class="key-hint" id="hint-33">[FACIAL]</span> 
+                        expressions which can be read by human interlocutors.
+                    </div>
+
+                    <div id="part5-mcq"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="test-footer">
+            <button type="button" class="btn-nav btn-prev" id="btn-prev" onclick="changePart(-1)" style="visibility:hidden;">&#8592; Oldingi qism</button>
+            <span style="font-weight:bold; color:#0b5ed7;">Tuzuvchi: Meliboyev Zuxriddin</span>
+            <div style="display:flex; gap:10px;">
+                <button type="button" class="btn-nav btn-next" id="btn-next" onclick="changePart(1)">Keyingi qism &#8594;</button>
+                <button type="button" class="btn-nav btn-submit" id="btn-submit" onclick="finishTest()">Yakunlash 🏁</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NATIJA EKRANI -->
+    <div id="result-screen">
+        <h2>🎉 Reading Test Yakunlandi!</h2>
+        <div class="score-circle">
+            <div id="score-val">0</div>
+            <span>35 tadan</span>
+        </div>
+        <p style="font-size: 1.2em;">👤 O'quvchi: <b id="res-student"></b></p>
+        <p style="font-size: 1.3em;">🏆 CEFR Darajangiz: <span class="level-badge" id="res-level">-</span></p>
+        
+        <a href="#" id="tg-link" target="_blank" rel="noopener" class="btn-telegram">Natijani Telegram orqali yuborish ✈️</a>
+        <button type="button" class="btn-review" onclick="reviewAnswers()">🔍 To'g'ri javoblarni ko'rish</button>
+        <br><a class="back-site" href="/#multilevel" style="margin:22px 0 0">← Saytga qaytish</a>
+    </div>
+
+</div>
+
+<script>
+    // TO'G'RI JAVOBLAR KALITI
+    const answerKey = {
+        1: ["POET"],
+        2: ["BOOKS"],
+        3: ["WRITER"],
+        4: ["SYMBOL"],
+        5: ["PERCENT"],
+        6: ["SAID"],
+        7: ["B", "G"], 8: ["E"], 9: ["A"], 10: ["D"], 11: ["H"], 12: ["F"], 13: ["I"], 14: ["J"],
+        15: ["F"], 16: ["G"], 17: ["D"], 18: ["B"], 19: ["C"], 20: ["A"],
+        21: ["B"], 22: ["B"], 23: ["D"], 24: ["A"],
+        25: ["A"], 26: ["B"], 27: ["C"], 28: ["B"], 29: ["A"],
+        30: ["17 YEARS", "17"],
+        31: ["BACKPACK"],
+        32: ["INTERACT"],
+        33: ["FACIAL"],
+        34: ["D"], 35: ["B"]
+    };
+
+    
+/* Natija saytdagi "Natijalarim" va admin sahifasiga ham o'tadi */
+function siteUser(){ try{ const u = JSON.parse(localStorage.getItem("zea-student-user")); return u ? (u.last + " " + u.first).trim() : ""; }catch(e){ return ""; } }
+function saveScore(key, pct){
+  try{
+    const all = JSON.parse(localStorage.getItem("zea-student-tests")) || {};
+    all[key] = Math.max(pct, all[key] || 0);
+    localStorage.setItem("zea-student-tests", JSON.stringify(all));
+  }catch(e){}
+}
+
+    let currentPart = 0;
+    let studentName = "";
+    let timeRemaining = 60 * 60;
+    let timerInterval, testing = false;
+
+    // SAVOLLARNI YARATISH
+    function initQuestions() {
+        // Part 2 (7-14)
+        let p2Html = '';
+        for (let q = 7; q <= 14; q++) {
+            p2Html += `
+                <div class="q-card" style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="q-title" style="margin:0;"><b>${q}.</b> Text ${q} matches statement:</span>
+                    <div>
+                        <select class="select-ans" id="q${q}">
+                            <option value="">-- Tanlang --</option>
+                            ${['A','B','C','D','E','F','G','H','I','J'].map(l => `<option value="${l}">${l}</option>`).join('')}
+                        </select>
+                        <span class="key-hint" id="hint-${q}">[${answerKey[q].join(' / ')}]</span>
+                    </div>
+                </div>
+            `;
+        }
+        document.getElementById('part2-questions').innerHTML = p2Html;
+
+        // Part 3 (15-20)
+        const paraNames = ["Paragraph I", "Paragraph II", "Paragraph III", "Paragraph IV", "Paragraph V", "Paragraph VI"];
+        let p3Html = '';
+        for (let i = 0; i < 6; i++) {
+            let q = 15 + i;
+            p3Html += `
+                <div class="q-card" style="display:flex; justify-content:space-between; align-items:center;">
+                    <span class="q-title" style="margin:0;"><b>${q}.</b> ${paraNames[i]}:</span>
+                    <div>
+                        <select class="select-ans" id="q${q}">
+                            <option value="">-- Tanlang --</option>
+                            ${['A','B','C','D','E','F','G','H'].map(l => `<option value="${l}">${l}</option>`).join('')}
+                        </select>
+                        <span class="key-hint" id="hint-${q}">[${answerKey[q].join(' / ')}]</span>
+                    </div>
+                </div>
+            `;
+        }
+        document.getElementById('part3-questions').innerHTML = p3Html;
+
+        // Part 4 (21-29)
+        const p4Mcq = [
+            { q: 21, text: "21. Where can rain forests be found?", opts: ["A) Europe and Asia", "B) Central Africa and Australia", "C) The Nile River", "D) The Mississippi River basin"] },
+            { q: 22, text: "22. Where do the Pygmies live?", opts: ["A) North America", "B) Central Africa", "C) Asia", "D) Australia"] },
+            { q: 23, text: "23. Which animal does not live in a rainforest?", opts: ["A) Toucan", "B) Spider monkey", "C) Poison-arrow monkey", "D) Wolf"] },
+            { q: 24, text: "24. Why are toucans important to the environment?", opts: ["A) They scatter seeds from fruits and berries.", "B) They are pets for people.", "C) They are food for lions.", "D) They eat dangerous insects"] }
+        ];
+        let p4Html = '';
+        p4Mcq.forEach(item => {
+            p4Html += `
+                <div class="q-card" id="card-q${item.q}">
+                    <p class="q-title">${item.text} <span class="key-hint" id="hint-${item.q}">[To'g'ri: ${answerKey[item.q][0]}]</span></p>
+                    <div class="radio-group">
+                        ${item.opts.map(opt => `
+                            <label class="radio-label" id="lbl-q${item.q}-${opt[0]}">
+                                <input type="radio" name="q${item.q}" value="${opt[0]}"> ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        });
+
+        const p4Tf = [
+            { q: 25, text: "25. Very tall trees form the emergent layer." },
+            { q: 26, text: "26. Aerial plants get water from rainfall." },
+            { q: 27, text: "27. Many tribal people can’t build a house in the rainforest." },
+            { q: 28, text: "28. Not much sun reaches the canopy layer." },
+            { q: 29, text: "29. Toucans and poison-arrow frogs live in the same area." }
+        ];
+        p4Tf.forEach(item => {
+            p4Html += `
+                <div class="q-card" id="card-q${item.q}">
+                    <p class="q-title">${item.text} <span class="key-hint" id="hint-${item.q}">[To'g'ri: ${answerKey[item.q][0]}]</span></p>
+                    <div class="radio-group" style="flex-direction:row; flex-wrap:wrap;">
+                        <label class="radio-label" id="lbl-q${item.q}-A"><input type="radio" name="q${item.q}" value="A"> A) Yes</label>
+                        <label class="radio-label" id="lbl-q${item.q}-B"><input type="radio" name="q${item.q}" value="B"> B) No</label>
+                        <label class="radio-label" id="lbl-q${item.q}-C"><input type="radio" name="q${item.q}" value="C"> C) No Information</label>
+                    </div>
+                </div>
+            `;
+        });
+        document.getElementById('part4-questions').innerHTML = p4Html;
+
+        // Part 5 MCQ (34-35)
+        const p5Mcq = [
+            { q: 34, text: "34. The author of this passage concludes that …", opts: [
+                "A) robots like ASIMO can replace or even control the world in the near future.",
+                "B) advanced robots cannot be replaced by human emotions and feelings.",
+                "C) ASIMO will be the only futuristic technology from now on.",
+                "D) there are good sides and bad sides of advanced robot technology."
+            ]},
+            { q: 35, text: "35. Which robot is controlled by humans from the distance?", opts: [
+                "A) Cog", "B) ASIMO", "C) Kismet", "D) None of the above."
+            ]}
+        ];
+        let p5Html = '';
+        p5Mcq.forEach(item => {
+            p5Html += `
+                <div class="q-card" id="card-q${item.q}">
+                    <p class="q-title">${item.text} <span class="key-hint" id="hint-${item.q}">[To'g'ri: ${answerKey[item.q][0]}]</span></p>
+                    <div class="radio-group">
+                        ${item.opts.map(opt => `
+                            <label class="radio-label" id="lbl-q${item.q}-${opt[0]}">
+                                <input type="radio" name="q${item.q}" value="${opt[0]}"> ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        });
+        document.getElementById('part5-mcq').innerHTML = p5Html;
+    }
+
+    initQuestions();
+    document.getElementById('studentName').value = siteUser();
+    window.addEventListener('beforeunload', e => { if (testing) e.preventDefault(); });
+
+    function startTest() {
+        studentName = document.getElementById('studentName').value.trim();
+        if (!studentName) { alert("Iltimos, ism va familiyangizni kiriting!"); return; }
+
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('test-screen').style.display = 'flex';
+        testing = true;
+        startTimer();
+    }
+
+    function toggleFull() {
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen?.().catch(() => {});
+    }
+
+    function startTimer() {
+        const timerDisplay = document.getElementById('timer-display');
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            let m = Math.floor(timeRemaining / 60);
+            let s = timeRemaining % 60;
+            timerDisplay.innerText = (m < 10 ? '0' + m : m) + ":" + (s < 10 ? '0' + s : s);
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                finishTest(true);
+            }
+        }, 1000);
+    }
+
+    function goToPart(index) {
+        currentPart = index;
+        document.querySelectorAll('.part-slide').forEach((el, i) => {
+            el.classList.toggle('active', i === index);
+        });
+        document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', i === index);
+        });
+        document.getElementById('btn-prev').style.visibility = (currentPart === 0) ? 'hidden' : 'visible';
+        document.getElementById('btn-next').style.display = (currentPart === 4) ? 'none' : 'inline-block';
+    }
+
+    function changePart(step) {
+        let next = currentPart + step;
+        if (next >= 0 && next <= 4) goToPart(next);
+    }
+
+    function normalize(str) {
+        return (str || "").toUpperCase().replace(/[^A-Z0-9]/g, '');
+    }
+
+    function finishTest(isAuto = false) {
+        if (!isAuto && !confirm("Testni yakunlashni xohlaysizmi?")) return;
+        clearInterval(timerInterval);
+
+        let score = 0;
+
+        for (let q = 1; q <= 35; q++) {
+            let userVal = "";
+            let el = document.getElementById(`q${q}`);
+            
+            if (el) {
+                userVal = el.value.trim();
+            } else {
+                let checked = document.querySelector(`input[name="q${q}"]:checked`);
+                if (checked) userVal = checked.value;
+            }
+
+            let isCorrect = answerKey[q].some(ans => normalize(ans) === normalize(userVal));
+            if (isCorrect) score++;
+
+            // Review uchun belgilash
+            if (el) {
+                el.classList.add(isCorrect ? 'correct-field' : 'incorrect-field');
+                el.disabled = true;
+            } else {
+                let checked = document.querySelector(`input[name="q${q}"]:checked`);
+                if (checked && !isCorrect) {
+                    document.getElementById(`lbl-q${q}-${checked.value}`).classList.add('incorrect-field');
+                }
+                let correctOpt = document.getElementById(`lbl-q${q}-${answerKey[q][0]}`);
+                if (correctOpt) correctOpt.classList.add('correct-field');
+                document.querySelectorAll(`input[name="q${q}"]`).forEach(r => r.disabled = true);
+            }
+
+            let hint = document.getElementById(`hint-${q}`);
+            if (hint) hint.style.display = 'inline';
+        }
+
+        testing = false;
+        saveScore('real-multilevel-r1', Math.round(score / 35 * 100));
+
+        let cefrLevel = "A2 yoki undan past";
+        if (score >= 14 && score <= 17) cefrLevel = "B1";
+        else if (score >= 18 && score <= 30) cefrLevel = "B2";
+        else if (score >= 31 && score <= 35) cefrLevel = "C1";
+
+        document.getElementById('test-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'block';
+
+        document.getElementById('score-val').innerText = score;
+        document.getElementById('res-student').innerText = studentName;
+        document.getElementById('res-level').innerText = cefrLevel;
+
+        let dateString = new Date().toLocaleDateString('uz-UZ') + " " + new Date().toLocaleTimeString('uz-UZ').slice(0,5);
+        let textMsg = `📖 CEFR READING TEST NATIJASI\nManba: ✈️ @meliboyevzblog\n\n👤 O'quvchi: ${studentName}\n✅ To'g'ri javoblar: ${score} / 35\n🎯 Daraja: ${cefrLevel}\n🕒 Sana: ${dateString}`;
+        document.getElementById('tg-link').href = `https://t.me/share/url?url=${encodeURIComponent(textMsg)}`;
+    }
+
+    function reviewAnswers() {
+        document.getElementById('result-screen').style.display = 'none';
+        document.getElementById('test-screen').style.display = 'flex';
+        document.getElementById('btn-submit').style.display = 'none';
+        document.getElementById('timer-display').innerText = "Ko'rib chiqish rejimi";
+        goToPart(0);
+    }
+</script>
+
+</body>
+</html>

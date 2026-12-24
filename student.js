@@ -652,7 +652,7 @@ const wordsIn = s => (s.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}’'‘-]*/gu) || [])
 const cleanText = s => s.replace(/\r/g, '').trim().slice(0, 5000);
 const quotes = s => s.trim().replace(/[‘’ʻʼ`´′]/g, "'").replace(/\s+/g, ' ');
 const bare = s => quotes(s).toLowerCase().replace(/[.,!?;:]+$/, '');
-const writingTitle = id => { const e = examWork(id); if (e) return e; const g = GUIDES.find(x => x.id === id), v = VIDEOS.find(x => x.id === id); return g ? {t: g.t, l: g.l, url: '#guide/' + id} : v && {t: v.t, l: v.l, url: '#video/' + id}; };
+const writingTitle = id => { const e = examWork(id); if (e) return e; if (id.startsWith('real-multilevel-1-')) return {t: 'Full Mock 1, ' + REAL_MULTI[id.slice(18)], l: 'Multilevel', url: '/multilevel-mock-1/'}; const g = GUIDES.find(x => x.id === id), v = VIDEOS.find(x => x.id === id); return g ? {t: g.t, l: g.l, url: '#guide/' + id} : v && {t: v.t, l: v.l, url: '#video/' + id}; };
 function parseWriting(id) {
   const o = {rule: '', items: [], say: [], sample: []};
   WRITING[id].split('\n').forEach((line, i) => {
@@ -1818,7 +1818,14 @@ const realPage = () => {
   <h2 class="section-title">Yana rasmiy testlar</h2><div class="lesson-list">${[['British Council: IELTS familiarisation test', 'Ochish uchun ism va email so‘raydi', 'https://cdielts.gelielts.com/'], ['British Council: Academic practice tests', 'To‘rt ko‘nikma bo‘yicha mashqlar', 'https://takeielts.britishcouncil.org/prepare/ielts-free-practice-mock-tests/academic'], ['IDP: Academic practice tests', 'Audio, savollar va javob fayllari', 'https://ielts.idp.com/bangladesh/prepare/ielts-academic-practice-test']].map(([t, p, url]) => `<div class="lesson-row real-row"><span class="grow"><b lang="en">${esc(t)}</b><small>${p}</small></span>${out(url, 'Ochish', 'row-go')}</div>`).join('')}</div>`;
 };
 
+// O'qituvchi bergan to'liq testlar: alohida sahifalar (/multilevel-mock-1/, /multilevel-reading-1/)
+const REAL_MULTI = {w11: 'Task 1.1: Email to your friend', w12: 'Task 1.2: Email to the festival manager', w2: 'Task 2: Globalization and local cultures'};
+const realBest = keys => { const xs = keys.filter(k => k in tests); return xs.map(k => `${k.endsWith('listening') ? 'Listening' : 'Reading'} ${tests[k]}%`).join(' · '); };
 const examTiles = r => tiles([
+  ...(r === 'multilevel' ? [
+    {href: '/multilevel-mock-1/', k: 'k-listening', pic: art('listening'), title: 'Full Mock 1', p: 'Jonli audio bilan: Listening 35, Reading 35 savol va 3 ta Writing.', left: realBest(['real-multilevel-1-listening', 'real-multilevel-1-reading']) || 'Audio 35 daqiqa'},
+    {href: '/multilevel-reading-1/', k: 'k-reading', pic: art('reading'), title: 'Reading Mock 1', p: '5 qism, 35 savol. Matn va savollar yonma-yon, daraja oxirida chiqadi.', left: realBest(['real-multilevel-r1']) || '60 daqiqa'}
+  ] : []),
   ...(r === 'ielts' ? [{href: '#ielts/real', k: 'k-real', pic: '<b class="cover">IELTS</b>', title: 'Haqiqiy IELTS testlari', p: 'Rasmiy to‘liq test: haqiqiy imtihon ekrani, audiosi va javoblari bilan.', left: 'To‘liq test va 18 ta mashq'}] : []),
   {href: `#${r}/practice`, k: 'k-practice', pic: art('tests'), title: 'Practice tests', p: 'Har ko‘nikma bo‘yicha alohida testlar. Vaqt bosimisiz, javoblar tahlili bilan.', left: `${EXAM[r].practice.length} ta test`},
   {href: `#${r}/mock`, k: 'k-mock', pic: `<b class="cover">${r === 'ielts' ? '9.0' : 'C1'}</b>`, title: r === 'ielts' ? 'O‘quv mock testi' : 'Mock test', p: (r === 'ielts' ? 'Imtihon shaklida biz tuzgan test' : 'To‘liq imtihon') + ': to‘rt bo‘lim ketma-ket, taymer va taxminiy ball bilan.', left: examSaved(r) ? (examSaved(r).step >= 4 ? 'Natijangiz tayyor' : 'Davom ettirish mumkin') : 'Taxminan 2 soat 45 daqiqa'}
