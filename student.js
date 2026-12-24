@@ -244,14 +244,15 @@ function makeQuiz(v) {
       box.innerHTML = `<span class="quiz-ico">${icon('lock')}</span><div class="grow"><h2>${questions.length} savollik test</h2><p>Videoni oxirigacha ko‘ring, test o‘zi ochiladi.</p></div><button type="button" class="action secondary" data-unlock>Ko‘rib bo‘ldim</button>`;
       return;
     }
-    box.innerHTML = `${best === undefined ? `<span class="quiz-ico">${icon('tests')}</span>` : starRow(best)}<div class="grow"><h2>${best === undefined ? 'Endi o‘zingizni sinang!' : `Eng yaxshi natijangiz: ${best}%`}</h2><p>${esc(v.t)} · ${v.l} daraja · ${questions.length} savol</p></div><button type="button" class="action sun" id="quizStart">${best === undefined ? 'Testni boshlash' : 'Qayta ishlash'}</button>`;
+    box.innerHTML = `${best === undefined ? `<span class="quiz-ico">${icon('tests')}</span>` : starRow(best)}<div class="grow"><h2>${best === undefined ? 'Endi o‘zingizni sinang!' : `Eng yaxshi natijangiz: ${best}%`}</h2><p>${esc(v.t)} · ${v.l} daraja · ${questions.length} savol</p></div><button type="button" class="action sun" id="quizStart">${best === undefined ? 'Testni boshlash' : 'Qayta ishlash'}</button>${ZA_FULL.button}`;
     $('quizStart').onclick = () => { questions = pick(); at = 0; right = 0; mistakes = []; ask(); };
   }
 
   function ask() {
     const {q, answer, options} = questions[at];
     box.className = 'quiz playing';
-    box.innerHTML = `<div class="quiz-top"><span>${at + 1} / ${questions.length}</span>${meter(percent(at, questions.length))}<span class="quiz-right">${icon('star')} ${right}</span></div><h2 class="quiz-q" tabindex="-1">${fill(q)}</h2><div class="tiles">${shuffle([...options]).map((o, i) => `<button type="button" class="tile t${i}">${o === '–' ? 'artikl kerak emas' : esc(o)}</button>`).join('')}</div><div class="quiz-say" aria-live="polite"></div>`;
+    box.scrollTop = 0;
+    box.innerHTML = `<div class="quiz-top"><span>${at + 1} / ${questions.length}</span>${meter(percent(at, questions.length))}<span class="quiz-right">${icon('star')} ${right}</span>${ZA_FULL.button}</div><h2 class="quiz-q" tabindex="-1">${fill(q)}</h2><div class="tiles">${shuffle([...options]).map((o, i) => `<button type="button" class="tile t${i}">${o === '–' ? 'artikl kerak emas' : esc(o)}</button>`).join('')}</div><div class="quiz-say" aria-live="polite"></div>`;
     const label = answer === '–' ? 'artikl kerak emas' : answer;
     const tiles = [...box.querySelectorAll('.tile')];
     tiles.forEach(b => b.onclick = () => {
@@ -272,7 +273,8 @@ function makeQuiz(v) {
     save('zea-student-tests', tests);
     updateSide();
     box.className = 'quiz result';
-    box.innerHTML = `${starRow(p)}<h2 tabindex="-1">${p >= 90 ? 'Ajoyib natija!' : p >= PASS ? 'Barakalla, mavzuni o‘zlashtirdingiz!' : 'Yana bir urinib ko‘ring!'}</h2><p class="quiz-score">${questions.length} tadan <b>${right}</b> ta to‘g‘ri · ${p}%</p><p class="quiz-rule"><b>${v.s === 'vocabulary' ? 'Eslab qoling' : 'Qoida'}:</b> ${esc(rule)}</p>${mistakes.length ? `<div class="mistakes"><h3>Xatolar ustida ishlash</h3>${mistakes.map(([q, a, given]) => `<div><p>${fill(q)}</p><span class="no">${esc(given)}</span> → <span class="yes">${esc(a)}</span></div>`).join('')}</div>` : ''}<div class="actions"><button type="button" class="action secondary" id="quizAgain">Qayta ishlash</button>${next ? `<a class="action sun" href="${next.getAttribute('href')}">Keyingi dars →</a>` : ''}</div>`;
+    box.scrollTop = 0;
+    box.innerHTML = `${ZA_FULL.button}${starRow(p)}<h2 tabindex="-1">${p >= 90 ? 'Ajoyib natija!' : p >= PASS ? 'Barakalla, mavzuni o‘zlashtirdingiz!' : 'Yana bir urinib ko‘ring!'}</h2><p class="quiz-score">${questions.length} tadan <b>${right}</b> ta to‘g‘ri · ${p}%</p><p class="quiz-rule"><b>${v.s === 'vocabulary' ? 'Eslab qoling' : 'Qoida'}:</b> ${esc(rule)}</p>${mistakes.length ? `<div class="mistakes"><h3>Xatolar ustida ishlash</h3>${mistakes.map(([q, a, given]) => `<div><p>${fill(q)}</p><span class="no">${esc(given)}</span> → <span class="yes">${esc(a)}</span></div>`).join('')}</div>` : ''}<div class="actions"><button type="button" class="action secondary" id="quizAgain">Qayta ishlash</button>${next ? `<a class="action sun" href="${next.getAttribute('href')}">Keyingi dars →</a>` : ''}</div>`;
     $('quizAgain').onclick = () => { questions = pick(); at = 0; right = 0; mistakes = []; ask(); };
     box.scrollIntoView({behavior: 'smooth', block: 'start'});
     box.querySelector('h2').focus({preventScroll: true});

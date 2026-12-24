@@ -332,7 +332,7 @@ h1,h2,h3{font-weight:600}
 .student-detail h3{font-size:16px;margin:4px 0 8px}
 .student-detail ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:320px;overflow:auto}
 .student-detail li{display:flex;justify-content:space-between;gap:12px}
-.good{color:var(--ok)}.low{color:var(--bad)}
+.student-detail .good{color:var(--ok)}.student-detail .low{color:var(--bad)}
 .detail-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
 .action.danger{background:var(--bad-soft);color:var(--bad)}
 
@@ -347,3 +347,19 @@ h1,h2,h3{font-weight:600}
 .word p{margin:2px 0 0;color:var(--sub);font-size:15px}
 .tr{background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--fg);text-align:left;cursor:default;border-radius:6px}
 .hidden-tr .tr:not(.open){color:transparent;background:var(--primary-soft);cursor:pointer;min-width:90px}
+
+/* Testni to'liq ekranda ochish */
+.full-button{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:14px;border:2px solid currentColor;background:transparent;color:inherit;font-weight:650;font-size:15px}
+.full-button:hover{background:#ffffff26}.full-button .ico{width:20px;height:20px}
+.full-in,.full-out{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.full-out,.quiz-full .full-in{display:none}.quiz-full .full-out{display:inline-flex}
+.result>.full-button{position:absolute;top:18px;right:18px;z-index:1}
+.quiz-tools [data-full-slot]{color:var(--primary)}.quiz-tools .full-button:hover{background:var(--primary-soft)}
+html.quiz-full{overflow:hidden}
+.quiz-full #quiz,.quiz-full #quizStage{position:fixed;inset:0;z-index:100;margin:0;border:0;border-radius:0;overflow:auto;padding:clamp(18px,4vw,56px) max(18px,calc((100vw - 1100px)/2))}
+.quiz-full #quiz.playing{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:0}
+.quiz-full .playing .quiz-q{margin:auto 0 0;font-size:clamp(28px,4.4vw,54px)!important;line-height:1.25}
+.quiz-full .playing .tiles{margin:16px 0 0}.quiz-full .tile{min-height:clamp(64px,15vh,150px);font-size:clamp(20px,2.4vw,30px)}
+.quiz-full .playing .quiz-say{margin-bottom:auto;font-size:18px}
+.quiz-full #quiz:not(.playing,.result){align-content:center;justify-content:center}
+@media(max-width:760px){:is(.quiz-top,.result) .full-button span span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}:is(.quiz-top,.result) .full-button{padding:6px 10px}.quiz:not(.result)>.full-button{width:100%;justify-content:center}}

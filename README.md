@@ -2,7 +2,7 @@
 Mustaqil o‘quvchilar uchun sayt. AI chatbot va AI API qo‘shilmagan.
 
 ## Netlify
-ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch ildiziga yuklang. index.html, student.js, curriculum.js, videos.js, quizzes.js, vocab.js, practice.json, netlify.toml va barcha papkalar bir joyda bo‘lishi kerak. Build command bo‘sh (package.json’dagi kutubxonani Netlify o‘zi o‘rnatadi), publish directory `.`. Eski fayllarni almashtirishdan oldin zaxira nusxasini saqlang. Netlify loyihasi GitHub'ga ulangan bo‘lsa, commit orqali avtomatik deploy bo‘ladi.
+ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch ildiziga yuklang. index.html, student.js, curriculum.js, videos.js, quizzes.js, vocab.js, fullscreen.js, practice.json, netlify.toml va barcha papkalar bir joyda bo‘lishi kerak. Build command bo‘sh (package.json’dagi kutubxonani Netlify o‘zi o‘rnatadi), publish directory `.`. Eski fayllarni almashtirishdan oldin zaxira nusxasini saqlang. Netlify loyihasi GitHub'ga ulangan bo‘lsa, commit orqali avtomatik deploy bo‘ladi.
 
 ## Hozirgi holat
 - 35 original boshlang‘ich dars / 89 mini-test savoli; 31 test to‘plami (ayrim savollar darslardan qayta ishlatiladi).
