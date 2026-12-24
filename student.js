@@ -1313,7 +1313,7 @@ function render() {
   const active = hub ? hub[0] : ['grammar', 'vocabulary'].includes(section) ? 'general' : section === 'multi' ? 'multilevel' : section;
   $('nav').innerHTML = NAV.map(([id, t]) => `<a class="n-${id}${active === id ? ' active' : ''}" href="#${id}"${active === id ? ' aria-current="page"' : ''}><span class="nav-ico">${icon(id)}</span>${t}</a>`).join('');
   document.body.classList.toggle('at-home', active === 'home');
-  if (active === 'home') $('crumb').innerHTML = '<span class="motto"><span><i>Ingliz tilini</i> <b class="lv0">A0</b> <i>dan</i></span> <span><b class="lv5">C1</b> <i>gacha o‘rganing</i></span></span>';
+  if (active === 'home') $('crumb').innerHTML = '<span class="slogan"><small lang="uz">Mustaqil ta’lim platformasi</small><span class="motto"><span><i>Ingliz tilini</i> <b class="lv0">A0</b> <i>dan</i></span> <span><b class="lv5">C1</b> <i>gacha o‘rganing</i></span></span><small lang="en">Self-study platform<span> · Learn English from A0 to C1</span></small></span>';
   else $('crumb').textContent = NAV.find(x => x[0] === active)?.[1] || (route()[0] === 'placement' ? 'Daraja testi' : 'Dars');
   updateSide();
   closeMenu();
