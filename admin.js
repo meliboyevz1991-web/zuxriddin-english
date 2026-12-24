@@ -82,14 +82,15 @@ function details(s) {
   const rows = Object.entries(s.tests || {}).map(([id, p]) => `<li><span>${esc(title(id))}</span><b class="${p >= 70 ? 'good' : 'low'}">${p}%</b></li>`).join('');
   const untested = Object.keys(s.videos || {}).filter(id => !(id in (s.tests || {}))).map(id => `<li><span>${esc(title(id))}</span></li>`).join('');
   const lessons = Object.entries(s.progress || {}).map(([id, p]) => { const l = LESSONS.find(x => x.id === id); return `<li><span>${esc(l ? `${l.level} · ${l.title}` : id)}</span><b class="${p.score >= 80 ? 'good' : 'low'}">${p.score}%</b></li>`; }).join('');
+  const p = s.placement, level = p ? `<li><span>${esc(p.level)} daraja, endi ${esc(p.study)} ni o‘qiydi</span><b>${when(p.date)}</b></li>${p.gaps.map(id => `<li><span>Xato qilgan mavzusi: ${esc(title(id))}</span></li>`).join('')}` : '';
   const part = (name, items) => `<section><h3>${name}</h3>${items ? `<ul>${items}</ul>` : '<p class="muted">Hali yo‘q.</p>'}</section>`;
-  return `<div class="student-detail">${part('Testlar', rows)}${part('Ko‘rgan, test ishlanmagan videolar', untested)}${part('Matnli darslar', lessons)}</div><div class="detail-foot"><span class="muted">Birinchi kirgan: ${when(s.created)}</span><button type="button" class="action danger" data-delete="${s.key}">O‘quvchini o‘chirish</button></div>`;
+  return `<div class="student-detail">${part('Daraja testi', level)}${part('Testlar', rows)}${part('Ko‘rgan, test ishlanmagan videolar', untested)}${part('Matnli darslar', lessons)}</div><div class="detail-foot"><span class="muted">Birinchi kirgan: ${when(s.created)}</span><button type="button" class="action danger" data-delete="${s.key}">O‘quvchini o‘chirish</button></div>`;
 }
 
 function listView() {
   const day = Date.now() - 7 * 864e5, active = students.filter(s => Date.parse(s.seen) > day).length;
   box.innerHTML = `<div class="page-head"><div><h1>O‘quvchilar</h1><p>${students.length} ta o‘quvchi, oxirgi 7 kunda ${active} tasi kirgan.</p></div><button type="button" class="action secondary" id="refresh">Yangilash</button></div>
-  ${students.length ? '<input type="search" id="search" class="search" placeholder="Ism yoki familiya bo‘yicha qidirish" aria-label="O‘quvchini qidirish"><div class="table-wrap"><table class="students"><thead><tr><th>O‘quvchi</th><th>Videolar</th><th>Testlar</th><th>O‘rtacha ball</th><th>Matnli dars</th><th>Oxirgi kirish</th></tr></thead><tbody id="rows"></tbody></table></div>' : '<div class="empty-panel"><h2>Hali o‘quvchi yo‘q</h2><p>O‘quvchilar saytga ism va familiya bilan kirsa, shu yerda ko‘rinadi.</p></div>'}`;
+  ${students.length ? '<input type="search" id="search" class="search" placeholder="Ism yoki familiya bo‘yicha qidirish" aria-label="O‘quvchini qidirish"><div class="table-wrap"><table class="students"><thead><tr><th>O‘quvchi</th><th>Daraja</th><th>Videolar</th><th>Testlar</th><th>O‘rtacha ball</th><th>Matnli dars</th><th>Oxirgi kirish</th></tr></thead><tbody id="rows"></tbody></table></div>' : '<div class="empty-panel"><h2>Hali o‘quvchi yo‘q</h2><p>O‘quvchilar saytga ism va familiya bilan kirsa, shu yerda ko‘rinadi.</p></div>'}`;
   document.getElementById('refresh').onclick = load;
   const search = document.getElementById('search');
   if (!search) return;
@@ -99,7 +100,7 @@ function listView() {
 }
 function rows() {
   const shown = students.filter(s => fold(`${s.first} ${s.last} ${s.first}`).includes(fold(query.trim())));
-  document.getElementById('rows').innerHTML = shown.map(s => `<tr><td><button type="button" class="name" data-open="${s.key}" aria-expanded="${s.key === openKey}">${esc(s.first)} ${esc(s.last)}</button></td><td>${size(s.videos)} / ${VIDEOS.length}</td><td>${size(s.tests)} / ${QUIZ_COUNT}</td><td>${average(s)}</td><td>${size(s.progress)} / ${LESSONS.length}</td><td>${when(s.seen)}</td></tr>${s.key === openKey ? `<tr class="open"><td colspan="6">${details(s)}</td></tr>` : ''}`).join('') || '<tr><td colspan="6">Bunday o‘quvchi topilmadi.</td></tr>';
+  document.getElementById('rows').innerHTML = shown.map(s => `<tr><td><button type="button" class="name" data-open="${s.key}" aria-expanded="${s.key === openKey}">${esc(s.first)} ${esc(s.last)}</button></td><td>${s.placement ? esc(s.placement.level) : '—'}</td><td>${size(s.videos)} / ${VIDEOS.length}</td><td>${size(s.tests)} / ${QUIZ_COUNT}</td><td>${average(s)}</td><td>${size(s.progress)} / ${LESSONS.length}</td><td>${when(s.seen)}</td></tr>${s.key === openKey ? `<tr class="open"><td colspan="7">${details(s)}</td></tr>` : ''}`).join('') || '<tr><td colspan="7">Bunday o‘quvchi topilmadi.</td></tr>';
 }
 box.addEventListener('click', async e => {
   const open = e.target.closest('[data-open]'), del = e.target.closest('[data-delete]');

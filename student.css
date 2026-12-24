@@ -404,3 +404,17 @@ html.quiz-full{overflow:hidden}
 @media(max-width:560px){.replay .player{right:8px;left:8px;bottom:8px;width:auto}.replay #quiz.playing,.replay #quiz.result{scroll-margin-bottom:270px}}
 .quiz-full #quiz.playing>*{flex:none}
 @media(max-width:560px){.replay.quiz-full .tile{min-height:52px}.replay.quiz-full .playing .quiz-q{font-size:23px!important;padding:12px 0}.replay.quiz-full .quiz-say{padding-top:10px}}
+
+/* Daraja aniqlash testi va reja */
+.place-card{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--panel);border:2px solid var(--stroke);border-radius:24px;padding:20px 24px;margin:18px 0}
+.place-card>div:not(.actions){flex:1;min-width:220px}.place-card h2{margin:0;font-size:22px}.place-card p{margin:4px 0 0;color:var(--sub)}.place-card .actions{margin:0}
+.place-result{position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:linear-gradient(110deg,var(--c2),var(--c));color:#fff;border-radius:28px;padding:clamp(22px,3vw,38px)}
+.place-result>div:not(.confetti){flex:1;min-width:220px}.place-result h1{margin:0;font-size:clamp(28px,3.6vw,42px)}.place-result p{margin:8px 0 0;font-size:18px;line-height:1.5}
+.place-level{font:600 clamp(48px,7vw,76px)/1 var(--fun);background:#fff;color:var(--c2);border-radius:26px;padding:20px 26px}
+.place-foot{margin-top:24px}.section-title+.muted{margin:-8px 0 14px}
+.tiles.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quiz-passage{background:#ffffff1f;border-radius:16px;padding:14px 18px!important;margin:18px auto 0!important;max-width:70ch;font-size:18px;line-height:1.55}
+.quiz-full .playing .quiz-passage{margin:auto auto 0!important;font-size:20px}.quiz-full .playing .quiz-passage+.quiz-q{margin-top:0}
+@media(max-width:560px){.tiles.four{grid-template-columns:1fr}.place-card .action,.place-foot .action{width:100%}.place-card .actions{width:100%}}
+.tile.t3{background:#a3155f;box-shadow:0 6px 0 #710d41}
+@media(max-width:560px){.tiles.four .tile,.quiz-full .tiles.four .tile{min-height:56px;padding-block:10px}}

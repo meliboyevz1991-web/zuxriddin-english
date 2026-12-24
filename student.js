@@ -21,6 +21,7 @@ let last = read('zea-student-last', '');
 let watched = read('zea-student-videos', {});
 let lastVideo = read('zea-student-last-video', '');
 let tests = read('zea-student-tests', {});
+let placement = read('zea-student-placement', null);
 let timer = null;
 let shownPage = null;
 
@@ -443,6 +444,107 @@ function bindReading(r) {
   $('readStart').onclick = start;
 }
 
+/* ---------- Daraja aniqlash testi va shaxsiy reja ---------- */
+const BANK = window.ZA_PLACEMENT || {};
+const NEED = 5, BLOCK = 7;
+const lessonOf = id => { const r = READING.find(x => x.id === id), v = VIDEOS.find(x => x.id === id); return r ? {id, url: '#reading/' + id, name: r.s, level: r.l, skill: 'Reading'} : v && {id, url: '#video/' + id, name: v.t, level: v.l, skill: SKILLS[v.s][0]}; };
+const lessonDone = id => tests[id] >= PASS || (!QUIZZES[id] && !!watched[id]);
+const levelName = l => LEVEL_NAMES[LEVELS.indexOf(l)];
+
+function studyPlan() {
+  const {study} = placement;
+  const gaps = placement.gaps.map(lessonOf).filter(Boolean).sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)).slice(0, 6);
+  const used = new Set(gaps.map(g => g.id));
+  // Har bir ko'nikmadan shu darajadagi navbatdagi ikki dars
+  const next = Object.keys(SKILLS).flatMap(k => (k === 'reading' ? READING.filter(r => r.l === study) : videosOf(k).filter(v => v.l === study)).filter(x => !used.has(x.id) && !lessonDone(x.id)).slice(0, 2).map(x => lessonOf(x.id)));
+  return {gaps, next};
+}
+const planRow = (x, i) => `<a class="lesson-row" href="${x.url}"><span class="lesson-num${lessonDone(x.id) ? ' done' : ''}">${lessonDone(x.id) ? icon('check') : i + 1}</span><span class="grow"><b>${esc(x.name)}</b><small>${x.skill} · ${x.level}${x.id in tests ? ` · test ${tests[x.id]}%` : ''}</small></span><span class="row-go">Ochish</span></a>`;
+
+function placementCard() {
+  if (!placement) return `<section class="place-card"><div><h2>Qayerdan boshlashni bilmayapsizmi?</h2><p>Qisqa testdan keyin darajangizni va aynan qaysi darslarni o‘qish kerakligini aytamiz.</p></div><a class="action sun" href="#placement">Darajamni aniqlash</a></section>`;
+  const {gaps, next} = studyPlan(), go = [...gaps, ...next].find(x => !lessonDone(x.id));
+  return `<section class="place-card">${levelBadge(placement.level)}<div><h2>Darajangiz: ${placement.level}, ${levelName(placement.level).toLowerCase()}</h2><p>${go ? `Rejangizdagi navbatdagi dars: ${esc(go.name)}.` : 'Rejangizdagi darslarni tugatdingiz! Testni qayta topshirib, yangi reja oling.'}</p></div><div class="actions"><a class="action secondary" href="#placement">Rejam</a>${go ? `<a class="action sun" href="${go.url}">Darsni ochish</a>` : ''}</div></section>`;
+}
+
+function placementPage() {
+  if (!placement) return head('Daraja aniqlash testi', 'Savollar osondan boshlanib, asta-sekin qiyinlashadi. Odatda 5–10 daqiqa ketadi.', '#home') + '<section class="quiz" id="quiz" aria-label="Daraja aniqlash testi"></section>';
+  const {level, study, score} = placement, {gaps, next} = studyPlan();
+  const names = {grammar: 'Grammar', vocabulary: 'Vocabulary', reading: 'Reading'};
+  const text = level === study ? (level === 'A0' ? 'Eng boshidan, birinchi darsdan boshlaymiz. Bu uchun oldindan hech narsa bilish shart emas.' : 'Eng yuqori darajadasiz. Bilimingizni saqlash uchun shu darajadagi darslarni davom ettiring.')
+    : `Endi ${study} (${levelName(study).toLowerCase()}) darajasini o‘qiysiz.`;
+  return `<a class="backlink" href="#home">← Bosh sahifa</a><section class="place-result lv${LEVELS.indexOf(level)}"><b class="place-level">${level}</b><div><h1>Darajangiz: ${levelName(level).toLowerCase()}</h1><p>${text}</p></div></section>
+  ${Object.values(score).some(s => s[1]) ? `<h2 class="section-title">Test natijasi</h2><div class="panel-student">${Object.keys(names).filter(k => score[k]?.[1]).map(k => `<div class="skill-line"><b>${names[k]}</b>${meter(percent(...score[k]))}<span>${score[k][0]} / ${score[k][1]}</span></div>`).join('')}<p class="muted small">Bu taxminiy daraja, rasmiy sertifikat emas. Listening, Speaking va Writing bu testda tekshirilmaydi.</p></div>` : ''}
+  ${gaps.length ? `<h2 class="section-title">1. Avval shularni o‘qing</h2><p class="muted">Testda shu mavzularda xato qildingiz.</p><div class="lesson-list">${gaps.map(planRow).join('')}</div>` : ''}
+  <h2 class="section-title">${gaps.length ? '2. Keyin' : 'Endi'} ${study} darajasidagi darslar</h2><p class="muted">Har kuni bitta dars yetarli. Tugatganlaringiz o‘rniga yangilari chiqadi.</p>${next.length ? `<div class="lesson-list">${next.map(planRow).join('')}</div>` : '<p class="note">Bu darajadagi hamma darslarni tugatdingiz. Testni qayta topshiring.</p>'}
+  <div class="actions place-foot"><a class="action secondary" href="#general/${study}">${study} darajasidagi hamma darslar</a><button type="button" class="action secondary" id="placeAgain">Testni qayta topshirish</button></div>`;
+}
+
+function savePlacement(level, study, gaps, score) {
+  placement = {level, study, gaps: [...new Set(gaps)].slice(0, 20), score, date: new Date().toISOString()};
+  store('zea-student-placement', placement);
+  later();
+}
+const startFromZero = () => savePlacement('A0', 'A0', [], {});
+
+function bindPlacement() {
+  if (placement) { $('placeAgain').onclick = () => { main.innerHTML = head('Daraja aniqlash testi', 'Yangi natija eskisining o‘rniga yoziladi.', '#home') + '<section class="quiz" id="quiz" aria-label="Daraja aniqlash testi"></section>'; window.scrollTo(0, 0); runPlacement(); }; return; }
+  runPlacement();
+}
+function runPlacement() {
+  const box = $('quiz');
+  const blocks = LEVELS.map(l => BANK[l].split('\n').map(row => { const [id, text, ...options] = row.split('|'), [passage, q] = text.includes(' ## ') ? text.split(' ## ') : ['', text]; return {id, passage, q, answer: options[0], options}; }));
+  let block = 0, at = 0, right = 0, wrong = 0, asked = 0;
+  const gaps = [], score = {grammar: [0, 0], vocabulary: [0, 0], reading: [0, 0]};
+
+  box.className = 'quiz';
+  box.innerHTML = `<span class="quiz-ico">${icon('progress')}</span><div class="grow"><h2>Tayyormisiz?</h2><p>Bilmasangiz, taxmin qilmang, “Bilmayman”ni bosing. Shunda reja aniqroq chiqadi.</p></div><button type="button" class="action sun" id="quizStart">Testni boshlash</button><button type="button" class="action ghost" id="fromZero">Ingliz tilini umuman bilmayman</button>${ZA_FULL.button}`;
+  $('quizStart').onclick = ask;
+  $('fromZero').onclick = () => { startFromZero(); render(); };
+
+  function ask() {
+    const {passage, q, options} = blocks[block][at];
+    box.className = 'quiz playing';
+    box.scrollTop = 0;
+    box.innerHTML = `<div class="quiz-top"><span>${asked + 1}-savol</span>${meter(percent(block * BLOCK + at, LEVELS.length * BLOCK))}${ZA_FULL.button}</div>${passage ? `<p class="quiz-passage" lang="en">${esc(passage)}</p>` : ''}<h2 class="quiz-q" tabindex="-1" lang="en">${esc(q).replace(/___/g, '<span class="blank"></span>')}</h2><div class="tiles four" lang="en">${shuffle([...options]).map((o, i) => `<button type="button" class="tile t${i}">${esc(o)}</button>`).join('')}</div><div class="quiz-say"><button type="button" class="action ghost-light" id="dontKnow">Bilmayman</button></div>`;
+    box.querySelectorAll('.tile').forEach(b => b.onclick = () => answer(b.textContent));
+    $('dontKnow').onclick = () => answer('');
+    if (asked) box.querySelector('.quiz-q').focus({preventScroll: true});
+    if (box.getBoundingClientRect().top < 64 || box.getBoundingClientRect().bottom > innerHeight) box.scrollIntoView({behavior: 'smooth', block: 'center'});
+  }
+  function answer(given) {
+    const item = blocks[block][at], ok = given === item.answer, part = score[item.id.split('-')[0]];
+    part[1]++; asked++; at++;
+    if (ok) { right++; part[0]++; } else { wrong++; gaps.push(item.id); }
+    // Uchta xato: bu darajadan o'tmaydi, qiyinroq savol berishning foydasi yo'q
+    if (wrong > BLOCK - NEED) return finish(false);
+    if (at < BLOCK) return ask();
+    if (block === LEVELS.length - 1) return finish(true);
+    block++; at = right = wrong = 0;
+    ask();
+  }
+  function finish(top) {
+    savePlacement(top ? LEVELS[block] : LEVELS[Math.max(0, block - 1)], LEVELS[block], gaps, score);
+    ZA_FULL.exit();
+    render();
+    window.scrollTo(0, 0);
+    confetti(main.querySelector('.place-result'));
+  }
+}
+
+// Birinchi kirganda bir marta taklif qilamiz; keyin bosh sahifadagi tugma qoladi
+function offerPlacement() {
+  if (placement || read('zea-placement-asked', false) || route()[0] === 'placement') return;
+  store('zea-placement-asked', true);
+  const d = $('login');
+  d.innerHTML = `<div class="login-card"><h2>Darajangizni aniqlaymizmi?</h2><p>5–10 daqiqalik test darajangizni aniqlaydi. Keyin sizga aynan qaysi darslarni o‘qish kerakligini aytamiz.</p><button type="button" class="action" id="placeYes">Testni boshlash</button><button type="button" class="action secondary" id="placeZero">Ingliz tilini umuman bilmayman</button><button type="button" class="link-button" id="placeLater">Keyinroq</button></div>`;
+  const go = () => { d.close(); if (route()[0] === 'placement') render(); else location.hash = 'placement'; };
+  $('placeYes').onclick = go;
+  $('placeZero').onclick = () => { startFromZero(); go(); };
+  $('placeLater').onclick = () => d.close();
+  if (!d.open) d.showModal();
+}
+
 /* ---------- Boshqa bo'limlar ---------- */
 const BOOKS = [['Primary Grade 1', '/primary-grade1/'], ['Primary Grade 2', '/primary-grade2/'], ['Primary Grade 3', '/primary-grade3/'], ['Primary Grade 4', '/primary-grade4/'], ['Primary Grade 5', '/primary-grade5/'], ['Smart Textbook 5', '/smart-textbook-grade5/'], ['Smart Textbook 6', '/smart-textbook-grade6/'], ['Smart Textbook 7', '/smart-textbook-grade7/'], ['Smart Textbook 9', '/smart-textbook-grade9/'], ['Smart Textbook 10', '/smart-textbook-grade10/'], ['Smart Textbook 11', '/smart-textbook-grade11/'], ['Smart Audio Textbook', '/smart-audio-textbook/'], ['Smart Club', '/smart-club/'], ['Smart Club 5–6', '/smart-club-56/']];
 const CAMBRIDGE = [['A1', 'Beginner Listening', ''], ['A2', 'KET · A2 Key', 'key'], ['B1', 'PET · B1 Preliminary', 'preliminary'], ['B2', 'FCE · B2 First', 'first'], ['C1', 'CAE · C1 Advanced', 'advanced']];
@@ -462,7 +564,7 @@ function homePage() {
   const video = VIDEOS.find(v => v.id === lastVideo);
   const lesson = LESSONS.find(l => l.id === last);
   const resume = video ? ['#video/' + video.id, video.t] : lesson ? ['#lesson/' + lesson.id, lesson.title] : null;
-  return `<section class="hero-student"><div class="hero-text"><h1>Ingliz tili sayohatiga chiqamiz!</h1><p>${VIDEOS.length} ta videodars, o‘yin-testlar va yulduzlar. Darajangizni xaritadan tanlang.</p><div class="actions"><a class="action sun" href="${resume ? resume[0] : '#general/A0'}">${icon('play')} ${resume ? 'Davom ettirish: ' + esc(resume[1]) : 'Noldan boshlash'}</a><a class="action ghost" href="#tests">Darajamni sinash</a></div></div>${levelMap()}</section>${stats()}
+  return `<section class="hero-student"><div class="hero-text"><h1>Ingliz tili sayohatiga chiqamiz!</h1><p>${VIDEOS.length} ta videodars, o‘yin-testlar va yulduzlar. Darajangizni xaritadan tanlang.</p><div class="actions"><a class="action sun" href="${resume ? resume[0] : '#general/A0'}">${icon('play')} ${resume ? 'Davom ettirish: ' + esc(resume[1]) : 'Noldan boshlash'}</a><a class="action ghost" href="#placement">${placement ? 'O‘qish rejam' : 'Darajamni aniqlash'}</a></div></div>${levelMap()}</section>${placementCard()}${stats()}
   <h2 class="section-title">Bugun nimani o‘rganamiz?</h2>${skillGrid()}
   <h2 class="section-title">Imtihon va qo‘shimcha materiallar</h2>${grid([card('#ielts', 'IELTS', 'Foundation, Reading, Writing, Listening va Speaking.', 'Imtihon', 'ielts'), card('#multilevel', 'Multilevel', 'Milliy sertifikatga mustaqil tayyorlanish.', 'B1–C1', 'multilevel'), card('#listening', 'Listening Library', 'Beginner, KET, PET, FCE va CAE.', 'A1–C1', 'listening'), card('#textbooks', 'Smart Textbook', 'Interaktiv maktab darsliklari.', '14 bo‘lim', 'textbooks'), card('#tests', 'Interactive Tests', 'Mustaqil testlar va javoblar tahlili.', '31 to‘plam', 'tests')])}`;
 }
@@ -533,7 +635,7 @@ function bindLesson(l) {
 
 function progressPage() {
   const seen = VIDEOS.filter(v => watched[v.id]);
-  return head('Natijalarim', user ? `${user.first} ${user.last}. Natijalaringiz hisobingizda saqlanadi.` : 'Natijalar hozir faqat shu qurilmada. Saqlab qolish uchun ism va familiya bilan kiring.', '#home') + stats()
+  return head('Natijalarim', user ? `${user.first} ${user.last}. Natijalaringiz hisobingizda saqlanadi.` : 'Natijalar hozir faqat shu qurilmada. Saqlab qolish uchun ism va familiya bilan kiring.', '#home') + placementCard() + stats()
     + `<h2 class="section-title">Ko‘nikmalar bo‘yicha</h2><div class="panel-student">${Object.keys(SKILLS).filter(k => videosOf(k).length).map(k => { const vs = videosOf(k), n = vs.filter(v => watched[v.id]).length; return `<a class="skill-line" href="#general/${k}"><b>${SKILLS[k][0]}</b>${meter(percent(n, vs.length))}<span>${n} / ${vs.length}</span></a>`; }).join('')}<a class="skill-line" href="#general/reading"><b>Reading</b>${meter(percent(READING.filter(readDone).length, READING.length))}<span>${READING.filter(readDone).length} / ${READING.length}</span></a></div>`
     + (seen.length ? `<h2 class="section-title">Ko‘rilgan videolar</h2><div class="video-grid">${seen.map(v => videoCard(v, 0)).join('')}</div>` : '')
     + `<h2 class="section-title">Ishlangan darslar</h2>${LESSONS.some(l => progress[l.id]) ? list(LESSONS.filter(l => progress[l.id])) : '<p class="note">Hali dars ishlanmagan.</p>'}`;
@@ -559,7 +661,7 @@ function render() {
   const section = lesson ? lesson.skill : ['video', 'reading'].includes(r) ? 'general' : r;
   const active = ['grammar', 'vocabulary'].includes(section) ? 'general' : section === 'multi' ? 'multilevel' : section;
   $('nav').innerHTML = NAV.map(([id, t]) => `<a class="n-${id}${active === id ? ' active' : ''}" href="#${id}"${active === id ? ' aria-current="page"' : ''}><span class="nav-ico">${icon(id)}</span>${t}</a>`).join('');
-  $('crumb').textContent = NAV.find(x => x[0] === active)?.[1] || 'Dars';
+  $('crumb').textContent = NAV.find(x => x[0] === active)?.[1] || (route()[0] === 'placement' ? 'Daraja testi' : 'Dars');
   updateSide();
   closeMenu();
 
@@ -573,11 +675,13 @@ function render() {
   else if (r === 'textbooks') h = head('Smart Textbook', 'Interaktiv darsliklar. Ayrim audio va media tashqi manbaga bog‘liq.', '#home') + grid(BOOKS.map(([t, u]) => card(u, t, 'Interaktiv darslik va mashqlar.', 'Darslik', 'textbooks')));
   else if (r === 'tests') h = head('Interactive Tests', 'Filtrlar, taymer va javoblar tahlili.', '#home') + grid([card('/tests.html', 'Test kutubxonasi', 'Daraja va ko‘nikma bo‘yicha testlarni tanlang.', '31 to‘plam', 'tests')]);
   else if (text) h = readingPage(text);
+  else if (r === 'placement') h = placementPage();
   else if (r === 'progress') h = progressPage();
   else if (lesson) { h = lessonPage(lesson); last = lesson.id; save('zea-student-last', last); }
 
   main.innerHTML = h || head('Sahifa topilmadi', 'Asosiy sahifaga qayting.', '#home');
   if (video) bindVideo(video);
+  if (r === 'placement') bindPlacement();
   if (text) bindReading(text);
   if (lesson) bindLesson(lesson);
   // Faqat filtr o'zgarganda sahifa tepaga sakramasin
@@ -626,7 +730,7 @@ async function send(body) {
   if (!res.ok) throw Object.assign(new Error(data.error), {code: data.error});
   return data;
 }
-const snapshot = who => ({first: who.first, last: who.last, progress, videos: watched, tests, unseen});
+const snapshot = who => ({first: who.first, last: who.last, progress, videos: watched, tests, unseen, placement});
 function apply(data, removed) {
   // So'rov ketayotganda ishlangan yangi natijalar yo'qolmasin
   const videos = {...data.videos, ...watched};
@@ -636,12 +740,13 @@ function apply(data, removed) {
   watched = videos;
   tests = {...data.tests};
   for (const [k, v] of Object.entries(read('zea-student-tests', {}))) tests[k] = Math.max(v, tests[k] || 0);
+  if (data.placement && !(placement?.date > data.placement.date)) placement = data.placement;
   const mine = progress;
   progress = {...data.progress};
   for (const [k, v] of Object.entries(mine)) if (v.score > (progress[k]?.score ?? -1)) progress[k] = v;
   keep();
 }
-const keep = () => { [progress, watched, tests].forEach((v, i) => store(SYNCED[i], v)); store('zea-student-unseen', unseen); };
+const keep = () => { [progress, watched, tests].forEach((v, i) => store(SYNCED[i], v)); store('zea-student-unseen', unseen); store('zea-student-placement', placement); };
 
 function sync() {
   if (!user) return Promise.resolve(true);
@@ -651,9 +756,9 @@ function sync() {
   const who = user, removed = [...unseen];
   return syncing = send(snapshot(who)).then(data => {
     if (user !== who) return true;
-    const before = JSON.stringify([progress, watched, tests]);
+    const before = JSON.stringify([progress, watched, tests, placement]);
     apply(data, removed);
-    if (before !== JSON.stringify([progress, watched, tests])) refresh();
+    if (before !== JSON.stringify([progress, watched, tests, placement])) refresh();
     return true;
   }).catch(err => {
     if (err.code === 'unknown' && user === who) { user = null; store('zea-student-user', null); accountButton(); askName(); }
@@ -662,7 +767,7 @@ function sync() {
 }
 const later = () => { if (!user) return; dirty = true; clearTimeout(syncTimer); syncTimer = setTimeout(sync, 1500); };
 // Video yoki test ochiq bo'lsa sahifani qayta chizmaymiz: dars uzilib qoladi
-function refresh() { if (['video', 'lesson', 'reading'].includes(route()[0])) updateSide(); else render(); }
+function refresh() { if (['video', 'lesson', 'reading'].includes(route()[0]) || $('quiz')) updateSide(); else render(); }
 
 function accountButton() {
   const b = $('account');
@@ -680,7 +785,7 @@ function askName() {
   const d = $('login');
   d.innerHTML = `<form class="login-card"><h2>Xush kelibsiz!</h2><p>Ism va familiyangizni yozing. Natijalaringiz saqlanib boradi.</p><label>Ism<input name="first" autocomplete="given-name" maxlength="30" required></label><label>Familiya<input name="last" autocomplete="family-name" maxlength="30" required></label><p class="form-error" role="alert"></p><button class="action">Kirish</button><button type="button" class="link-button" id="asGuest">Hozircha kirmasdan ko‘rish</button><p class="muted small">Har safar bir xil yozing. Ism, familiya va natijalaringizni o‘qituvchi ko‘radi.</p></form>`;
   const form = d.querySelector('form');
-  $('asGuest').onclick = () => d.close();
+  $('asGuest').onclick = () => { d.close(); offerPlacement(); };
   form.onsubmit = async e => {
     e.preventDefault();
     const b = form.querySelector('.action'), error = form.querySelector('.form-error');
@@ -696,6 +801,7 @@ function askName() {
       d.close();
       refresh();
       toast(data.isNew ? `Salom, ${user.first}! Siz uchun yangi hisob ochildi.` : `Yana ko‘rishganimizdan xursandmiz, ${user.first}! Natijalaringiz joyida.`);
+      offerPlacement();
     } catch (err) {
       error.textContent = err.code === 'name' ? 'Ism va familiyani harflar bilan to‘liq yozing.' : 'Hozir ulanib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.';
     }
@@ -714,9 +820,9 @@ function accountView() {
     if (!await sync()) { d.querySelector('.form-error').textContent = 'Natijalar hali saqlanmadi. Internetni tekshirib, qayta urinib ko‘ring.'; $('signOut').disabled = false; return; }
     clearTimeout(syncTimer);
     dirty = false;
-    user = null; progress = {}; watched = {}; tests = {}; unseen = []; last = ''; lastVideo = '';
+    user = null; progress = {}; watched = {}; tests = {}; unseen = []; placement = null; last = ''; lastVideo = '';
     keep();
-    ['zea-student-user', 'zea-student-last', 'zea-student-last-video'].forEach(k => localStorage.removeItem(k));
+    ['zea-student-user', 'zea-student-last', 'zea-student-last-video', 'zea-placement-asked'].forEach(k => localStorage.removeItem(k));
     accountButton();
     location.hash = 'home';
     render();
@@ -729,6 +835,6 @@ $('login').addEventListener('close', () => { try { sessionStorage.setItem('zea-l
 document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) sync(); });
 accountButton();
 render();
-if (user) sync();
+if (user) sync().then(ok => { if (ok && user) offerPlacement(); });
 else { let asked; try { asked = sessionStorage.getItem('zea-login-seen'); } catch {} if (!asked) askName(); }
 })();

@@ -14,6 +14,7 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 - Vocabulary: 54 mavzu (A0–C2), har birida video, so‘zlar ro‘yxati va 12 savollik test (vocab.js). A0–A1 testlari so‘z va tarjima, A2–C2 testlari gap ichida ishlatish bo‘yicha. Matnlar original, kitobdan ko‘chirilmagan.
 - IELTS, Multilevel va 14 Smart Textbook/Club bo‘limi: arxivdan tanlangan materiallar bilan.
 - Listening: A1, KET, PET, FCE, CAE uchun qisqa original brauzer ovozli mashqlar; Cambridge rasmiy tayyorlov havolalari. Rasmiy MP3 testlar nusxalanmagan.
+- Daraja aniqlash testi (placement.js): har darajada 7 savol, 5 tasi to‘g‘ri bo‘lsa keyingi darajaga o‘tadi. Natijadan shaxsiy o‘qish rejasi tuziladi, admin sahifasida ham ko‘rinadi.
 - Kirish: o‘quvchi ism va familiya yozadi (parolsiz). Natijalar Netlify Blobs’da saqlanadi (netlify/functions/student.mjs); kirmaganlarda faqat brauzerda.
 - Admin sahifasi: /admin.html. Parol birinchi marta sinov havolasidagi (deploy preview) admin sahifasida yaratiladi, bazada faqat xeshi turadi.
 - Smart Textbook ichidagi ayrim audio/media tashqi xizmatlarga bog‘liq. Ularning mavjudligi, tarqatish huquqlari va barcha eski funksiyalarni ommaga chiqarishdan avval tekshiring.
