@@ -335,3 +335,15 @@ h1,h2,h3{font-weight:600}
 .good{color:var(--ok)}.low{color:var(--bad)}
 .detail-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
 .action.danger{background:var(--bad-soft);color:var(--bad)}
+
+/* Vocabulary: so'zlar ro'yxati */
+.words{background:var(--panel);border:1px solid var(--stroke);border-radius:var(--r);padding:clamp(16px,2.4vw,26px);margin:20px 0;scroll-margin-top:80px}
+.words-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.words h2{font-family:var(--fun);font-size:26px;margin:0;font-weight:600}.words h2 small{font-size:16px;color:var(--sub);font-weight:500}
+.words h3{font-family:var(--fun);font-size:19px;margin:24px 0 8px;font-weight:600;color:var(--primary)}
+.words ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:4px 24px}
+.word{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--stroke)}
+.word>div{min-width:0}.word b{display:block;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+.word p{margin:2px 0 0;color:var(--sub);font-size:15px}
+.tr{background:none;border:0;padding:0;font:inherit;font-size:15px;color:var(--fg);text-align:left;cursor:default;border-radius:6px}
+.hidden-tr .tr:not(.open){color:transparent;background:var(--primary-soft);cursor:pointer;min-width:90px}

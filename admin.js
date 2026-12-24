@@ -83,7 +83,7 @@ function details(s) {
   const untested = Object.keys(s.videos || {}).filter(id => !(id in (s.tests || {}))).map(id => `<li><span>${esc(title(id))}</span></li>`).join('');
   const lessons = Object.entries(s.progress || {}).map(([id, p]) => { const l = LESSONS.find(x => x.id === id); return `<li><span>${esc(l ? `${l.level} · ${l.title}` : id)}</span><b class="${p.score >= 80 ? 'good' : 'low'}">${p.score}%</b></li>`; }).join('');
   const part = (name, items) => `<section><h3>${name}</h3>${items ? `<ul>${items}</ul>` : '<p class="muted">Hali yo‘q.</p>'}</section>`;
-  return `<div class="student-detail">${part('Grammar testlari', rows)}${part('Ko‘rgan, test ishlanmagan videolar', untested)}${part('Matnli darslar', lessons)}</div><div class="detail-foot"><span class="muted">Birinchi kirgan: ${when(s.created)}</span><button type="button" class="action danger" data-delete="${s.key}">O‘quvchini o‘chirish</button></div>`;
+  return `<div class="student-detail">${part('Testlar', rows)}${part('Ko‘rgan, test ishlanmagan videolar', untested)}${part('Matnli darslar', lessons)}</div><div class="detail-foot"><span class="muted">Birinchi kirgan: ${when(s.created)}</span><button type="button" class="action danger" data-delete="${s.key}">O‘quvchini o‘chirish</button></div>`;
 }
 
 function listView() {

@@ -2,13 +2,14 @@
 Mustaqil o‘quvchilar uchun sayt. AI chatbot va AI API qo‘shilmagan.
 
 ## Netlify
-ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch ildiziga yuklang. index.html, student.js, curriculum.js, videos.js, quizzes.js, practice.json, netlify.toml va barcha papkalar bir joyda bo‘lishi kerak. Build command bo‘sh (package.json’dagi kutubxonani Netlify o‘zi o‘rnatadi), publish directory `.`. Eski fayllarni almashtirishdan oldin zaxira nusxasini saqlang. Netlify loyihasi GitHub'ga ulangan bo‘lsa, commit orqali avtomatik deploy bo‘ladi.
+ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch ildiziga yuklang. index.html, student.js, curriculum.js, videos.js, quizzes.js, vocab.js, practice.json, netlify.toml va barcha papkalar bir joyda bo‘lishi kerak. Build command bo‘sh (package.json’dagi kutubxonani Netlify o‘zi o‘rnatadi), publish directory `.`. Eski fayllarni almashtirishdan oldin zaxira nusxasini saqlang. Netlify loyihasi GitHub'ga ulangan bo‘lsa, commit orqali avtomatik deploy bo‘ladi.
 
 ## Hozirgi holat
 - 35 original boshlang‘ich dars / 89 mini-test savoli; 31 test to‘plami (ayrim savollar darslardan qayta ishlatiladi).
 - A0–C2 Grammar va Vocabulary: to‘liq Destination kursi emas, original boshlang‘ich materiallar.
-- General English: Grammar, Vocabulary, Listening, Speaking, Writing bo‘yicha 196 mavzuli videodars (YouTube, sayt ichidagi pleyerda), yosh va daraja filtri bilan. Ro‘yxat videos.js faylida. Reading bo‘limi hali bo‘sh.
+- General English: Grammar, Vocabulary, Listening, Speaking, Writing bo‘yicha 214 mavzuli videodars (YouTube, sayt ichidagi pleyerda), yosh va daraja filtri bilan. Ro‘yxat videos.js faylida. Reading bo‘limi hali bo‘sh.
 - Grammar: 59 mavzuning har birida 12 savollik test (quizzes.js), video tugagach ochiladi.
+- Vocabulary: 54 mavzu (A0–C2), har birida video, so‘zlar ro‘yxati va 12 savollik test (vocab.js). Matnlar original, kitobdan ko‘chirilmagan.
 - IELTS, Multilevel va 14 Smart Textbook/Club bo‘limi: arxivdan tanlangan materiallar bilan.
 - Listening: A1, KET, PET, FCE, CAE uchun qisqa original brauzer ovozli mashqlar; Cambridge rasmiy tayyorlov havolalari. Rasmiy MP3 testlar nusxalanmagan.
 - Kirish: o‘quvchi ism va familiya yozadi (parolsiz). Natijalar Netlify Blobs’da saqlanadi (netlify/functions/student.mjs); kirmaganlarda faqat brauzerda.
