@@ -21,6 +21,12 @@
 @media(max-width:570px){.audioStatus{display:none}.sound-controls{justify-content:flex-start;gap:3px}.sound-controls #audioSeekBar{width:95px}.topbar-right{justify-content:flex-start}}
 .topbar-right #timer{display:inline-flex}
 .back-site{display:inline-block;margin-bottom:16px;padding:9px 16px;border-radius:12px;background:linear-gradient(90deg,#facc15,#fb923c);color:#1e1b4b;font-weight:800}.result .back-site{margin:0}
+@media(min-width:951px){#testView:has(.layout){display:flex!important;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+#testView:has(.layout)>:not(.main){flex:none}#testView:has(.layout) :is(.stagebar,.partbar,.qnav){padding-top:6px;padding-bottom:6px}#testView:has(.layout) .topbar{min-height:58px;padding-top:6px;padding-bottom:6px}
+#testView:has(.layout) .main{flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:10px clamp(14px,2vw,30px);display:flex;flex-direction:column}#testView:has(.layout) .phase-notice{display:none}
+#testView:has(.layout) .area-head{flex:none;margin:0 0 8px}#testView:has(.layout) .area-head h2{display:none}#testView:has(.layout) .area-head p{margin:4px 0 0}
+#testView .layout{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}#testView .layout .pane{display:flex;flex-direction:column;min-height:0}#testView .layout .pane-head{display:none}#testView:has(.layout) .area-head :is(.tag,.pill){display:none}#testView .layout .pane-body{flex:1;height:auto;min-height:0}
+#testView:has(.layout) .footer{position:static;padding-top:8px;padding-bottom:8px}}
 @media print{.back-site{display:none}}
 </style></head><body>
 <div id="loginScreen" class="screen"><div class="login">
@@ -152,6 +158,7 @@ function startExam(){
  el('loginScreen').classList.add('hidden');el('testView').style.display='block';
  if(!SECTIONS.some(s=>s.id===state.current))state.current=firstOf('L');
  beginGroupTime(selectedGroup());
+ if(!state.submitted)wide(selectedGroup());
  save();render();updateClock();loadAudio(); // Audio faqat o‘quvchi tugmani bosganda boshlanadi.
  if(!clockTimer)clockTimer=setInterval(updateClock,500);
 }
@@ -179,7 +186,8 @@ else html=`<div class="single">${s.bank?renderBank(s.bank,'Places / Options'):''
 return html;
 }
 function passageHtml(p){if(p.html)return p.html;if(p.cards)return p.cards.map(x=>`<article class="textcard" id="passage${x.n}"><b>${x.n}.</b><p>${esc(x.body)}</p></article>`).join('');return(p.paragraphs||[]).map(x=>`<p>${esc(x)}</p>`).join('')}
-function renderReading(s){const right=(s.bank?renderBank(s.bank,s.id==='r2'?'A–J — Student requirements':'Headings A–H'):'')+s.questions.map(q=>renderQuestion(q,'R',s.bank)).join('');return `<div class="layout"><section class="pane"><div class="pane-head"><strong>📖 Reading Passage</strong><span class="small">Chapda matn · mustaqil scroll</span></div><div class="pane-body" id="readingText"><h2 class="passage-title">${esc(s.passage.title)}</h2>${passageHtml(s.passage)}<div class="side-note">Matnni o‘qib, o‘ng tomondagi savollarga javob bering.</div></div></section><section class="pane"><div class="pane-head"><strong>📝 Questions ${s.range}</strong><span class="small">O‘ngda savollar</span></div><div class="pane-body" id="questionsArea">${right}</div></section></div>`}
+/* Reading Part 1: javob alohida ro'yxatda emas, matnning o'zida yoziladi */
+function renderReading(s){if(s.id==='r1')return `<div class="single"><div class="inline-sheet"><h2 class="passage-title">${esc(s.passage.title)}</h2>${richInline(s.passage.html.replace(/<mark class="gapref" data-ref="R(\d+)">[^<]*<\/mark>/g,'{{$1}}'),'R')}</div></div>`;const right=(s.bank?renderBank(s.bank,s.id==='r2'?'A–J — Student requirements':'Headings A–H'):'')+s.questions.map(q=>renderQuestion(q,'R',s.bank)).join('');return `<div class="layout"><section class="pane"><div class="pane-head"><strong>📖 Reading Passage</strong><span class="small">Chapda matn · mustaqil scroll</span></div><div class="pane-body" id="readingText"><h2 class="passage-title">${esc(s.passage.title)}</h2>${passageHtml(s.passage)}<div class="side-note">Matnni o‘qib, o‘ng tomondagi savollarga javob bering.</div></div></section><section class="pane"><div class="pane-head"><strong>📝 Questions ${s.range}</strong><span class="small">O‘ngda savollar</span></div><div class="pane-body" id="questionsArea">${right}</div></section></div>`}
 const festivalPrompt=`Dear Visitor,\nThank you for your interest in our annual music festival. Unfortunately, one of the main performers has cancelled their appearance because of personal reasons. The festival will continue as planned, but the programme will be slightly different.\nWe would like to hear your opinion before making further arrangements.\nWould you still attend the festival? How do you feel about this change? What could be added to make the event enjoyable despite the performer’s absence?\nThank you for your response.\nBest regards,\nFestival Manager`;
 function writingEditor(k,title,desc,min,max){const val=state.writing[k]||'';const cnt=wordCount(val);return `<article class="writingcard"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h3 class="writingtitle">${title}</h3><span class="countpill ${cnt>=min&&cnt<=max?'good':cnt?'bad':''}" id="count-${k}">${cnt} words / ${min===max?'about '+max:min+'–'+max}</span></div><p class="muted">${desc}</p><textarea class="writingbox" data-writing="${k}" spellcheck="true" aria-label="${title}" placeholder="Write your answer here...">${esc(val)}</textarea><div class="small">Javob avtomatik saqlanadi. So‘zlar soni real vaqtda hisoblanadi.</div></article>`}
 function renderWriting(s){const w1=s.id==='w1';const prompt=w1?`<div class="passage-title">Festival Manager — Email</div><blockquote>${esc(festivalPrompt).replace(/\n/g,'<br>')}</blockquote><p class="muted">Bir vaziyat asosida do‘stga norasmiy, tashkilotchiga esa rasmiy email yozing.</p>`:`<div class="passage-title">Discussion: Culture & Society</div><blockquote>You are participating in an online discussion about culture and society.<p><strong>“What impact has globalization had on local cultures and traditions?”</strong></p>Post your response, giving reasons and examples. Write 180–200 words.</blockquote>`;
@@ -192,7 +200,9 @@ function render(){
  el('mainContent').innerHTML=`<div class="phase-notice ${g==='L'?'audio':g==='R'?'reading':'writing'}">${esc(notice)}</div><div class="area-head"><div><span class="tag">${g==='L'?'LISTENING':g==='R'?'READING':'WRITING'} · ${esc(s.label)}</span><h2>${esc(s.title)}</h2><p>${esc(s.instruction)}</p></div><span class="pill">${esc(s.range)}</span></div>`+(g==='L'?renderListening(s):g==='R'?renderReading(s):renderWriting(s));
  renderHeader();updateClock();document.querySelector('.main')?.scrollTo(0,0);window.scrollTo({top:0,behavior:'instant'});
 }
-function goSection(id){const target=SECTIONS.find(s=>s.id===id);if(!target||state.submitted)return;state.current=id;beginGroupTime(target.group);save();render()}
+/* Reading matn va savollari yonma-yon: butun ekranda ochiladi */
+function wide(g){if(g==='R'&&innerWidth>950&&!document.fullscreenElement)try{document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}}
+function goSection(id){const target=SECTIONS.find(s=>s.id===id);if(!target||state.submitted)return;if(section().group!==target.group)wide(target.group);state.current=id;beginGroupTime(target.group);save();render()}
 function currentSectionIndex(){return SECTIONS.findIndex(s=>s.id===state.current)}
 function jumpQuestion(gid){const target=document.getElementById('q'+gid);if(!target)return;const scroller=target.closest('.pane-body');if(scroller)target.scrollIntoView({block:'center',behavior:'smooth'});else target.scrollIntoView({block:'center',behavior:'smooth'});if(target.matches('input,textarea,select'))target.focus({preventScroll:true});}
 function updateProgressUi(){const s=section();document.querySelectorAll('[data-goto]').forEach(b=>{const n=b.dataset.goto;b.classList.toggle('done',!!String(state.answers[n]??'').trim())});el('answeredCount').textContent=countTotal()+' / 70 javob';el('answeredBar').style.width=(countTotal()/70*100)+'%';el('navProgress').textContent=s.group==='W'?`${Object.values(state.writing).filter(v=>v.trim()).length}/3 yozma topshiriq`:`${countGroup(s.group)}/35 javoblangan`;}

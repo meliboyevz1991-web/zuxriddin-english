@@ -387,7 +387,7 @@ html.quiz-full{overflow:hidden}
 .rq :disabled{opacity:1}.rq.right label,.rq.wrong label{cursor:default}.rq-note p{margin:4px 0 10px;line-height:1.5}.rq-note:not(:empty){margin-top:12px}
 .read-warn{color:var(--bad);font-weight:600}.read-warn:empty{display:none}.read-questions>.action{margin-top:10px}
 .read-result{position:relative;overflow:hidden;text-align:center;background:linear-gradient(120deg,#5a2be0,#b02bd0);color:#fff;border-radius:22px;padding:22px 18px;margin-bottom:20px;outline:none}.read-result h2{margin:10px 0 4px;font-size:25px}.read-result p{margin:6px 0}.read-result .actions{justify-content:center;margin-top:16px}
-.quiz-full #readTask{position:fixed;inset:0;z-index:100;margin:0;border:0;border-radius:0;overflow:auto;padding:14px max(18px,calc((100vw - 1500px)/2)) 40px}
+.quiz-full :is(#readTask,.ex-test){position:fixed;inset:0;z-index:100;margin:0;border:0;border-radius:0;overflow:auto;padding:14px max(18px,calc((100vw - 1500px)/2)) 40px}
 .quiz-full .read-bar{position:sticky;top:-14px;background:var(--panel);z-index:2;padding-top:10px}.quiz-full .passage{top:62px;max-height:calc(100vh - 80px)}
 @media(max-width:900px){.read-cols{grid-template-columns:minmax(0,1fr);gap:0}.passage,.quiz-full .passage{position:static;max-height:none;padding-right:0;border-bottom:2px solid var(--stroke)}.passage mark{scroll-margin:120px}}
 @media(max-width:560px){.rq{padding:12px 6px;gap:9px}.rq-options.short label{flex-direction:column;justify-content:center;gap:4px;padding:8px 4px;text-align:center;font-size:15px}.strategy .action,.read-questions>.action{width:100%}.read-bar{gap:12px}}
@@ -594,3 +594,15 @@ html[data-theme=dark] .motto{--g:linear-gradient(90deg,#b79bff,#ff8ad4 35%,#ffb0
 .gap input{width:8em;height:38px;padding:3px 10px;border:2px solid var(--stroke);border-bottom-color:var(--primary);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit;font-weight:650}.gap input:focus{outline:3px solid var(--primary);outline-offset:1px}
 .gap.empty input{border-color:var(--gold)}.gap.right input{background:var(--ok-soft);border-color:var(--ok);color:var(--fg);opacity:1}.gap.wrong input{background:var(--bad-soft);border-color:var(--bad);color:var(--fg);opacity:1}
 .gap-notes{max-width:820px;margin:0 auto}.gap-notes[hidden]{display:none}.gap-notes .rq-note:not(:empty){margin-top:4px}
+
+/* Matn va savollar yonma-yon: butun ekran, har bir oyna alohida aylanadi */
+@media(min-width:901px){
+.quiz-full .two-pane:is(#readTask,.ex-test){display:flex;flex-direction:column;overflow:hidden;padding:0 clamp(16px,2vw,36px)}
+.quiz-full .two-pane .read-bar{position:static;flex:none;padding:10px 0}.quiz-full .two-pane .ex-tabs{flex:none;margin:10px 0}
+.quiz-full .two-pane #exForm,.quiz-full .two-pane .ex-part:not([hidden]){flex:1;min-height:0;display:flex;flex-direction:column}
+.quiz-full .two-pane .ex-part:has(.gap-text):not([hidden]){display:block;overflow:auto}
+.quiz-full .two-pane .read-cols{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);align-items:stretch;gap:0}
+.quiz-full .two-pane .read-cols .passage{top:0;max-height:none;padding:18px clamp(18px,2vw,34px) 30px 0;font-size:18px}
+.quiz-full .two-pane .read-cols .read-questions{overflow:auto;border-left:2px solid var(--stroke);padding:18px 6px 30px clamp(18px,2vw,34px)}
+.quiz-full .two-pane .ex-foot{flex:none;margin:0;padding:10px 0;border-top:2px solid var(--stroke)}.quiz-full .two-pane .read-warn{flex:none;margin:8px 0}
+}

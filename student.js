@@ -473,6 +473,8 @@ function bindReading(r) {
       return `<p class="rq-text" id="${id}">${esc(q)}</p><div class="rq-options${type === 'mc' ? '' : ' short'}" role="radiogroup" aria-labelledby="${id}">${options.map(o => `<label><input type="radio" name="${id}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div>`;
     };
     box.hidden = false;
+    box.classList.add('two-pane');
+    ZA_FULL.open();
     box.innerHTML = `<div class="read-bar"><span class="read-time" id="readTime" role="timer"></span><span id="readCount"></span>${ZA_FULL.button}</div>
     <div class="read-cols"><article class="passage" id="passage" lang="en" tabindex="0" aria-label="Matn"><h2>${esc(r.t)}</h2><div id="passageText">${paragraphs()}</div><details lang="uz"><summary>Yordamchi so‘zlar</summary><dl>${r.g.map(w => { const [en, uz] = w.split('|'); return `<div><dt lang="en">${esc(en)}</dt><dd>${esc(uz)}</dd></div>`; }).join('')}</dl></details></article>
     <form class="read-questions" id="readForm" novalidate><div id="readResult" tabindex="-1" hidden></div>${r.q.map((q, n) => `${n && r.q[n - 1][0] === q[0] ? '' : `<h3>${TYPES[q[0]]}</h3>`}<div class="rq" data-n="${n}"><span class="rq-no">${n + 1}</span><div class="rq-body">${field(q, n)}<div class="rq-note"></div></div></div>`).join('')}<p id="readWarn" class="read-warn" role="alert"></p><button class="action" id="readCheck">Javoblarni tekshirish</button></form></div>`;
@@ -541,7 +543,7 @@ function bindReading(r) {
       mark.focus({preventScroll: true});
     });
     box.scrollTop = 0;
-    box.scrollIntoView({behavior: 'smooth', block: 'start'});
+    if (!document.documentElement.classList.contains('quiz-full')) box.scrollIntoView({behavior: 'smooth', block: 'start'});
   }
   $('readStart').onclick = start;
 }
@@ -1612,7 +1614,9 @@ function examTest(box, {skill, parts, run, plays = 0, ends = 0, keep = () => {},
   };
   const questions = p => p.items.map((q, i) => q.head ? `<h3 lang="en">${esc(q.head)}</h3>${p.box && p.items[i + 1]?.type === 'm' ? `<ul class="ex-box" lang="en">${p.box.map((b, j) => `<li><b>${letterOf(j)}</b> ${esc(b)}</li>`).join('')}</ul>` : ''}` : `<div class="rq" data-n="${q.n}"><span class="rq-no">${q.n}</span><div class="rq-body" lang="en">${field(q, p)}<div class="rq-note" lang="uz"></div></div></div>`).join('');
   const script = p => `<details class="ex-script"><summary>Audio matni</summary><div lang="en">${p.script.split('\n').map(l => `<p>${esc(l.replace(/^[WMNT]: /, '– '))}</p>`).join('')}</div></details>`;
-  box.className = `ex-test read-task k-${skill}`;
+  const two = skill === 'reading' && ps.some(p => p.text && !isGap(p));
+  box.className = `ex-test read-task k-${skill}${two ? ' two-pane' : ''}`;
+  if (two) ZA_FULL.open();
   box.innerHTML = `<div class="read-bar">${review ? '<span>Javoblar tahlili</span>' : `<span class="read-time" id="exTime" role="timer"></span>`}<span id="exCount"></span>${ZA_FULL.button}</div>
   ${ps.length > 1 ? `<div class="ex-tabs" role="group" aria-label="Qismlar">${ps.map((p, i) => { const f = p.items.filter(q => !q.head); return `<button type="button" class="chip" data-tab="${i}">Part ${i + 1} <small>${f[0].n}–${f.at(-1).n}</small></button>`; }).join('')}</div>` : ''}
   <form id="exForm" novalidate>${ps.map((p, i) => `<section class="ex-part" data-part="${i}" hidden>${p.script
@@ -1625,6 +1629,7 @@ function examTest(box, {skill, parts, run, plays = 0, ends = 0, keep = () => {},
   const show = (i, jump) => {
     tab = i;
     form.querySelectorAll('.ex-part').forEach((s, j) => { s.hidden = j !== i; });
+    if (two && $('exResult')) { const part = form.querySelector('.ex-part:not([hidden])'); (part.querySelector('.read-cols .read-questions') || part).prepend($('exResult')); }
     box.querySelectorAll('[data-tab]').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
     $('exNext').hidden = i === ps.length - 1;
     if (jump) { box.scrollTop = 0; if (box.getBoundingClientRect().top < 60) box.scrollIntoView({behavior: 'smooth', block: 'start'}); }
@@ -1675,7 +1680,7 @@ function examTest(box, {skill, parts, run, plays = 0, ends = 0, keep = () => {},
     over = true;
     closeExam();
     playing = -1;
-    finish(examScore(parts, answers), qs.length, {mark, box, form});
+    finish(examScore(parts, answers), qs.length, {mark, box, form, two, show: () => show(tab)});
   };
   box.onclick = e => {
     const t = e.target.closest('[data-tab]'), p = e.target.closest('[data-play]'), quote = e.target.closest('[data-quote]');
@@ -1859,7 +1864,7 @@ function bindExam(r, a, b) {
   const key = 'exam-' + x.id;
   if (x.parts) {
     const run = {answers: {}};
-    examTest(box, {skill: x.skill, parts: x.parts, run, finish: (right, total, {mark, form}) => {
+    examTest(box, {skill: x.skill, parts: x.parts, run, finish: (right, total, {mark, form, two, show}) => {
       mark();
       const p = percent(right, total);
       tests[key] = Math.max(p, tests[key] || 0);
@@ -1870,7 +1875,7 @@ function bindExam(r, a, b) {
       $('exDone').hidden = true;
       form.insertAdjacentHTML('beforebegin', `<div class="read-result" id="exResult" tabindex="-1">${starRow(p)}<h2>${total} tadan ${right} ta to‘g‘ri</h2><p>Har bir savol ostida dalil ko‘rsatilgan.</p><div class="actions">${again}${list}</div></div>`);
       $('exAgain').onclick = () => bindExam(r, a, b);
-      ZA_FULL.exit();
+      if (two) show(); else ZA_FULL.exit();
       $('exResult').scrollIntoView({behavior: 'smooth', block: 'center'});
       $('exResult').focus({preventScroll: true});
       if (p >= PASS) confetti($('exResult'));
@@ -1939,7 +1944,7 @@ function bindMock(box, r) {
     const overall = both.length < 2 ? '' : r === 'ielts' ? (b => b.every(Boolean) ? (Math.round((b[0] + b[1]) / 2 * 2) / 2).toFixed(1) : '')(both.map(s => ieltsBand(s, got(s)))) : multiLevel(both.reduce((n, s) => n + got(s), 0), both.reduce((n, s) => n + total(s), 0))[1];
     plain(`<div class="read-result ex-score"><h2 tabindex="-1">${name} mock natijangiz</h2>${overall ? `<p class="ex-overall"><b>${overall}</b> <span>Listening va Reading bo‘yicha taxminiy ${r === 'ielts' ? 'ball' : 'daraja'}</span></p>` : ''}<div class="ex-cards">${EXAM_STEPS.map(s => `<div class="k-${s}"><b>${SKILLS[s][0]}</b>${s in BANDS ? got(s) === undefined ? '<strong>–</strong><small>Topshirilmadi</small>' : `<strong>${band(s)}</strong><small>${total(s)} tadan ${got(s)} ta to‘g‘ri</small><button type="button" class="chip" data-review="${s}">Javoblarni ko‘rish</button>` : s === 'writing' ? `<strong>${got(s) || 0} / ${M.writing.tasks.length}</strong><small>topshiriq yozildi, bahosini o‘qituvchi qo‘yadi</small>` : `<strong>${got(s) || 0}</strong><small>ta savolga gapirdingiz</small>`}</div>`).join('')}</div><p>Ball taxminiy: rasmiy imtihonda jadval har safar biroz farq qiladi, Writing va Speaking’ni esa imtihon oluvchi baholaydi.</p><div class="actions"><button type="button" class="action secondary" id="mockNew">Boshidan ishlash</button><a class="action sun" href="#${r}/practice">Practice tests</a></div></div><section id="mockReview"></section><h2 class="section-title">Yozma ishlar</h2>${examWorks(M.writing)}`);
     $('mockNew').onclick = fresh;
-    box.querySelectorAll('[data-review]').forEach(b => { b.onclick = () => { const s = b.dataset.review; examAudio?.(); examTest($('mockReview'), {skill: s, parts: M[s].parts, run: {answers: run.answers[s]}, review: true}); $('mockReview').scrollIntoView({behavior: 'smooth', block: 'start'}); }; });
+    box.querySelectorAll('[data-review]').forEach(b => { b.onclick = () => { const s = b.dataset.review; examAudio?.(); examTest($('mockReview'), {skill: s, parts: M[s].parts, run: {answers: run.answers[s]}, review: true}); if (!document.documentElement.classList.contains('quiz-full')) $('mockReview').scrollIntoView({behavior: 'smooth', block: 'start'}); }; });
     if (!user && M.writing.tasks.some(t => writings[t.id])) $('mockReview').insertAdjacentHTML('beforebegin', '<p class="note">Yozma ishlaringizni o‘qituvchiga yuborish uchun tepadagi <b>Kirish</b> tugmasi orqali ism va familiyangizni yozing.</p>');
   }
   if (!run) intro();

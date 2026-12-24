@@ -420,6 +420,9 @@
             .right-pane { height: 52%; flex: none; }
         }
 
+        /* Test vaqtida matn va savollar butun ekranni egallaydi */
+        .container:has(#test-screen[style*="flex"]) { width:100%; max-width:none; margin:0; border-radius:0; box-shadow:none; }
+        .container #test-screen { height:100vh; height:100dvh; }
         .back-site { display:inline-block; margin-bottom:22px; padding:9px 16px; border-radius:12px; background:linear-gradient(90deg,#facc15,#fb923c); color:#1e1b4b; font-weight:800; text-decoration:none; }
         @media (max-width: 850px) {
             .container { width:100%; margin:0; border-radius:0; }
@@ -909,6 +912,7 @@ function saveScore(key, pct){
         document.getElementById('start-screen').style.display = 'none';
         document.getElementById('test-screen').style.display = 'flex';
         testing = true;
+        if (innerWidth > 850 && !document.fullscreenElement) toggleFull();
         startTimer();
     }
 
