@@ -120,7 +120,7 @@ function skillPage(key, level) {
   const groups = LEVELS.filter(l => !level || l === level).map(l => {
     const vs = all.filter(v => v.l === l), ts = texts.filter(t => t.level === l);
     if (!vs.length && !ts.length) return '';
-    return `<section class="level-group"><div class="level-head">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${vs.length ? `<div class="video-grid">${vs.map(v => videoCard(v, all.indexOf(v) + 1)).join('')}</div>` : ''}${ts.length ? `<h3 class="sub-title">Matnli dars va mini-testlar</h3>${list(ts)}` : ''}</section>`;
+    return `<section class="level-group"><div class="level-head">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${vs.length ? `<div class="video-grid">${vs.map(v => videoCard(v, all.indexOf(v) + 1)).join('')}</div>` : ''}${key === 'listening' && EXTERNAL[l] ? `<a class="lesson-row ext-link" href="#listening/${l}"><span class="lesson-num">${icon('listening')}</span><span class="grow"><b>${EXTERNAL[l][1]} formatidagi testlar</b><small>${EXTERNAL[l][2]} ta to‘liq test, audiosi va javoblari bilan</small></span><span class="row-go">Ochish</span></a>` : ''}${ts.length ? `<h3 class="sub-title">Matnli dars va mini-testlar</h3>${list(ts)}` : ''}</section>`;
   }).join('');
   return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har bir videodan keyin 12 savollik test bor.', listening: ' Videoni tinglang, keyin tushunganingizni testda tekshiring.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
     + `<div class="path-bar"><div class="path-progress"><span><b>${seen}</b> / ${all.length} videodars ko‘rildi</span>${meter(percent(seen, all.length))}</div>${levelChips('general/' + key, level)}</div>`
@@ -548,7 +548,28 @@ function offerPlacement() {
 /* ---------- Boshqa bo'limlar ---------- */
 const BOOKS = [['Primary Grade 1', '/primary-grade1/'], ['Primary Grade 2', '/primary-grade2/'], ['Primary Grade 3', '/primary-grade3/'], ['Primary Grade 4', '/primary-grade4/'], ['Primary Grade 5', '/primary-grade5/'], ['Smart Textbook 5', '/smart-textbook-grade5/'], ['Smart Textbook 6', '/smart-textbook-grade6/'], ['Smart Textbook 7', '/smart-textbook-grade7/'], ['Smart Textbook 9', '/smart-textbook-grade9/'], ['Smart Textbook 10', '/smart-textbook-grade10/'], ['Smart Textbook 11', '/smart-textbook-grade11/'], ['Smart Audio Textbook', '/smart-audio-textbook/'], ['Smart Club', '/smart-club/'], ['Smart Club 5–6', '/smart-club-56/']];
 const CAMBRIDGE = [['A1', 'Beginner Listening', ''], ['A2', 'KET · A2 Key', 'key'], ['B1', 'PET · B1 Preliminary', 'preliminary'], ['B2', 'FCE · B2 First', 'first'], ['C1', 'CAE · C1 Advanced', 'advanced']];
-const LISTENING_LINKS = {A2: 'https://englishpracticetest.net/practice-ket-a2-listening-tests-with-answers-and-audioscripts/', B1: 'https://englishpracticetest.net/practice-pet-b1-listening-tests-with-answers-and-audioscripts/', B2: 'https://engexam.info/fce-listening-practice-tests/', C1: 'https://engexam.info/cae-listening-practice-tests/'};
+const LISTENING_LINKS = {B2: 'https://engexam.info/fce-listening-practice-tests/', C1: 'https://engexam.info/cae-listening-practice-tests/'};
+// KET va PET testlari tashqi saytda ochiladi (ko‘chirilmagan). Shu qurilmada ochilgan testlar belgilab boriladi.
+const EXTERNAL = {A2: ['ket', 'KET', 44], B1: ['pet', 'PET', 36]};
+const externalUrl = (level, n) => `https://englishpracticetest.net/practice-${EXTERNAL[level][0]}-${level.toLowerCase()}-listening-test-${String(n).padStart(2, '0')}-with-answers-and-audioscripts/`;
+let opened = read('zea-student-opened', []);
+function externalList(level) {
+  const [key, name, count] = EXTERNAL[level], rows = Array.from({length: count}, (_, i) => i + 1);
+  const seen = n => opened.includes(`${key}-${n}`), next = rows.find(n => !seen(n));
+  return `<div class="panel-student"><h2>${count} ta ${name} testi</h2><p>Testni bosing, u yangi oynada ochiladi. Audio, 25 ta savol va javoblar o‘sha sahifada. Ishlab bo‘lgach, shu yerga qaytib, keyingisini oching.</p>${next ? `<a class="action sun" data-ext="${key}-${next}" href="${externalUrl(level, next)}" target="_blank" rel="noopener noreferrer">${next}-testni ochish ↗</a>` : ''}</div>
+  <div class="ext-grid">${rows.map(n => `<a class="lesson-row" data-ext="${key}-${n}" href="${externalUrl(level, n)}" target="_blank" rel="noopener noreferrer"><span class="lesson-num${seen(n) ? ' done' : ''}">${seen(n) ? icon('check') : n}</span><span class="grow"><b>${name} test ${n}</b><small>${seen(n) ? 'Ochilgan' : '25 savol'}</small></span><span class="row-go">↗</span></a>`).join('')}</div>
+  <p class="muted small">Testlar manbasi: <a href="https://englishpracticetest.net/" target="_blank" rel="noopener noreferrer">englishpracticetest.net</a>. Cambridge’ning rasmiy namunalari pastda.</p>`;
+}
+const markOpened = e => {
+  const a = e.target.closest('[data-ext]');
+  if (!a || (e.type === 'auxclick' && e.button !== 1) || opened.includes(a.dataset.ext)) return;
+  opened.push(a.dataset.ext);
+  store('zea-student-opened', opened);
+  // Havola avval ochilsin, keyin ro‘yxat yangilanadi
+  setTimeout(() => { if (['listening', 'general'].includes(route()[0])) { const y = scrollY; render(); scrollTo({top: y, behavior: 'instant'}); } }, 0);
+};
+main.addEventListener('click', markOpened);
+main.addEventListener('auxclick', markOpened);
 
 // Darajalar xaritasi: har bir orol General English'ning shu darajasini ochadi
 const STOPS = [[7, 58], [21, 40], [35, 60], [50, 36], [64, 52], [78, 27], [92, 16]];
@@ -580,10 +601,11 @@ function examPage(is) {
 }
 
 function listeningPage(level) {
-  if (!level) return head('Listening Library', 'Tinglash darajasini tanlang. Cambridge imtihonlari shu bo‘lim ichida.', '#home') + grid(CAMBRIDGE.map(([l, t]) => card(LISTENING_LINKS[l] || '#listening/' + l, t, LISTENING_LINKS[l] ? 'Audio, testlar va javoblar.' : 'Qisqa original audio mashqlari va imtihon materiallari.', l, 'listening')));
+  if (!level) return head('Listening Library', 'Tinglash darajasini tanlang. Cambridge imtihonlari shu bo‘lim ichida.', '#home') + grid(CAMBRIDGE.map(([l, t]) => card(LISTENING_LINKS[l] || '#listening/' + l, t, EXTERNAL[l] ? `${EXTERNAL[l][2]} ta test: audio, savollar va javoblar.` : LISTENING_LINKS[l] ? 'Audio, testlar va javoblar.' : 'Qisqa original audio mashqlari va imtihon materiallari.', l, 'listening')));
   const v = CAMBRIDGE.find(x => x[0] === level), link = LISTENING_LINKS[level];
   return head(v?.[1] || 'Listening', 'Savollarni o‘qing, tinglang, keyin javoblarni tekshiring.', '#listening')
     + (link ? `<div class="panel-student"><h2>${esc(v?.[1] || 'Listening')} practice</h2><p>Audio, savollar va javoblar tashqi saytda ochiladi.</p><a class="action" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Listening testlari ↗</a></div>` : '')
+    + (EXTERNAL[level] ? externalList(level) : '')
     + list(LESSONS.filter(l => l.skill === 'listening' && l.level === level))
     + (v?.[2] ? `<h2 class="section-title">Cambridge rasmiy tayyorlov</h2><div class="panel-student"><p>Rasmiy namunaviy testlar va audiolar manbasi. Materiallar Cambridge saytida ochiladi.</p><a class="action" href="https://www.cambridgeenglish.org/exams-and-tests/qualifications/${v[2]}/preparation/" target="_blank" rel="noopener noreferrer">Rasmiy materiallar ↗</a></div>` : '');
 }
@@ -820,9 +842,9 @@ function accountView() {
     if (!await sync()) { d.querySelector('.form-error').textContent = 'Natijalar hali saqlanmadi. Internetni tekshirib, qayta urinib ko‘ring.'; $('signOut').disabled = false; return; }
     clearTimeout(syncTimer);
     dirty = false;
-    user = null; progress = {}; watched = {}; tests = {}; unseen = []; placement = null; last = ''; lastVideo = '';
+    user = null; progress = {}; watched = {}; tests = {}; unseen = []; opened = []; placement = null; last = ''; lastVideo = '';
     keep();
-    ['zea-student-user', 'zea-student-last', 'zea-student-last-video', 'zea-placement-asked'].forEach(k => localStorage.removeItem(k));
+    ['zea-student-user', 'zea-student-last', 'zea-student-last-video', 'zea-placement-asked', 'zea-student-opened'].forEach(k => localStorage.removeItem(k));
     accountButton();
     location.hash = 'home';
     render();

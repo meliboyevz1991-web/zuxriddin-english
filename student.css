@@ -419,3 +419,7 @@ html.quiz-full{overflow:hidden}
 .tile.t3{background:#a3155f;box-shadow:0 6px 0 #710d41}
 @media(max-width:560px){.tiles.four .tile,.quiz-full .tiles.four .tile{min-height:56px;padding-block:10px}}
 .import{margin-top:28px;max-width:520px}.import summary{cursor:pointer;font-weight:700;padding:10px 0}.import label{display:grid;gap:6px;font-weight:700;margin:12px 0}
+
+/* KET va PET testlari ro'yxati */
+.ext-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:18px 0}.ext-link{margin-top:14px}
+@media(max-width:560px){.ext-grid{grid-template-columns:1fr 1fr}.ext-grid .lesson-row{padding:11px 10px;gap:9px}.ext-grid .lesson-row b{font-size:15px}}
