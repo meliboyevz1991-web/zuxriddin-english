@@ -565,3 +565,6 @@ main{--k1:#5a2be0;--k2:#a24bff}
 .gram-say:not(:empty){margin-top:6px}.gram-say .yes,.gram-test .good input{color:var(--ok)}.gram-say .no{color:var(--bad)}.gram-test .good input,.gram-test .good [aria-pressed=true]{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}.gram-test .bad input,.gram-test .bad [aria-pressed=true]{border-color:var(--bad);background:var(--bad-soft,#fde8ec);color:var(--bad)}
 #gramEnd{margin-top:18px}.gram-result{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--gold-soft);border-radius:18px;padding:16px 18px;outline:0}.gram-result :is(b,small){display:block}.gram-result b{font-size:19px}.gram-result small{line-height:1.45}
 @media(max-width:560px){.gram-go .action,#gramCheck,.gram-result .action{width:100%}.gram-table :is(th,td){padding:8px 10px;font-size:15px}.gram-test ol{padding-left:24px}}
+.gram-gap.wide{width:290px}
+.watch-main,.gram,.gram-test{min-width:0}.gram-test ol{grid-template-columns:minmax(0,1fr)}
+@media(max-width:560px){.gram-gap.wide{width:100%}}

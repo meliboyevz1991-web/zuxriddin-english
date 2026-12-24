@@ -141,7 +141,7 @@ function skillPage(key, level) {
     if (!vs.length && !ts.length) return '';
     return `<section class="level-group"><div class="level-head lv${LEVELS.indexOf(l)}">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${vs.length ? `<div class="video-grid">${vs.map(v => videoCard(v, all.indexOf(v) + 1)).join('')}</div>` : ''}${key === 'writing' ? guideGroups(l) : ''}${key === 'listening' && EXTERNAL[l] ? `<a class="lesson-row ext-link" href="#listening/${l}"><span class="lesson-num">${icon('listening')}</span><span class="grow"><b>${EXTERNAL[l][1]} formatidagi testlar</b><small>${EXTERNAL[l][2]} ta to‘liq test, audiosi va javoblari bilan</small></span><span class="row-go">Ochish</span></a>` : ''}${ts.length ? `<h3 class="sub-title">Matnli dars va mini-testlar</h3>${list(ts)}` : ''}</section>`;
   }).join('');
-  return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har birida video va 12 savollik test bor. A0, A1 va A2 mavzularida o‘zbekcha tushuntirish va qo‘shimcha mashqlar ham bor.', listening: ' Videoni tinglang, keyin tushunganingizni testda tekshiring.', speaking: ' Har birida video va gapirish mashqlari: ovozingizni yozib, namuna bilan solishtirasiz.', writing: ' Har birida video, mashqlar va o‘qituvchi tekshiradigan yozma topshiriq bor.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
+  return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har birida video, o‘zbekcha tushuntirish, mashqlar va 12 savollik test bor.', listening: ' Videoni tinglang, keyin tushunganingizni testda tekshiring.', speaking: ' Har birida video va gapirish mashqlari: ovozingizni yozib, namuna bilan solishtirasiz.', writing: ' Har birida video, mashqlar va o‘qituvchi tekshiradigan yozma topshiriq bor.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
     + `<div class="path-bar"><div class="path-progress"><span><b>${seen}</b> / ${all.length} videodars ko‘rildi</span>${meter(percent(seen, all.length))}</div>${levelChips('general/' + key, level)}</div>`
     + (groups || '<p class="note">Bu daraja uchun video hali yo‘q. Boshqa darajani tanlang.</p>');
 }
@@ -368,6 +368,8 @@ function grammarHtml(v) {
 }
 // Qisqa va to'liq shakllar bir xil hisoblanadi: don't = do not, I'm = I am
 const gramNorm = s => bare(s).replace(/,/g, '').replace(/\bcannot\b|\bcan't/g, 'can not').replace(/\bwon't/g, 'will not').replace(/n't\b/g, ' not').replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\b(he|she|it|that|there|what|who|where|let)'s\b/g, (m, w) => w === 'let' ? m : w + ' is').replace(/\s+/g, ' ').trim();
+// To'g'ri javobning qisqargan variantlari ham qabul qilinadi: had seen = 'd seen, she has = she's
+const gramForms = r => [r, r.replace(/^(has|is) /, "'s "), r.replace(/^(had|would) /, "'d "), r.replace(/\b(I|you|he|she|we|they) (had|would)\b/gi, "$1'd"), r.replace(/\b(he|she|it) has\b/gi, "$1's")];
 function bindGrammar(v) {
   const box = $('gramTest'), g = parseGrammar(v.id), items = g.parts.flatMap(p => p[1]), mark = q => esc(q).replace(/\*(.+?)\*/g, '<u>$1</u>');
   function draw() {
@@ -376,7 +378,7 @@ function bindGrammar(v) {
       const i = n++;
       if (q.type === '?') return `<li data-q="${i}"><p lang="en" id="gq${i}">${mark(q.q).replace('___', '<span class="blank"></span>')}</p><div class="gram-opts" role="group" aria-labelledby="gq${i}">${shuffle([q.right[0], ...q.wrong]).map(o => `<button type="button" class="chip" data-o="${esc(o)}" aria-pressed="false">${esc(o)}</button>`).join('')}</div><div class="gram-say"></div></li>`;
       const input = `<input type="text" lang="en" aria-label="${i + 1}-javob" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="140"`;
-      return `<li data-q="${i}"><p lang="en">${q.type === '_' ? mark(q.q).replace('___', `${input} class="gram-gap">`) : mark(q.q)}</p>${q.type === '_' ? '' : `${input} class="gram-line" placeholder="Gapni to‘liq yozing">`}<div class="gram-say"></div></li>`;
+      return `<li data-q="${i}"><p lang="en">${q.type === '_' ? mark(q.q).replace('___', `${input} class="gram-gap${q.right[0].length > 16 ? ' wide' : ''}">`) : mark(q.q)}</p>${q.type === '_' ? '' : `${input} class="gram-line" placeholder="Gapni to‘liq yozing">`}<div class="gram-say"></div></li>`;
     }).join('')}</ol>`).join('')}<p class="read-warn" id="gramWarn" role="alert"></p><div id="gramEnd"><button type="button" class="action" id="gramCheck">Tekshirish</button></div>`;
     let warned = false;
     const li = i => box.querySelector(`[data-q="${i}"]`), given = i => items[i].type === '?' ? li(i).querySelector('[aria-pressed=true]')?.dataset.o || '' : li(i).querySelector('input').value.trim();
@@ -388,7 +390,7 @@ function bindGrammar(v) {
       if (empty.length && !warned) { warned = true; $('gramWarn').textContent = `${empty.length} ta mashq javobsiz: ${empty.map(i => i + 1).join(', ')}. To‘ldiring yoki shunday tekshirish uchun tugmani yana bosing.`; return; }
       let right = 0;
       items.forEach((q, i) => {
-        const a = given(i), ok = q.type === '?' ? a === q.right[0] : !!a && q.right.some(r => gramNorm(r) === gramNorm(a));
+        const a = given(i), ok = q.type === '?' ? a === q.right[0] : !!a && q.right.some(r => gramForms(r).some(f => gramNorm(f) === gramNorm(a)));
         if (ok) right++;
         li(i).classList.add(ok ? 'good' : 'bad');
         li(i).querySelectorAll('button, input').forEach(x => { x.disabled = true; });

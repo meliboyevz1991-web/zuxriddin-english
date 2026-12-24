@@ -1,7 +1,7 @@
 // Grammatika: yozma tushuntirish va mashqlar (Destination uslubida, hamma gaplar original). Kalit: videos.js dagi grammar id.
 // 1-qator: qisqa izoh. + qachon ishlatiladi|misol|tarjima. | jadval qatori (birinchisi sarlavha). x xato|to'g'ri|sabab.
 // Mashqlar: = bo'lim sarlavhasi. ? tanlash: gap|to'g'ri|xato|xato. _ yozish: gap|javob / boshqa javob. ~ gapni to'liq yozish: berilgan|javob / boshqa javob.
-// Mashqlar soni: A0 – 10, A1 – 12, A2 – 15.
+// Mashqlar soni: A0 – 10, A1 – 12, A2 – 15, B1 – 16, B2 – 18, C1 – 20.
 window.ZA_GRAMMAR = {
 'grammar-this-is-that-is': `Bir narsani ko‘rsatib aytganda this, that, these, those ishlatamiz. Ikki savol bering: narsa yaqinmi yoki uzoqmi? Bittami yoki ko‘pmi?
 + This: bitta, yaqin|This is my phone.|Bu mening telefonim.
@@ -673,5 +673,921 @@ _ I’m ___ tired to go out tonight.|too
 ~ He is too young to drive. (old enough) → He isn’t …|He isn’t old enough to drive. / He is not old enough to drive.
 ~ The box isn’t light enough to carry. (heavy) → The box is …|The box is too heavy to carry.
 ~ The room isn’t big enough for us. (small) → The room is …|The room is too small for us.
-~ I’m not enough strong to lift it. (xatoni tuzating)|I’m not strong enough to lift it. / I am not strong enough to lift it.`
+~ I’m not enough strong to lift it. (xatoni tuzating)|I’m not strong enough to lift it. / I am not strong enough to lift it.`,
+'grammar-used-to': `Used to ilgari bo‘lgan, lekin hozir yo‘q odat yoki holatni bildiradi. O‘zbekchadagi “-ar edi” ga yaqin: I used to play here – ilgari shu yerda o‘ynardim (hozir o‘ynamayman).
++ Ilgarigi odat|I used to walk to school.|Ilgari maktabga piyoda borardim.
++ Ilgarigi holat|This café used to be a bank.|Bu kafe ilgari bank edi.
++ Ilgari bo‘lmagan narsa|I didn’t use to like olives.|Ilgari zaytunni yoqtirmas edim.
++ Savol|Did you use to have long hair?|Ilgari sochingiz uzun bo‘lganmi?
+|Darak|Inkor|Savol
+|I used to swim.|I didn’t use to swim.|Did you use to swim?
+|She used to live here.|She didn’t use to live here.|Did she use to live here?
+x I use to smoke when I was young.|I used to smoke when I was young.|Darak gapda doim used, -d bilan.
+x Did you used to work here?|Did you use to work here?|did bor joyda -d tushadi.
+x I used to go to Rome in 2015.|I went to Rome in 2015.|Bir marta bo‘lgan ishga Past Simple kerak.
+= A. To‘g‘ri javobni tanlang
+? My dad ___ a beard, but he shaved it off.|used to have|use to have|used having
+? ___ you use to walk to school?|Did|Do|Were
+? We didn’t ___ have the internet at home.|use to|used to|using to
+? I ___ my leg when I was ten.|broke|used to break|use to break
+? There ___ a cinema here. Now it’s a supermarket.|used to be|used to|was used be
+= B. used to va qavsdagi fe’l bilan yozing
+_ My grandmother ___ in a factory. Now she is retired. (work)|used to work
+_ I ___ coffee, but now I drink three cups a day. (not like)|didn’t use to like / did not use to like
+_ Did they ___ near the sea? (live)|use to live
+_ People ___ letters. Now they send messages. (write)|used to write
+_ She ___ so confident. She was very shy as a child. (not be)|didn’t use to be / did not use to be
+_ Where did you ___ when you were a child? (play)|use to play
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ He was a teacher, but he isn’t now. → He ___ a teacher.|used to be
+_ I didn’t eat fish as a child, but I do now. → I ___ fish.|didn’t use to eat / did not use to eat
+_ We don’t play chess any more. → We ___ chess.|used to play
+~ Did he used to play football? (xatoni tuzating)|Did he use to play football?
+~ I use to have a bike. (xatoni tuzating)|I used to have a bike.`,
+'grammar-present-perfect': `Present Perfect o‘tmish bilan hozirni bog‘laydi. Ish qachon bo‘lgani emas, uning hozirgi natijasi yoki tajriba muhim. I’ve lost my key degan odam hozir uyga kira olmayapti.
++ Hozirgi natija|I’ve lost my key.|Kalitimni yo‘qotib qo‘ydim (hozir yo‘q).
++ Hayotiy tajriba|Have you ever been to India?|Hech Hindistonda bo‘lganmisiz?
++ Hozirgacha davom etgan holat|We’ve lived here for ten years.|Bu yerda o‘n yildan beri yashaymiz.
++ Yangilik|She’s just had a baby.|U yaqindagina farzand ko‘rdi.
+|So‘z|O‘rni|Misol
+|ever, never|have dan keyin|I’ve never seen snow.
+|just, already|have dan keyin|He’s already left.
+|yet|inkor va savol oxirida|Have you finished yet?
+|for|davomiylik|for three days, for a long time
+|since|boshlangan vaqt|since Monday, since 2015
+x I have saw this film.|I have seen this film.|have dan keyin fe’lning 3-shakli.
+x I know him since 2010.|I have known him since 2010.|Hozirgacha davom etsa, Present Perfect.
+x She has gone to Paris twice.|She has been to Paris twice.|Borib qaytgan bo‘lsa been, hali o‘sha yerda bo‘lsa gone.
+= A. To‘g‘ri javobni tanlang
+? I haven’t done my homework ___.|yet|already|just
+? They have been married ___ 2008.|since|for|from
+? Have you ___ eaten sushi?|ever|yet|never
+? Where’s Dad? – He has ___ to the shop. He’ll be back soon.|gone|been|went
+? We’ve known each other ___ a long time.|for|since|in
+= B. Qavsdagi fe’lni Present Perfect da yozing
+_ I ___ my arm, so I can’t play. (break)|have broken
+_ She ___ her room yet. It’s a mess. (not clean)|hasn’t cleaned / has not cleaned
+_ Have they ever ___ in a plane? – No, never. (fly)|flown
+_ My brother ___ three languages so far. (learn)|has learned / has learnt
+_ We ___ that restaurant before. Is it good? (never try)|have never tried
+_ Look! Somebody ___ the window. (open)|has opened
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ I moved here in 2019 and I still live here. → I ___ here since 2019. (live)|have lived / have been living
+_ This is my first visit to London. → I ___ to London before. (never)|have never been
+_ He left a moment ago. → He has ___ left.|just
+~ I have already did it. (xatoni tuzating)|I have already done it.
+~ She has worked here since five years. (xatoni tuzating)|She has worked here for five years.`,
+'grammar-present-perfect-or-past-simple': `Ikkalasi ham o‘tgan ish haqida. Farqi bitta savolda: qachon bo‘lgani aytilganmi va u vaqt tugaganmi? Ha bo‘lsa, Past Simple. Vaqt aytilmasa yoki hali tugamagan bo‘lsa, Present Perfect.
++ Aniq o‘tgan vaqt|I saw Ali yesterday.|Kecha Alini ko‘rdim.
++ Vaqti aytilmagan|I have seen this film.|Bu filmni ko‘rganman.
++ Tugamagan vaqt|I’ve had two coffees today.|Bugun ikki piyola kofe ichdim.
++ Avval tajriba, keyin tafsilot|I’ve been to Turkey. I went there in 2022.|Turkiyada bo‘lganman. U yerga 2022-yilda borganman.
+|Past Simple|Present Perfect
+|yesterday, last week, in 2010|ever, never, just, already, yet
+|two days ago, when I was a child|today, this week (hali tugamagan)
+|When did you …?|How long have you …?
+|He lived here for a year. (endi yashamaydi)|He has lived here for a year. (hozir ham yashaydi)
+x I have seen him yesterday.|I saw him yesterday.|yesterday tugagan vaqt.
+x When have you arrived?|When did you arrive?|When aniq vaqtni so‘raydi.
+x Did you ever eat snails? (tajriba)|Have you ever eaten snails?|Hayotiy tajribaga Present Perfect.
+= A. To‘g‘ri javobni tanlang
+? I ___ my passport last week.|lost|have lost|lose
+? ___ you ever met a famous person?|Have|Did|Do
+? She ___ here since Monday.|has been|was|is
+? When ___ you buy this car?|did|have|were
+? Shakespeare ___ many plays.|wrote|has written|has wrote
+= B. Qavsdagi fe’lni to‘g‘ri zamonda yozing
+_ We ___ to a new flat in March. (move)|moved
+_ I ___ this book three times, and I still love it. (read)|have read
+_ He ___ his homework two hours ago. (finish)|finished
+_ They ___ yet, so let’s wait. (not arrive)|haven’t arrived / have not arrived
+_ My grandfather ___ in a mine when he was young. (work)|worked
+_ How long ___ your best friend? (you, know)|have you known
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ I bought this phone a year ago. → I ___ this phone for a year. (have)|have had
+_ She started her job in May. → She has had her job ___ May.|since
+_ We last saw him in 2020. → We ___ him since 2020. (not see)|haven’t seen / have not seen
+~ I have been to the cinema last night. (xatoni tuzating)|I went to the cinema last night. / I was at the cinema last night.
+~ Did you ever been to Spain? (xatoni tuzating)|Have you ever been to Spain?`,
+'grammar-present-perfect-continuous': `Bu zamon ish qancha vaqtdan beri davom etayotganini ta’kidlaydi. Tuzilishi: have yoki has + been + fe’l-ing. O‘zbekcha “uch soatdan beri kutyapman” degan ma’noga juda mos.
++ Hozirgacha davom etayotgan ish|I’ve been waiting for an hour.|Bir soatdan beri kutyapman.
++ Hozir ko‘rinib turgan sabab|You’re red. Have you been running?|Qizarib ketibsan. Yugurdingmi?
++ Oxirgi paytlardagi odat|She’s been sleeping badly.|Oxirgi paytlarda yomon uxlayapti.
+|Present Perfect|Present Perfect Continuous
+|Natija yoki son: I’ve read three books.|Jarayon: I’ve been reading all day.
+|Tugagan: I’ve painted the door.|Tugamagan bo‘lishi mumkin: I’ve been painting the door.
+|Holat fe’li: I’ve known him for years.|know, like, believe bilan ishlatilmaydi
+x I am learning English for two years.|I have been learning English for two years.|for va since bilan Present Continuous emas.
+x I have been knowing her for years.|I have known her for years.|know -ing olmaydi.
+x I’ve been writing five emails.|I’ve written five emails.|Soni aytilsa, oddiy Present Perfect.
+= A. To‘g‘ri javobni tanlang
+? How long have you ___ the guitar?|been playing|playing|been played
+? I’m tired because I ___ all day.|’ve been working|work|’m working
+? She has ___ two novels.|written|been writing|wrote
+? It has been snowing ___ this morning.|since|for|from
+? We ___ him for ages.|’ve known|’ve been knowing|know
+= B. Qavsdagi fe’lni Present Perfect Continuous da yozing
+_ They ___ TV since lunch. (watch)|have been watching
+_ My sister ___ for a job for two months. (look)|has been looking
+_ Your eyes are red. Have you ___? (cry)|been crying
+_ I ___ well recently. (not feel)|haven’t been feeling / have not been feeling
+_ How long has it ___? (rain)|been raining
+_ He ___ this car for ten years. It’s very old. (drive)|has been driving
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ I started learning French in May. → I ___ French since May.|have been learning
+_ She began to cook two hours ago and she is still cooking. → She ___ for two hours.|has been cooking
+_ It started raining at noon. It’s still raining. → It has been raining ___ noon.|since
+~ We are waiting here since six o’clock. (xatoni tuzating)|We have been waiting here since six o’clock.
+~ He has been drinking four cups of tea. (xatoni tuzating)|He has drunk four cups of tea.`,
+'grammar-modal-verbs-must-have-to-should': `Bu fe’llar majburiyat va maslahatni bildiradi. Eng muhim farq inkorda: mustn’t “mumkin emas”, don’t have to esa “shart emas, xohlasangiz qiling” degani.
++ must: o‘zim zarur deb bilaman|I must call Mum today.|Bugun onamga qo‘ng‘iroq qilishim kerak.
++ have to: qoida yoki vaziyat talab qiladi|I have to wear a uniform at work.|Ishda forma kiyishim shart.
++ should: maslahat|You should see a doctor.|Shifokorga borganingiz ma’qul.
++ mustn’t: taqiq|You mustn’t park here.|Bu yerga mashina qo‘yish mumkin emas.
+| |must|have to|should
+|Darak|I must go|I have to go, she has to go|I should go
+|Inkor|mustn’t (mumkin emas)|don’t have to (shart emas)|shouldn’t (yaxshi emas)
+|O‘tgan zamon|–|had to|–
+|Savol|–|Do I have to go?|Should I go?
+x You must to stop.|You must stop.|must va should dan keyin to yo‘q.
+x She have to work.|She has to work.|she bilan has to.
+x I must work late yesterday.|I had to work late yesterday.|O‘tgan zamonda had to.
+= A. To‘g‘ri javobni tanlang
+? You ___ smoke in the hospital. It’s not allowed.|mustn’t|don’t have to|shouldn’t to
+? Tomorrow is a holiday. We ___ go to school.|don’t have to|mustn’t|haven’t to
+? You look ill. You ___ go home.|should|should to|ought
+? My brother ___ get up at five for work.|has to|have to|must to
+? ___ I have to bring my passport?|Do|Must|Should
+= B. must, mustn’t, have to (kerakli shaklda), should yoki shouldn’t yozing
+_ The tickets are free, so you ___ pay. (shart emas)|don’t have to / do not have to / needn’t / don’t need to
+_ Yesterday we ___ walk home because there were no buses. (majbur bo‘ldik)|had to
+_ You ___ eat so many sweets. It’s bad for your teeth. (maslahat)|shouldn’t / should not
+_ She ___ wear glasses to read. (majbur)|has to / must
+_ You ___ touch that wire! It’s dangerous. (taqiq)|mustn’t / must not
+_ I think you ___ talk to your teacher. (maslahat)|should
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ It isn’t necessary for him to come. → He ___ come. (have)|doesn’t have to / does not have to
+_ It was necessary for me to wait. → I ___ wait. (have)|had to
+_ My advice is to take a taxi. → You ___ take a taxi.|should
+~ He musts finish it today. (xatoni tuzating)|He must finish it today.
+~ Did you must work last weekend? (xatoni tuzating)|Did you have to work last weekend?`,
+'grammar-question-tags': `Question tag gap oxiridagi qisqa savol: “shunday emasmi?”, “to‘g‘rimi?”. O‘zbekchada bitta ibora hamma gapga mos keladi, inglizchada esa u gapning fe’liga qarab o‘zgaradi.
++ Gap bo‘lishli, tag inkor|You are tired, aren’t you?|Charchagansan, shunday emasmi?
++ Gap inkor, tag bo‘lishli|He doesn’t drive, does he?|U mashina haydamaydi, to‘g‘rimi?
++ Yordamchi fe’l yo‘q bo‘lsa do, does, did|She sings well, doesn’t she?|U yaxshi kuylaydi, a?
+|Gapdagi fe’l|Tag
+|is, are, was, were|isn’t he, aren’t they, wasn’t it
+|can, will, should, have (+3-shakl)|can’t you, won’t she, shouldn’t we, haven’t they
+|works / work / worked|doesn’t he / don’t you / didn’t she
+|I am …|aren’t I?
+|Let’s …|shall we?
+|Open the door …|will you?
+x She likes tea, isn’t she?|She likes tea, doesn’t she?|likes fe’liga does mos keladi.
+x Your brother is here, isn’t your brother?|Your brother is here, isn’t he?|Tagda doim olmosh.
+x You never eat meat, don’t you?|You never eat meat, do you?|never gapni inkor qiladi, tag bo‘lishli.
+= A. To‘g‘ri tagni tanlang
+? It’s a lovely day, ___?|isn’t it|is it|doesn’t it
+? You can’t swim, ___?|can you|can’t you|do you
+? They went home early, ___?|didn’t they|weren’t they|don’t they
+? Let’s have a break, ___?|shall we|will we|don’t we
+? Your parents live in Khiva, ___?|don’t they|aren’t they|doesn’t they
+= B. Tagni yozing
+_ She has finished her exams, ___?|hasn’t she
+_ You will help me, ___?|won’t you
+_ He wasn’t at school, ___?|was he
+_ Laylo speaks Turkish, ___?|doesn’t she
+_ I’m your best friend, ___?|aren’t I
+_ There isn’t any milk, ___?|is there
+= C. Tagni yozing yoki xatoni tuzating
+_ Nobody called, ___?|did they
+_ You’ve never been to Paris, ___?|have you
+_ Close the window, ___?|will you / would you / can you / could you / won’t you
+~ He plays tennis, isn’t he? (xatoni tuzating)|He plays tennis, doesn’t he?
+~ Your sister can drive, can’t your sister? (xatoni tuzating)|Your sister can drive, can’t she?`,
+'grammar-zero-and-first-conditional': `Ikkalasi ham haqiqiy, bo‘lishi mumkin bo‘lgan shart haqida. Zero doim shunday bo‘ladigan narsa, First esa kelajakdagi bitta aniq vaziyat.
++ Zero: doimiy haqiqat|If you heat ice, it melts.|Muzni isitsangiz, eriydi.
++ First: kelajakdagi natija|If it rains, we will stay at home.|Yomg‘ir yog‘sa, uyda qolamiz.
++ unless = if not|You’ll be late unless you hurry.|Shoshmasang, kechikasan.
++ Buyruq bilan|If you see Ali, tell him to call me.|Alini ko‘rsang, menga qo‘ng‘iroq qilsin.
+| |If qismi|Natija
+|Zero|if + Present Simple|Present Simple
+|First|if + Present Simple|will / can / may + fe’l
+|Vergul|if boshida bo‘lsa vergul bor|if o‘rtada bo‘lsa vergul yo‘q
+x If it will rain, I’ll stay at home.|If it rains, I’ll stay at home.|if dan keyin will qo‘yilmaydi.
+x Unless you don’t study, you’ll fail.|Unless you study, you’ll fail.|unless ning o‘zi inkor.
+x When you will come, call me.|When you come, call me.|when, before, after, until dan keyin ham will yo‘q.
+= A. To‘g‘ri javobni tanlang
+? If you ___ now, you’ll catch the bus.|leave|will leave|left
+? Plants die if they ___ water.|don’t get|won’t get|didn’t get
+? I ___ you if I hear any news.|’ll call|call|called
+? We can’t start ___ everybody is here.|unless|if|when
+? If you ___ red and white, you get pink.|mix|will mix|mixed
+= B. Qavsdagi fe’lni to‘g‘ri shaklda yozing
+_ If she ___ the exam, her parents will be proud. (pass)|passes
+_ I ___ very sad if you don’t come. (be)|will be
+_ If you ___ too much, you feel sick. (eat)|eat
+_ He won’t come unless you ___ him. (invite)|invite
+_ If we don’t hurry, we ___ the beginning of the film. (miss)|will miss
+_ What will you do if the shop ___ closed? (be)|is
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ If you don’t wear a coat, you’ll be cold. → You’ll be cold ___ you wear a coat.|unless
+_ Study hard and you’ll pass. → If you ___ hard, you’ll pass.|study
+_ Don’t touch it or you’ll burn your hand. → If you touch it, you ___ your hand.|will burn / 'll burn
+~ If I will see her, I’ll tell her. (xatoni tuzating)|If I see her, I’ll tell her.
+~ I’ll wait here until you will come back. (xatoni tuzating)|I’ll wait here until you come back.`,
+'grammar-second-conditional': `Second Conditional hozirgi yoki kelajakdagi xayoliy vaziyat: aslida bunday emas yoki bo‘lishi qiyin. Fe’l o‘tgan zamonda turadi, lekin gap o‘tmish haqida emas.
++ Xayoliy vaziyat|If I had wings, I would fly.|Qanotim bo‘lsa, uchardim.
++ Bo‘lishi qiyin narsa|If I won a million, I’d buy an island.|Million yutsam, orol sotib olardim.
++ Maslahat|If I were you, I’d apologise.|O‘rningda bo‘lsam, uzr so‘rardim.
+| |If qismi|Natija
+|Tuzilishi|if + Past Simple|would + fe’l
+|To be|if I / he / she were|would be
+|Ehtimol|if + Past Simple|could / might + fe’l
+|First bilan farqi|If I have time (bo‘lishi mumkin)|If I had time (vaqtim yo‘q)
+x If I would have money, I would travel.|If I had money, I would travel.|if qismida would bo‘lmaydi.
+x If I was you, I will go.|If I were you, I would go.|Maslahatda were va would.
+x If he knew, he would told us.|If he knew, he would tell us.|would dan keyin fe’l asl holida.
+= A. To‘g‘ri javobni tanlang
+? If I ___ more time, I would learn Chinese.|had|have|would have
+? She ___ happier if she changed her job.|would be|will be|was
+? If I ___ you, I wouldn’t buy it.|were|am|would be
+? What would you do if you ___ a wolf?|met|meet|would meet
+? If we lived by the sea, we ___ every day.|could swim|can swim|swam
+= B. Qavsdagi fe’lni to‘g‘ri shaklda yozing
+_ If he ___ so far away, we would see him more often. (not live)|didn’t live / did not live
+_ I ___ you if I knew the answer. (tell)|would tell
+_ If you ___ a car, you wouldn’t need the bus. (have)|had
+_ Where ___ if you could live anywhere? (you, live)|would you live
+_ If they ___ harder, they’d win more games. (train)|trained
+_ She ___ so tired if she went to bed earlier. (not be)|wouldn’t be / would not be
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ I don’t have a garden, so I can’t grow tomatoes. → If I ___ a garden, I could grow tomatoes.|had
+_ He is shy, so he doesn’t talk to people. → If he ___ shy, he would talk to people.|weren’t / wasn’t / were not / was not
+_ My advice is to sell the car. → If I were you, I ___ the car.|would sell
+~ If I would be rich, I would help people. (xatoni tuzating)|If I were rich, I would help people. / If I was rich, I would help people.
+~ I would come if you will invite me. (xatoni tuzating)|I would come if you invited me.`,
+'grammar-passive-voice': `Majhul nisbatda ishni kim qilgani emas, narsaga nima bo‘lgani muhim: The window was broken – deraza singan, kim sindirgani noma’lum yoki muhim emas.
++ Bajaruvchi noma’lum|My bike was stolen.|Velosipedimni o‘g‘irlab ketishdi.
++ Bajaruvchi aniq, aytish shart emas|English is spoken here.|Bu yerda inglizcha gaplashiladi.
++ Bajaruvchi muhim bo‘lsa by|The song was written by my friend.|Bu qo‘shiqni do‘stim yozgan.
+|Zamon|Faol|Majhul
+|Present Simple|They clean it.|It is cleaned.
+|Past Simple|They cleaned it.|It was cleaned.
+|Present Continuous|They are cleaning it.|It is being cleaned.
+|Present Perfect|They have cleaned it.|It has been cleaned.
+|will, can, must|They will clean it.|It will be cleaned.
+x The house built in 1990.|The house was built in 1990.|to be tushib qolgan.
+x The letter was wrote by Tom.|The letter was written by Tom.|3-shakl kerak.
+x The accident was happened at night.|The accident happened at night.|happen, die, arrive majhul bo‘lmaydi.
+= A. To‘g‘ri javobni tanlang
+? This cheese ___ in Holland.|is made|makes|is making
+? The thief ___ last night.|was caught|caught|is caught
+? The bridge ___ next year.|will be repaired|will repair|is repaired
+? My car ___ at the moment, so I came by bus.|is being fixed|is fixing|has fixed
+? The room hasn’t ___ yet.|been cleaned|cleaned|be cleaned
+= B. Qavsdagi fe’lni majhul nisbatda yozing
+_ These phones ___ in Korea. (make, hozirgi oddiy)|are made
+_ America ___ in 1492. (discover)|was discovered
+_ All the tickets ___. There are none left. (sell, Present Perfect)|have been sold
+_ The results ___ tomorrow. (announce)|will be announced
+_ Medicines must ___ in a cool place. (keep)|be kept
+_ We ___ to the party, so we stayed at home. (not invite)|weren’t invited / were not invited
+= C. Majhul shaklga o‘tkazing yoki xatoni tuzating
+_ They grow cotton here. → Cotton ___ here.|is grown
+_ A dog bit my brother. → My brother ___ by a dog.|was bitten
+_ Someone has taken my pen. → My pen ___.|has been taken
+~ This book was wrote in 1950. (xatoni tuzating)|This book was written in 1950.
+~ The film was made from a young director. (xatoni tuzating)|The film was made by a young director.`,
+'grammar-relative-clauses-who-which-that': `Bu gaplar otni aniqlashtiradi: qaysi odam? qaysi narsa? O‘zbekchada aniqlovchi oldin keladi (qo‘shnida yashaydigan odam), inglizchada esa keyin: the man who lives next door.
++ who, that: odam|The girl who sits next to me is from Nukus.|Yonimda o‘tiradigan qiz Nukusdan.
++ which, that: narsa|This is the bag which I bought.|Bu men sotib olgan sumka.
++ where: joy|That’s the park where we met.|Bu biz uchrashgan park.
++ whose: kimning|I know a boy whose father is a pilot.|Otasi uchuvchi bo‘lgan bolani taniyman.
+|Vergulsiz|Vergul bilan
+|Aynan qaysi biri ekanini aytadi|Qo‘shimcha ma’lumot, olib tashlasa bo‘ladi
+|The man who called is my uncle.|My uncle, who is 50, called.
+|that ishlatsa bo‘ladi|that ishlatilmaydi
+|who / which tushishi mumkin: the film (that) I saw|Tushib qolmaydi
+x The man which called you is here.|The man who called you is here.|Odamga which emas.
+x The book that I read it was good.|The book that I read was good.|it ortiqcha.
+x My dad, that is a chef, cooks well.|My dad, who is a chef, cooks well.|Verguldan keyin that yo‘q.
+= A. To‘g‘ri so‘zni tanlang
+? The woman ___ lives upstairs is a singer.|who|which|whose
+? I like stories ___ have a happy ending.|which|who|where
+? Is this the shop ___ you bought your shoes?|where|which|that
+? He’s the student ___ phone was stolen.|whose|who|who’s
+? Paris, ___ is the capital of France, is very beautiful.|which|that|where
+= B. who, which, where yoki whose yozing
+_ That’s the hotel ___ we stayed last summer.|where
+_ I have a neighbour ___ dog never stops barking.|whose
+_ My cousin, ___ lives in Canada, is visiting us.|who
+_ The laptop ___ is on the desk is mine.|which / that
+_ The people ___ work here are very friendly.|who / that
+_ This cake, ___ my sister made, is delicious.|which
+= C. Ikki gapni bitta qilib to‘ldiring yoki xatoni tuzating
+_ I met a man. He speaks six languages. → I met a man ___ six languages.|who speaks / that speaks
+_ This is the house. I was born there. → This is the house ___ born.|where I was
+_ She has a friend. Her mother is a judge. → She has a friend ___ a judge.|whose mother is
+~ The film which I saw it was boring. (xatoni tuzating)|The film which I saw was boring. / The film that I saw was boring. / The film I saw was boring.
+~ I know the boy which won the race. (xatoni tuzating)|I know the boy who won the race. / I know the boy that won the race.`,
+'grammar-gerund-or-infinitive': `Ikki fe’l yonma-yon kelsa, ikkinchisi yo -ing, yo to bilan bo‘ladi. Buni birinchi fe’l hal qiladi. Umumiy qoida kam, shuning uchun eng ko‘p uchraydiganlarini guruhlab yodlang.
++ enjoy, finish, avoid, mind + -ing|I enjoy cooking.|Ovqat pishirishni yoqtiraman.
++ Predlogdan keyin -ing|She is good at drawing.|U rasm chizishga usta.
++ want, decide, hope, promise + to|I decided to stay.|Qolishga qaror qildim.
++ Maqsad: to + fe’l|I went out to buy bread.|Non olgani chiqdim.
+|Fe’l|-ing bilan|to bilan
+|stop|stop smoking (chekishni tashlamoq)|stop to smoke (chekish uchun to‘xtamoq)
+|remember|remember locking (qulflaganini eslamoq)|remember to lock (qulflashni unutmaslik)
+|try|try calling (sinab ko‘rmoq)|try to call (harakat qilmoq)
+|like, love, start|like swimming|like to swim (ma’no deyarli bir xil)
+x I enjoy to read.|I enjoy reading.|enjoy dan keyin -ing.
+x She is interested in learn Korean.|She is interested in learning Korean.|Predlogdan keyin -ing.
+x I went to the shop for buy milk.|I went to the shop to buy milk.|Maqsad to bilan aytiladi.
+= A. To‘g‘ri javobni tanlang
+? Would you mind ___ the window?|closing|to close|close
+? We hope ___ you soon.|to see|seeing|see
+? He left without ___ goodbye.|saying|to say|say
+? Remember ___ your medicine tonight.|to take|taking|take
+? It stopped ___, so we went out.|raining|to rain|rain
+= B. Qavsdagi fe’lni -ing yoki to bilan yozing
+_ They agreed ___ us. (help)|to help
+_ I can’t imagine ___ without music. (live)|living
+_ My sister is afraid of ___. (fly)|flying
+_ He promised ___ late again. (not be)|not to be
+_ Have you finished ___ the newspaper? (read)|reading
+_ She’s learning ___ a car. (drive)|to drive
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ I don’t smoke any more. → I’ve stopped ___.|smoking
+_ I will definitely call, he said. → He promised ___.|to call
+_ Swimming is something I love. → I’m very fond of ___.|swimming
+~ I look forward to meet you. (xatoni tuzating)|I look forward to meeting you.
+~ I want that you help me. (xatoni tuzating)|I want you to help me.`,
+'grammar-be-used-to-and-get-used-to': `Uchta o‘xshash qolip bor va ularni ko‘pchilik adashtiradi. Used to + fe’l ilgarigi odat. Be used to ko‘nikib bo‘lgan holat. Get used to esa ko‘nikish jarayoni.
++ be used to: ko‘nikkanman|I’m used to getting up early.|Erta turishga o‘rganganman.
++ get used to: ko‘nikyapman|I’m getting used to my new job.|Yangi ishimga ko‘nikib boryapman.
++ used to + fe’l: ilgari|I used to get up early.|Ilgari erta turardim (hozir emas).
+|Qolip|Keyin nima keladi|Misol
+|be used to|ot yoki -ing|She is used to the noise.
+|get used to|ot yoki -ing|He got used to living alone.
+|used to|fe’lning o‘zi|They used to live here.
+|Inkor|–|I’m not used to it. / I can’t get used to it.
+x I’m used to drive at night.|I’m used to driving at night.|be used to dan keyin -ing.
+x I used to living here now.|I’m used to living here now.|am, is, are tushib qolgan.
+x I’m get used to it.|I’m getting used to it.|Jarayon: am getting.
+= A. To‘g‘ri javobni tanlang
+? Nurses are used to ___ at night.|working|work|worked
+? I didn’t like the food at first, but I soon ___ it.|got used to|used to|was used
+? He ___ play the violin when he was a boy.|used to|is used to|gets used to
+? Don’t worry. You’ll ___ used to the cold.|get|be got|getting
+? We aren’t used to ___ so much traffic.|having|have|had
+= B. be used to, get used to yoki used to ni to‘g‘ri shaklda yozing
+_ My uncle is a baker, so he ___ waking up at four. It’s normal for him.|is used to
+_ It took me months to ___ driving on the left.|get used to
+_ I ___ have a cat, but she died last year.|used to
+_ They are from Siberia, so they ___ cold winters.|are used to
+_ Slowly I am ___ my new glasses.|getting used to
+_ I ___ eating so late. At home we have dinner at six. (inkor)|am not used to
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ Living alone is normal for me. → I ___ alone.|am used to living
+_ Speaking in public is still strange for her. → She ___ in public.|isn’t used to speaking / is not used to speaking
+_ He worked in a bank in the past. → He ___ in a bank.|used to work
+_ At first the noise was difficult, but now it’s OK. → I have ___ the noise.|got used to / gotten used to
+_ I can’t accept this weather as normal. → I can’t ___ this weather.|get used to
+~ She is used to work with children. (xatoni tuzating)|She is used to working with children.
+~ I am used to have a motorbike when I was twenty. (xatoni tuzating)|I used to have a motorbike when I was twenty.`,
+'grammar-reported-speech': `Birovning gapini o‘z so‘zimiz bilan yetkazsak, zamon odatda bir qadam orqaga suriladi. Olmosh va vaqt so‘zlari ham o‘zgaradi, chunki endi boshqa odam boshqa vaqtda gapiryapti.
++ Darak gap|“I’m tired.” → He said (that) he was tired.|U charchaganini aytdi.
++ Umumiy savol: if|“Do you smoke?” → She asked if I smoked.|U chekish-chekmasligimni so‘radi.
++ So‘roq so‘zli savol|“Where is it?” → He asked where it was.|U qayerdaligini so‘radi.
++ Buyruq va iltimos|“Sit down.” → She told me to sit down.|U o‘tirishimni aytdi.
+|To‘g‘ridan to‘g‘ri|O‘zlashtirma
+|am / is / are|was / were
+|do / does (Present Simple)|Past Simple
+|did, have done|had done
+|will, can, may|would, could, might
+|today, tomorrow, yesterday|that day, the next day, the day before
+|here, this, ago|there, that, before
+x He said me he was ill.|He told me he was ill.|tell + kimga, say esa odamsiz.
+x She asked where did I live.|She asked where I lived.|Savolda darak gap tartibi, did yo‘q.
+x He told me to don’t go.|He told me not to go.|Inkor buyruq: not to.
+= A. To‘g‘ri javobni tanlang
+? He ___ me that he was busy.|told|said|asked
+? She asked me ___ I could swim.|if|that|do
+? Mum told us ___ make a noise.|not to|don’t|to not do
+? They said they ___ the film the day before.|had seen|have seen|see
+? I asked him where ___.|he worked|did he work|does he work
+= B. O‘zlashtirma gapni to‘ldiring
+_ “I live in Rome.” → She said she ___ in Rome.|lived
+_ “We’ll help you.” → They said they ___ me.|would help
+_ “I can’t find my bag.” → He said he ___ his bag.|couldn’t find / could not find
+_ “Have you eaten?” → She asked if I ___.|had eaten
+_ “Open your books.” → The teacher told us ___ our books.|to open
+_ “I’m leaving tomorrow.” → He said he was leaving ___.|the next day / the following day
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ “What time is it?” → He asked me what time ___.|it was
+_ “I didn’t break it.” → She said she ___ it.|hadn’t broken / had not broken
+_ “Please don’t tell anyone.” → He asked me ___ anyone.|not to tell
+_ “Why are you laughing?” → She asked why ___.|I was laughing / we were laughing
+_ “You should rest,” said the doctor. → The doctor ___ me to rest. (advise)|advised
+~ She said me that she was hungry. (xatoni tuzating)|She told me that she was hungry. / She said that she was hungry. / She said to me that she was hungry.
+~ He asked me how old was I. (xatoni tuzating)|He asked me how old I was.`,
+'grammar-past-perfect': `O‘tmishda ikki ish bo‘lsa, Past Perfect ulardan oldinroq bo‘lganini ko‘rsatadi. “O‘tmishning o‘tmishi” deb eslab qoling. Tuzilishi: had + 3-shakl, hamma shaxsda bir xil.
++ Oldinroq bo‘lgan ish|The train had left when we arrived.|Biz kelganimizda poyezd ketib bo‘lgan edi.
++ Sababini tushuntirish|I was hungry because I hadn’t eaten.|Och edim, chunki ovqat yemagan edim.
++ O‘sha paytgacha tajriba|She had never flown before.|U ilgari hech uchmagan edi.
++ Davom etgan ish: had been + -ing|He was tired because he had been running.|U yugurgani uchun charchagan edi.
+|Darak|Inkor|Savol
+|I had seen it.|I hadn’t seen it.|Had you seen it?
+|by the time|already, just|before, after
+|… gacha bo‘lib|allaqachon, hozirgina|oldin, keyin
+x When I got home, they already ate.|When I got home, they had already eaten.|Ovqat avval yeyilgan.
+x I had went there before.|I had gone there before.|had + 3-shakl.
+x Yesterday I had met Ali.|Yesterday I met Ali.|Bitta ish bo‘lsa, Past Simple yetadi.
+= A. To‘g‘ri javobni tanlang
+? The film ___ by the time we got there.|had started|has started|starts
+? I didn’t recognise him because he ___ so much.|had changed|has changed|changes
+? She ___ the door and went out.|locked|had locked|has locked
+? He failed because he ___ enough.|hadn’t studied|didn’t studied|hasn’t studied
+? My clothes were wet because it ___ all morning.|had been raining|has been raining|is raining
+= B. Past Simple yoki Past Perfect da yozing
+_ I couldn’t get in because I ___ my keys at work. (leave)|had left
+_ When we arrived, everybody ___ to bed. The house was dark. (go)|had gone
+_ She ___ me after she had read the letter. (call)|called
+_ They ___ such a big city before, so they were amazed. (never see)|had never seen
+_ By the age of ten, he ___ three languages. (learn)|had learned / had learnt
+_ The garden was dry because it ___ for weeks. (not rain)|hadn’t rained / had not rained / hadn’t been raining
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ First she finished work. Then she went home. → She went home after she ___ work.|had finished
+_ We arrived too late to see the show. → The show ___ when we arrived. (already, finish)|had already finished
+_ It was my first time on a ship. → I ___ on a ship before. (never, be)|had never been
+_ He started waiting at two. I came at four. → When I came, he ___ for two hours. (wait)|had been waiting / had waited
+_ I ate, and then I washed the dishes. → I didn’t wash the dishes until I ___.|had eaten / ate
+~ She told me she has lost her ring. (xatoni tuzating)|She told me she had lost her ring.
+~ After he had ate, he fell asleep. (xatoni tuzating)|After he had eaten, he fell asleep.`,
+'grammar-third-and-mixed-conditionals': `Third Conditional bo‘lib o‘tgan, endi o‘zgartirib bo‘lmaydigan ish haqida: “agar … ganimda, … gan bo‘lardim”. Mixed Conditional esa o‘tmishdagi shartning hozirgi natijasini aytadi.
++ Third: afsus|If I had studied, I would have passed.|O‘qiganimda, imtihondan o‘tgan bo‘lardim.
++ Third: yengil tortish|If you hadn’t told me, I would have forgotten.|Aytmaganingda, unutgan bo‘lardim.
++ Mixed: hozirgi natija|If I had slept well, I wouldn’t be tired now.|Yaxshi uxlaganimda, hozir charchamagan bo‘lardim.
++ if siz: Had bilan|Had I known, I would have come.|Bilganimda, kelgan bo‘lardim.
+| |If qismi|Natija
+|Third|if + had + 3-shakl|would have + 3-shakl
+|Mixed: o‘tmish → hozir|if + had + 3-shakl|would + fe’l (now)
+|Mixed: doimiy → o‘tmish|if + Past Simple|would have + 3-shakl
+|Ehtimol|if + had + 3-shakl|could / might have + 3-shakl
+x If I would have known, I would have helped.|If I had known, I would have helped.|if qismida would have bo‘lmaydi.
+x If she had left earlier, she would caught the bus.|If she had left earlier, she would have caught the bus.|have tushib qolgan.
+x If I had taken the job, I would have been rich now.|If I had taken the job, I would be rich now.|now bor: natija hozirgi.
+= A. To‘g‘ri javobni tanlang
+? If we ___ a taxi, we wouldn’t have been late.|had taken|took|would have taken
+? She would have called if she ___ your number.|had had|has had|would have
+? If you had listened, you ___ what to do now.|would know|would have known|knew
+? If I ___ afraid of flying, I would have gone with them.|weren’t|hadn’t|wouldn’t be
+? ___ I seen the sign, I would have stopped.|Had|If|Have
+= B. Qavsdagi fe’lni to‘g‘ri shaklda yozing
+_ If it hadn’t rained, we ___ to the beach yesterday. (go)|would have gone / could have gone / might have gone
+_ I ___ the mistake if you hadn’t shown me. (not notice)|wouldn’t have noticed / would not have noticed
+_ If he ___ so fast, he wouldn’t have had an accident. (not drive)|hadn’t driven / had not driven / hadn’t been driving
+_ If they had saved money, they ___ a house now. (have)|would have / could have / might have
+_ We would have won if our best player ___ his leg. (not break)|hadn’t broken / had not broken
+_ If I ___ French, I would have understood them. (speak, umuman bilmayman)|spoke
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ I didn’t have your address, so I didn’t write. → If I ___ your address, I would have written.|had had
+_ He ate too much, so he feels sick now. → If he hadn’t eaten so much, he ___ sick now.|wouldn’t feel / would not feel / wouldn’t be feeling
+_ She helped me, so I finished on time. → If she hadn’t helped me, I ___ on time.|wouldn’t have finished / would not have finished
+_ If you had asked, I would have said yes. → ___ asked, I would have said yes.|Had you
+_ We got lost because we didn’t have a map. → We ___ lost if we had had a map.|wouldn’t have got / would not have got / wouldn’t have gotten
+~ If I would have seen her, I would have told her. (xatoni tuzating)|If I had seen her, I would have told her.
+~ If you had called, I would came. (xatoni tuzating)|If you had called, I would have come.`,
+'grammar-modals-of-deduction': `Bu modallar bilan dalilga qarab taxmin qilamiz. Qanchalik ishonchimiz komilligiga qarab tanlaymiz: must deyarli aniq, might ehtimol, can’t bo‘lishi mumkin emas.
++ must: ishonchim komil|The lights are on. They must be at home.|Chiroq yoniq. Ular uyda bo‘lsa kerak.
++ might, may, could: ehtimol|She might be asleep.|U uxlayotgan bo‘lishi mumkin.
++ can’t: mumkin emas|That can’t be Tom. He’s in Spain.|Bu Tom bo‘lishi mumkin emas. U Ispaniyada.
++ O‘tmish haqida taxmin|He must have forgotten.|U unutgan bo‘lsa kerak.
+|Ishonch|Hozir|O‘tmish
+|Deyarli aniq ha|must + fe’l|must have + 3-shakl
+|Ehtimol|might / may / could + fe’l|might / may / could have + 3-shakl
+|Deyarli aniq yo‘q|can’t + fe’l|can’t / couldn’t have + 3-shakl
+|Hozir davom etyapti|must be + -ing|must have been + -ing
+x He mustn’t be at home. (taxmin)|He can’t be at home.|Taxminda must ning inkori can’t.
+x She must forgot.|She must have forgotten.|O‘tmishda have + 3-shakl.
+x It can be Ali at the door. (taxmin)|It could be Ali at the door.|Bitta aniq taxminga can emas, could yoki might.
+= A. To‘g‘ri javobni tanlang
+? You’ve been travelling all day. You ___ be tired.|must|can’t|mustn’t
+? He ___ be rich. He can’t even pay his rent.|can’t|must|mustn’t
+? I’m not sure where Lola is. She ___ be in the library.|might|must|can’t
+? The road is wet. It ___ last night.|must have rained|must rain|can’t have rained
+? She didn’t answer. She ___ heard me.|can’t have|mustn’t have|can’t
+= B. Modal va qavsdagi fe’l bilan yozing
+_ Look at that huge house! They ___ a lot of money. (have, aniq)|must have
+_ That ___ the right answer. It’s far too big. (be, mumkin emas)|can’t be / cannot be / couldn’t be
+_ He’s late. He ___ the bus. (miss, aniq, o‘tmish)|must have missed
+_ I can’t find my phone. I ___ it at the café. (leave, ehtimol, o‘tmish)|might have left / may have left / could have left
+_ Shh! The baby ___. (sleep, ehtimol, hozir davom etyapti)|might be sleeping / may be sleeping / could be sleeping
+_ They ___ the test already! It’s only been five minutes. (finish, mumkin emas)|can’t have finished / cannot have finished / couldn’t have finished
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ I’m sure he is a doctor. → He ___ a doctor.|must be
+_ I’m sure she isn’t thirty. → She ___ thirty.|can’t be / cannot be / couldn’t be
+_ Perhaps they got lost. → They ___ lost.|might have got / may have got / could have got / might have gotten / may have gotten / could have gotten
+_ I’m certain you left it at school. → You ___ it at school.|must have left
+_ It’s impossible that he stole it. → He ___ it.|can’t have stolen / cannot have stolen / couldn’t have stolen
+~ She must went home early. (xatoni tuzating)|She must have gone home early.
+~ He mustn’t be hungry. He’s just had lunch. (taxmin, xatoni tuzating)|He can’t be hungry. He’s just had lunch. / He can’t be hungry.`,
+'grammar-future-continuous-and-future-perfect': `Ikkalasi kelajakdagi bir nuqtadan qaraydi. Future Continuous o‘sha paytda ish davom etayotganini, Future Perfect esa o‘sha paytgacha tugab bo‘lishini aytadi.
++ will be + -ing: davom etadi|At ten tomorrow I’ll be flying to Dubai.|Ertaga soat o‘nda Dubayga uchayotgan bo‘laman.
++ Muloyim savol|Will you be using the car tonight?|Bugun kechqurun mashina sizga kerakmi?
++ will have + 3-shakl: tugaydi|I’ll have finished by six.|Oltigacha tugatib bo‘laman.
++ Muddat to‘lishi|In May we’ll have been married for ten years.|Mayda turmush qurganimizga o‘n yil bo‘ladi.
+| |Future Continuous|Future Perfect
+|Darak|I will be working|I will have worked
+|Inkor|I won’t be working|I won’t have worked
+|Savol|Will you be working?|Will you have finished?
+|Vaqt belgisi|at 5 tomorrow, this time next week|by Friday, by then, by the time
+x I will have finish by noon.|I will have finished by noon.|have dan keyin 3-shakl.
+x This time tomorrow I will lie on the beach.|This time tomorrow I will be lying on the beach.|O‘sha payt davom etadi.
+x By the time you will arrive, I’ll have cooked.|By the time you arrive, I’ll have cooked.|by the time dan keyin will yo‘q.
+= A. To‘g‘ri javobni tanlang
+? Don’t phone at nine. I ___ the match.|’ll be watching|’ll have watched|watch
+? By the end of the year, she ___ fifty books.|will have read|will be reading|reads
+? This time next week we ___ in the mountains.|’ll be walking|’ll have walked|walk
+? The shop ___ by the time we get there.|will have closed|will be closing|closes
+? ___ you be coming to the party?|Will|Are|Do
+= B. Future Continuous yoki Future Perfect da yozing
+_ At midnight I ___, so please be quiet. (sleep)|will be sleeping
+_ They ___ the bridge by next June. (build)|will have built
+_ I ___ at my desk all day tomorrow. (sit)|will be sitting
+_ Come at eight. We ___ dinner by then. (finish)|will have finished
+_ In ten years’ time, people ___ electric cars everywhere. (drive)|will be driving
+_ She ___ the report by Friday. She needs more time. (not write)|won’t have written / will not have written
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ My exam starts at 9 and ends at 11. → At 10 I ___ my exam. (take)|will be taking
+_ They will arrive before noon. → By noon they ___. (arrive)|will have arrived
+_ The film ends at 10.30. → By 11 the film ___. (end)|will have ended
+_ We leave on Monday and drive for three days. → On Tuesday we ___. (drive)|will be driving
+_ I moved here in 2016. In 2026 I ___ here for ten years. (live)|will have lived / will have been living
+~ By tomorrow I will be finished the book. (xatoni tuzating)|By tomorrow I will have finished the book.
+~ At six I will have working. (xatoni tuzating)|At six I will be working.`,
+'grammar-i-wish-and-if-only': `I wish va If only bilan “koshki” deymiz. Asosiy qoida: haqiqat hozir bo‘lsa, fe’l bir zamon orqaga ketadi; haqiqat o‘tmishda bo‘lsa, had + 3-shakl.
++ Hozirgi holatdan afsus|I wish I had a brother.|Koshki akam bo‘lsa (yo‘q).
++ O‘tmishdan afsus|I wish I hadn’t said that.|Koshki buni aytmagan bo‘lsam.
++ Birovdan norozilik: would|I wish you would stop shouting.|Baqirishni bas qilsang edi.
++ Kuchliroq his: If only|If only I knew!|Qaniydi bilsam!
+|Haqiqat|Istak
+|I don’t know.|I wish I knew.
+|I am short.|I wish I were / was taller.
+|I can’t swim.|I wish I could swim.
+|I went there.|I wish I hadn’t gone there.
+|He makes noise.|I wish he wouldn’t make noise.
+x I wish I have more time.|I wish I had more time.|Hozirgi istak: Past Simple.
+x I wish I would be taller.|I wish I were taller.|O‘zimiz haqimizda would ishlatilmaydi.
+x I wish I studied harder last year.|I wish I had studied harder last year.|O‘tmish: had studied.
+= A. To‘g‘ri javobni tanlang
+? I wish I ___ play the piano.|could|can|will
+? She wishes she ___ that dress. It was too expensive.|hadn’t bought|didn’t buy|doesn’t buy
+? I wish it ___ raining. We’ve waited for an hour.|would stop|will stop|stops
+? If only I ___ more money!|had|have|would have
+? He wishes he ___ to the party last night.|had gone|went|would go
+= B. Qavsdagi fe’lni to‘g‘ri shaklda yozing
+_ I wish I ___ the answer, but I don’t. (know)|knew
+_ I wish you ___ your clothes on the floor every day! It’s annoying. (not leave)|wouldn’t leave / would not leave / didn’t leave
+_ I feel sick. I wish I ___ so much cake. (not eat)|hadn’t eaten / had not eaten
+_ We wish we ___ in a bigger flat. This one is tiny. (live)|lived / were living
+_ If only they ___ us about the meeting! We missed it. (tell)|had told
+_ I wish I ___ to work today, but I do. (not have)|didn’t have / did not have
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ I’m sorry I can’t come. → I wish I ___.|could come / could
+_ It’s a pity you didn’t see it. → I wish you ___ it.|had seen
+_ I regret selling my car. → I wish I ___ my car.|hadn’t sold / had not sold
+_ My room is so small. → I wish my room ___ so small.|weren’t / wasn’t / were not / was not
+_ Why won’t he listen to me? → I wish he ___ to me.|would listen / listened
+~ I wish I can fly. (xatoni tuzating)|I wish I could fly.
+~ If only I didn’t lose my phone yesterday. (xatoni tuzating)|If only I hadn’t lost my phone yesterday. / If only I had not lost my phone yesterday.`,
+'grammar-causative-have-something-done': `Ishni o‘zimiz emas, boshqa odam (ko‘pincha usta) qilsa, have + narsa + 3-shakl deymiz. I cut my hair – sochimni o‘zim oldim. I had my hair cut – sartaroshda oldirdim.
++ Xizmatdan foydalanish|I’m having my car repaired.|Mashinamni tuzattiryapman.
++ Og‘zaki nutqda get|She got her nails done.|U tirnoqlarini qildirdi.
++ Kimga qildirganini aytish: have + odam + fe’l|I had the plumber fix the tap.|Santexnikka jo‘mrakni tuzattirdim.
++ Boshga tushgan noxush voqea|He had his wallet stolen.|Uning hamyonini o‘g‘irlashdi.
+|Zamon|Misol
+|Present Simple|I have my teeth checked every year.
+|Present Continuous|We are having the roof repaired.
+|Past Simple|She had her eyes tested.
+|Present Perfect|They have had the house painted.
+|will, must|You must have this translated.
+x I had cut my hair at the salon.|I had my hair cut at the salon.|Narsa 3-shakldan oldin turadi.
+x I had the car repair.|I had the car repaired.|3-shakl kerak.
+x I got my brother help me.|I got my brother to help me.|get + odam + to + fe’l.
+= A. To‘g‘ri javobni tanlang
+? I need to have my passport ___.|renewed|renew|renewing
+? We ___ our kitchen painted last month.|had|did|were
+? She got her son ___ the dishes.|to wash|wash|washed
+? Where do you have your hair ___?|cut|cutted|to cut
+? The teacher had us ___ the text twice.|read|to read|reading
+= B. have va qavsdagi fe’lni to‘g‘ri shaklda yozing
+_ I can’t drive to work today. I ___ my car serviced. (hozir davom etyapti)|am having / am getting
+_ We should have the carpets ___. They’re very dirty. (clean)|cleaned
+_ She ___ a dress made for her wedding last spring.|had / got
+_ They want to have a swimming pool ___ in the garden. (build)|built
+_ I ___ my eyes tested every year. (odat)|have / get
+_ He had his phone ___ on the bus yesterday. (steal)|stolen
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ A photographer took our picture. → We ___ taken. (picture)|had our picture / got our picture
+_ Somebody cleans her office every day. → She ___ cleaned every day.|has her office / gets her office
+_ A mechanic is checking my brakes. → I am having ___.|my brakes checked
+_ The dentist took out his tooth. → He had his tooth ___.|taken out
+_ I asked my dad to drive me there and he did. → I got ___ me there.|my dad to drive
+~ She had painted her house by a professional. (xatoni tuzating)|She had her house painted by a professional.
+~ I must have fix my watch. (xatoni tuzating)|I must have my watch fixed.`,
+'grammar-inversion': `Inkor yoki cheklovchi ibora gap boshiga chiqsa, yordamchi fe’l egadan oldin turadi, xuddi savoldagidek. Bu gapga urg‘u beradi va ko‘proq yozma yoki rasmiy nutqda uchraydi.
++ Never, rarely, seldom|Never have I seen such a view.|Bunday manzarani hech ko‘rmaganman.
++ Not only … but also|Not only did he lie, but he also stole.|U nafaqat yolg‘on gapirdi, balki o‘g‘irladi ham.
++ No sooner … than, hardly … when|Hardly had I sat down when the phone rang.|O‘tirgan ham edimki, telefon jiringladi.
++ Shart gapda if o‘rniga|Should you need help, call me.|Yordam kerak bo‘lsa, qo‘ng‘iroq qiling.
+|Oddiy tartib|Inversiya
+|I have never felt so tired.|Never have I felt so tired.
+|She rarely complains.|Rarely does she complain.
+|I understood only later.|Only later did I understand.
+|You must not open it under any circumstances.|Under no circumstances must you open it.
+|If I had known …|Had I known …
+x Never I have seen this.|Never have I seen this.|Yordamchi fe’l egadan oldin.
+x Not only he sings, but he also dances.|Not only does he sing, but he also dances.|do, does, did qo‘shiladi.
+x Only when did I arrive I saw it.|Only when I arrived did I see it.|Inversiya bosh gapda bo‘ladi.
+= A. To‘g‘ri javobni tanlang
+? Rarely ___ such a talented student.|have I met|I have met|I met
+? No sooner had we left ___ it started to snow.|than|when|that
+? Not until I got home ___ my bag was missing.|did I notice|I noticed|I did notice
+? ___ you change your mind, let us know.|Should|Would|If should
+? Under no circumstances ___ leave the building.|should you|you should|you shouldn’t
+= B. Qavsdagi so‘zlarni to‘g‘ri tartib va shaklda yozing
+_ Seldom ___ out in the evening. (she, go, hozirgi oddiy)|does she go
+_ Never before ___ so nervous. (I, be, had bilan)|had I been
+_ Not only ___ late, but he also forgot the tickets. (he, arrive)|did he arrive
+_ Only then ___ how serious it was. (we, realise)|did we realise / did we realize
+_ Hardly ___ the door when the dog ran out. (I, open)|had I opened
+_ Little ___ that everyone was waiting for him. (he, know, o‘tgan)|did he know
+_ On no account ___ this button. (you, must, press)|must you press
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ I have never read a better book. → Never ___ a better book.|have I read
+_ As soon as he sat down, the lights went out. → No sooner ___ than the lights went out.|had he sat down
+_ If I had seen you, I would have stopped. → ___ you, I would have stopped.|Had I seen
+_ They didn’t apologise at any time. → At no time ___.|did they apologise / did they apologize
+_ She speaks Arabic and she also writes poems in it. → Not only ___ Arabic, but she also writes poems in it.|does she speak
+_ You can enter only with a ticket. → Only with a ticket ___.|can you enter
+~ Rarely he makes mistakes. (xatoni tuzating)|Rarely does he make mistakes.
+~ Not until the end I understood the plot. (xatoni tuzating)|Not until the end did I understand the plot.`,
+'grammar-cleft-sentences': `Cleft sentence gapni ikkiga bo‘lib, bitta bo‘lagini ta’kidlaydi. O‘zbekchada buni “aynan” yoki urg‘u bilan qilamiz: Aynan Ali qo‘ng‘iroq qildi – It was Ali who called.
++ It is / was … who, that|It was my sister who found it.|Uni aynan singlim topdi.
++ What … is / was|What I need is a holiday.|Menga kerak narsa – ta’til.
++ All … is|All I want is some peace.|Yagona xohlaganim – tinchlik.
++ The reason why …|The reason why I left was the noise.|Ketganimning sababi shovqin edi.
+|Oddiy gap|Ta’kidlangan gap
+|Tom broke the vase.|It was Tom who broke the vase.
+|I met her in May.|It was in May that I met her.
+|I love the silence here.|What I love here is the silence.
+|He complained.|What he did was (to) complain.
+|I came to help.|The reason (why) I came was to help.
+x It was in 2010 when we met.|It was in 2010 that we met.|Vaqt va joy ta’kidlansa ham that.
+x What I need it is a rest.|What I need is a rest.|it ortiqcha.
+x It were my parents who helped.|It was my parents who helped.|It dan keyin doim is yoki was.
+= A. To‘g‘ri javobni tanlang
+? It was the noise ___ woke me up.|that|what|who it
+? ___ surprised me was his honesty.|What|That|Which
+? It ___ my cousins who organised the party.|was|were|been
+? All you have to do ___ press this button.|is|are|does
+? It was only yesterday ___ I heard the news.|that|which|what
+= B. Bitta yoki ikki so‘z yozing
+_ ___ was in Bukhara that they got married.|It
+_ ___ I don’t understand is why he left.|What
+_ The person ___ helped me most was my aunt.|who / that
+_ The ___ why she resigned was her health.|reason
+_ What he did ___ sell the house and move abroad.|was
+_ ___ I know is that he lives in Berlin. (faqat shuni bilaman)|All
+_ It ___ until midnight that they came home. (inkor)|wasn’t / was not
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ Dilshod wrote the song. (Dilshodni ta’kidlang) → It ___ the song.|was Dilshod who wrote / was Dilshod that wrote
+_ I miss the food most. → What I ___ the food.|miss most is
+_ We only need ten minutes. → All we ___ ten minutes.|need is
+_ She was angry because of his tone. → It ___ that made her angry.|was his tone
+_ They met at university. → It was ___ they met.|at university that
+_ I came here to say sorry. → The reason why I came here ___ say sorry.|was to / is to
+~ It was Tom which called. (xatoni tuzating)|It was Tom who called. / It was Tom that called.
+~ What I want it is a cup of tea. (xatoni tuzating)|What I want is a cup of tea.`,
+'grammar-participle-clauses': `Ikki gapning egasi bir xil bo‘lsa, birini qisqartirib, fe’lning -ing yoki 3-shakli bilan aytish mumkin. O‘zbekchadagi “-ib”, “-gach”, “-gan” shakllariga o‘xshaydi: Feeling tired, she went to bed – charchab, uxlagani yotdi.
++ -ing: bir vaqtda yoki sabab|Feeling ill, he stayed at home.|O‘zini yomon his qilib, uyda qoldi.
++ 3-shakl: majhul ma’no|Built in 1900, the house is still strong.|1900-yilda qurilgan uy hali mustahkam.
++ having + 3-shakl: oldin bo‘lgan|Having locked the door, she left.|Eshikni qulflagach, ketdi.
++ Otni aniqlash|The man sitting there is my boss.|U yerda o‘tirgan odam boshlig‘im.
+|To‘liq gap|Qisqargan shakl
+|Because I didn’t know …|Not knowing …
+|When she saw me, …|Seeing me, …
+|After he had eaten, …|Having eaten, …
+|The car which was stolen …|The car stolen …
+|If it is used carefully, …|Used carefully, …
+x Walking home, the rain started.|Walking home, I got caught in the rain.|Yomg‘ir uyga yurmaydi, ega bir xil bo‘lsin.
+x Having not eaten, I was hungry.|Not having eaten, I was hungry.|not oldinga chiqadi.
+x Writing in 1850, the book is a classic.|Written in 1850, the book is a classic.|Kitob yozilgan, majhul ma’no.
+= A. To‘g‘ri javobni tanlang
+? ___ by the news, she sat down.|Shocked|Shocking|Having shocked
+? ___ the instructions, he couldn’t open the box.|Not understanding|Not understood|Understanding not
+? The people ___ outside are waiting for tickets.|standing|stood|having stood
+? ___ all his money, he had to walk home.|Having spent|Spent|Having been spend
+? The bridge ___ in 1890 is being repaired.|built|building|having built
+= B. Qavsdagi fe’lni -ing, 3-shakl yoki having + 3-shaklda yozing
+_ ___ from the plane, the city looks tiny. (see)|Seen
+_ ___ her homework, she went out to play. (finish, avval tugatgan)|Having finished / Finishing
+_ ___ what to say, I just smiled. (not know)|Not knowing
+_ The letters ___ in this box belong to my grandfather. (keep)|kept
+_ He fell asleep ___ TV. (watch)|watching
+_ ___ in French, the menu was difficult for us. (write)|Written
+_ ___ in Japan for years, she speaks the language well. (live, avval yashagan)|Having lived
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ Because he was tired, he went home. → ___ tired, he went home.|Being / Feeling
+_ After we had seen the film, we discussed it. → ___ the film, we discussed it.|Having seen
+_ The boy who is wearing a red cap is my son. → The boy ___ a red cap is my son.|wearing
+_ The food which was left on the table went bad. → The food ___ on the table went bad.|left
+_ As I didn’t have an umbrella, I got wet. → ___ an umbrella, I got wet.|Not having
+_ If it is looked after well, this plant lives for years. → ___ well, this plant lives for years.|Looked after
+~ Having not slept, he was angry. (xatoni tuzating)|Not having slept, he was angry.
+~ Painting by a child, the picture won a prize. (xatoni tuzating)|Painted by a child, the picture won a prize.`,
+'grammar-contrast-although-despite-whereas': `Bu so‘zlarning ma’nosi o‘xshash: “… bo‘lsa ham, … ga qaramay”. Farqi grammatikada: qaysi biridan keyin to‘liq gap, qaysi biridan keyin ot keladi.
++ although + gap|Although it was late, we stayed.|Kech bo‘lsa ham, qoldik.
++ despite + ot yoki -ing|Despite the rain, we went out.|Yomg‘irga qaramay, tashqariga chiqdik.
++ however: yangi gap|It’s old. However, it works.|U eski. Shunga qaramay, ishlaydi.
++ whereas: solishtirish|She is tall, whereas her brother is short.|U baland bo‘yli, ukasi esa past.
+|So‘z|Keyin nima keladi|Misol
+|although, even though|ega + fe’l|although he was ill
+|despite, in spite of|ot, -ing|despite being ill
+|despite the fact that|ega + fe’l|despite the fact that he was ill
+|however, nevertheless|vergul + yangi gap|However, he came.
+|whereas, while|ega + fe’l|whereas I prefer tea
+x Despite of the cold, we swam.|Despite the cold, we swam.|of faqat in spite of da.
+x Despite he was tired, he worked.|Although he was tired, he worked.|despite dan keyin to‘liq gap kelmaydi.
+x Although it was cold, but we swam.|Although it was cold, we swam.|although bilan but birga kelmaydi.
+= A. To‘g‘ri javobni tanlang
+? ___ she was nervous, she sang beautifully.|Although|Despite|However
+? We enjoyed the trip ___ the bad weather.|in spite of|although|even though
+? I love spicy food, ___ my wife hates it.|whereas|despite|however
+? The hotel was cheap. ___, it was very clean.|However|Although|Whereas
+? ___ having a map, they got lost.|Despite|Although|Even though
+= B. Bitta so‘z yozing
+_ ___ though he practises every day, he isn’t improving.|Even
+_ In ___ of the noise, the baby slept.|spite
+_ ___ the fact that it was expensive, she bought it.|Despite
+_ He went to work despite ___ ill. (be)|being / feeling
+_ Cities are noisy, ___ villages are usually quiet.|whereas / while
+_ The film had great reviews. ___, I found it boring.|However / Nevertheless / Nonetheless / Still
+_ ___ I like him, I don’t trust him.|Although / Though / While / Whilst
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ Although it was raining, they played. → Despite ___, they played.|the rain / the fact that it was raining / it raining
+_ Despite his age, he runs marathons. → Even though he ___, he runs marathons.|is old / is elderly
+_ Although she had little money, she was happy. → In spite of ___ little money, she was happy.|having / having had / her having
+_ He is rich, but he lives simply. → ___ being rich, he lives simply.|Despite
+_ Although I was tired, I couldn’t sleep. → I was tired. ___, I couldn’t sleep.|However / Nevertheless / Nonetheless / Still
+_ They won even though they had only ten players. → They won in spite of the ___ they had only ten players.|fact that / fact
+~ Despite of being late, he didn’t hurry. (xatoni tuzating)|Despite being late, he didn’t hurry. / In spite of being late, he didn’t hurry.
+~ Although he studied hard, but he failed. (xatoni tuzating)|Although he studied hard, he failed. / He studied hard, but he failed.`,
+'grammar-needn-t-have-and-didn-t-need-to': `Ikkalasi ham “shart emas edi” degani. Farqi: ish qilinganmi? Needn’t have done – qilingan, lekin bekorga. Didn’t need to do – shart emas edi, odatda qilinmagan ham.
++ needn’t have + 3-shakl: bekorga qilindi|You needn’t have cooked. We’ve eaten.|Bekorga ovqat pishiribsan. Biz yeb bo‘lganmiz.
++ didn’t need to + fe’l: shart bo‘lmagan|I didn’t need to cook, so I rested.|Ovqat pishirish shart emas edi, dam oldim.
++ needn’t + fe’l: hozir shart emas|You needn’t wait.|Kutishingiz shart emas.
+|Vaqt|Shakl|Ish bo‘ldimi?
+|Hozir|needn’t + fe’l / don’t need to + fe’l|–
+|O‘tmish|needn’t have + 3-shakl|Ha, bekorga
+|O‘tmish|didn’t need to + fe’l|Odatda yo‘q
+|O‘tmish|didn’t have to + fe’l|Odatda yo‘q
+x You needn’t to come.|You needn’t come.|needn’t dan keyin to yo‘q.
+x I needn’t have go.|I needn’t have gone.|have dan keyin 3-shakl.
+x I needn’t have got up early, so I slept till ten.|I didn’t need to get up early, so I slept till ten.|Ish qilinmagan, shuning uchun didn’t need to.
+= A. To‘g‘ri javobni tanlang
+? You ___ all this food. Only three people came.|needn’t have made|didn’t need to making|needn’t make
+? It was Sunday, so I ___ up early. I stayed in bed.|didn’t need to get|needn’t have got|needn’t get
+? You ___ shout. I can hear you.|needn’t|needn’t to|didn’t need
+? We ___ a taxi. Dad was there to meet us, so we went with him.|didn’t need to take|needn’t have taken|needn’t take
+? She ___ worried. Everything was fine in the end.|needn’t have|didn’t need|needn’t
+= B. needn’t have, didn’t need to yoki needn’t bilan yozing
+_ I ___ my umbrella. It was sunny all day, and I carried it for nothing. (take)|needn’t have taken / need not have taken
+_ The museum was free, so we ___. (pay)|didn’t need to pay / did not need to pay / didn’t have to pay
+_ You ___ me a present, but thank you, it’s lovely! (buy)|needn’t have bought / need not have bought
+_ There’s plenty of time. We ___. (hurry, hozir)|needn’t hurry / don’t need to hurry / need not hurry / don’t have to hurry
+_ He had the key, so he ___ the bell. He just walked in. (ring)|didn’t need to ring / did not need to ring / didn’t have to ring
+_ I ___ for the exam so hard. It was very easy! (study)|needn’t have studied / need not have studied
+_ She was well again, so she ___ to the doctor. She stayed at home. (go)|didn’t need to go / did not need to go / didn’t have to go
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ You washed the car, but it wasn’t necessary. → You ___ the car.|needn’t have washed / need not have washed
+_ It wasn’t necessary for us to book, so we didn’t. → We ___ book.|didn’t need to / did not need to / didn’t have to
+_ It isn’t necessary for you to sign it. → You ___ sign it.|needn’t / don’t need to / need not / don’t have to
+_ I bought milk, but there was already some in the fridge. → I ___ milk.|needn’t have bought / need not have bought
+_ They waited for me for nothing. → They ___ for me.|needn’t have waited / need not have waited
+_ School was closed, so there was no need for her to wear a uniform. → She ___ wear a uniform.|didn’t need to / did not need to / didn’t have to
+~ You needn’t have came so early. (xatoni tuzating)|You needn’t have come so early.
+~ You needn’t to help me. (xatoni tuzating)|You needn’t help me. / You don’t need to help me.`,
+'grammar-future-in-the-past': `Hikoya o‘tmishda, lekin o‘sha paytda ish hali oldinda edi: “ketmoqchi edim”, “keyin mashhur bo‘ladi”. Buning uchun kelasi zamon shakllarini bir qadam orqaga suramiz: will o‘rniga would, am going to o‘rniga was going to.
++ was going to: niyat, ko‘pincha amalga oshmagan|I was going to call you, but I forgot.|Qo‘ng‘iroq qilmoqchi edim, unutibman.
++ would: o‘tmishdan qaralgan kelajak|She said she would help.|U yordam berishini aytdi.
++ was about to: endigina|We were about to eat when he came.|Endi ovqatlanmoqchi edik, u keldi.
++ was to: taqdir yoki rasmiy reja|He was to become president.|U keyinchalik prezident bo‘ladi (bo‘lgan).
+|Hozirdan qarasak|O‘tmishdan qarasak
+|I will|I would
+|I am going to|I was going to
+|I am leaving (reja)|I was leaving
+|I am about to|I was about to
+|I will have finished|I would have finished
+x I knew he will come.|I knew he would come.|O‘tmishdan qaraganda would.
+x I was going call you.|I was going to call you.|to tushib qolmasin.
+x I was about leaving.|I was about to leave.|about to + fe’l.
+= A. To‘g‘ri javobni tanlang
+? I ___ to text you, but my phone died.|was going|am going|would
+? They promised they ___ us a postcard.|would send|will send|send
+? We were just ___ to start when the lights went out.|about|going|nearly
+? She packed because she ___ the next morning.|was leaving|is leaving|leaves
+? The young actor was ___ become a star ten years later.|to|about|going
+= B. Qavsdagi fe’lni to‘g‘ri shaklda yozing
+_ I thought the exam ___ easy, but it was awful. (be, will)|would be
+_ He ___ a new car, but he spent the money on a trip. (buy, going to)|was going to buy
+_ I was about ___ the door when it opened. (knock on)|to knock on
+_ She told me she ___ back later. (call, will)|would call
+_ We ___ in May, but the wedding was moved to June. (get married, going to)|were going to get married
+_ They bought food because friends ___ that evening. (come, kelishilgan reja, -ing)|were coming
+_ In 1905 he met the woman he ___ later marry. (will)|would
+= C. Ma’nosini saqlab, gapni to‘ldiring yoki tuzating
+_ My plan was to study law, but I changed my mind. → I ___ law, but I changed my mind. (going)|was going to study
+_ I was on the point of leaving when she arrived. → I was ___ when she arrived. (about)|about to leave
+_ “It will rain,” he thought. → He thought it ___.|would rain
+_ Later she became a famous writer. → She ___ become a famous writer. (was)|was to
+_ “We are flying at six.” → They said they ___ at six.|were flying
+_ He intended to tell you, but he didn’t have time. → He ___ you, but he didn’t have time. (going)|was going to tell
+~ I was about to going out when it started to rain. (xatoni tuzating)|I was about to go out when it started to rain.
+~ We knew it will be difficult. (xatoni tuzating)|We knew it would be difficult.`,
+'grammar-ellipsis-and-substitution': `Tabiiy ingliz tilida hamma so‘z takrorlanmaydi. Tushunarli bo‘lgan qism tushirib qoldiriladi (ellipsis) yoki so, one, do kabi qisqa so‘z bilan almashtiriladi (substitution).
++ so, not: butun gap o‘rniga|Is it open? – I think so.|Ochiqmi? – Shunday bo‘lsa kerak.
++ one, ones: ot o‘rniga|I like the blue one.|Menga ko‘ki yoqadi.
++ do, does, did: fe’l o‘rniga|She sings better than I do.|U mendan yaxshi kuylaydi.
++ to: fe’lni qaytarmaslik|Come with us. – I’d love to.|Biz bilan yur. – Jon deb.
+|Vaziyat|Shakl|Misol
+|Men ham (bo‘lishli)|So + yordamchi + ega|I’m tired. – So am I.
+|Men ham (inkor)|Neither / Nor + yordamchi + ega|I don’t smoke. – Neither do I.
+|Umid qilamanki yo‘q|I hope not|Will it rain? – I hope not.
+|Menimcha yo‘q|I don’t think so|Is he here? – I don’t think so.
+|Afsuski ha / yo‘q|I’m afraid so / not|Is it broken? – I’m afraid so.
+x I like tea. – So I do. (men ham)|I like tea. – So do I.|Yordamchi fe’l egadan oldin.
+x I don’t hope so.|I hope not.|hope va be afraid bilan inkor: not.
+x I want to come, but I can’t to.|I want to come, but I can’t.|Modal fe’ldan keyin to yo‘q.
+= A. To‘g‘ri javobni tanlang
+? Is Anna coming? – I hope ___.|so|it|to
+? I’ve never been abroad. – ___ have I.|Neither|So|Either
+? These apples are bad. Take the other ___.|ones|one|them
+? Will we be late? – I’m afraid ___.|so|yes|it
+? You don’t have to come if you don’t want ___.|to|it|so
+= B. Bitta yoki ikki so‘z yozing
+_ I love this song. – So ___ I.|do
+_ Is the bank open on Sunday? – I don’t think ___.|so
+_ My old phone was better than this ___.|one
+_ He runs faster than his brother ___. (hozirgi zamon)|does
+_ We went to the concert, and so ___ our neighbours.|did
+_ I can’t drive. – ___ can my wife.|Neither / Nor
+_ Did they win? – I’m afraid ___. They lost 3–0.|not
+= C. Takrorni yo‘qotib, gapni to‘ldiring yoki tuzating
+_ I’m from Khiva. My friend is from Khiva too. → I’m from Khiva, and so ___.|is my friend / is he / is she
+_ She hasn’t eaten, and he hasn’t eaten. → She hasn’t eaten, and neither ___.|has he
+_ Which shoes do you want, the black shoes or the brown shoes? → …the black shoes or the brown ___?|ones
+_ I asked him to help, but he didn’t want to help. → I asked him to help, but he didn’t ___.|want to
+_ You should call her. If you don’t call her, she’ll be angry. → You should call her. If you ___, she’ll be angry.|don’t / do not
+_ Will it be cold? I hope it won’t be cold. → Will it be cold? I hope ___.|not
+~ I was late. – So I was. (men ham, faqat javobni to‘g‘rilab yozing)|So was I.
+~ Is it true? – I don’t hope so. (faqat javobni to‘g‘rilab yozing)|I hope not.`,
+'grammar-hedging': `Hedging fikrni ehtiyotkorlik bilan aytish: “hamma shunday” emas, “odatda shunday bo‘lishi mumkin”. Insho, hisobot va muloyim suhbatda juda kerak, chunki qat’iy gapni bitta misol bilan rad etish oson.
++ may, might, could|This may cause problems.|Bu muammo tug‘dirishi mumkin.
++ tend to: moyillik|People tend to eat more in winter.|Odamlar qishda ko‘proq yeyishga moyil.
++ seem, appear: ko‘rinishicha|The results appear to be correct.|Natijalar to‘g‘riga o‘xshaydi.
++ Umumlashtirish|In general, prices are higher here.|Umuman olganda, bu yerda narxlar balandroq.
+|Qat’iy|Ehtiyotkor
+|Phones damage sleep.|Phones may damage sleep.
+|Children love sugar.|Children tend to love sugar.
+|This proves that …|This suggests that …
+|It is true.|It is likely to be true.
+|All teachers agree.|Most teachers seem to agree.
+x It seems that he to be ill.|He seems to be ill.|seem to + fe’l yoki It seems that + gap.
+x People tends to forget.|People tend to forget.|people ko‘plikda.
+x This may perhaps possibly help.|This may help.|Bitta ehtiyotkor so‘z yetadi.
+= A. Ehtiyotkorroq variantni tanlang
+? Social media ___ affect sleep.|may|does|must always
+? The data ___ that exercise helps memory.|suggest|prove|order
+? Older people ___ to wake up earlier.|tend|always|must
+? It is ___ that prices will rise.|likely|certain|sure
+? ___, students prefer shorter lessons.|Generally|Without exception|Always
+= B. Qavsdagi so‘zdan foydalanib to‘ldiring
+_ Young drivers ___ take more risks. (tend)|tend to
+_ There ___ to be a problem with the machine. (seem, birlik)|seems
+_ The new law ___ some small businesses. (hurt, might)|might hurt
+_ It ___ that the plan has failed. (appear)|appears
+_ The drug is ___ to have side effects. (likely)|likely
+_ To some ___, the author is right. (extent)|extent
+_ It could be ___ that schools give too much homework. (argue)|argued
+= C. Ehtiyotkor shaklga o‘tkazing yoki xatoni tuzating
+_ Coffee makes people nervous. → Coffee ___ make people nervous. (can / may)|can / may / might / could
+_ He doesn’t understand. → He doesn’t ___ understand. (seem)|seem to
+_ Tourists spend more in summer. → Tourists ___ more in summer. (tend)|tend to spend
+_ This proves that the method works. → This ___ that the method works. (suggest)|suggests
+_ The company will probably close. → The company is ___ close. (likely)|likely to
+_ They are tired. → They ___ to be tired. (appear)|appear
+~ Women tends to live longer. (xatoni tuzating)|Women tend to live longer.
+~ It seems him to be angry. (xatoni tuzating)|He seems to be angry. / It seems that he is angry. / It seems he is angry.`
 };
