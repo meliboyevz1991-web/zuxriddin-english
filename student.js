@@ -58,6 +58,7 @@ const PATHS = {
   listening: '<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/>',
   textbooks: '<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"/>',
   tests: '<path d="M9 4h6v3H9zM9 5H5v16h14V5h-4M8.5 14l2.5 2.5 4.5-5"/>',
+  help: '<path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18zM9.5 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.3-1 .8-1 1.700M12 16.800v.2"/>',
   progress: '<path d="M4 4v16h16M7 15l4-4 3 3 6-7"/>',
   grammar: '<path d="M4 6h16M4 12h10M4 18h7M15 17l2 2 4-5"/>',
   vocabulary: '<path d="M3 18 8 6l5 12M4.8 14h6.4M21 12v6M21 15a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>',
@@ -75,7 +76,7 @@ const PATHS = {
 const icon = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n] || PATHS.file}</svg>`;
 
 /* ---------- Umumiy bloklar ---------- */
-const NAV = [['home', 'Bosh sahifa'], ['general', 'General English'], ['ielts', 'IELTS'], ['multilevel', 'Multilevel'], ['listening', 'Listening Library'], ['textbooks', 'Smart Textbook'], ['tests', 'Interactive Tests'], ['progress', 'Natijalarim']];
+const NAV = [['home', 'Bosh sahifa'], ['general', 'General English'], ['ielts', 'IELTS'], ['multilevel', 'Multilevel'], ['listening', 'Listening Library'], ['textbooks', 'Smart Textbook'], ['tests', 'Interactive Tests'], ['progress', 'Natijalarim'], ['help', 'Qo‘llanma']];
 const route = () => { try { return decodeURIComponent(location.hash.slice(1) || 'home').split('/'); } catch { return ['home']; } };
 const isDone = l => progress[l.id]?.score >= 80;
 const doneLessons = () => LESSONS.filter(isDone).length;
@@ -1178,7 +1179,7 @@ function homePage() {
   const video = VIDEOS.find(v => v.id === lastVideo);
   const lesson = LESSONS.find(l => l.id === last);
   const resume = video ? ['#video/' + video.id, video.t] : lesson ? ['#lesson/' + lesson.id, lesson.title] : null;
-  return `<section class="hero-student"><div class="hero-text"><h1>Ingliz tili sayohatiga chiqamiz!</h1><p>${VIDEOS.length} ta videodars, o‘yin-testlar va yulduzlar. Darajangizni xaritadan tanlang.</p><div class="actions"><a class="action sun" href="${resume ? resume[0] : '#general/A0'}">${icon('play')} ${resume ? 'Davom ettirish: ' + esc(resume[1]) : 'Noldan boshlash'}</a><a class="action ghost" href="#placement">${placement ? 'O‘qish rejam' : 'Darajamni aniqlash'}</a></div></div>${levelMap()}</section>${placementCard()}${stats()}
+  return `<section class="hero-student"><div class="hero-text"><h1>Ingliz tili sayohatiga chiqamiz!</h1><p>${VIDEOS.length} ta videodars, o‘yin-testlar va yulduzlar. Darajangizni xaritadan tanlang.</p><div class="actions"><a class="action sun" href="${resume ? resume[0] : '#general/A0'}">${icon('play')} ${resume ? 'Davom ettirish: ' + esc(resume[1]) : 'Noldan boshlash'}</a><a class="action ghost" href="#placement">${placement ? 'O‘qish rejam' : 'Darajamni aniqlash'}</a></div></div>${levelMap()}</section>${placementCard()}${doneVideos() ? '' : '<a class="help-strip" href="#help"><span>' + icon('help') + '<b>Saytda birinchi martamisiz?</b> Video ko‘rishdan testgacha hammasi 7 qadamda tushuntirilgan.</span><span class="row-go">Qo‘llanmani ochish</span></a>'}${stats()}
   <h2 class="section-title">Bugun nimani o‘rganamiz?</h2>${skillGrid()}
   <h2 class="section-title">Imtihon va qo‘shimcha materiallar</h2>${tiles([
     {href: '#ielts', k: 'k-reading', pic: art('ielts'), title: 'IELTS', p: 'Olti ko‘nikma bo‘yicha imtihonga tayyorgarlik.'},
@@ -1307,6 +1308,55 @@ function founderPage() {
   <section class="founder-mission"><div><h2 lang="en">Better lessons. Brighter futures.</h2><p lang="en">I aim to make English education more engaging and effective by bringing interactive technology into the classroom, easing teachers’ daily workload and inspiring students to enjoy learning.</p></div><ul>${goals.map(([i, ...t]) => `<li>${icon(i)}<div>${both(t)}</div></li>`).join('')}</ul></section>`;
 }
 
+/* Qo'llanma: saytdan foydalanish tartibi. Darslar ishlashi o'zgarsa, shu matn ham yangilansin */
+const HELP = [
+  ['Ism va familiya bilan kiring', ['Tepadagi sariq “Kirish” tugmasini bosib, ism va familiyangizni yozing. Parol kerak emas.', 'Har safar bir xil yozing. Shunda telefonda boshlagan darsni kompyuterda davom ettirasiz.']],
+  ['Darajangizni aniqlang', ['“Darajamni aniqlash” testini ishlang, 5–10 daqiqa ketadi. Bilmagan savolga taxmin qilmang, “Bilmayman”ni bosing.', 'Oxirida darajangiz va qaysi darslardan boshlash kerakligi chiqadi. Ingliz tilini endi boshlayotgan bo‘lsangiz, testsiz A0 dan boshlang.'], ['#placement', 'Darajamni aniqlash']],
+  ['Bo‘lim va mavzuni tanlang', ['“General English”ni oching, darajangizni belgilang va ko‘nikmani tanlang: Grammar, Vocabulary, Listening, Reading, Speaking yoki Writing.', 'Mavzular osondan qiyinga joylashgan, shuning uchun 1-darsdan boshlab ketma-ket boring.'], ['#general', 'General English']],
+  ['Videoni oxirigacha ko‘ring', ['Dars sahifasida video tepada turadi. Uni bosib ishga tushiring, daftar oling va qoida hamda misollarni yozib boring.', 'Tushunmagan joyda to‘xtating, orqaga qaytarib yana ko‘ring. Tez gapirsa, videodagi sozlamalardan tezlikni 0.75 qiling.', 'Ba’zi darslarda “O‘zbekcha tushuntirish” tugmasi bor. Avval o‘zbekchasini, keyin inglizchasini ko‘rsangiz osonroq bo‘ladi.', 'Video tugasa, dars “Ko‘rildi” deb belgilanadi va test ochiladi. O‘zi belgilanmasa, “Ko‘rdim deb belgilash” tugmasini bosing.']],
+  ['Video tagidagi tushuntirishni o‘qing', ['Grammar darsida qoida o‘zbekcha tushuntirilgan, tagida mashqlar bor. Testdan oldin shularni ishlang.', 'Vocabulary darsida so‘zlar ro‘yxati bor. Karnay belgisini bosib talaffuzini eshiting, “Tarjimani yashirish” bilan o‘zingizni tekshiring.']],
+  ['Testni ishlang', ['“Testni boshlash”ni bosing. Savol tagidagi javoblardan bittasini tanlang, to‘g‘ri yoki xatoligi darrov ko‘rinadi. “Keyingi savol” bilan davom eting.', 'Oxirida foiz va yulduzlar chiqadi. 70% va undan yuqori bo‘lsa, mavzu o‘zlashtirilgan hisoblanadi.', '70% dan past bo‘lsa, xavotir olmang: “Xatolar ustida ishlash”ni o‘qing, videoning kerakli joyini qayta ko‘ring va testni yana ishlang. Eng yaxshi natijangiz saqlanadi.', '“To‘liq ekran” tugmasi testni butun ekranga ochadi.']],
+  ['Keyingi darsga o‘ting', ['Sahifa pastidagi “Keyingi dars” tugmasini bosing. Qayerda to‘xtaganingizni sayt eslab qoladi, bosh sahifada “Davom ettirish” chiqadi.', 'Yutuqlaringizni “Natijalarim” bo‘limida ko‘ring.'], ['#progress', 'Natijalarim']]
+];
+const HELP_SKILLS = [
+  ['listening', 'Avval videoni matnsiz tinglang, keyin testni ishlang. Xato qilgan savolda “Shu joyni qayta tinglash”ni bosing.'],
+  ['reading', 'Strategiyani o‘qing, “Mashqni boshlash”ni bosing. Chapda matn, o‘ngda savollar turadi. Oxirida “Matnda ko‘rsatish” javob qayerdaligini belgilaydi.'],
+  ['speaking', 'Mikrofonga ruxsat bering, taymer bilan gapiring. Keyin o‘z ovozingizni eshitib, namuna bilan solishtiring.'],
+  ['writing', 'Mashqlardan keyin matningizni yozib yuboring. O‘qituvchi tekshirsa, bahosi va izohi “Natijalarim” ichida, “Yozma ishlarim”da chiqadi.']
+];
+const HELP_ASK = [
+  ['Test ochilmayapti', 'Video oxirigacha ko‘rilmagan bo‘lishi mumkin. Ko‘rgan bo‘lsangiz, test yonidagi “Ko‘rib bo‘ldim” tugmasini bosing.'],
+  ['Video ochilmayapti', 'Internetni tekshirib, sahifani yangilang. Bo‘lmasa, sahifa pastidagi “YouTube’da ko‘ring” havolasini bosing.'],
+  ['Natijalarim yo‘qolib qoldi', 'Kirganingizni tekshiring. Ism va familiyani avvalgidek, xuddi o‘sha harflar bilan yozing.'],
+  ['Ovoz eshitilmayapti', 'Saytni Chrome yoki Edge brauzerida oching va qurilma ovozini balandlating. Mikrofon uchun so‘rov chiqsa, ruxsat bering.'],
+  ['Imtihonga qanday tayyorlanaman?', 'IELTS yoki Multilevel bo‘limini oching. Avval ko‘nikmalarni, keyin Practice tests’ni, oxirida taymer bilan Mock testni ishlang.']
+];
+function helpPage() {
+  return `<div class="page-head"><div><h1>Saytdan qanday foydalaniladi</h1><p>Video ko‘rishdan testgacha, 7 qadamda.</p></div></div>
+  <ol class="help">${HELP.map(([t, xs, go]) => `<li><h2>${t}</h2><ul>${xs.map(x => `<li>${x}</li>`).join('')}</ul>${go ? `<a class="action secondary" href="${go[0]}">${go[1]}</a>` : ''}</li>`).join('')}</ol>
+  <h2 class="section-title">Boshqa ko‘nikmalarda</h2><div class="help-skills">${HELP_SKILLS.map(([k, t]) => `<a class="k-${k}" href="#general/${k}">${icon(k)}<b>${SKILLS[k][0]}</b><span>${t}</span></a>`).join('')}</div>
+  <section class="help-day"><h2>Kuniga 30–40 daqiqalik reja</h2><ol><li><b>5 daqiqa</b> kechagi mavzuni takrorlang</li><li><b>15 daqiqa</b> yangi videoni ko‘rib, yozib oling</li><li><b>10 daqiqa</b> tushuntirish va testni ishlang</li><li><b>5 daqiqa</b> xatolaringizni ko‘rib chiqing</li></ol></section>
+  <h2 class="section-title">Savol tug‘ilsa</h2><div class="help-ask">${HELP_ASK.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>
+  <div class="rules-ask"><p>Javob topmadingizmi?</p><a class="action sun" href="https://t.me/Zuxridddin1991" target="_blank" rel="noopener">Telegram orqali yozish</a></div>`;
+}
+
+/* Foydalanish qoidalari: sayt nimani saqlashi o'zgarsa, shu matn ham yangilansin */
+const RULES = [
+  ['general', 'Platforma nima uchun', ['Bu sayt ingliz tilini A0 dan C1 gacha mustaqil o‘rganish uchun.', 'Hozir undan foydalanish bepul. Pullik darslar qo‘shilsa, oldindan aytiladi, ruxsatingizsiz pul olinmaydi.']],
+  ['lock', 'Kirish', ['Kirish uchun o‘zingizning haqiqiy ism va familiyangizni yozing. Har safar bir xil yozing, shunda natijalaringiz topiladi.', 'Parol yo‘q, shuning uchun ism va familiyangizni bilgan odam hisobingizga kira oladi. Boshqa odamning nomidan kirmang.', 'Yosh o‘quvchilar ota-onasi yoki o‘qituvchisi bilan birga kirsin.', 'Kirmasdan ham ishlash mumkin. Unda natijalar faqat shu qurilmada turadi.']],
+  ['writing', 'Halol ishlash', ['Testni o‘zingiz ishlang. Maqsad ball emas, bilim.', 'Writing matnini o‘zingiz yozing. Ko‘chirilgan yoki tayyor yozdirilgan matn darajangizni ko‘rsatmaydi.', 'Yozma ishlarda haqorat, birovning shaxsiy ma’lumoti yoki mavzuga aloqasiz narsalar bo‘lmasin.']],
+  ['file', 'Qanday ma’lumot saqlanadi', ['Kirganingizda ism va familiyangiz, test va dars natijalaringiz, ko‘rgan videolaringiz, yozma ishlaringiz va oxirgi kirgan vaqtingiz saqlanadi.', 'Ularni o‘qituvchi ko‘radi va ta’lim uchun ishlatadi. Ma’lumotlar sotilmaydi va reklama uchun berilmaydi.', 'Speaking mashqida yozilgan ovozingiz hech qayerga yuborilmaydi, u faqat qurilmangizda eshitiladi.', 'Parol, telefon raqami va karta ma’lumoti so‘ralmaydi. Kimdir sayt nomidan so‘rasa, bermang.', 'Ma’lumotingizni o‘chirtirmoqchi bo‘lsangiz, Telegram orqali yozing.']],
+  ['progress', 'Ball va darajalar', ['Mock test ballari va darajalar taxminiy. Ular rasmiy IELTS yoki Multilevel natijasi emas va sertifikat o‘rnini bosmaydi.', 'Rasmiy imtihonda natija boshqacha chiqishi mumkin.']],
+  ['textbooks', 'Materiallar', ['Dars, test va videolarni o‘zingiz o‘rganish uchun va sinfda bepul ishlatishingiz mumkin.', 'Ularni ruxsatsiz sotish, boshqa sayt yoki kanalga o‘z nomingizdan joylash mumkin emas.', 'Videolar va ayrim materiallar o‘z mualliflariga tegishli. Tashqi saytga o‘tsangiz, o‘sha saytning qoidalari amal qiladi.', 'IELTS va Cambridge nomlari o‘z egalariga tegishli. Sayt ular bilan rasman bog‘liq emas.']],
+  ['check', 'Sayt ishlashi', ['Saytni buzishga, boshqalarning hisobiga yoki o‘qituvchi sahifasiga kirishga urinmang.', 'Sayt ba’zan yangilanish yoki internet sababli vaqtincha ochilmasligi mumkin.', 'Qoidani buzgan hisob o‘chirilishi mumkin.', 'Qoidalar o‘zgarsa, yangisi shu sahifada chiqadi.']]
+];
+function rulesPage() {
+  return `<div class="page-head"><div><h1>Foydalanish qoidalari</h1><p>Qisqa va oddiy tilda. Oxirgi yangilanish: 2026-yil 24-dekabr.</p></div></div>
+  <div class="rules">${RULES.map(([i, t, xs]) => `<section><h2>${icon(i)}${t}</h2><ul>${xs.map(x => `<li>${x}</li>`).join('')}</ul></section>`).join('')}
+  <section class="rules-en" lang="en"><h2>In English, briefly</h2><p>Use your own name, do your own work and respect others. When you sign in, we store your name, results and writing, and the teacher sees them. Voice recordings stay on your device. Scores are estimates, not official exam results. Please do not sell or republish the materials.</p></section></div>
+  <div class="rules-ask"><p>Savolingiz bormi yoki xato topdingizmi?</p><a class="action sun" href="https://t.me/Zuxridddin1991" target="_blank" rel="noopener">Telegram orqali yozish</a></div>`;
+}
+
 function render() {
   clearInterval(timer);
   writePanel = null;
@@ -1331,7 +1381,7 @@ function render() {
   $('nav').innerHTML = NAV.map(([id, t]) => `<a class="n-${id}${active === id ? ' active' : ''}" href="#${id}"${active === id ? ' aria-current="page"' : ''}><span class="nav-ico">${icon(id)}</span>${t}</a>`).join('');
   document.body.classList.toggle('at-home', active === 'home');
   if (active === 'home') $('crumb').innerHTML = '<span class="slogan"><span lang="uz"><strong>Mustaqil ta’lim platformasi</strong><span class="motto"><span><i>Ingliz tilini</i> <b class="lv0">A0</b> <i>dan</i></span> <span><b class="lv5">C1</b> <i>gacha o‘rganing</i></span></span></span><span lang="en"><strong>Self-study platform</strong><span class="motto"><span><i>Learn English</i> <b class="lv0">A0</b> <i>to</i></span> <span><b class="lv5">C1</b></span></span></span></span>';
-  else $('crumb').textContent = NAV.find(x => x[0] === active)?.[1] || (route()[0] === 'placement' ? 'Daraja testi' : r === 'founder' ? 'About Founder' : 'Dars');
+  else $('crumb').textContent = NAV.find(x => x[0] === active)?.[1] || (route()[0] === 'placement' ? 'Daraja testi' : r === 'founder' ? 'About Founder' : r === 'rules' ? 'Foydalanish qoidalari' : 'Dars');
   $('founderLink').toggleAttribute('aria-current', r === 'founder');
   updateSide();
   closeMenu();
@@ -1351,6 +1401,8 @@ function render() {
   else if (r === 'placement') h = placementPage();
   else if (r === 'progress') h = progressPage();
   else if (r === 'founder') h = founderPage();
+  else if (r === 'rules') h = rulesPage();
+  else if (r === 'help') h = helpPage();
   else if (lesson) { h = lessonPage(lesson); last = lesson.id; save('zea-student-last', last); }
 
   main.innerHTML = h || head('Sahifa topilmadi', 'Asosiy sahifaga qayting.', '#home');
@@ -1480,7 +1532,7 @@ function toast(text) {
 
 function askName() {
   const d = $('login');
-  d.innerHTML = `<form class="login-card"><h2>Xush kelibsiz!</h2><p>Ism va familiyangizni yozing. Natijalaringiz saqlanib boradi.</p><label>Ism<input name="first" autocomplete="given-name" maxlength="30" required></label><label>Familiya<input name="last" autocomplete="family-name" maxlength="30" required></label><p class="form-error" role="alert"></p><button class="action">Kirish</button><button type="button" class="link-button" id="asGuest">Hozircha kirmasdan ko‘rish</button><p class="muted small">Har safar bir xil yozing. Ism, familiya va natijalaringizni o‘qituvchi ko‘radi.</p></form>`;
+  d.innerHTML = `<form class="login-card"><h2>Xush kelibsiz!</h2><p>Ism va familiyangizni yozing. Natijalaringiz saqlanib boradi.</p><label>Ism<input name="first" autocomplete="given-name" maxlength="30" required></label><label>Familiya<input name="last" autocomplete="family-name" maxlength="30" required></label><details class="login-rules"><summary>Foydalanish qoidalari</summary><ul><li>O‘z ism va familiyangiz bilan kiring.</li><li>Testlarni o‘zingiz, halol ishlang.</li><li>Natija va yozma ishlaringiz saqlanadi, ularni o‘qituvchi ko‘radi.</li><li>Ballar taxminiy, rasmiy imtihon natijasi emas.</li></ul><a href="#rules" target="_blank">To‘liq o‘qish</a></details><p class="form-error" role="alert"></p><p class="login-agree">“Kirish”ni bossangiz, qoidalarga rozi bo‘lasiz.</p><button class="action">Kirish</button><button type="button" class="link-button" id="asGuest">Hozircha kirmasdan ko‘rish</button><p class="muted small">Har safar bir xil yozing. Ism, familiya va natijalaringizni o‘qituvchi ko‘radi.</p></form>`;
   const form = d.querySelector('form');
   $('asGuest').onclick = () => { d.close(); offerPlacement(); };
   form.onsubmit = async e => {
@@ -1977,5 +2029,5 @@ const examWork = id => { const s = MW.find(x => x.tasks.some(t => t.id === id));
 accountButton();
 render();
 if (user) sync().then(ok => { if (ok && user) offerPlacement(); });
-else { let asked; try { asked = sessionStorage.getItem('zea-login-seen'); } catch {} if (!asked) askName(); }
+else { let asked; try { asked = sessionStorage.getItem('zea-login-seen'); } catch {} if (!asked && !['rules', 'help'].includes(route()[0])) askName(); }
 })();
