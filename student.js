@@ -957,11 +957,32 @@ const PARTS = {
   '3': ['Part 3', 'Bahs: yoqlash va qarshi chiqish', '2 daqiqa', 'Fikrning ikki tomonini aytib, oxirida o‘z xulosangizni bildirasiz.', ['Let me start with the good side.', 'The best argument for it is …', 'On the other hand, …', 'But it isn’t that simple.', 'So I only partly agree.', 'What I’d suggest is …']]
 };
 const partOf = id => Object.keys(PARTS).find(p => (MULTI[p] || []).some(x => x.id === id));
+const CERT = `<svg class="ml-cert" viewBox="0 0 420 300" aria-hidden="true">
+<g class="ml-paper"><rect x="96" y="26" width="290" height="206" rx="18" fill="#fff8e6"/><rect x="108" y="38" width="266" height="182" rx="11" fill="none" stroke="#e0ab35" stroke-width="2.500"/>
+<path d="M241 56l22 8v14c0 13-9 21-22 26-13-5-22-13-22-26V64z" fill="#2a1a6b"/><path d="m232 79 7 7 13-14" fill="none" stroke="#ffc933" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="241" y="134" text-anchor="middle" font-size="25" font-weight="700" fill="#2a1a6b">Multilevel</text><path d="M176 152h130M192 168h98" stroke="#d9c79a" stroke-width="6" stroke-linecap="round"/><path d="M134 199c12-14 17 9 27-3s13 6 24-2" fill="none" stroke="#2a1a6b" stroke-width="2.500" stroke-linecap="round"/></g>
+<path d="m318 214-14 58 27-15 22 20 5-60z" fill="#d5293f"/><circle cx="338" cy="196" r="43" fill="#ffc933"/><circle cx="338" cy="196" r="33" fill="none" stroke="#a86f00" stroke-width="2.500" stroke-dasharray="3 5"/><text x="338" y="207" text-anchor="middle" font-size="31" font-weight="700" fill="#5b3a00">C1</text>
+<rect x="14" y="238" width="78" height="62" rx="12" fill="#6d35ea"/><rect x="98" y="206" width="78" height="94" rx="12" fill="#c81d96"/><text x="53" y="278" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">B1</text><text x="137" y="262" text-anchor="middle" font-size="25" font-weight="700" fill="#fff">B2</text></svg>`;
+const mlBanner = (key, sub, extra = '') => banner(key, sub, extra).replace(/^<a.*?<\/a>/, '<a class="backlink" href="#multilevel">← Multilevel</a>');
+const ORDER = ['1.1', '1.2', '2', '3'];
+const ML = {
+  writing: () => { const xs = GUIDES.filter(g => !/ielts|cae/i.test(g.t)); return [xs, xs.filter(g => writings[g.id]).length, 'xat va insho turi', 'yozildi']; },
+  listening: () => { const xs = VIDEOS.filter(v => v.s === 'listening' && ['B1', 'B2', 'C1'].includes(v.l) && QUIZZES[v.id]); return [xs, xs.filter(v => tests[v.id] >= PASS).length, 'testli dars', 'topshirildi']; },
+  reading: () => { const xs = READING.filter(r => ['B1', 'B2', 'C1'].includes(r.l)); return [xs, xs.filter(r => tests[r.id] >= PASS).length, 'matn va mashq', 'topshirildi']; }
+};
+const saidIn = p => MULTI[p].filter(x => spoken[x.id]).length;
+const partRow = (p, full) => { const [t, uz, time, about] = PARTS[p], n = saidIn(p); return `<a class="ml-part" href="#multilevel/speaking/${p}"><b class="ml-num">${p}</b><span class="grow"><strong>${esc(uz)}</strong>${full ? `<em>${esc(about)}</em>` : ''}<small>${time}${full || n ? ` · ${n ? `${n} / ` : ''}${MULTI[p].length} ta mavzu${n ? ' aytildi' : ''}` : ` · ${MULTI[p].length} ta mavzu`}</small></span>${icon('play')}</a>`; };
+function multiHome() {
+  const all = ORDER.flatMap(p => MULTI[p]), next = all.find(x => !spoken[x.id]) || all[0], began = all.some(x => spoken[x.id]);
+  const about = {writing: 'Shikoyat xatidan bahsli inshogacha: tushuntirish, namuna va o‘qituvchi bahosi.', listening: 'Suhbat, intervyu va ma’ruzalarni tinglab, tushunganingizni tekshiring.', reading: 'Har bir savol turi uchun strategiya, yangi matn va mashq.'};
+  return `<section class="ml-hero"><div class="ml-copy"><h1>Multilevel</h1><p>Milliy sertifikat imtihoniga to‘rt ko‘nikma bo‘yicha tayyorlaning: gapiring, yozing, tinglang, o‘qing.</p><a class="action sun" href="#multilevel/speaking/${next.id}">${icon('speaking')} ${began ? 'Gapirishni davom ettirish' : 'Gapirishdan boshlash'}</a></div>${CERT}</section>
+  <div class="ml-grid"><section class="ml-speaking k-speaking"><a class="ml-top" href="#multilevel/speaking"><span><h2>Speaking</h2><p>121 ta savol. Taymer bilan gapiring, ovozingizni eshiting, namuna bilan solishtiring.</p></span>${art('speaking')}</a><div class="ml-parts">${ORDER.map(p => partRow(p)).join('')}</div></section>
+  <div class="ml-side">${['writing', 'listening', 'reading'].map(k => { const [xs, n, what, did] = ML[k](); return `<a class="ml-tile k-${k}" href="#multilevel/${k}"><span class="ml-art">${art(k)}</span><span class="ml-text"><h2>${SKILLS[k][0]}</h2><p>${about[k]}</p><span class="skill-foot"><span>${xs.length} ta ${what}</span><span>${n ? `${n} tasi ${did}` : ''}</span></span>${meter(percent(n, xs.length))}</span></a>`; }).join('')}</div></div>`;
+}
 function multiPage(a, b) {
   const basics = id => { const l = LESSONS.filter(x => x.id === id); return l.length ? `<h2 class="section-title">Boshlang‘ich dars</h2>${list(l)}` : ''; };
   const rows = (title, xs) => xs.length ? `<h2 class="section-title">${title}</h2><div class="lesson-list">${xs.join('')}</div>` : '';
   const row = (url, t, sub, done, n) => `<a class="lesson-row" href="${url}"><span class="lesson-num${done ? ' done' : ''}">${done ? icon('check') : n}</span><span class="grow"><b>${esc(t)}</b><small>${esc(sub)}</small></span><span class="row-go">Ochish</span></a>`;
-  const levels = ['B1', 'B2', 'C1'];
   if (a === 'speaking') {
     const part = PARTS[b] ? b : partOf(b), x = part && MULTI[part].find(x => x.id === b);
     if (x) {
@@ -973,12 +994,12 @@ function multiPage(a, b) {
       const [t, uz, time, about] = PARTS[part];
       return head(`${t}: ${uz}`, about, '#multilevel/speaking', `<a class="action sun" href="#multilevel/speaking/${MULTI[part][Math.floor(Math.random() * MULTI[part].length)].id}">Tasodifiy savol</a>`) + `<div class="lesson-list">${MULTI[part].map((x, i) => row('#multilevel/speaking/' + x.id, x.t, `${part === '1.1' ? x.q[0][2] : x.uz} · ${time}`, spoken[x.id], i + 1)).join('')}</div>`;
     }
-    return head('Multilevel Speaking', 'Imtihondagi to‘rt qism: savol, taymer, ovoz yozish va tabiiy namuna javob.', '#multilevel') + '<div class="four-cards">' + grid(Object.entries(PARTS).map(([p, [t, uz, time, about]]) => card('#multilevel/speaking/' + p, `${t}. ${uz}`, about, `${MULTI[p].length} ta mavzu · ${time}`, 'speaking'))) + '</div>' + basics('multi29');
+    return mlBanner('speaking', 'Imtihondagi to‘rt qism: savol, taymer, ovoz yozish va tabiiy namuna javob.') + `<div class="ml-parts wide k-speaking">${ORDER.map(p => partRow(p, true)).join('')}</div>` + basics('multi29');
   }
-  if (a === 'writing') return head('Multilevel Writing', 'Xat va insho yozish mashqlari.', '#multilevel') + grid([card('/writing/multilevel.html', 'Writing Studio', 'Imtihon topshiriqlari bo‘yicha yozish mashqlari.', 'Mashq', 'writing')]) + rows('Xat va insho qo‘llanmalari', GUIDES.filter(g => !/ielts|cae|CAE/i.test(g.t)).map(guideRow)) + basics('multi28');
-  if (a === 'listening') return head('Multilevel Listening', 'Tinglab tushunish: B1 dan C1 gacha.', '#multilevel') + rows('Testli darslar', VIDEOS.filter(v => v.s === 'listening' && levels.includes(v.l) && QUIZZES[v.id]).map((v, i) => row('#video/' + v.id, v.t, `${v.l} · ${v.uz}`, tests[v.id] >= PASS, i + 1))) + basics('multi26');
-  if (a === 'reading') return head('Multilevel Reading', 'O‘qib tushunish: strategiya, matn va mashqlar, B1 dan C1 gacha.', '#multilevel') + rows('Darslar', READING.filter(r => levels.includes(r.l)).map((r, i) => row('#reading/' + r.id, r.s, `${r.l} · ${r.t}`, tests[r.id] >= PASS, i + 1))) + basics('multi27');
-  return head('Multilevel', 'Milliy sertifikat uchun mustaqil tayyorgarlik.', '#home') + '<div class="four-cards">' + grid([card('#multilevel/writing', 'Writing', 'Xat va insho: tushuntirish, namuna va yozma topshiriq.', 'Yozish', 'writing'), card('#multilevel/speaking', 'Speaking', '121 ta savol, taymer, ovoz yozish va namuna javoblar.', 'Gapirish', 'speaking'), card('#multilevel/listening', 'Listening', 'Videolar va tushunishni tekshiradigan testlar.', 'Tinglash', 'listening'), card('#multilevel/reading', 'Reading', 'Strategiyalar, matnlar va mashqlar.', 'O‘qish', 'reading')]) + '</div>';
+  if (a === 'writing') return mlBanner('writing', 'Xat va insho turlari: tushuntirish, tabiiy namuna va yozma topshiriq.', `<a class="action sun" href="/writing/multilevel.html">${icon('writing')} Imtihon topshiriqlari</a>`) + rows('Xat va insho qo‘llanmalari', ML.writing()[0].map(guideRow)) + basics('multi28');
+  if (a === 'listening') return mlBanner('listening', 'Tinglab tushunish: B1 dan C1 gacha.') + rows('Testli darslar', ML.listening()[0].map((v, i) => row('#video/' + v.id, v.t, `${v.l} · ${v.uz}`, tests[v.id] >= PASS, i + 1))) + basics('multi26');
+  if (a === 'reading') return mlBanner('reading', 'O‘qib tushunish: strategiya, matn va mashqlar, B1 dan C1 gacha.') + rows('Darslar', ML.reading()[0].map((r, i) => row('#reading/' + r.id, r.s, `${r.l} · ${r.t}`, tests[r.id] >= PASS, i + 1))) + basics('multi27');
+  return multiHome();
 }
 function bindMulti(id) {
   const part = partOf(id), x = part && MULTI[part].find(x => x.id === id);
