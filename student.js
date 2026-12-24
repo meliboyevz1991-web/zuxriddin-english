@@ -20,14 +20,11 @@ let last = read('zea-student-last', '');
 let watched = read('zea-student-videos', {});
 let lastVideo = read('zea-student-last-video', '');
 let tests = read('zea-student-tests', {});
-let age = read('zea-student-age', 'all');
 let timer = null;
 let shownPage = null;
 
 const LEVELS = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const LEVEL_NAMES = ['Noldan', 'Boshlang‘ich', 'Elementar', 'O‘rta', 'O‘rtadan yuqori', 'Yuqori', 'Mukammal'];
-const AGES = [['all', 'Barcha yosh'], ['k', '6–11 yosh'], ['t', '12–17 yosh']];
-if (!AGES.some(x => x[0] === age)) age = 'all';
 
 const SKILLS = {
   grammar: ['Grammar', 'Grammatika', 'Qoidalar va zamonlar, “to be” dan inversiyagacha.'],
@@ -74,7 +71,6 @@ const doneVideos = () => VIDEOS.filter(v => watched[v.id]).length;
 const PASS = 70;
 const passedTests = () => Object.keys(QUIZZES).filter(id => tests[id] >= PASS).length;
 const percent = (n, total) => total ? Math.round(n / total * 100) : 0;
-const fitsAge = v => age === 'all' || v.a.includes(age);
 const videosOf = skill => VIDEOS.filter(v => v.s === skill);
 
 const card = (url, title, desc, tag, ico) => {
@@ -99,13 +95,12 @@ const ART = {
 const art = key => `<svg class="art" viewBox="0 0 204 118" aria-hidden="true">${ART[key]}</svg>`;
 const skillCard = (key, level = '') => {
   const [name, uz, desc] = SKILLS[key];
-  const vs = videosOf(key).filter(v => fitsAge(v) && (!level || v.l === level)), seen = vs.filter(v => watched[v.id]).length;
+  const vs = videosOf(key).filter(v => !level || v.l === level), seen = vs.filter(v => watched[v.id]).length;
   return `<a class="skill-card k-${key}" href="#general/${key}${level ? '/' + level : ''}"><span class="skill-art">${art(key)}</span><span class="skill-body"><h3>${name}</h3><b>${uz}</b><p>${desc}</p>${vs.length ? `<span class="skill-foot"><span>${vs.length} videodars</span><span>${seen} ko‘rildi</span></span>${meter(percent(seen, vs.length))}` : `<span class="skill-foot"><span>${key === 'reading' ? 'Tez orada' : 'Bu tanlovda video yo‘q'}</span></span>`}</span></a>`;
 };
 const skillGrid = level => `<div class="skill-grid">${Object.keys(SKILLS).map(k => skillCard(k, level)).join('')}</div>`;
 const levelChips = (base, level) => `<div class="filter" role="group" aria-label="Daraja bo‘yicha saralash"><span class="filter-name">Daraja</span><a class="chip" href="#${base}"${level ? '' : ' aria-current="true"'}>Hammasi</a>${LEVELS.map((l, i) => `<a class="chip lv${i}" href="#${base}/${l}"${level === l ? ' aria-current="true"' : ''}>${l}</a>`).join('')}</div>`;
 const levelBadge = l => `<span class="level-badge lv${LEVELS.indexOf(l)}">${l}</span>`;
-const ageFilter = () => `<div class="filter" role="group" aria-label="Yosh bo‘yicha saralash"><span class="filter-name">Yosh</span>${AGES.map(([id, name]) => `<button type="button" class="chip" data-age="${id}" aria-pressed="${age === id}">${name}</button>`).join('')}</div>`;
 const thumb = v => `<span class="thumb"><img src="https://i.ytimg.com/vi/${v.v}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><span class="thumb-play">${icon('play')}</span><span class="thumb-time">${esc(v.d)}</span></span>`;
 const videoCard = (v, n) => `<a class="video-card${watched[v.id] ? ' seen' : ''}" href="#video/${v.id}">${thumb(v)}<span class="video-text"><span class="video-no">${watched[v.id] ? `${icon('check')} Ko‘rildi` : `${n}-dars`}${v.id in tests ? `<i class="test-mark">Test ${tests[v.id]}%</i>` : v.v2 ? '<i>O‘zbekcha ham bor</i>' : ''}</span><b>${esc(v.t)}</b><small>${esc(v.uz)}</small></span></a>`;
 
@@ -116,24 +111,23 @@ function skillPage(key, level) {
   if (key === 'reading') {
     return banner(key, `${uz}. Tez orada ochiladi.`) + `<div class="empty-panel"><h2>Bu bo‘lim tayyorlanmoqda</h2><p>Hozircha boshqa ko‘nikmalar bilan shug‘ullanib turing.</p><a class="action" href="#general/grammar">Grammar bo‘limiga o‘tish</a></div>`;
   }
-  const all = videosOf(key), byAge = all.filter(fitsAge);
+  const all = videosOf(key);
   const seen = all.filter(v => watched[v.id]).length;
-  const next = byAge.find(v => !watched[v.id] && (!level || v.l === level)) || byAge.find(v => !watched[v.id]);
+  const next = all.find(v => !watched[v.id] && (!level || v.l === level)) || all.find(v => !watched[v.id]);
   const texts = LESSONS.filter(l => l.skill === key);
   const groups = LEVELS.filter(l => !level || l === level).map(l => {
-    const vs = byAge.filter(v => v.l === l), ts = texts.filter(t => t.level === l);
+    const vs = all.filter(v => v.l === l), ts = texts.filter(t => t.level === l);
     if (!vs.length && !ts.length) return '';
     return `<section class="level-group"><div class="level-head">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${vs.length ? `<div class="video-grid">${vs.map(v => videoCard(v, all.indexOf(v) + 1)).join('')}</div>` : ''}${ts.length ? `<h3 class="sub-title">Matnli dars va mini-testlar</h3>${list(ts)}` : ''}</section>`;
   }).join('');
   return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har bir videodan keyin 12 savollik test bor.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
-    + `<div class="path-bar"><div class="path-progress"><span><b>${seen}</b> / ${all.length} videodars ko‘rildi</span>${meter(percent(seen, all.length))}</div>${ageFilter()}${levelChips('general/' + key, level)}</div>`
-    + (groups || '<p class="note">Tanlangan yosh va daraja uchun video yo‘q. Boshqa daraja yoki “Barcha yosh”ni tanlang.</p>');
+    + `<div class="path-bar"><div class="path-progress"><span><b>${seen}</b> / ${all.length} videodars ko‘rildi</span>${meter(percent(seen, all.length))}</div>${levelChips('general/' + key, level)}</div>`
+    + (groups || '<p class="note">Bu daraja uchun video hali yo‘q. Boshqa darajani tanlang.</p>');
 }
 
 function videoPage(v) {
   const all = videosOf(v.s);
-  let queue = all.filter(fitsAge);
-  if (!queue.includes(v)) queue = all;
+  const queue = all;
   const i = queue.indexOf(v), prev = queue[i - 1], next = queue[i + 1];
   return `<a class="backlink" href="#general/${v.s}/${v.l}">← ${SKILLS[v.s][0]} · ${v.l}</a>
   <div class="watch k-${v.s}"><div class="watch-main">
@@ -417,7 +411,7 @@ function render() {
 
   let h = '';
   if (r === 'home') h = homePage();
-  else if (r === 'general' && (!a || LEVELS.includes(a))) h = head('General English', a ? `${a} · ${LEVEL_NAMES[LEVELS.indexOf(a)]} daraja. Endi ko‘nikmani tanlang.` : 'Yosh va darajani belgilang, keyin ko‘nikmani tanlang.', '#home') + `<div class="path-bar">${ageFilter()}${levelChips('general', a)}</div>` + skillGrid(a);
+  else if (r === 'general' && (!a || LEVELS.includes(a))) h = head('General English', a ? `${a} · ${LEVEL_NAMES[LEVELS.indexOf(a)]} daraja. Endi ko‘nikmani tanlang.` : 'Darajani belgilang, keyin ko‘nikmani tanlang.', '#home') + `<div class="path-bar">${levelChips('general', a)}</div>` + skillGrid(a);
   else if (r === 'general' && SKILLS[a]) h = skillPage(a, LEVELS.includes(b) ? b : '');
   else if (video) { h = videoPage(video); lastVideo = video.id; save('zea-student-last-video', lastVideo); }
   else if (r === 'ielts' || r === 'multilevel') h = examPage(r === 'ielts');
@@ -448,8 +442,6 @@ theme(read('zea-student-theme', 'light'));
 $('theme').onclick = () => theme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 
 main.addEventListener('click', e => {
-  const chip = e.target.closest('[data-age]');
-  if (chip) { age = chip.dataset.age; save('zea-student-age', age); render(); main.querySelector(`[data-age="${age}"]`)?.focus({preventScroll: true}); return; }
   const b = e.target.closest('[data-voice]');
   if (!b) return;
   const s = $('voiceStatus');
