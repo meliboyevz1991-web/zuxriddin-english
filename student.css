@@ -702,3 +702,23 @@ html[data-theme=dark] .slogan strong{color:#5fe0a0}html[data-theme=dark] .slogan
 @media(min-width:1321px) and (max-width:1440px){.slogan .motto{font-size:20px;gap:2px 7px}.slogan .motto b{min-width:38px;height:29px;font-size:17px}.slogan strong{font-size:20px}}
 .admin-tabs{margin:0 0 14px}.time-table .unused{color:var(--sub)}.time-table .unused b{font-weight:500}
 .time-bar{height:7px;width:150px;margin-top:5px;border-radius:4px;background:var(--primary-soft)}.time-bar i{display:block;height:100%;border-radius:4px;background:var(--primary)}
+/* 3D xarita (scene3d.js). WebGL bo'lmasa .three qo'yilmaydi, eski ko'rinish qoladi */
+.map-turn{display:none}
+.map.three{height:clamp(480px,43vw,600px);margin-top:-220px;z-index:1}
+.map.three:after,.map.three .map-path,.map.three .cloud,.map.three .balloon,.map.three .stop:before{display:none}
+.map-3d{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.map-3d.dragging{cursor:grabbing}
+.map.three .stop{left:0!important;top:0!important;gap:4px;will-change:transform;transform:translate(-200px,0)}
+.map.three .coin{width:54px;height:54px;font-size:20px}
+.map.three .stop-name{display:block;transform:translateX(var(--shift,0));font-size:14px;transition:opacity .2s}.map.three .covered .stop-name{opacity:0}
+.map.three .map-turn{position:absolute;right:16px;bottom:14px;z-index:300;display:flex;gap:8px}
+.map-turn button{width:44px;height:44px;border:0;border-radius:50%;background:#1f1550b8;color:#fff;font-size:26px;line-height:1;cursor:pointer}.map-turn button:hover{background:#1f1550}
+@media(max-width:760px){.map.three{height:370px;margin-top:-30px}.map.three .coin{width:44px;height:44px;font-size:16px}.map.three .stop-name{font-size:12.5px;padding:2px 8px}.map.three .map-turn{right:10px;bottom:10px}}
+.top-stage{position:relative;height:clamp(130px,25vh,200px);margin:-22px -22px 4px;overflow:hidden}
+.top-stage canvas{width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.top-stage i{position:absolute;left:0;top:0;font:700 24px/1 var(--fun);color:#fff;pointer-events:none}
+.top-box.three .top-head svg{display:none}.top-box.three .top-head{padding:0;justify-content:center;text-align:center}.top-box.three .top-close{z-index:2}
+.medal{position:relative;box-shadow:inset 0 0 0 4px #ffffff70,inset 0 -5px 8px #0000002e,0 2px 4px #1f155040;animation:medal 6s ease-in-out infinite}
+.t1 .medal{background:linear-gradient(140deg,#fff0a8,#ffc21f 45%,#d98e00)}.t2 .medal{background:linear-gradient(140deg,#fff,#c3cddb 45%,#8f9bb0)}.t3 .medal{background:linear-gradient(140deg,#ffdcb8,#dd8646 45%,#a8561f)}
+.t2 .medal{animation-delay:.25s}.t3 .medal{animation-delay:.5s}
+@keyframes medal{0%,70%,100%{transform:perspective(200px) rotateY(0)}85%{transform:perspective(200px) rotateY(180deg)}86%{transform:perspective(200px) rotateY(-180deg)}}
+@media(prefers-reduced-motion:reduce){.medal{animation:none}}

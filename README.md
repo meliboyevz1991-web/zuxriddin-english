@@ -43,6 +43,7 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 ## Cloudflare Pages
 - Sayt fayllari ildizda, server qismi `functions/api/` va `server/lib.js` da. Natijalar D1 bazasida saqlanadi, jadvallar o‘zi ochiladi.
 - Workers & Pages > Create application > Pages > Import an existing Git repository. Production branch: `cloudflare`, Build command: bo‘sh, Build output directory: `/`.
+- 3D (scene3d.js, kutubxonasiz WebGL): bosh sahifadagi darajalar xaritasi (`bindMap`, student.js) va Top 5 oynasidagi kuboklar. WebGL yo‘q qurilmada oddiy ko‘rinish qoladi.
 - Foydalanish vaqti: time.js hamma sahifaga ulanadi (yangi HTML sahifa qo‘shsangiz, unga ham `<script defer src="/time.js"></script>` yozing), functions/api/time.js `usage` jadvaliga yozadi, admin sahifasida “Foydalanish vaqti” bo‘limi.
 - Settings > Bindings > Add > D1 database: Variable name `DB`.
 - Settings > Variables and Secrets: `ADMIN_PASSWORD` nomli Secret, kamida 10 belgi. Admin paroli shu.

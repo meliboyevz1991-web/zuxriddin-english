@@ -1239,21 +1239,31 @@ main.addEventListener('auxclick', markOpened);
 
 // Darajalar xaritasi: har bir orol General English'ning shu darajasini ochadi
 const STOPS = [[8, 58], [25, 40], [42, 60], [59, 34], [76, 50], [92, 18]];
+// Har darajada qancha dars bajarilgan (video va matnli darslar), 0 dan 1 gacha. Daraja testi yuqoriroq daraja bergan bo'lsa, pastdagilari ham o'tilgan
+const levelShare = l => { const vs = VIDEOS.filter(v => v.l === l), ts = TEXTS.filter(x => x.l === l); return (vs.filter(v => watched[v.id]).length + ts.filter(textDone).length) / (vs.length + ts.length); };
+const levelPassed = l => levelShare(l) >= .8 || !!placement && LEVELS.indexOf(l) < LEVELS.indexOf(placement.study);
+const levelNow = () => LEVELS.find(l => !levelPassed(l)) || 'C1';
+function bindMap() {
+  const nav = main.querySelector('.map');
+  if (!nav || !window.ZA_3D) return;
+  const css = i => getComputedStyle(nav.querySelector('.lv' + i)).getPropertyValue('--c').trim();
+  try { ZA_3D.levelMap(nav, LEVELS.map((l, i) => ({share: levelShare(l), lit: levelPassed(l), color: css(i)})), LEVELS.indexOf(levelNow())); } catch { nav.classList.remove('three'); }
+}
 function levelMap() {
   const d = STOPS.map(([x, y], i) => { if (!i) return `M${x} ${y}`; const [px, py] = STOPS[i - 1], m = (px + x) / 2; return `C${m} ${py} ${m} ${y} ${x} ${y}`; }).join('');
-  const current = LEVELS.find(l => VIDEOS.some(v => v.l === l && !watched[v.id])) || 'C1';
+  const current = levelNow();
   return `<nav class="map" aria-label="Darajalar xaritasi"><svg class="map-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
   <svg class="balloon" viewBox="0 0 80 110" aria-hidden="true"><path d="M40 4c22 0 34 15 34 33 0 17-16 29-25 41H31C22 66 6 54 6 37 6 19 18 4 40 4z" fill="#ff4f9a"/><path d="M40 4c10 0 15 15 15 33 0 17-6 29-10 41H35c-4-12-10-24-10-41C25 19 30 4 40 4z" fill="#ffd23f"/><path d="M33 80v10M47 80v10" stroke="#fff" stroke-width="2"/><rect x="29" y="89" width="22" height="16" rx="4" fill="#a4501b"/></svg>
-  ${STOPS.map(([x, y], i) => { const l = LEVELS[i], vs = VIDEOS.filter(v => v.l === l), n = vs.filter(v => watched[v.id]).length; return `<a class="stop lv${i}${l === current ? ' here' : ''}" style="left:${x}%;top:${y}%" href="#general/${l}" aria-label="${l}, ${LEVEL_NAMES[i]}: ${vs.length} video, ${n} ko‘rildi"><span class="coin">${n === vs.length ? icon('star') : l}</span><span class="stop-name">${LEVEL_NAMES[i]}</span></a>`; }).join('')}</nav>`;
+  ${STOPS.map(([x, y], i) => { const l = LEVELS[i], vs = VIDEOS.filter(v => v.l === l), n = vs.filter(v => watched[v.id]).length, done = Math.round(levelShare(l) * 100); return `<a class="stop lv${i}${l === current ? ' here' : ''}" style="left:${x}%;top:${y}%" href="#general/${l}" aria-label="${l}, ${LEVEL_NAMES[i]}: ${vs.length} video, ${n} ko‘rildi"><span class="coin">${l}</span><span class="stop-name">${LEVEL_NAMES[i]}${done ? ` · ${done}%` : ''}</span></a>`; }).join('')}<span class="map-turn"><button type="button" data-turn="-1" aria-label="Xaritani chapga aylantirish">‹</button><button type="button" data-turn="1" aria-label="Xaritani o‘ngga aylantirish">›</button></span></nav>`;
 }
 
 // Top 5: tepadagi tugma bosilganda oynada ochiladi, ro'yxat serverdan keladi
 let topList = null, topAt = 0;
 const TOP_LABEL = `<svg viewBox="40 6 124 108" aria-hidden="true">${ART.olympiad}</svg><span>Top 5 Students</span>`;
 function topHtml(failed) {
-  const rows = topList?.length ? `<ol class="top-list">${topList.map((s, i) => `<li class="t${i + 1}"><span class="top-no">${i + 1}</span><b>${esc(s.name)}</b><span class="top-xp"><b>${s.xp}</b> ball</span></li>`).join('')}</ol>`
+  const rows = topList?.length ? `<ol class="top-list">${topList.map((s, i) => `<li class="t${i + 1}"><span class="top-no${i < 3 ? ' medal' : ''}">${i + 1}</span><b>${esc(s.name)}</b><span class="top-xp"><b>${s.xp}</b> ball</span></li>`).join('')}</ol>`
     : `<p class="top-wait" role="status">${failed ? 'Ro‘yxatni hozir ochib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.' : topList ? 'Hali hech kim ball yig‘magan. Birinchi bo‘ling!' : 'Ro‘yxat yuklanmoqda…'}</p>`;
-  return `<div class="top-box"><button type="button" class="top-close" id="topClose" aria-label="Yopish">×</button><div class="top-head"><svg viewBox="40 6 124 108" aria-hidden="true">${ART.olympiad}</svg><div><h2>Top 5 Students</h2><p>Eng ko‘p ball yig‘gan o‘quvchilar</p></div></div>
+  return `<div class="top-box"><button type="button" class="top-close" id="topClose" aria-label="Yopish">×</button><div class="top-stage" id="topStage" hidden><i>1</i><i>2</i><i>3</i></div><div class="top-head"><svg viewBox="40 6 124 108" aria-hidden="true">${ART.olympiad}</svg><div><h2>Top 5 Students</h2><p>Eng ko‘p ball yig‘gan o‘quvchilar</p></div></div>
   ${rows}
   <p class="top-foot">${user ? `Sizning ballingiz: <b>${xp()}</b>. ` : ''}Test 15, mashq 10, videodars 5 ball beradi. ${user ? '' : '<button type="button" id="topJoin">Ism bilan kiring</button> va reytingga qo‘shiling.'}</p></div>`;
 }
@@ -1262,6 +1272,7 @@ function openTop() {
   const draw = failed => {
     d.innerHTML = topHtml(failed);
     $('topClose').onclick = () => d.close();
+    try { if (window.ZA_3D?.trophies($('topStage'))) { $('topStage').hidden = false; d.querySelector('.top-box').classList.add('three'); } } catch {}
     if ($('topJoin')) $('topJoin').onclick = askName;
   };
   draw();
@@ -1592,6 +1603,7 @@ function render() {
   main.className = 'k-' + (exam ? a : SKILLS[skill] ? skill : hub ? hub[1] : r);
   const back = main.querySelector('.backlink');
   if (hub && back && !['ielts', 'multilevel'].includes(r)) { back.href = '#' + hub.join('/'); back.textContent = `← ${hub[0] === 'ielts' ? 'IELTS' : 'Multilevel'} · ${SKILLS[hub[1]][0]}`; }
+  if (r === 'home') bindMap();
   if (video) bindVideo(video);
   if (lessonText) bindText(lessonText);
   if (r === 'multilevel' && a === 'speaking') bindMulti(b);
