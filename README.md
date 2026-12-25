@@ -29,6 +29,7 @@ ZIPni oching va ichidagi fayllarni mavjud GitHub repository asosiy (main) branch
 - Multilevel Full Mock 1 va Reading Mock 1 (/multilevel-mock-1/, /multilevel-reading-1/): o‘qituvchi bergan testlar. Ball `real-multilevel-…` kalitlari bilan, Writing esa yozma ishlar qatorida saqlanadi.
 - IELTS Reading Passage 1 va 2 (/ielts-passage-1/, /ielts-passage-2/): o‘qituvchi bergan 24 tadan test. Ball `ir1-<n>` va `ir2-<n>` kalitlari bilan saqlanadi.
 - IELTS Grammar qo‘llanmasi (/ielts-grammar/): 20 mavzu, matnlari units-1.js va units-2.js da (maydonlar izohi units-1.js boshida). Ball `ig-<n>` kaliti bilan saqlanadi.
+- IELTS Vocabulary (/ielts-vocabulary/): 20 mavzu, matnlari topics-1.js va topics-2.js da. Ball `iv-<n>` kaliti bilan saqlanadi (n — sahifadagi tartib raqami).
 - IELTS to‘plamlari (/ielts-tests/), olimpiada (/olympiad/) va SAT (/sat/): o‘qituvchi bergan testlar, ro‘yxati packs.js da. Har sahifadagi pack.js "Saytga qaytish" tugmasini qo‘yadi va ballni `data-key` kaliti bilan saqlaydi (rp1-, rp2-, rp3-, il-, if-, ol9-, ol10-, ol11-, od-, op-, sr-, sg-, sv-, sb-, sm-).
 - 14 Smart Textbook/Club bo‘limi: arxivdan tanlangan materiallar bilan.
 - Listening: A1, KET, PET, FCE, CAE uchun qisqa original brauzer ovozli mashqlar; Cambridge rasmiy tayyorlov havolalari. Rasmiy MP3 testlar nusxalanmagan.
