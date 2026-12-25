@@ -704,7 +704,7 @@ html[data-theme=dark] .slogan strong{color:#5fe0a0}html[data-theme=dark] .slogan
 .time-bar{height:7px;width:150px;margin-top:5px;border-radius:4px;background:var(--primary-soft)}.time-bar i{display:block;height:100%;border-radius:4px;background:var(--primary)}
 /* 3D xarita (scene3d.js). WebGL bo'lmasa .three qo'yilmaydi, eski ko'rinish qoladi */
 .map-turn{display:none}
-.map.three{height:clamp(480px,43vw,600px);margin-top:-220px;z-index:1}
+.map.three{height:595px;margin-top:-220px;z-index:1}@media(max-width:1320px){.map.three{height:490px;margin-top:-105px}}
 .map.three:after,.map.three .map-path,.map.three .cloud,.map.three .balloon,.map.three .stop:before{display:none}
 .map-3d{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}.map-3d.dragging{cursor:grabbing}
 .map.three .stop{left:0!important;top:0!important;gap:4px;will-change:transform;transform:translate(-200px,0)}
