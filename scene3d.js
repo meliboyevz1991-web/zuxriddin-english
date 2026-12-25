@@ -178,7 +178,7 @@ function levelMap(nav, levels, current) {
     st.begin(FOV, DIST, .3, lift);
     const at = k => { const a = Math.PI / 2 - .3 - turn - k * (Math.PI * 2 / 6); return [Math.cos(a) * rx, -1.2 + k * (small ? .42 : .3) + Math.sin(m.time * .9 + k * 1.7) * .06, Math.sin(a) * rz]; };
     const top = lift + high * .3;
-    st.draw(m.cloud, place(rx * .28 + Math.sin(m.time * .2) * .4, top - .4, -4.5, 0, 1.1)); if (!small) st.draw(m.cloud, place(rx * 1.02 + Math.sin(m.time * .15) * .5, top - 1.9, -5, 2, .9));
+    st.draw(m.cloud, place(rx * (small ? .28 : .47) + Math.sin(m.time * .2) * .25, top - .1, -4.5, 0, 1.1)); if (!small) st.draw(m.cloud, place(rx * 1.02 + Math.sin(m.time * .15) * .5, top - 1.9, -5, 2, .9));
     st.draw(m.balloon, place(rx * .7 + Math.sin(m.time * .3) * .25, top - (small ? .1 : .9) + Math.sin(m.time * .7) * .14, -2, m.time * .25 + turn, small ? .62 : 1.15));
     for (let k = 0; k < n; k++) {
       const [x, y, z] = at(k), l = m.levels[k], here = k === m.current, big = size * (here ? 1.12 : 1), mat = place(x, y, z, turn + k, big);
