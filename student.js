@@ -81,7 +81,16 @@ const icon = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${PAT
 const NAV = [['home', 'Bosh sahifa'], ['general', 'General English'], ['ielts', 'IELTS'], ['multilevel', 'Multilevel'], ['olympiad', 'Olympiad & Competition'], ['sat', 'SAT Preparation'], ['listening', 'Listening Library'], ['textbooks', 'Smart Textbook'], ['tests', 'Interactive Tests'], ['progress', 'Natijalarim'], ['help', 'Qo‘llanma']];
 const route = () => { try { return decodeURIComponent(location.hash.slice(1) || 'home').split('/'); } catch { return ['home']; } };
 const isDone = l => progress[l.id]?.score >= 80;
-const doneLessons = () => LESSONS.filter(isDone).length;
+// Matnli darslar (#text/...): grammatika va so'z darslari videodarsning o'z matni va testidan, qolganlari texts.js dan tuziladi
+const TEXT_SRC = window.ZA_TEXTS || {};
+const TEXTS = [...VIDEOS.filter(v => (window.ZA_GRAMMAR || {})[v.id] || WORDS[v.id]), ...Object.entries(TEXT_SRC).map(([id, x]) => { const [s, l, t, uz, uses, table] = x.split('\n')[0].split('|'); return {id, s, l, t, uz, uses, table, own: true}; })];
+const textBest = x => tests[x.own ? 'ex-' + x.id : x.id];
+const textDone = x => textBest(x) >= 70;
+// Eski 2–3 savolli grammatika va so'z darslari ro'yxatda ko'rinmaydi, faqat bajarilganlari hisobda qoladi
+const lessonsNow = () => LESSONS.filter(l => !['grammar', 'vocabulary'].includes(l.skill) || isDone(l));
+const allLessons = () => lessonsNow().length + TEXTS.length;
+const doneLessons = () => LESSONS.filter(isDone).length + TEXTS.filter(textDone).length;
+
 const doneVideos = () => VIDEOS.filter(v => watched[v.id]).length;
 const PASS = 70;
 const TESTS = [...Object.keys(QUIZZES), ...Object.keys(WRITING), ...READING.map(r => r.id)];
@@ -91,7 +100,7 @@ const videosOf = skill => VIDEOS.filter(v => v.s === skill);
 
 const head = (title, sub, back = '', extra = '') => `${back ? `<a class="backlink" href="${back}">← Orqaga</a>` : ''}<div class="page-head"><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${extra}</div>`;
 const meter = value => `<div class="meter"><i style="width:${value}%"></i></div>`;
-const stats = () => `<div class="stat-grid"><div class="stat s1"><strong>${doneVideos()}<em> / ${VIDEOS.length}</em></strong><small>Ko‘rilgan videodars</small></div><div class="stat s2"><strong>${passedTests()}<em> / ${TESTS.length}</em></strong><small>Topshirilgan test</small></div><div class="stat s3"><strong>${doneLessons()}<em> / ${LESSONS.length}</em></strong><small>Bajarilgan matnli dars</small></div><div class="stat s4"><strong>${doneLessons() * 10 + doneVideos() * 5 + passedTests() * 15}</strong><small>XP ball</small></div></div>`;
+const stats = () => `<div class="stat-grid"><div class="stat s1"><strong>${doneVideos()}<em> / ${VIDEOS.length}</em></strong><small>Ko‘rilgan videodars</small></div><div class="stat s2"><strong>${passedTests()}<em> / ${TESTS.length}</em></strong><small>Topshirilgan test</small></div><div class="stat s3"><strong>${doneLessons()}<em> / ${allLessons()}</em></strong><small>Bajarilgan matnli dars</small></div><div class="stat s4"><strong>${doneLessons() * 10 + doneVideos() * 5 + passedTests() * 15}</strong><small>XP ball</small></div></div>`;
 const list = ls => `<div class="lesson-list">${ls.map((l, i) => `<a class="lesson-row" href="#lesson/${l.id}"><span class="lesson-num${isDone(l) ? ' done' : ''}">${isDone(l) ? icon('check') : i + 1}</span><span class="grow"><b>${esc(l.title)}</b><small>${esc(l.uz)} · ${l.q.length} savol</small></span><span class="row-go">Ochish</span></a>`).join('') || '<p class="note">Bu bo‘lim uchun materiallar hali tayyorlanmagan.</p>'}</div>`;
 
 /* ---------- General English: ko'nikmalar va videodarslar ---------- */
@@ -173,18 +182,36 @@ function skillPage(key, level) {
   const all = videosOf(key);
   const seen = all.filter(v => watched[v.id]).length;
   const next = all.find(v => !watched[v.id] && (!level || v.l === level)) || all.find(v => !watched[v.id]);
-  const texts = LESSONS.filter(l => l.skill === key);
+  const texts = key === 'listening' ? LESSONS.filter(l => l.skill === key) : TEXTS.filter(x => x.s === key);
+  const nextText = key !== 'listening' && (texts.find(x => !textDone(x) && (!level || x.l === level)) || texts.find(x => !textDone(x)));
   // Hamma daraja ko'rinsa, videolar yig'iq turadi: faqat hozirgi daraja ochiq
+  const textsBox = (l, ts) => { const n = ts.filter(textDone).length, html = key === 'listening' ? list(ts) : `<div class="lesson-list text-list">${ts.map(x => textRow(x, texts.indexOf(x) + 1)).join('')}</div>`; return level || ts.length < 4 ? `<h3 class="sub-title">Matnli darslar</h3>${html}` : packBox('Matnli darslar', `${ts.length} ta dars${n ? ` · ${n} bajarildi` : ''}`, html, l === (nextText || ts[0]).l); };
   const videos = (l, vs) => { const n = vs.filter(v => watched[v.id]).length, grid = `<div class="video-grid">${vs.map(v => videoCard(v, all.indexOf(v) + 1)).join('')}</div>`; return level ? `<h3 class="sub-title">Videodarslar</h3>${grid}` : packBox('Videodarslar', `${vs.length} ta video${n ? ` · ${n} ko‘rildi` : ''}`, grid, l === (next || all[0]).l); };
   const groups = LEVELS.filter(l => !level || l === level).map(l => {
-    const vs = all.filter(v => v.l === l), ts = texts.filter(t => t.level === l);
+    const vs = all.filter(v => v.l === l), ts = texts.filter(t => (t.level || t.l) === l);
     if (!vs.length && !ts.length) return '';
-    return `<section class="level-group"><div class="level-head lv${LEVELS.indexOf(l)}">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${ts.length ? `<h3 class="sub-title">Matnli dars va mini-testlar</h3>${list(ts)}` : ''}${key === 'writing' ? guideGroups(l) : ''}${key === 'listening' && EXTERNAL[l] ? `<a class="lesson-row ext-link" href="#listening/${l}"><span class="lesson-num">${icon('listening')}</span><span class="grow"><b>${EXTERNAL[l][1]} formatidagi testlar</b><small>${EXTERNAL[l][2]} ta to‘liq test, audiosi va javoblari bilan</small></span><span class="row-go">Ochish</span></a>` : ''}${vs.length ? videos(l, vs) : ''}</section>`;
+    return `<section class="level-group"><div class="level-head lv${LEVELS.indexOf(l)}">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${ts.length ? textsBox(l, ts) : ''}${key === 'writing' ? guideGroups(l) : ''}${key === 'listening' && EXTERNAL[l] ? `<a class="lesson-row ext-link" href="#listening/${l}"><span class="lesson-num">${icon('listening')}</span><span class="grow"><b>${EXTERNAL[l][1]} formatidagi testlar</b><small>${EXTERNAL[l][2]} ta to‘liq test, audiosi va javoblari bilan</small></span><span class="row-go">Ochish</span></a>` : ''}${vs.length ? videos(l, vs) : ''}</section>`;
   }).join('');
-  return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har birida video, o‘zbekcha tushuntirish, mashqlar va 12 savollik test bor.', listening: ' Videoni tinglang, keyin tushunganingizni testda tekshiring.', speaking: ' Har birida video va gapirish mashqlari: ovozingizni yozib, namuna bilan solishtirasiz.', writing: ' Har birida video, mashqlar va o‘qituvchi tekshiradigan yozma topshiriq bor.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
-    + `<div class="path-bar"><div class="path-progress"><span><b>${seen}</b> / ${all.length} videodars ko‘rildi</span>${meter(percent(seen, all.length))}</div>${levelChips('general/' + key, level)}</div>`
+  return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har birida video, o‘zbekcha tushuntirish, mashqlar va 12 savollik test bor.', listening: ' Videoni tinglang, keyin tushunganingizni testda tekshiring.', speaking: ' Har birida video va gapirish mashqlari: ovozingizni yozib, namuna bilan solishtirasiz.', writing: ' Har birida video, mashqlar va o‘qituvchi tekshiradigan yozma topshiriq bor.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, `<span class="actions">${nextText ? `<a class="action sun" href="#text/${nextText.id}">${texts.some(textDone) ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : ''}${next ? `<a class="action ${nextText ? 'secondary' : 'sun'}" href="#video/${next.id}">${icon('play')} ${seen ? 'Keyingi videodars' : 'Videodarslar'}</a>` : ''}</span>`)
+    + `<div class="path-bar"><div class="path-progress"><span>${nextText !== false ? `<b>${texts.filter(textDone).length}</b> / ${texts.length} matnli dars · ` : ''}<b>${seen}</b> / ${all.length} videodars</span>${nextText !== false ? meter(percent(seen + texts.filter(textDone).length, all.length + texts.length)) : meter(percent(seen, all.length))}</div>${levelChips('general/' + key, level)}</div>`
     + (MASTERS[key] && (!level || ['A2', 'B1'].includes(level)) ? masterCard(key) : '')
     + (groups || '<p class="note">Bu daraja uchun video hali yo‘q. Boshqa darajani tanlang.</p>');
+}
+
+const textRow = (x, no) => { const best = textBest(x), n = x.own || GRAMMAR[x.id] ? gramSize(parseGrammar(x.id)) : 0; return `<a class="lesson-row" href="#text/${x.id}"><span class="lesson-num${textDone(x) ? ' done' : ''}">${textDone(x) ? icon('check') : no}</span><span class="grow"><b>${esc(x.t)}</b><small>${esc(x.uz)} · ${n ? n + ' ta mashq' : 'so‘zlar ro‘yxati'}${x.own ? '' : ' va test'}</small></span><span class="row-go">${best === undefined ? 'Ochish' : best + '%'}</span></a>`; };
+function textPage(x) {
+  const all = TEXTS.filter(y => y.s === x.s), i = all.indexOf(x), prev = all[i - 1], next = all[i + 1];
+  return `<a class="backlink" href="#general/${x.s}/${x.l}">← ${SKILLS[x.s][0]} · ${x.l}</a><div class="text-page k-${x.s}">
+    <div class="watch-head"><div><h1>${esc(x.t)}</h1><p>${esc(x.uz)}</p></div>${x.own ? '' : `<a class="action secondary" href="#video/${x.id}">${icon('play')} Shu mavzuning videosi</a>`}</div>
+    <div class="watch-tags">${levelBadge(x.l)}<b>${LEVEL_NAMES[LEVELS.indexOf(x.l)]} daraja · ${i + 1} / ${all.length} dars</b></div>
+    ${WORDS[x.id] ? wordsPanel(x) : grammarHtml(x)}
+    ${x.own ? '' : '<section class="quiz" id="quiz" aria-label="Mavzu testi"></section>'}
+    <div class="watch-nav">${prev ? `<a class="action secondary" href="#text/${prev.id}">← Oldingi dars</a>` : '<span></span>'}${next ? `<a class="action secondary" id="nextLesson" href="#text/${next.id}">Keyingi dars →</a>` : `<a class="action secondary" href="#general/${x.s}">Bo‘limga qaytish</a>`}</div></div>`;
+}
+function bindText(x) {
+  bindWords();
+  if (!WORDS[x.id]) bindGrammar(x);
+  if (!x.own) makeQuiz({...x, open: true}, () => {}, () => {}).intro();
 }
 
 function videoPage(v) {
@@ -386,11 +413,12 @@ function confetti(box) {
 /* ---------- Grammatika: yozma tushuntirish va mashqlar (grammar.js) ---------- */
 const GRAMMAR = window.ZA_GRAMMAR || {};
 function parseGrammar(id) {
-  const o = {about: '', use: [], table: [], avoid: [], parts: []};
-  GRAMMAR[id].split('\n').forEach((line, i) => {
+  const o = {about: '', use: [], table: [], avoid: [], parts: [], model: []};
+  (GRAMMAR[id] || TEXT_SRC[id].slice(TEXT_SRC[id].indexOf('\n') + 1)).split('\n').forEach((line, i) => {
     const c = line[0], s = line.slice(2);
     if (!i) o.about = line;
     else if (c === '+') o.use.push(s.split('|'));
+    else if (c === '>') o.model.push(s.split('|'));
     else if (c === '|') o.table.push(line.slice(1).split('|'));
     else if (c === 'x') o.avoid.push(s.split('|'));
     else if (c === '=') o.parts.push([s, []]);
@@ -402,10 +430,11 @@ const gramSize = g => g.parts.reduce((n, p) => n + p[1].length, 0);
 function grammarHtml(v) {
   const g = parseGrammar(v.id), [top, ...body] = g.table, best = tests['ex-' + v.id];
   return `<article class="gram" aria-label="Mavzu tushuntirishi"><h2>Mavzuni tushunib olamiz</h2><p class="gram-about">${esc(g.about)}</p>
-  <h3>Qachon ishlatiladi</h3><ul class="gram-use">${g.use.map(([t, en, uz]) => `<li><b>${esc(t)}</b><span lang="en">${esc(en)}</span><em>${esc(uz)}</em></li>`).join('')}</ul>
-  <h3>Jadval</h3><div class="gram-table"><table><thead><tr>${top.map(c => `<th scope="col">${esc(c.trim())}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  <h3>${v.uses || 'Qachon ishlatiladi'}</h3><ul class="gram-use">${g.use.map(([t, en, uz]) => `<li><b>${esc(t)}</b><span lang="en">${esc(en)}</span><em>${esc(uz)}</em></li>`).join('')}</ul>
+  <h3>${v.table || 'Jadval'}</h3><div class="gram-table"><table><thead><tr>${top.map(c => `<th scope="col">${esc(c.trim())}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+  ${g.model.length ? `<h3>${v.s === 'speaking' ? 'Namuna suhbat' : 'Namuna matn'} <button type="button" class="icon-button" data-voice="${esc(g.model.map(m => m[0].replace(/^[A-Z][a-z]*: /, '')).join(' '))}" aria-label="Namunani tinglash">${icon('sound')}</button></h3><div class="gram-model">${g.model.map(([en, uz]) => `<p lang="en">${esc(en).replace(/^([A-ZO‘a-z]+:) /, '<b>$1</b> ')}${uz ? `<em lang="uz">${esc(uz)}</em>` : ''}</p>`).join('')}</div><p id="voiceStatus" class="muted small" role="status"></p>` : ''}
   <h3>Ko‘p uchraydigan xatolar</h3><div class="guide-avoid">${g.avoid.map(([no, yes, why]) => `<div><p class="no">${esc(no)}</p><p class="yes">${esc(yes)}</p><small>${esc(why)}</small></div>`).join('')}</div>
-  <div class="gram-go"><button type="button" class="action sun" id="gramStart">Mavzuni tushundim, testga o‘tish</button><small>${gramSize(g)} ta mashq${best === undefined ? '' : ` · eng yaxshi natijangiz: ${best}%`}</small></div></article><section class="gram-test" id="gramTest" aria-label="Mashqlar" hidden></section>`;
+  <div class="gram-go"><button type="button" class="action sun" id="gramStart">Mavzuni tushundim, mashqlarga o‘tish</button><small>${gramSize(g)} ta mashq${best === undefined ? '' : ` · eng yaxshi natijangiz: ${best}%`}</small></div></article><section class="gram-test" id="gramTest" aria-label="Mashqlar" hidden></section>`;
 }
 // Qisqa va to'liq shakllar bir xil hisoblanadi: don't = do not, I'm = I am
 const gramNorm = s => bare(s).replace(/,/g, '').replace(/\bcannot\b|\bcan't/g, 'can not').replace(/\bwon't/g, 'will not').replace(/n't\b/g, ' not').replace(/'m\b/g, ' am').replace(/'re\b/g, ' are').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\b(he|she|it|that|there|what|who|where|let)'s\b/g, (m, w) => w === 'let' ? m : w + ' is').replace(/\s+/g, ' ').trim();
@@ -441,7 +470,7 @@ function bindGrammar(v) {
       tests[key] = Math.max(p, tests[key] || 0);
       save('zea-student-tests', tests);
       $('gramWarn').textContent = '';
-      $('gramEnd').innerHTML = `<div class="gram-result" tabindex="-1">${starRow(p)}<div class="grow"><b>${items.length} tadan ${right} ta to‘g‘ri · ${p}%</b><small>${p >= PASS ? 'Mavzuni yaxshi tushunibsiz. Endi yakuniy testni ishlang.' : 'Qizil javoblarni ko‘rib chiqing, tushuntirishni yana o‘qing va qayta ishlang.'}</small></div><button type="button" class="action secondary" id="gramAgain">Qayta ishlash</button>${$('quiz') ? '<button type="button" class="action sun" id="gramNext">Yakuniy testga o‘tish</button>' : ''}</div>`;
+      $('gramEnd').innerHTML = `<div class="gram-result" tabindex="-1">${starRow(p)}<div class="grow"><b>${items.length} tadan ${right} ta to‘g‘ri · ${p}%</b><small>${p >= PASS ? $('quiz') ? 'Mavzuni yaxshi tushunibsiz. Endi yakuniy testni ishlang.' : 'Mavzuni yaxshi tushunibsiz. Keyingi darsga o‘ting.' : 'Qizil javoblarni ko‘rib chiqing, tushuntirishni yana o‘qing va qayta ishlang.'}</small></div><button type="button" class="action secondary" id="gramAgain">Qayta ishlash</button>${$('quiz') ? '<button type="button" class="action sun" id="gramNext">Yakuniy testga o‘tish</button>' : ''}</div>`;
       $('gramAgain').onclick = open;
       if ($('gramNext')) $('gramNext').onclick = () => { $('quiz').scrollIntoView({behavior: 'smooth', block: 'center'}); $('quizStart')?.focus({preventScroll: true}); };
       $('gramEnd').firstChild.focus({preventScroll: true});
@@ -1169,7 +1198,7 @@ function bindMulti(id) {
 }
 
 /* ---------- Boshqa bo'limlar ---------- */
-const BOOKS = [['Primary Grade 1', '/primary-grade1/'], ['Primary Grade 2', '/primary-grade2/'], ['Primary Grade 3', '/primary-grade3/'], ['Primary Grade 4', '/primary-grade4/'], ['Primary Grade 5', '/primary-grade5/'], ['Smart Textbook 5', '/smart-textbook-grade5/'], ['Smart Textbook 6', '/smart-textbook-grade6/'], ['Smart Textbook 7', '/smart-textbook-grade7/'], ['Smart Textbook 9', '/smart-textbook-grade9/'], ['Smart Textbook 10', '/smart-textbook-grade10/'], ['Smart Textbook 11', '/smart-textbook-grade11/'], ['Smart Audio Textbook', '/smart-audio-textbook/'], ['Smart Club', '/smart-club/'], ['Smart Club 5–6', '/smart-club-56/']];
+const BOOKS = [['Primary Grade 1', '/primary-grade1/'], ['Primary Grade 2', '/primary-grade2/'], ['Primary Grade 3', '/primary-grade3/'], ['Primary Grade 4', '/primary-grade4/'], ['Primary Grade 5', '/primary-grade5/'], ['Smart Textbook 5', '/smart-textbook-grade5/'], ['Smart Textbook 6', '/smart-textbook-grade6/'], ['Smart Textbook 7', '/smart-textbook-grade7/'], ['Smart Textbook 8', '/smart-audio-textbook/'], ['Smart Textbook 9', '/smart-textbook-grade9/'], ['Smart Textbook 10', '/smart-textbook-grade10/'], ['Smart Textbook 11', '/smart-textbook-grade11/'], ['Smart Club', '/smart-club/'], ['Smart Club 5–6', '/smart-club-56/']];
 const CAMBRIDGE = [['A1', 'Beginner Listening', ''], ['A2', 'KET · A2 Key', 'key'], ['B1', 'PET · B1 Preliminary', 'preliminary'], ['B2', 'FCE · B2 First', 'first'], ['C1', 'CAE · C1 Advanced', 'advanced']];
 const LISTENING_LINKS = {B2: 'https://engexam.info/fce-listening-practice-tests/', C1: 'https://engexam.info/cae-listening-practice-tests/'};
 // KET va PET testlari tashqi saytda ochiladi (ko‘chirilmagan). Shu qurilmada ochilgan testlar belgilab boriladi.
@@ -1396,7 +1425,7 @@ function progressPage() {
 function updateSide() {
   const n = doneLessons() + doneVideos() + READING.filter(readDone).length;
   $('sideProgress').textContent = n;
-  $('sideBar').style.width = percent(n, LESSONS.length + VIDEOS.length + READING.length) + '%';
+  $('sideBar').style.width = percent(n, allLessons() + VIDEOS.length + READING.length) + '%';
 }
 
 let hub = null;
@@ -1480,9 +1509,10 @@ function render() {
   const lesson = r === 'lesson' && LESSONS.find(x => x.id === a);
   const video = r === 'video' && VIDEOS.find(x => x.id === a);
   const text = r === 'reading' && READING.find(x => x.id === a);
+  const lessonText = r === 'text' && TEXTS.find(x => x.id === a);
   const guide = r === 'guide' && GUIDES.find(x => x.id === a);
   const exam = ['ielts', 'multilevel'].includes(r) && ['practice', 'mock'].includes(a) || r === 'ielts' && a === 'real' || r === 'multilevel' && a === 'writing' && MW.some(x => x.id === b);
-  const section = lesson ? lesson.skill : ['video', 'reading', 'guide'].includes(r) ? 'general' : r;
+  const section = lesson ? lesson.skill : ['video', 'reading', 'guide', 'text'].includes(r) ? 'general' : r;
   // Imtihon bo'limidan ochilgan dars o'sha bo'limga qaytaradi
   if (['ielts', 'multilevel'].includes(r)) hub = SKILLS[a] ? [r, a] : null;
   else if (!lesson && !video && !text && !guide) hub = null;
@@ -1509,6 +1539,7 @@ function render() {
   else if (r === 'tests') h = hero('tests', 'Interactive Tests', '31 ta test to‘plami. Daraja va ko‘nikmani tanlab ishlang, javoblar tahlilini oxirida ko‘rasiz.', `<a class="action sun" href="/tests.html">${icon('tests')} Testlarni ochish</a>`) + placementCard();
   else if (text) h = readingPage(text);
   else if (guide) h = guidePage(guide);
+  else if (lessonText) h = textPage(lessonText);
   else if (r === 'placement') h = placementPage();
   else if (r === 'progress') h = progressPage();
   else if (r === 'founder') h = founderPage();
@@ -1517,11 +1548,12 @@ function render() {
   else if (lesson) { h = lessonPage(lesson); last = lesson.id; save('zea-student-last', last); }
 
   main.innerHTML = h || head('Sahifa topilmadi', 'Asosiy sahifaga qayting.', '#home');
-  const skill = SKILLS[a] ? a : lesson ? lesson.skill : video ? video.s : text ? 'reading' : guide ? 'writing' : '';
+  const skill = SKILLS[a] ? a : lesson ? lesson.skill : video ? video.s : text ? 'reading' : guide ? 'writing' : lessonText ? lessonText.s : '';
   main.className = 'k-' + (exam ? a : SKILLS[skill] ? skill : hub ? hub[1] : r);
   const back = main.querySelector('.backlink');
   if (hub && back && !['ielts', 'multilevel'].includes(r)) { back.href = '#' + hub.join('/'); back.textContent = `← ${hub[0] === 'ielts' ? 'IELTS' : 'Multilevel'} · ${SKILLS[hub[1]][0]}`; }
   if (video) bindVideo(video);
+  if (lessonText) bindText(lessonText);
   if (r === 'multilevel' && a === 'speaking') bindMulti(b);
   if (r === 'multilevel' && a === 'writing') bindLearn(b);
   if (exam) bindExam(r, a, b);
