@@ -152,7 +152,8 @@ const MASTERS = {
 };
 // IELTS bo'limidagi yuqori daraja to'plamlari: gm2-1…, vm2-1…, vm3-1…
 const IELTS_MASTERS = {
-  grammar: [['Grammar Master', '/grammar-master-b1-b2/', 'gm2', '20 ta mavzu: qoida va formulalar, misollar, ko‘p uchraydigan xatolar va har birida 3 xil mashq.', 'B1–B2']],
+  grammar: [['Sodda gapdan murakkab gapgacha', '/ielts-grammar/', 'ig', 'Writing va Speaking uchun 20 ta mavzu: simple, compound, complex gaplardan inversion va cleft sentences gacha. Har biri mashq va namuna javob bilan.', 'B1–C1'],
+    ['Grammar Master', '/grammar-master-b1-b2/', 'gm2', '20 ta mavzu: qoida va formulalar, misollar, ko‘p uchraydigan xatolar va har birida 3 xil mashq.', 'B1–B2']],
   vocabulary: [
     ['Vocabulary Master', '/vocabulary-master-b1-b2/', 'vm2', '20 ta mavzu: 400 so‘z, 200 phrasal verb, so‘z yasash, matn va har birida 3 xil mashq.', 'B1–B2'],
     ['Vocabulary Master', '/vocabulary-master-b2-c1/', 'vm3', '20 ta akademik mavzu: 400 so‘z, 200 phrasal verb, so‘z yasash, matn va har birida 3 xil mashq.', 'B2–C1']
