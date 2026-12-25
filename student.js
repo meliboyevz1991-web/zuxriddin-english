@@ -135,9 +135,17 @@ const MASTERS = {
   grammar: ['Grammar Master', '/grammar-master/', 'gm', '20 ta asosiy mavzu: ikki tilda tushuntirish, formulalar va har birida 15 ta mashq.'],
   vocabulary: ['Vocabulary Master', '/vocabulary-master/', 'vm', '20 ta mavzu: 400 so‘z, 200 phrasal verb, so‘z yasash, matn va har birida 25 ta mashq.']
 };
-const masterCard = key => {
-  const [name, url, id, text] = MASTERS[key], done = Object.keys(tests).filter(k => k.startsWith(id + '-')).length;
-  return `<a class="master k-${key}" href="${url}"><span class="master-text"><i>A2–B1</i><b>${name}</b><small>${text}</small><span class="master-go">${icon('play')} ${done ? `Davomi · ${done} / 20` : 'Ochish'}</span></span>${art(key)}</a>`;
+// IELTS bo'limidagi yuqori daraja to'plamlari: gm2-1…, vm2-1…, vm3-1…
+const IELTS_MASTERS = {
+  grammar: [['Grammar Master', '/grammar-master-b1-b2/', 'gm2', '20 ta mavzu: qoida va formulalar, misollar, ko‘p uchraydigan xatolar va har birida 3 xil mashq.', 'B1–B2']],
+  vocabulary: [
+    ['Vocabulary Master', '/vocabulary-master-b1-b2/', 'vm2', '20 ta mavzu: 400 so‘z, 200 phrasal verb, so‘z yasash, matn va har birida 3 xil mashq.', 'B1–B2'],
+    ['Vocabulary Master', '/vocabulary-master-b2-c1/', 'vm3', '20 ta akademik mavzu: 400 so‘z, 200 phrasal verb, so‘z yasash, matn va har birida 3 xil mashq.', 'B2–C1']
+  ]
+};
+const masterCard = (key, set = MASTERS[key]) => {
+  const [name, url, id, text, level = 'A2–B1'] = set, done = Object.keys(tests).filter(k => k.startsWith(id + '-')).length;
+  return `<a class="master k-${key}" href="${url}"><span class="master-text"><i>${level}</i><b>${name}</b><small>${text}</small><span class="master-go">${icon('play')} ${done ? `Davomi · ${done} / 20` : 'Ochish'}</span></span>${art(key)}</a>`;
 };
 
 function skillPage(key, level) {
@@ -1211,6 +1219,7 @@ function examPage(k) {
   const xs = ieltsItems(k), next = xs.find(x => !done(x)) || xs[0], first = LESSONS.filter(l => l.id === IELTS[k][1]);
   const block = (title, html) => `<h2 class="section-title">${title}</h2>${html}`;
   return banner(k, IELTS[k][0], `<a class="action sun" href="#${k === 'reading' ? 'reading' : 'video'}/${next.id}">${icon('play')} ${xs.some(done) ? 'Davom ettirish' : 'Boshlash'}</a>`).replace(/^<a.*?<\/a>/, '<a class="backlink" href="#ielts">← IELTS</a>')
+    + (IELTS_MASTERS[k] ? block('Mavzular to‘plami', `<div class="${IELTS_MASTERS[k].length > 1 ? 'masters' : ''}">${IELTS_MASTERS[k].map(m => masterCard(k, m)).join('')}</div>`) : '')
     + (k === 'reading' ? block('Passage testlari', tiles([1, 2].map(n => { const did = Object.keys(tests).filter(t => t.startsWith(`ir${n}-`)).length; return {href: `/ielts-passage-${n}/`, k: n === 1 ? 'k-listening' : 'k-grammar', pic: `<b class="cover">P${n}</b>`, title: `Reading Passage ${n}`, p: 'Har biri 20 daqiqa: matn, savollar, o‘zbekcha izoh va lug‘at.', left: '24 ta test', right: did ? `${did} bajarildi` : '', pct: percent(did, 24)}; }), 'pair')) : '')
     + (k === 'reading' ? block('Strategiya va mashqlar', `<div class="lesson-list">${xs.map((r, i) => readRow(r, i + 1)).join('')}</div>`) : block('Videodarslar', `<div class="video-grid">${xs.map((v, i) => videoCard(v, i + 1)).join('')}</div>`))
     + (k === 'writing' ? block('Insho qo‘llanmalari', `<div class="lesson-list">${ieltsGuides().map(guideRow).join('')}</div>`) : '')

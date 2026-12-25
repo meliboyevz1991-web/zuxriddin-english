@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>B2–C1 Vocabulary Master | Zuxriddin Academy</title>
+<style>
+  :root {
+    --bg: #f3f6fc;
+    --surface: #ffffff;
+    --ink: #172033;
+    --muted: #5a6782;
+    --border: #dfe7f5;
+    --primary: #4f46e5;
+    --primary-2: #7c3aed;
+    --accent: #06b6d4;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warn: #f59e0b;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(23, 32, 51, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+  .brand-badge {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    z-index: 9999;
+    background: linear-gradient(135deg, #4f46e5, #7c3aed, #ec4899);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    box-shadow: 0 8px 22px rgba(79, 70, 229, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    line-height: 1.15;
+    user-select: none;
+  }
+  .brand-badge .b-name { font-weight: 800; font-size: 13px; letter-spacing: 0.3px; }
+  .brand-badge .b-tg { font-size: 11px; opacity: 0.92; font-weight: 600; }
+
+  .app {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    min-height: 100vh;
+  }
+  .sidebar {
+    background: linear-gradient(180deg, #111827 0%, #1e2949 100%);
+    color: #e6ecff;
+    padding: 20px 14px 28px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+  .logo-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .logo-box h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .logo-box p { margin: 4px 0 0; font-size: 12px; color: #b8c6e8; }
+  .progress-wrap {
+    margin-top: 10px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #10b981, #38bdf8);
+    transition: width 0.3s ease;
+  }
+  .progress-text { font-size: 11px; color: #9fb3e0; margin-top: 5px; display: flex; justify-content: space-between; }
+
+  .search-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 13px;
+    margin-bottom: 12px;
+    outline: none;
+  }
+  .search-input::placeholder { color: #9fb3e0; }
+
+  .topic-list { display: flex; flex-direction: column; gap: 6px; }
+  .topic-btn {
+    text-align: left;
+    border: 1px solid transparent;
+    background: rgba(255,255,255,0.04);
+    color: #dbe4ff;
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    font-size: 13px;
+  }
+  .topic-btn:hover { background: rgba(255,255,255,0.11); transform: translateX(2px); }
+  .topic-btn.active {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(79,70,229,0.4);
+  }
+  .topic-num {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: rgba(255,255,255,0.14);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 12px; flex-shrink: 0;
+  }
+  .topic-meta { display: flex; flex-direction: column; overflow: hidden; }
+  .topic-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topic-uz { font-size: 11px; opacity: 0.8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .done-dot { margin-left: auto; color: #34d399; font-weight: 900; font-size: 14px; }
+
+  .main {
+    padding: 24px 28px 60px;
+    max-width: 1160px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .hero {
+    border-radius: 20px;
+    padding: 24px 26px;
+    color: #fff;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-right: 170px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .hero h2 { margin: 0; font-size: 26px; font-weight: 800; }
+  .hero p { margin: 6px 0 0; opacity: 0.94; font-size: 14px; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-white { background: rgba(255,255,255,0.95); color: #1e293b; }
+  .btn-glass { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .btn-primary { background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; }
+  .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .tab-btn {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 6px 16px rgba(79,70,229,0.28);
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+  }
+  .section-title { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: var(--ink); }
+  .section-sub { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .vocab-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    background: #fbfcff;
+    border-left: 4px solid var(--primary);
+  }
+  .vocab-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .vocab-word { font-size: 16px; font-weight: 800; color: #1e1b4b; }
+  .pos-tag {
+    font-size: 11px; font-weight: 700; padding: 2px 8px;
+    border-radius: 999px; background: #ede9fe; color: #5b21b6;
+  }
+  .vocab-uz { font-size: 13.5px; font-weight: 700; color: #0f766e; margin: 4px 0 6px; }
+  .vocab-ex { font-size: 12.5px; color: #475569; margin: 0; font-style: italic; }
+
+  .pv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .pv-card {
+    border: 1px solid #d1fae5;
+    background: #f0fdf9;
+    border-left: 4px solid #10b981;
+    border-radius: 14px;
+    padding: 13px 14px;
+  }
+  .pv-word { font-size: 16px; font-weight: 800; color: #065f46; }
+  .pv-uz { font-size: 13.5px; font-weight: 700; color: #047857; margin: 4px 0 6px; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+  th { background: #eef2ff; color: #312e81; font-weight: 800; }
+  tr:nth-child(even) td { background: #fafbff; }
+
+  .reading-box {
+    background: linear-gradient(180deg, #fffbeb, #ffffff);
+    border: 1.5px solid #fde68a;
+    border-radius: 16px;
+    padding: 20px 22px;
+    font-size: 15.5px;
+    line-height: 1.8;
+    color: #1f2937;
+  }
+  .reading-box mark {
+    background: #fef08a;
+    color: #713f12;
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+  .uz-note {
+    margin-top: 14px;
+    background: #eef2ff;
+    border-left: 4px solid var(--primary);
+    padding: 12px 15px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    color: #1e293b;
+  }
+
+  .ex-block { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 2px dashed var(--border); }
+  .ex-block:last-child { border-bottom: none; }
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .match-col { display: flex; flex-direction: column; gap: 8px; }
+  .match-item {
+    padding: 11px 13px;
+    border: 2px solid var(--border);
+    border-radius: 11px;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.15s;
+  }
+  .match-item:hover { border-color: var(--primary); }
+  .match-item.selected { border-color: #4f46e5; background: #eef2ff; }
+  .match-item.paired { border-color: #06b6d4; background: #ecfeff; }
+  .match-item.correct { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+  .match-item.wrong { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+  .pair-tag {
+    font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    background: #06b6d4; color: #fff;
+  }
+
+  .word-bank {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 12px; background: #f1f5f9; border-radius: 12px; margin-bottom: 14px;
+  }
+  .chip {
+    padding: 7px 13px; border-radius: 999px;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    color: #fff; font-weight: 700; font-size: 13px;
+    cursor: grab; user-select: none;
+    box-shadow: 0 3px 8px rgba(79,70,229,0.25);
+  }
+  .chip.used { opacity: 0.35; cursor: default; }
+  .chip.active-chip { outline: 3px solid #f59e0b; transform: scale(1.05); }
+  .dd-list { display: flex; flex-direction: column; gap: 10px; }
+  .dd-row {
+    background: #f8fafc; border: 1px solid var(--border);
+    padding: 12px 14px; border-radius: 12px; font-size: 14.5px;
+  }
+  .drop-zone {
+    display: inline-block; min-width: 115px; padding: 3px 10px;
+    margin: 0 4px; border-bottom: 2.5px dashed #4f46e5;
+    background: #eef2ff; border-radius: 6px; font-weight: 800;
+    color: #312e81; text-align: center; cursor: pointer;
+  }
+  .drop-zone.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
+  .drop-zone.wrong { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+  .mcq-list { display: flex; flex-direction: column; gap: 14px; }
+  .mcq-card {
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 14px 16px; background: #fcfdff;
+  }
+  .mcq-q { font-weight: 700; margin: 0 0 10px; font-size: 14.5px; }
+  .mcq-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+  .mcq-opt {
+    border: 1.5px solid var(--border); background: #fff;
+    padding: 9px 12px; border-radius: 10px; cursor: pointer;
+    text-align: left; font-size: 13.5px; font-weight: 600;
+    transition: all 0.15s;
+  }
+  .mcq-opt:hover { border-color: var(--primary); }
+  .mcq-opt.chosen { border-color: var(--primary); background: #eef2ff; color: #312e81; }
+  .mcq-opt.correct { border-color: #10b981; background: #d1fae5; color: #065f46; }
+  .mcq-opt.wrong { border-color: #ef4444; background: #fee2e2; color: #991b1b; }
+
+  .ex-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
+  .score-pill {
+    padding: 7px 14px; border-radius: 999px; font-weight: 800; font-size: 13.5px;
+    background: #eef2ff; color: #312e81;
+  }
+  .expl-box {
+    margin-top: 12px; padding: 13px 15px; border-radius: 12px;
+    background: #f8fafc; border: 1px solid #cbd5e1; font-size: 13px;
+  }
+  .expl-item { margin: 6px 0; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; }
+  .expl-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .print-only { display: none; }
+
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; }
+    .hero-top { padding-right: 0; }
+    .match-grid { grid-template-columns: 1fr; }
+  }
+
+  @media print {
+    .sidebar, .toolbar, .tabs, .no-print { display: none !important; }
+    .app { display: block; }
+    .main { padding: 0; max-width: 100%; }
+    .brand-badge {
+      position: static; display: inline-flex; margin-bottom: 10px;
+      background: #4f46e5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 16px; }
+    .print-only { display: block !important; }
+    .card { box-shadow: none; break-inside: avoid; }
+    .vocab-grid, .pv-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .back-site { display:block; text-align:center; margin-bottom:14px; padding:10px 12px; border-radius:12px; background:linear-gradient(90deg,#facc15,#fb923c); color:#1e1b4b; font-weight:800; font-size:14px; text-decoration:none; }
+  .back-site:hover { filter:brightness(1.06); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #f59e0b; outline-offset:2px; }
+  .main { min-width:0; }
+  @media (max-width: 900px) {
+    .brand-badge { position:static; border-radius:0; flex-direction:row; justify-content:space-between; align-items:center; box-shadow:none; }
+    .app { grid-template-columns:minmax(0,1fr); min-height:0; } .topic-list { max-height:190px; overflow-y:auto; } .main { padding:18px 14px 50px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="brand-badge">
+  <span class="b-name">Zuxriddin Academy</span>
+  <span class="b-tg">@englishzuxriddin</span>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <a class="back-site" href="/#ielts/vocabulary">← Saytga qaytish</a>
+    <div class="logo-box">
+      <h1>B2–C1 Vocabulary Master</h1>
+      <p>20 ta noyob akademik mavzu</p>
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="progress-text">
+        <span id="progressLabel">0 / 20 mavzu bajarildi</span>
+        <span id="progressPct">0%</span>
+      </div>
+    </div>
+    <input type="text" id="topicSearch" class="search-input" placeholder="Mavzu qidirish..." />
+    <div class="topic-list" id="topicList"></div>
+  </aside>
+
+  <main class="main">
+    <div class="hero" id="heroBox">
+      <div class="hero-top">
+        <div>
+          <span class="hero-badge" id="heroBadge">Topic 1 / 20 • B2–C1</span>
+          <h2 id="heroTitle">Yuklanmoqda...</h2>
+          <p id="heroSub"></p>
+        </div>
+      </div>
+      <div class="toolbar no-print">
+        <button class="btn btn-white" id="btnPrint">📄 PDF yuklab olish / Chop etish</button>
+        <button class="btn btn-glass" id="btnFullscreen">⛶ To‘liq ekran (Fullscreen)</button>
+        <button class="btn btn-glass" id="btnPrev">← Oldingi mavzu</button>
+        <button class="btn btn-glass" id="btnNext">Keyingi mavzu →</button>
+      </div>
+    </div>
+
+    <div class="tabs no-print" id="tabBar">
+      <button class="tab-btn active" data-tab="vocab">📘 Lug‘at (20 so‘z)</button>
+      <button class="tab-btn" data-tab="phrasal">🚀 Phrasal Verbs (10)</button>
+      <button class="tab-btn" data-tab="wf">🧩 Word Formation (10)</button>
+      <button class="tab-btn" data-tab="reading">📖 Reading matni</button>
+      <button class="tab-btn" data-tab="exercises">🎯 Interaktiv mashqlar (3 xil)</button>
+    </div>
+
+    <div id="contentArea"></div>
+    <div id="printArea" class="print-only"></div>
+  </main>
+</div>
+
+<script>
+const GRADIENTS = [
+  "linear-gradient(135deg,#312e81,#6d28d9)",
+  "linear-gradient(135deg,#0369a1,#1d4ed8)",
+  "linear-gradient(135deg,#047857,#0f766e)",
+  "linear-gradient(135deg,#b45309,#dc2626)",
+  "linear-gradient(135deg,#9d174d,#7e22ce)"
+];
+
+const RAW_TOPICS = [
+  {
+    id: 1,
+    en: "Diplomacy & International Relations",
+    uz: "Diplomatiya va xalqaro munosabatlar",
+    words: [
+      "sovereignty|n|suverenitet, mustaqillik|Treaties must respect national sovereignty.",
+      "bilateral|adj|ikki tomonlama|The nations signed a bilateral trade pact.",
+      "multilateral|adj|ko‘p tomonlama|Climate goals require multilateral action.",
+      "sanction|n|sanksiya, iqtisodiy cheklov|Economic sanctions pressured the regime.",
+      "ratify|v|ratifikatsiya qilmoq, tasdiqlamoq|Parliament voted to ratify the accord.",
+      "envoy|n|maxsus elchi|A peace envoy mediated the talks.",
+      "diplomatic|adj|diplomatik, vazmin|She gave a tactful, diplomatic reply.",
+      "summit|n|oliy darajadagi sammit|Leaders met at the regional summit.",
+      "embargo|n|savdo embargosi|The embargo halted arms shipments.",
+      "alliance|n|ittifoq, alyans|A defensive alliance deterred conflict.",
+      "concession|n|yon berish, murosa|Both sides made minor concessions.",
+      "deadlock|n|boshi berk ko‘cha, turg‘unlik|Talks reached a stubborn deadlock.",
+      "protocol|n|rasmiy protokol|Strict protocol governs state visits.",
+      "asylum|n|siyosiy boshpana|Refugees sought political asylum abroad.",
+      "consulate|n|konsullik|Renew your visa at the consulate.",
+      "detente|n|keskinlikni yumshatish|The treaty ushered in a new detente.",
+      "coalition|n|koalitsiya|A broad coalition backed the resolution.",
+      "arbitration|n|xalqaro hakamlik sudi|The border dispute went to arbitration.",
+      "hegemony|n|ustunlik, gegemonlik|Analysts debated regional hegemony.",
+      "reconcile|v|yarashmoq, murosa qilmoq|Dialogue helped reconcile old rivals."
+    ],
+    phrasal: [
+      "broker out|kelishuvga vositachilik qilmoq|Mediators helped broker out a truce.",
+      "pull out of|shartnomadan chiqib ketmoq|The state threatened to pull out of the pact.",
+      "hammer out|qiyin muzokarada kelishib olmoq|Envoys hammered out a final draft.",
+      "break off|aloqalarni uzmoq|They broke off diplomatic ties overnight.",
+      "back down|talabidan chekinmoq|Neither side was willing to back down.",
+      "stand by|ittifoqchini qo‘llab-quvvatlamoq|Allies promised to stand by the treaty.",
+      "draw up|rasmiy hujjat tuzmoq|Lawyers drew up the peace charter.",
+      "iron out|kelishmovchilikni tekislamoq|Teams met to iron out tariff clauses.",
+      "step in|vositachi sifatida aralashmoq|The UN stepped in to halt escalation.",
+      "abide by|qoidaga qat’iy amal qilmoq|Signatories must abide by international law."
+    ],
+    wf: [
+      "diplomacy|—|diplomatic|diplomatically|diplomat|diplomatiya",
+      "sovereignty|—|sovereign|—|—|suverenitet",
+      "ratification|ratify|ratified|—|unratified|tasdiqlash",
+      "reconciliation|reconcile|reconciliatory|—|irreconcilable|yarashuv",
+      "concession|concede|concessional|—|—|yon berish",
+      "arbitration|arbitrate|arbitrary|arbitrarily|arbitrator|hakamlik",
+      "alliance|ally|allied|—|ally|ittifoq",
+      "negotiation|negotiate|negotiable|—|non-negotiable|muzokara",
+      "mediation|mediate|mediated|—|mediator|vositachilik",
+      "escalation|escalate|escalating|—|de-escalation|keskinlashuv"
+    ],
+    reading: "Sustaining global stability depends on <mark>multilateral</mark> dialogue that respects national <mark>sovereignty</mark>. When <mark>bilateral</mark> negotiations hit a <mark>deadlock</mark>, a skilled <mark>envoy</mark> can guide rivals toward mutual <mark>concessions</mark> rather than harsh <mark>sanctions</mark>. Once leaders <mark>ratify</mark> a treaty at a <mark>summit</mark> or accept neutral <mark>arbitration</mark>, former adversaries can <mark>reconcile</mark> and build a durable <mark>alliance</mark>.",
+    readingUz: "Matn xalqaro barqarorlikda ko‘p tomonlama muloqot, suverenitetga hurmat, boshi berk ko‘chadan chiqishda murosa va hakamlikning o‘rnini yoritadi.",
+    mcqs: [
+      "A situation where neither side in negotiations can make progress is a ___.|summit|deadlock|protocol|consulate|1|‘Deadlock’ — muzokaralarning boshi berk ko‘chaga kirib qolishi.",
+      "After twelve hours of debate, diplomats finally ___ a peace agreement.|broke off|pulled out of|hammered out|backed down|2|‘Hammer out’ — qiyin muhokamalar orqali kelishuv ishlab chiqmoq.",
+      "Both parliaments must formally ___ the treaty before it takes effect.|ratify|reconcile|sanction|arbitrate|0|‘Ratify’ — xalqaro shartnomani rasman tasdiqlamoq."
+    ]
+  },
+  {
+    id: 2,
+    en: "Macroeconomics & Trade Policy",
+    uz: "Makroiqtisodiyot va savdo siyosati",
+    words: [
+      "monetary|adj|pul-kreditga oid|The central bank tightened monetary policy.",
+      "stimulus|n|iqtisodiy rag‘bat paketi|A fiscal stimulus revived hiring.",
+      "deflation|n|deflyatsiya (narx tushishi)|Prolonged deflation can stall investment.",
+      "surplus|n|ortiqcha qoldiq, profitsit|The country posted a trade surplus.",
+      "deficit|n|taqchillik, defitsit|Rising imports widened the budget deficit.",
+      "protectionism|n|ichki bozorni himoyalash siyosati|Protectionism shields domestic factories.",
+      "deregulation|n|davlat nazoratini yumshatish|Airline deregulation lowered ticket fares.",
+      "liquidity|n|likvidlik (naqd pulga aylanish)|Banks must hold ample liquidity.",
+      "commodity|n|xomashyo tovari|Cotton and gold are key commodities.",
+      "stagnation|n|iqtisodiy turg‘unlik|Years of stagnation slowed wage growth.",
+      "volatile|adj|o‘zgaruvchan, beqaror|Emerging markets can be highly volatile.",
+      "equilibrium|n|bozor muvozanati|Prices settle at supply-demand equilibrium.",
+      "austerity|n|qat’iy tejamkorlik siyosati|Austerity measures cut public spending.",
+      "depreciate|v|qadrsizlanmoq (valyuta)|The currency began to depreciate rapidly.",
+      "monopoly|n|monopoliya|Regulators broke up the telecom monopoly.",
+      "outsourcing|n|autsorsing (tashqi pudrat)|Outsourcing reduced manufacturing costs.",
+      "sovereign debt|n|davlat qarzi|Investors monitored sovereign debt ratios.",
+      "yield|n|daromadlilik foizi|Government bond yields climbed slightly.",
+      "sanction-proof|adj|cheklovlarga chidamli|Firms sought sanction-proof supply chains.",
+      "macroeconomic|adj|makroiqtisodiy|Macroeconomic stability attracts foreign capital."
+    ],
+    phrasal: [
+      "prop up|sun’iy qo‘llab-quvvatlab turmoq|Subsidies propped up failing industries.",
+      "bottom out|eng past nuqtaga yetib to‘xtamoq|Housing prices finally bottomed out.",
+      "level off|barqarorlashmoq (o‘sish)|Inflation began to level off in autumn.",
+      "ramp up|ishlab chiqarishni keskin oshirmoq|Factories ramped up solar panel output.",
+      "pare back|xarajatlarni qisqartirmoq|The ministry pared back nonessential spending.",
+      "crowd out|xususiy sektorni siqib chiqarmoq|Heavy state borrowing can crowd out loans.",
+      "buoy up|bozorni ko‘tarib turmoq|Strong exports buoyed up the currency.",
+      "wind down|faoliyatni bosqichma-bosqich yopmoq|The bank wound down emergency lending.",
+      "claw back|yo‘qotilgan ulushni qaytarib olmoq|Retailers clawed back lost market share.",
+      "tide over|qiyin davrdan o‘tib olishga yordam bermoq|Bridge loans tided small firms over."
+    ],
+    wf: [
+      "stagnation|stagnate|stagnant|—|—|turg‘unlik",
+      "volatility|—|volatile|—|non-volatile|beqarorlik",
+      "depreciation|depreciate|depreciated|—|appreciation|qadrsizlanish",
+      "protectionism|protect|protectionist|—|unprotected|protektsionizm",
+      "deregulation|deregulate|deregulated|—|regulation|erkinlashtirish",
+      "liquidity|liquidate|liquid|—|illiquid|likvidlik",
+      "monopoly|monopolize|monopolistic|—|monopolist|monopoliya",
+      "austerity|—|austere|austerely|—|tejamkorlik",
+      "stimulus|stimulate|stimulating|—|unstimulated|rag‘bat",
+      "equilibrium|equilibrate|equilibrated|—|disequilibrium|muvozanat"
+    ],
+    reading: "Managing <mark>macroeconomic</mark> health is a delicate balancing act. During <mark>stagnation</mark>, governments deploy a fiscal <mark>stimulus</mark> or loosen <mark>monetary</mark> policy to boost <mark>liquidity</mark>. However, excessive spending can swell a budget <mark>deficit</mark> and cause the currency to <mark>depreciate</mark>. Conversely, harsh <mark>austerity</mark> or <mark>protectionism</mark> may trigger <mark>deflation</mark> and <mark>volatile</mark> <mark>commodity</mark> swings before markets regain <mark>equilibrium</mark>.",
+    readingUz: "Matn makroiqtisodiy muvozanatni saqlashda pul-kredit siyosati, byudjet taqchilligi, valyuta qadrsizlanishi va protektsionizm o‘rtasidagi bog‘liqlikni tushuntiradi.",
+    mcqs: [
+      "A prolonged period of little or no economic growth is called ___.|surplus|stagnation|liquidity|equilibrium|1|‘Stagnation’ — iqtisodiyotning o‘smay, turg‘un holatda qolishi.",
+      "After falling for six months, stock prices finally ___ and stabilized.|ramped up|bottomed out|crowded out|drew up|1|‘Bottom out’ — eng quyi nuqtaga tushib, pasayishdan to‘xtamoq.",
+      "Strict government cuts in public spending to reduce debt are known as ___.|austerity|outsourcing|deregulation|stimulus|0|‘Austerity’ — davlat qarzini kamaytirish uchun qat’iy tejamkorlik siyosati."
+    ]
+  },
+  {
+    id: 3,
+    en: "Bioethics & Genetic Engineering",
+    uz: "Bioetika va gen muhandisligi",
+    words: [
+      "genome|n|genom (irsiy kod)|Scientists mapped the human genome.",
+      "cloning|n|klonlash|Human cloning raises fierce ethical debates.",
+      "hereditary|adj|irsiy|Gene therapy targets hereditary disorders.",
+      "mutation|n|mutatsiya|A rare mutation caused drug resistance.",
+      "consent|n|ongli rozilik|Trials require informed patient consent.",
+      "stem cell|n|o‘zak hujayra|Stem cell research may repair nerve damage.",
+      "biotechnology|n|biotexnologiya|Biotechnology revolutionized insulin output.",
+      "eugenics|n|yevgenika|Modern bioethics firmly rejects eugenics.",
+      "embryo|n|embrion|Strict laws govern embryo research.",
+      "patent|v|patentlamoq|Should firms patent natural DNA sequences?",
+      "transgenic|adj|genetik o‘zgartirilgan|Transgenic crops resist severe pests.",
+      "moratorium|n|vaqtinchalik taqiq|Experts called for a moratorium on editing.",
+      "longevity|n|uzoq umr ko‘rish|Anti-aging labs study cellular longevity.",
+      "anomaly|n|anomaliya, chetga chiqish|Screening detected a genetic anomaly.",
+      "therapeutic|adj|davolovchi, terapevtik|Therapeutic editing differs from enhancement.",
+      "biohazard|n|biologik xavf|Labs follow strict biohazard protocols.",
+      "irrevocable|adj|qaytarib bo‘lmaydigan|Germline edits are irrevocable across generations.",
+      "precedent|n|namuna, pretsedent|The ruling set a vital legal precedent.",
+      "dilemma|n|axloqiy dilemma|Doctors face a tough moral dilemma.",
+      "oversight|n|ilmiy-axloqiy nazorat|Independent oversight prevents lab abuse."
+    ],
+    phrasal: [
+      "splice into|genni kesib ulamoq|Researchers spliced a gene into the strand.",
+      "weed out|nuqsonli genni chiqarib tashlamoq|Screening aims to weed out fatal traits.",
+      "tamper with|noo‘rin aralashmoq|Critics warn against tampering with nature.",
+      "pass on|irsiyat orqali o‘tkazmoq|Parents may pass on recessive genes.",
+      "stem from|kelib chiqmoq|Many debates stem from safety fears.",
+      "weigh against|foyda-zararni solishtirmoq|We must weigh benefits against unknown risks.",
+      "hold off on|vaqtincha to‘xtatib turmoq|Regulators held off on approving the drug.",
+      "usher in|yangi davr ochmoq|CRISPR ushered in precise gene editing.",
+      "fall under|qonun doirasiga kirmoq|Clinical trials fall under strict ethics boards.",
+      "guard against|oldini olib himoyalanmoq|Guidelines guard against unethical cloning."
+    ],
+    wf: [
+      "heredity|inherit|hereditary|—|inherited|irsiyat",
+      "mutation|mutate|mutant|—|immutable|mutatsiya",
+      "therapy|—|therapeutic|therapeutically|therapist|terapiya",
+      "ethics|—|ethical|ethically|unethical|bioetika",
+      "longevity|—|long-lived|—|—|uzoq umrlilik",
+      "consent|consent|consensual|consensually|non-consensual|rozilik",
+      "anomaly|—|anomalous|anomalously|—|anomaliya",
+      "irrevocability|revoke|irrevocable|irrevocably|revocable|qaytarilmaslik",
+      "precedent|precede|unprecedented|—|—|pretsedent",
+      "biology|—|biological|biologically|biologist|biologiya"
+    ],
+    reading: "Modern <mark>biotechnology</mark> offers <mark>therapeutic</mark> hope for <mark>hereditary</mark> diseases by editing the human <mark>genome</mark>. Yet every breakthrough creates a profound ethical <mark>dilemma</mark>. Because germline edits are <mark>irrevocable</mark>, many scholars urge a temporary <mark>moratorium</mark> until robust <mark>oversight</mark> and informed <mark>consent</mark> frameworks set a safe <mark>precedent</mark> for future <mark>stem cell</mark> and <mark>longevity</mark> research.",
+    readingUz: "Matn gen muhandisligining irsiy kasalliklarni davolashdagi imkoniyatlari bilan birga qaytarib bo‘lmaydigan o‘zgarishlar va axloqiy nazorat zaruratini ko‘rsatadi.",
+    mcqs: [
+      "A temporary official ban on a controversial activity is a ___.|precedent|moratorium|anomaly|dilemma|1|‘Moratorium’ — bahsli faoliyatni vaqtincha rasman to‘xtatib turish.",
+      "Many ethicists warn scientists not to ___ human embryos carelessly.|weed out|tamper with|pass on|fall under|1|‘Tamper with’ — ruxsatsiz yoki xavfli tarzda aralashib o‘zgartirmoq.",
+      "Changes to DNA that cannot be undone are described as ___.|hereditary|therapeutic|irrevocable|transgenic|2|‘Irrevocable’ — ortga qaytarib yoki bekor qilib bo‘lmaydigan."
+    ]
+  },
+  {
+    id: 4,
+    en: "Architecture & Sustainable Design",
+    uz: "Me’morchilik va barqaror dizayn",
+    words: [
+      "facade|n|bino fasadi, old tomoni|The restored facade gleams in sunlight.",
+      "ergonomic|adj|ergonomik, inson tanasiga qulay|Ergonomic desks reduce back strain.",
+      "modular|adj|modulli, yig‘ma|Modular homes cut construction waste.",
+      "vernacular|adj|mahalliy an’anaviy (me’morchilik)|Vernacular adobe walls stay cool naturally.",
+      "cantilever|n|konsol (bir uchi mahkamlangan qism)|A dramatic cantilever overhangs the river.",
+      "insulation|n|issiqlik izolyatsiyasi|Triple glazing boosts thermal insulation.",
+      "blueprint|n|me’moriy chizma|Engineers revised the structural blueprint.",
+      "minimalist|adj|minimalistik, sodda|Minimalist interiors emphasize natural light.",
+      "retrofit|v|zamonaviy tizim bilan qayta jihozlamoq|Cities retrofit old schools with heat pumps.",
+      "biophilic|adj|tabiat bilan uyg‘un dizayn|Biophilic offices integrate indoor gardens.",
+      "symmetry|n|simmetriya|Classic Islamic domes showcase symmetry.",
+      "acoustics|n|akustika, tovush tarqalishi|Timber panels improved hall acoustics.",
+      "load-bearing|adj|yuk ko‘taruvchi (devor)|Never remove a load-bearing wall.",
+      "courtyard|n|ichki hovli|A shaded courtyard cools Uzbek homes.",
+      "skylight|n|tomdagi yorug‘lik oynasi|Skylights cut daytime electricity use.",
+      "structural|adj|konstruktiv, tayanchga oid|Inspectors checked structural integrity.",
+      "ornate|adj|hashamatli bezatilgan|Ornate carvings frame the wooden portal.",
+      "monolithic|adj|yaxlit, ulkan|A monolithic concrete tower dominated the bay.",
+      "ventilation|n|shamollatish tizimi|Passive ventilation lowers cooling bills.",
+      "adaptive reuse|n|eski binoni yangi maqsadda ishlatish|Adaptive reuse turned a mill into a museum."
+    ],
+    phrasal: [
+      "blend in with|atrof-muhit bilan uyg‘unlashmoq|The timber lodge blends in with the pines.",
+      "draw up|chizma va reja tuzmoq|Architects drew up eco-friendly blueprints.",
+      "shore up|poydevorni mustahkamlamoq|Crews shored up the aging stone foundation.",
+      "gut out|ichini butunlay tozalab qayta qurmoq|They gutted out the warehouse for lofts.",
+      "open up|keng va yorug‘ qilmoq|Removing partitions opened up the floor.",
+      "stand up to|zilzila/ob-havoga dosh bermoq|Modern frames stand up to strong tremors.",
+      "fit out|jihozlab tayyor holga keltirmoq|They fitted out the studio with LED lights.",
+      "knock through|devorni buzib xonalarni birlashtirmoq|We knocked through to make a bigger kitchen.",
+      "seal off|izolyatsiya qilib yopmoq|Foam sealed off drafts around the roof.",
+      "phase in|yashil standartlarni joriy etmoq|Codes phased in zero-carbon roofs."
+    ],
+    wf: [
+      "architecture|—|architectural|architecturally|architect|me’morchilik",
+      "symmetry|—|symmetrical|symmetrically|asymmetrical|simmetriya",
+      "insulation|insulate|insulated|—|insulator|izolyatsiya",
+      "ventilation|ventilate|ventilated|—|ventilator|shamollatish",
+      "structure|structure|structural|structurally|unstructured|tuzilma",
+      "ergonomics|—|ergonomic|ergonomically|—|ergonomika",
+      "minimalism|minimize|minimalist|minimally|—|minimalizm",
+      "ornament|ornament|ornate|ornately|—|bezak",
+      "durability|endure|durable|durably|—|mustahkamlik",
+      "sustainability|sustain|sustainable|sustainably|unsustainable|barqarorlik"
+    ],
+    reading: "Forward-thinking architects blend <mark>vernacular</mark> wisdom—like shaded <mark>courtyards</mark> and passive <mark>ventilation</mark>—with <mark>modular</mark> construction. Rather than demolishing historic landmarks, <mark>adaptive reuse</mark> allows cities to <mark>retrofit</mark> an aging <mark>facade</mark> with superior <mark>insulation</mark> and <mark>skylights</mark>. Incorporating <mark>biophilic</mark> greenery and <mark>ergonomic</mark> layouts ensures every <mark>structural</mark> <mark>blueprint</mark> serves both people and the planet.",
+    readingUz: "Matn zamonaviy barqaror me’morchilikda an’anaviy hovli va tabiiy shamollatish usullarini modulli dizayn hamda eski binolarni qayta jihozlash bilan uyg‘unlashtirish haqida.",
+    mcqs: [
+      "Converting an old factory into apartments instead of tearing it down is ___.|cantilever|adaptive reuse|symmetry|insulation|1|‘Adaptive reuse’ — eski binoni buzmasdan yangi funksiyaga moslashtirish.",
+      "Engineers had to ___ the historic wall so it would not collapse.|blend in with|shore up|gut out|knock through|1|‘Shore up’ — zaiflashgan konstruksiyani qo‘shimcha tayanch bilan mustahkamlamoq.",
+      "Building styles native to a specific local climate and culture are ___.|monolithic|vernacular|ornate|ergonomic|1|‘Vernacular’ — mahalliy iqlim va an’anaga xos xalq me’morchiligi."
+    ]
+  },
+  {
+    id: 5,
+    en: "Rhetoric, Debate & Persuasion",
+    uz: "Ritorika, bahs va ishontirish",
+    words: [
+      "fallacy|n|mantiqiy xato|Personal attacks are a classic logical fallacy.",
+      "eloquent|adj|fasohatli, chiroyli so‘zlovchi|Her eloquent closing speech won votes.",
+      "rebuttal|n|raddiya, javob dalili|He delivered a sharp rebuttal with data.",
+      "premise|n|asosiy faraz, dastlabki fikr|The argument rests on a flawed premise.",
+      "coerce|v|majburlamoq|Persuasion inspires; it does not coerce.",
+      "nuance|n|nozik ma’no farqi|Complex debates demand nuance, not slogans.",
+      "assert|v|qat’iy ta’kidlamoq|Critics assert that the law is vague.",
+      "refute|v|dalil bilan rad etmoq|New statistics refute that claim.",
+      "ambiguous|adj|ikki ma’noli, noaniq|Avoid ambiguous wording in contracts.",
+      "concise|adj|qisqa va lo‘nda|A concise thesis strengthens any essay.",
+      "articulate|adj|aniq va ravon ifodalovchi|She is an articulate public speaker.",
+      "rhetoric|n|notiqlik san’ati, ritorika|Empty rhetoric cannot replace real action.",
+      "polemic|n|keskin bahsli nutq/maqola|The book reads like a fiery polemic.",
+      "substantiate|v|dalillar bilan isbotlamoq|Always substantiate claims with sources.",
+      "concede|v|raqib fikrini qisman tan olmoq|He conceded that costs might rise.",
+      "hyperbole|n|mubolag‘a, bo‘rttirish|Calling it the end of the world is hyperbole.",
+      "coherent|adj|izchil, mantiqan bog‘langan|Your essay needs a coherent structure.",
+      "skeptical|adj|shubha bilan qarovchi|Audiences grew skeptical of bold promises.",
+      "imply|v|bilvosita ishora qilmoq|Her tone implied quiet disagreement.",
+      "persuasive|adj|ishontiruvchi|Case studies make talks more persuasive."
+    ],
+    phrasal: [
+      "back up|dalil bilan tasdiqlamoq|Back up your opinion with clear figures.",
+      "gloss over|muhim kamchilikni chetlab o‘tmoq|The speaker glossed over budget risks.",
+      "put across|fikrni aniq yetkazmoq|Visuals help put across complex ideas.",
+      "tear apart|dalilni parcha-parcha qilib rad etmoq|The panel tore apart his weak theory.",
+      "bring round|fikriga ko‘ndirmoq|Calm reasoning brought skeptics round.",
+      "zero in on|asosiy nuqtaga diqqat qaratmoq|She zeroed in on the central flaw.",
+      "spell out|ochiq-oydin tushuntirib bermoq|Spell out your criteria at the start.",
+      "play down|ahamiyatini pasaytirib ko‘rsatmoq|Officials tried to play down the delay.",
+      "brush aside|e’tirozni bepisand rad etmoq|Do not brush aside valid questions.",
+      "win over|auditoriyani o‘z tomoniga og‘dirmoq|Honesty quickly won over the jury."
+    ],
+    wf: [
+      "eloquence|—|eloquent|eloquently|ineloquent|fasohat",
+      "coherence|cohere|coherent|coherently|incoherent|izchillik",
+      "ambiguity|—|ambiguous|ambiguously|unambiguous|noaniqlik",
+      "refutation|refute|refutable|—|irrefutable|raddiya",
+      "assertion|assert|assertive|assertively|unassertive|ta’kid",
+      "articulation|articulate|articulate|articulately|inarticulate|ravon ifoda",
+      "conciseness|—|concise|concisely|—|lo‘ndalik",
+      "substantiation|substantiate|substantiated|—|unsubstantiated|isbotlash",
+      "skepticism|—|skeptical|skeptically|skeptic|shubha",
+      "rhetoric|—|rhetorical|rhetorically|—|ritorika"
+    ],
+    reading: "Mastering <mark>rhetoric</mark> requires more than <mark>eloquent</mark> delivery or dramatic <mark>hyperbole</mark>. An <mark>articulate</mark> debater builds a <mark>coherent</mark>, <mark>concise</mark> argument free from logical <mark>fallacies</mark>. By choosing a sound <mark>premise</mark> and using evidence to <mark>substantiate</mark> each point, speakers can <mark>refute</mark> opposing views with a calm <mark>rebuttal</mark>, respect <mark>nuance</mark>, and <mark>concede</mark> minor points without losing a <mark>skeptical</mark> audience.",
+    readingUz: "Matn haqiqiy notiqlik quruq mubolag‘a emas, balki mantiqiy xatolarsiz, izchil va dalillarga asoslangan raddiya hamda nozik tahlil ekanini ko‘rsatadi.",
+    mcqs: [
+      "A mistaken belief or flaw in reasoning during an argument is a ___.|nuance|fallacy|premise|rebuttal|1|‘Fallacy’ — bahsda yo‘l qo‘yiladigan mantiqiy xato.",
+      "You must ___ your thesis with reliable academic data.|gloss over|back up|brush aside|play down|1|‘Back up’ — fikrni aniq dalil va faktlar bilan mustahkamlamoq.",
+      "To prove a statement or theory to be wrong using evidence is to ___.|concede|imply|refute|coerce|2|‘Refute’ — da’voni dalillar bilan rad etmoq."
+    ]
+  },
+  {
+    id: 6,
+    en: "Cognitive Science & Memory",
+    uz: "Kognitiv fan va xotira",
+    words: [
+      "neuroplasticity|n|miyaning moslashuvchanligi|Neuroplasticity allows adults to learn new skills.",
+      "retention|n|xotirada saqlab qolish|Active recall boosts long-term retention.",
+      "amnesia|n|xotira yo‘qolishi|The injury caused temporary amnesia.",
+      "perception|n|idrok etish|Context shapes visual perception.",
+      "bias|n|kognitiv og‘ish, tarafkashlik|Confirmation bias filters out opposing facts.",
+      "intuition|n|ichki sezgi, intuitsiya|Experts combine data with sharp intuition.",
+      "synapse|n|neyronlararo bog‘lanish|Practice strengthens every neural synapse.",
+      "distraction|n|chalg‘ituvchi omil|Notifications are a constant distraction.",
+      "metacognition|n|o‘z fikrlashini anglash|Metacognition helps learners spot gaps.",
+      "mnemonic|n|eslab qolish usuli|Acronyms serve as handy mnemonics.",
+      "subliminal|adj|ong ostiga ta’sir qiluvchi|Subliminal cues rarely alter deep choices.",
+      "lucid|adj|ravshan, tiniq (ong)|He remained lucid throughout the debate.",
+      "hallucination|n|gallyutsinatsiya|Extreme sleep loss can trigger hallucinations.",
+      "attention span|n|diqqatni ushlab turish vaqti|Short videos may shrink attention spans.",
+      "consolidation|n|xotirani mustahkamlash|Deep sleep drives memory consolidation.",
+      "stimulus|n|tashqi qo‘zg‘atuvchi|The brain filters thousands of stimuli.",
+      "dementia|n|aqliy zaiflashuv|Mental exercise may delay dementia.",
+      "spatial|adj|fazoviy (tasavvur)|Architects rely on strong spatial reasoning.",
+      "overload|n|axborot ortiqcha yuklamasi|Information overload impairs judgment.",
+      "recall|v|xotiradan tiklamoq|It is hard to recall names under stress."
+    ],
+    phrasal: [
+      "sink in|ongga singib yetib bormoq|It took hours for the news to sink in.",
+      "jog someone’s memory|xotirasini uyg‘otmoq|Old photos helped jog his memory.",
+      "zone out|diqqati tarqab ketmoq|People zone out during monotonous talks.",
+      "block out|keraksiz shovqin/xotirani to‘smoq|Headphones block out office chatter.",
+      "slip away|xotiradan o‘chib ketmoq|Details slip away without review.",
+      "latch onto|g‘oyaga mahkam yopishib olmoq|Our minds latch onto vivid stories.",
+      "sort through|ma’lumotni saralamoq|Sleep helps the brain sort through facts.",
+      "brush aside|chalg‘ituvchi fikrni chetga surmoq|She brushed aside self-doubt.",
+      "tune out|eshitmaslikka olmoq|Readers tune out repetitive pop-ups.",
+      "draw upon|eski bilimga tayanmoq|Problem-solving draws upon prior experience."
+    ],
+    wf: [
+      "cognition|—|cognitive|cognitively|—|bilish",
+      "retention|retain|retentive|—|—|saqlab qolish",
+      "intuition|—|intuitive|intuitively|counterintuitive|intuitsiya",
+      "lucidity|—|lucid|lucidly|—|ravshanlik",
+      "consolidation|consolidate|consolidated|—|—|mustahkamlash",
+      "distraction|distract|distracted|distractedly|undistracted|chalg‘ish",
+      "perception|perceive|perceptive|perceptively|imperceptible|idrok",
+      "memory|memorize|memorable|memorably|unforgettable|xotira",
+      "attention|attend|attentive|attentively|inattentive|diqqat",
+      "clarity|clarify|clear|clearly|unclear|aniqlik"
+    ],
+    reading: "Thanks to <mark>neuroplasticity</mark>, the human brain rewires <mark>synapses</mark> throughout life. Yet modern <mark>distractions</mark> and information <mark>overload</mark> shorten our <mark>attention span</mark>. To improve <mark>retention</mark> and <mark>recall</mark>, learners should use <mark>mnemonics</mark>, practice <mark>metacognition</mark>, and prioritize sleep for memory <mark>consolidation</mark>, while staying alert to subtle cognitive <mark>biases</mark>.",
+    readingUz: "Matn miyaning neyroplastikligi, xotirani mustahkamlashda uyqu va mnemonikaning o‘rni hamda axborot yuklamasining diqqatga ta’sirini tushuntiradi.",
+    mcqs: [
+      "The brain’s ability to form new neural connections throughout life is ___.|amnesia|neuroplasticity|dementia|overload|1|‘Neuroplasticity’ — miyaning yangi tajribalarga moslashib bog‘lanishlar yaratishi.",
+      "Seeing that old song title immediately ___ about our school trip.|zoned out|jogged my memory|tuned out|blocked out|1|‘Jog someone’s memory’ — unutilgan narsani esga tushirmoq.",
+      "Thinking about and monitoring your own learning process is called ___.|metacognition|intuition|stimulus|hallucination|0|‘Metacognition’ — o‘z bilish va o‘rganish jarayonini ongli boshqarish."
+    ]
+  },
+  {
+    id: 7,
+    en: "Corporate Strategy & Mergers",
+    uz: "Korporativ strategiya va birlashishlar",
+    words: [
+      "acquisition|n|kompaniyani sotib olish|The tech acquisition cost two billion dollars.",
+      "merger|n|ikkita kompaniya birlashishi|The merger created a regional telecom giant.",
+      "conglomerate|n|yirik konglomerat|The conglomerate owns media and energy arms.",
+      "stakeholder|n|manfaatdor tomon|Boards must balance every stakeholder’s needs.",
+      "diversify|v|faoliyatni xilma-xillashtirmoq|Firms diversify to reduce market risk.",
+      "leverage|v|resursdan unumli foydalanmoq|They leveraged data to double retention.",
+      "disruptor|n|bozorni tubdan o‘zgartiruvchi|Fintech startups became banking disruptors.",
+      "valuation|n|kompaniya bozor qiymati|The startup reached a high valuation.",
+      "restructure|v|qayta tuzmoq (tashkilotni)|Management restructured debt to stay afloat.",
+      "overhead|n|doimiy operatsion xarajat|Remote work slashed office overhead.",
+      "turnover|n|tovar aylanmasi; kadrlar almashinuvi|High staff turnover hurts productivity.",
+      "outsell|v|raqibdan ko‘proq sotmoq|Local brands began to outsell imports.",
+      "subsidiary|n|sho‘ba korxona|The bank opened a European subsidiary.",
+      "antitrust|adj|monopoliyaga qarshi|Antitrust regulators reviewed the deal.",
+      "dividend|n|aksiyador foyda ulushi|Consistent profits funded quarterly dividends.",
+      "insolvent|adj|to‘lovga qobiliyatsiz|Rising debts left the retailer insolvent.",
+      "scalable|adj|kengayishga mos|Software offers a highly scalable model.",
+      "benchmark|v|yetakchilar bilan solishtirmoq|We benchmark our speed against global peers.",
+      "synergy|n|birlashishdan olinadigan qo‘shimcha samara|The merger promised strong cost synergy.",
+      "portfolio|n|loyihalar/aktivlar to‘plami|They trimmed underperforming brands from the portfolio."
+    ],
+    phrasal: [
+      "buy out|ulushini to‘liq sotib olmoq|A private fund bought out the founder.",
+      "spin off|alohida sho‘ba kompaniya ajratmoq|The giant spun off its cloud division.",
+      "branch out|yangi sohaga kengaymoq|The bakery branched out into catering.",
+      "scale back|reja/xarajatni qisqartirmoq|They scaled back expansion during inflation.",
+      "take over|boshqaruvni egallamoq|A rival bid to take over the airline.",
+      "streamline down|ortiqcha bo‘g‘inlarni qisqartirmoq|They streamlined down regional offices.",
+      "phase out|eskirgan mahsulotni to‘xtatmoq|The firm phased out legacy hardware.",
+      "cash in on|trenddan daromad olmoq|Brands cashed in on eco-conscious buyers.",
+      "roll out|yangi strategiyani joriy etmoq|They rolled out a subscription tier.",
+      "weather through|inqirozdan omon chiqmoq|Prudent reserves helped them weather through."
+    ],
+    wf: [
+      "acquisition|acquire|acquired|—|acquirer|sotib olish",
+      "diversification|diversify|diverse|diversely|—|xilma-xillashtirish",
+      "valuation|value|valuable|valuably|invaluable|baholash",
+      "insolvency|—|insolvent|—|solvent|to‘lovga layoqatsizlik",
+      "restructuring|restructure|restructured|—|—|qayta tuzish",
+      "scalability|scale|scalable|—|unscalable|kengayuvchanlik",
+      "dominance|dominate|dominant|dominantly|—|ustunlik",
+      "profitability|profit|profitable|profitably|unprofitable|rentabellik",
+      "consolidation|consolidate|consolidated|—|—|birlashish",
+      "enterprise|—|enterprising|—|entrepreneur|tadbirkorlik"
+    ],
+    reading: "In competitive markets, a <mark>conglomerate</mark> often pursues a strategic <mark>merger</mark> or <mark>acquisition</mark> to achieve <mark>synergy</mark> and <mark>diversify</mark> its <mark>portfolio</mark>. However, <mark>antitrust</mark> bodies scrutinize deals that could harm consumers. Meanwhile, agile <mark>disruptors</mark> cut <mark>overhead</mark>, <mark>leverage</mark> <mark>scalable</mark> platforms, and boost their <mark>valuation</mark> while avoiding the debt traps that leave rivals <mark>insolvent</mark>.",
+    readingUz: "Matn korporativ birlashishlar, monopoliyaga qarshi nazorat, operatsion xarajatlarni qisqartirish va kengayuvchan biznes modellari haqida.",
+    mcqs: [
+      "A company that is legally unable to pay its debts is ___.|scalable|insolvent|antitrust|subsidiary|1|‘Insolvent’ — qarzlarini to‘lashga moliyaviy qobiliyati yetmaydigan holat.",
+      "The tech giant decided to ___ its electric-car unit as a separate company.|buy out|spin off|scale back|cash in on|1|‘Spin off’ — yirik kompaniya tarkibidan alohida mustaqil kompaniya ajratib chiqarmoq.",
+      "Regular ongoing business expenses like rent and utilities are called ___.|turnover|overhead|valuation|synergy|1|‘Overhead’ — ijara, kommunal kabi doimiy biznes xarajatlari."
+    ]
+  },
+  {
+    id: 8,
+    en: "Constitutional Law & Human Rights",
+    uz: "Konstitutsiyaviy huquq va inson huquqlari",
+    words: [
+      "amendment|n|konstitutsiyaviy tuzatish|The amendment expanded voting access.",
+      "jurisdiction|n|yurisdiksiya, vakolat doirasi|The case falls outside local jurisdiction.",
+      "statute|n|qonun hujjati|Labor statutes guarantee paid leave.",
+      "precedent|n|sud pretsedenti|Supreme Court rulings set binding precedents.",
+      "due process|n|adolatli sud jarayoni|Every citizen is entitled to due process.",
+      "tribunal|n|maxsus sud, tribunal|An independent tribunal reviewed the claim.",
+      "unconstitutional|adj|konstitutsiyaga zid|Judges struck down the unconstitutional decree.",
+      "immunity|n|huquqiy daxlsizlik|Diplomats hold limited legal immunity.",
+      "litigation|n|sudlashuv jarayoni|Lengthy litigation drained both companies.",
+      "plaintiff|n|da’vogar|The plaintiff sought damages for breach.",
+      "defendant|n|javobgar, ayblanuvchi|The defendant pleaded not guilty.",
+      "civil liberties|n|fuqarolik erkinliklari|Free speech is a core civil liberty.",
+      "ratification|n|qonuniy tasdiqlash|Ratification required a two-thirds majority.",
+      "injunction|n|sud taqiqi|A court injunction halted the demolition.",
+      "redress|n|zararni qoplash, adolat tiklash|Victims demanded legal redress.",
+      "codify|v|qonunlashtirib tartibga solmoq|Parliament codified digital privacy rights.",
+      "accountable|adj|qonun oldida hisobdor|Officials remain accountable to voters.",
+      "arbitrary|adj|asossiz, o‘zboshimcha|Laws protect citizens from arbitrary arrest.",
+      "repeal|v|qonunni bekor qilmoq|Lawmakers voted to repeal the outdated tax.",
+      "inalienable|adj|ajralmas (huquq)|Human dignity is an inalienable right."
+    ],
+    phrasal: [
+      "strike down|qonunni noqonuniy deb bekor qilmoq|The court struck down the unfair ban.",
+      "uphold|qarorni kuchda qoldirmoq|Appeals judges upheld the original verdict.",
+      "hand down|hukm e’lon qilmoq|The tribunal handed down its ruling.",
+      "bring before|sud oldiga olib chiqmoq|Prosecutors brought the case before court.",
+      "set aside|avvalgi qarorni bekor qilmoq|The panel set aside the flawed fine.",
+      "infringe upon|huquqni buzmoq|Surveillance must not infringe upon privacy.",
+      "comply with|qonunga bo‘ysunmoq|Firms must comply with safety statutes.",
+      "press charges|rasmiy ayblov qo‘ymoq|The owner decided not to press charges.",
+      "stand trial|sud oldida javob bermoq|The suspect will stand trial in June.",
+      "invoke|qonun moddasini qo‘llamoq|Lawyers invoked the fourth amendment."
+    ],
+    wf: [
+      "constitution|constitute|constitutional|constitutionally|unconstitutional|konstitutsiya",
+      "jurisdiction|—|jurisdictional|—|—|yurisdiksiya",
+      "litigation|litigate|litigious|—|litigant|sudlashuv",
+      "accountability|account|accountable|—|unaccountable|hisobdorlik",
+      "arbitrariness|—|arbitrary|arbitrarily|—|o‘zboshimchalik",
+      "codification|codify|codified|—|uncodified|qonunlashtirish",
+      "legality|legalize|legal|legally|illegal|qonuniylik",
+      "justice|justify|just|justly|injustice|adolat",
+      "amendment|amend|amended|—|unamended|tuzatish",
+      "liberty|liberate|liberal|liberally|—|erkinlik"
+    ],
+    reading: "Constitutional governance protects <mark>inalienable</mark> <mark>civil liberties</mark> against <mark>arbitrary</mark> power. When a <mark>statute</mark> appears <mark>unconstitutional</mark>, a <mark>plaintiff</mark> may seek an <mark>injunction</mark> or <mark>redress</mark> through an impartial <mark>tribunal</mark>. Respecting <mark>due process</mark>, legal <mark>precedent</mark>, and clear <mark>jurisdiction</mark> keeps leaders <mark>accountable</mark> and allows parliaments to <mark>codify</mark> or <mark>repeal</mark> laws transparently.",
+    readingUz: "Matn konstitutsiyaviy huquq, fuqarolik erkinliklari, adolatli sud jarayoni va qonunlarning konstitutsiyaga muvofiqligini nazorat qilish haqida.",
+    mcqs: [
+      "The person who brings a legal case against someone in civil court is the ___.|defendant|plaintiff|tribunal|statute|1|‘Plaintiff’ — sudga da’vo arizasi bilan murojaat qilgan tomon (da’vogar).",
+      "The Supreme Court decided to ___ the discriminatory regulation.|comply with|strike down|press charges|stand trial|1|‘Strike down’ — sud tomonidan qonunni konstitutsiyaga zid deb bekor qilish.",
+      "To officially cancel or revoke an existing law is to ___.|codify|ratify|repeal|invoke|2|‘Repeal’ — amaldagi qonunni rasman bekor qilmoq."
+    ]
+  },
+  {
+    id: 9,
+    en: "Climate Engineering & Energy Transition",
+    uz: "Iqlim muhandisligi va energiya o‘tishi",
+    words: [
+      "decarbonize|v|uglerod chiqindisidan xoli qilmoq|Cities aim to decarbonize public transit.",
+      "grid|n|elektr tarmog‘i|A smart grid balances solar peaks.",
+      "geothermal|adj|geotermal (yer osti issiqligi)|Iceland relies heavily on geothermal heat.",
+      "sequester|v|uglerodni ushlab saqlamoq|Forests sequester vast amounts of carbon.",
+      "intermittent|adj|uzilishli, doimiy bo‘lmagan|Wind power is clean but intermittent.",
+      "storage|n|energiya zaxiralash|Battery storage solves nighttime solar gaps.",
+      "net-zero|adj|nol balansli chiqindi|The airline pledged net-zero operations.",
+      "hydrogen|n|vodorod yoqilg‘isi|Green hydrogen could power steel mills.",
+      "subsidize|v|moliyaviy qo‘llab-quvvatlamoq|States subsidize rooftop solar panels.",
+      "retrofit|n|energiya tejovchi qayta jihozlash|Home retrofits slash winter heating bills.",
+      "permafrost|n|abadiy muzloq yer|Thawing permafrost releases trapped methane.",
+      "albedo|n|quyosh nurini qaytarish darajasi|White roofs raise urban albedo.",
+      "catastrophic|adj|halokatli|Unchecked warming risks catastrophic floods.",
+      "resilient|adj|iqlim zarbasiga chidamli|Farmers plant drought-resilient wheat.",
+      "offset|v|zararni qoplamoq (kompensatsiya)|Firms plant trees to offset flights.",
+      "viable|adj|hayotiy, amaliy jihatdan yaroqli|Fusion is not yet commercially viable.",
+      "incentivize|v|rag‘batlantirmoq|Tax credits incentivize EV adoption.",
+      "transition|n|o‘tish davri|A fair energy transition retrains miners.",
+      "depletion|n|resurslarning tugab borishi|Rapid depletion threatens aquifers.",
+      "threshold|n|xavfli chegara nuqtasi|Scientists warn against the 1.5°C threshold."
+    ],
+    phrasal: [
+      "wean off|qaramlikdan asta chiqarmoq|Nations must wean off imported coal.",
+      "ramp up|yashil quvvatni keskin oshirmoq|Engineers ramped up wind turbine output.",
+      "phase out|zararli yoqilg‘ini bekor qilmoq|Europe plans to phase out petrol cars.",
+      "tap into|yangi energiya manbasidan foydalanmoq|Towns tapped into deep geothermal springs.",
+      "soak up|uglerodni yutib olmoq|Oceans soak up excess atmospheric heat.",
+      "scale up|texnologiyani kengaytirmoq|Startups scale up battery recycling.",
+      "cut back on|chiqindini kamaytirmoq|Factories cut back on methane leaks.",
+      "hook up to|tarmoqqa ulamoq|New solar farms hooked up to the grid.",
+      "run down|zaxirani tugatib qo‘ymoq|Overuse can run down water tables.",
+      "hold back|harorat o‘sishini to‘xtatib turmoq|Swift action can hold back sea rise."
+    ],
+    wf: [
+      "decarbonization|decarbonize|decarbonized|—|carbon|uglerodsizlantirish",
+      "viability|—|viable|viably|unviable|yaroqlilik",
+      "resilience|—|resilient|resiliently|—|chidamlilik",
+      "depletion|deplete|depleted|—|undepleted|tugash",
+      "intermittence|—|intermittent|intermittently|continuous|uzilishlilik",
+      "catastrophe|—|catastrophic|catastrophically|—|halokat",
+      "incentive|incentivize|incentivized|—|disincentive|rag‘bat",
+      "transition|transition|transitional|—|—|o‘tish",
+      "sequestration|sequester|sequestered|—|—|ushlab qolish",
+      "efficiency|—|efficient|efficiently|inefficient|samaradorlik"
+    ],
+    reading: "Reaching <mark>net-zero</mark> requires more than building solar farms; nations must <mark>decarbonize</mark> heavy industry and modernize the power <mark>grid</mark>. Because wind and sun are <mark>intermittent</mark>, <mark>viable</mark> battery <mark>storage</mark>, green <mark>hydrogen</mark>, and <mark>geothermal</mark> plants are essential. Meanwhile, protecting forests that <mark>sequester</mark> carbon and keeping warming below the critical <mark>threshold</mark> helps prevent <mark>catastrophic</mark> <mark>permafrost</mark> thaw.",
+    readingUz: "Matn nol chiqindiga (net-zero) erishishda aqlli elektr tarmog‘i, energiya zaxiralash, yashil vodorod va xavfli iqlim chegarasidan oshmaslik zarurligini ko‘rsatadi.",
+    mcqs: [
+      "Energy sources like wind that do not produce power continuously are ___.|geothermal|intermittent|viable|resilient|1|‘Intermittent’ — uzilishli, doimiy bir tekis ishlamaydigan.",
+      "Economies need decades of investment to ___ fossil fuels completely.|tap into|wean off|hook up to|soak up|1|‘Wean off’ — biror narsaga bo‘lgan qaramlikdan asta-sekin chiqarmoq.",
+      "A critical limit or point beyond which serious change occurs is a ___.|albedo|threshold|retrofit|depletion|1|‘Threshold’ — muhim chegara nuqtasi."
+    ]
+  },
+  {
+    id: 10,
+    en: "Digital Privacy & Data Economy",
+    uz: "Raqamli maxfiylik va ma’lumotlar iqtisodiyoti",
+    words: [
+      "metadata|n|metama’lumot (vaqt/joy izi)|Metadata reveals who you called and when.",
+      "anonymize|v|shaxsini yashirmoq|Hospitals anonymize patient records.",
+      "breach|n|ma’lumotlar sizib chiqishi|A massive data breach exposed emails.",
+      "monetize|v|pulga aylantirmoq|Free apps monetize user attention.",
+      "consent|n|foydalanuvchi roziligi|Cookie banners request explicit consent.",
+      "tracking|n|onlayn kuzatish|Cross-site tracking builds ad profiles.",
+      "intrusive|adj|shaxsiy hayotga aralashuvchi|Users blocked intrusive pop-up trackers.",
+      "ubiquitous|adj|hamma joyda mavjud|Smartphones have become ubiquitous.",
+      "vulnerability|n|tizimdagi zaif nuqta|Updates patch security vulnerabilities.",
+      "ransomware|n|tovlamachi virus|Ransomware locked the city’s servers.",
+      "phishing|n|fishing (aldab parol olish)|Phishing links mimic real bank sites.",
+      "transparency|n|shaffoflik|Users demand algorithm transparency.",
+      "footprint|n|raqamli iz|Every post adds to your digital footprint.",
+      "opt out|v|rad etib chiqib ketmoq|You can opt out of targeted ads.",
+      "profiling|n|foydalanuvchi profilini tuzish|Automated profiling can reinforce bias.",
+      "safeguard|n|himoya chorasi|Strong passwords are a basic safeguard.",
+      "surveillance|n|doimiy kuzatuv|Facial surveillance sparked privacy protests.",
+      "proprietary|adj|xususiy mulk bo‘lgan (kod)|The firm guards its proprietary software.",
+      "decentralized|adj|markazlashmagan|Decentralized networks resist single failures.",
+      "compliance|n|qoidalarga muvofiqlik|Strict GDPR compliance avoids steep fines."
+    ],
+    phrasal: [
+      "opt out of|ishtirokdan voz kechmoq|Readers opted out of data sharing.",
+      "leak out|maxfiy ma’lumot tarqalib ketmoq|Passwords leaked out after the hack.",
+      "lock down|tizimni qat’iy himoyalab yopmoq|Admins locked down affected accounts.",
+      "track down|kiberjinoyatchini topmoq|Investigators tracked down the server.",
+      "harvest up|ma’lumotlarni yig‘ib olmoq|Scrapers harvest up public profiles.",
+      "patch up|xavfsizlik teshigini yopmoq|Engineers patched up the zero-day bug.",
+      "sign away|huquqidan bexosdan voz kechmoq|Users sign away privacy in fine print.",
+      "sift through|katta ma’lumotni elakdan o‘tkazmoq|Algorithms sift through billions of clicks.",
+      "clamp down on|qonunbuzarlikni keskin cheklamoq|Regulators clamped down on spyware.",
+      "wipe out|ma’lumotni butunlay o‘chirmoq|Malware can wipe out unbacked drives."
+    ],
+    wf: [
+      "anonymity|anonymize|anonymous|anonymously|—|anonimlik",
+      "intrusion|intrude|intrusive|intrusively|unobtrusive|aralashuv",
+      "ubiquity|—|ubiquitous|ubiquitously|—|hamma joydalik",
+      "vulnerability|—|vulnerable|vulnerably|invulnerable|zaiflik",
+      "compliance|comply|compliant|—|non-compliant|muvofiqlik",
+      "monetization|monetize|monetized|—|—|monetizatsiya",
+      "transparency|—|transparent|transparently|opaque|shaffoflik",
+      "decentralization|decentralize|decentralized|—|centralized|markazsizlashtirish",
+      "surveillance|—|surveilled|—|—|kuzatuv",
+      "privacy|privatize|private|privately|public|maxfiylik"
+    ],
+    reading: "In an era of <mark>ubiquitous</mark> connectivity, platforms <mark>monetize</mark> our digital <mark>footprint</mark> through <mark>intrusive</mark> <mark>tracking</mark> and <mark>metadata</mark> <mark>profiling</mark>. When a <mark>vulnerability</mark> triggers a data <mark>breach</mark> or <mark>ransomware</mark> attack, personal safety is at risk. Strong <mark>safeguards</mark>, clear <mark>transparency</mark>, the right to <mark>opt out</mark>, and strict legal <mark>compliance</mark> are vital to <mark>anonymize</mark> and protect citizens online.",
+    readingUz: "Matn raqamli iqtisodiyotda foydalanuvchi izlarini monetizatsiya qilish, ma’lumotlar sizib chiqishi xavfi hamda maxfiylikni himoyalash choralarini yoritadi.",
+    mcqs: [
+      "Something that seems to be present everywhere at once is ___.|proprietary|ubiquitous|intrusive|decentralized|1|‘Ubiquitous’ — hamma joyda uchraydigan, keng tarqalgan.",
+      "Users should be able to ___ personalized advertising with one click.|opt out of|sign away|leak out|clamp down on|0|‘Opt out of’ — biror xizmat yoki kuzatuvdan rasman voz kechmoq.",
+      "Malicious software that locks files and demands payment is ___.|metadata|phishing|ransomware|compliance|2|‘Ransomware’ — fayllarni bloklab, tovon puli talab qiluvchi virus."
+    ]
+  },
+  {
+    id: 11,
+    en: "Philosophy & Moral Reasoning",
+    uz: "Falsafa va axloqiy mushohada",
+    words: [
+      "altruism|n|fidoyilik, beg‘araz yaxshilik|True altruism expects no reward.",
+      "pragmatic|adj|amaliy, pragmatik|She took a pragmatic view of reform.",
+      "paradox|n|paradoks, ziddiyatli haqiqat|The paradox of choice can cause stress.",
+      "dogma|n|o‘zgarmas aqida|Critical thinkers question rigid dogma.",
+      "utilitarian|adj|ko‘pchilik foydasiga asoslangan|Utilitarian ethics weigh overall happiness.",
+      "existential|adj|mavjudlikka oid|Climate change poses an existential threat.",
+      "virtue|n|fazilat|Honesty is a foundational civic virtue.",
+      "empiricism|n|tajribaga tayangan bilish|Empiricism relies on observable evidence.",
+      "relativism|n|nisbiylik qarashi|Moral relativism debates universal rules.",
+      "stoic|adj|bardoshli, hissiyotga berilmaydigan|He remained stoic despite the setback.",
+      "fallible|adj|xato qilishga moyil|Every human institution is fallible.",
+      "dichotomy|n|ikkiga keskin bo‘linish|Avoid a false dichotomy between two extremes.",
+      "intrinsic|adj|ichki, tabiiy xos|Learning has intrinsic value beyond grades.",
+      "extrinsic|adj|tashqi (rag‘bat/omil)|Cash prizes offer extrinsic motivation.",
+      "axiom|n|isbotsiz qabul qilinadigan haqiqat|Justice is an axiom of fair law.",
+      "nihilism|n|nigilizm (ma’noni inkor etish)|The novel explores despair and nihilism.",
+      "rationalism|n|aql-idrokka asoslanish|Rationalism prizes deductive logic.",
+      "benevolent|adj|ezgu niyatli, mehribon|A benevolent mentor nurtures talent.",
+      "dialectic|n|bahs orqali haqiqat izlash|Socratic dialectic sharpens clarity.",
+      "conscience|n|vijdon|Her conscience guided the hard choice."
+    ],
+    phrasal: [
+      "grapple with|murakkab savol ustida bosh qotirmoq|Thinkers grapple with free will.",
+      "boil down to|mohiyati bir narsaga borib taqalmoq|The debate boils down to fairness.",
+      "wrestle with|axloqiy tanlovda qiynalmoq|He wrestled with his conscience.",
+      "break free from|eski aqidani yengib chiqmoq|Science broke free from rigid dogma.",
+      "hinge on|asosiy shartga bog‘liq bo‘lmoq|The theory hinges on one premise.",
+      "ponder over|chuqur mulohaza yuritmoq|She pondered over the meaning of duty.",
+      "distill down|asosiy mag‘zini ajratib olmoq|He distilled the treatise down to three rules.",
+      "stand for|qadriyatni ifodalamoq|What principles does this movement stand for?",
+      "question out|shubha ostiga olmoq|Philosophy urges us to question out habits.",
+      "reconcile with|ziddiyatni uyg‘unlashtirmoq|How do we reconcile freedom with order?"
+    ],
+    wf: [
+      "altruism|—|altruistic|altruistically|altruist|fidoyilik",
+      "pragmatism|—|pragmatic|pragmatically|pragmatist|pragmatizm",
+      "paradox|—|paradoxical|paradoxically|—|paradoks",
+      "virtue|—|virtuous|virtuously|—|fazilat",
+      "fallibility|—|fallible|—|infallible|xatoga moyillik",
+      "benevolence|—|benevolent|benevolently|malevolent|ezgulik",
+      "dogma|—|dogmatic|dogmatically|undogmatic|aqida",
+      "existence|exist|existential|existentially|non-existent|mavjudlik",
+      "morality|moralize|moral|morally|immoral|axloq",
+      "wisdom|—|wise|wisely|unwise|donishmandlik"
+    ],
+    reading: "Moral philosophy asks us to look beyond rigid <mark>dogma</mark> and examine our <mark>conscience</mark>. Whether we adopt a <mark>pragmatic</mark>, <mark>utilitarian</mark> lens or prize <mark>intrinsic</mark> <mark>virtue</mark> and <mark>altruism</mark>, we must recognize that human judgment is <mark>fallible</mark>. Rejecting a false <mark>dichotomy</mark> and embracing calm, <mark>stoic</mark> inquiry helps societies navigate modern <mark>existential</mark> <mark>paradoxes</mark>.",
+    readingUz: "Matn falsafiy mushohadada qotib qolgan aqidalar o‘rniga pragmatik tahlil, fazilat, fidoyilik va inson aqlining xatoga moyilligini tan olish muhimligini ko‘rsatadi.",
+    mcqs: [
+      "Selfless concern for the well-being of others is called ___.|dogma|altruism|nihilism|dichotomy|1|‘Altruism’ — o‘z manfaatini ko‘zlamasdan boshqalarga yaxshilik qilish.",
+      "In the end, the entire ethical disagreement ___ trust and honesty.|boils down to|breaks free from|hinges out|stands up|0|‘Boil down to’ — murakkab masalaning asosiy mohiyati bir narsaga taqalishi.",
+      "Value that belongs naturally to something itself, not from outside rewards, is ___.|extrinsic|intrinsic|fallible|stoic|1|‘Intrinsic’ — ichki, tabiiy ravishda o‘ziga xos qadr-qimmat."
+    ]
+  },
+  {
+    id: 12,
+    en: "Linguistics & Communication Nuances",
+    uz: "Tilshunoslik va muloqot nozikliklari",
+    words: [
+      "colloquial|adj|og‘zaki nutqqa xos|Avoid colloquial slang in formal essays.",
+      "idiomatic|adj|iboraviy, tabiiy tilga xos|Idiomatic expressions make speech natural.",
+      "connotation|n|qo‘shimcha hissiy ma’no|‘Thrifty’ has a positive connotation.",
+      "syntax|n|sintaksis, gap qurilishi|Clear syntax prevents misreading.",
+      "semantics|n|semantika, ma’noshunoslik|Their argument was purely over semantics.",
+      "bilingual|adj|ikki tilli|Bilingual children switch codes easily.",
+      "dialect|n|sheva, lahja|Regional dialects preserve local history.",
+      "euphemism|n|yumshoqroq ibora (evfemizm)|‘Let go’ is a euphemism for firing.",
+      "jargon|n|tor kasbiy atamalar|Plain guides avoid heavy legal jargon.",
+      "vernacular|n|jonli xalq tili|Poets wrote in the local vernacular.",
+      "phonetics|n|fonetika, talaffuz fani|Phonetics helps master vowel sounds.",
+      "inflection|n|ohang o‘zgarishi; qo‘shimcha|Rising inflection signals a question.",
+      "subtext|n|yashirin ma’no|Notice the ironic subtext in her note.",
+      "tactful|adj|odobli, ehtiyotkor (nutq)|A tactful critique motivates learners.",
+      "verbose|adj|sergap, ortiqcha so‘zli|Edit verbose paragraphs for clarity.",
+      "succinct|adj|qisqa, sermazmun|Give a succinct summary in two lines.",
+      "pragmatics|n|kontekstdagi til ma’nosi|Pragmatics explains polite indirect requests.",
+      "loanword|n|o‘zlashma so‘z|English contains thousands of loanwords.",
+      "lingua franca|n|xalqaro aloqa tili|English serves as a global lingua franca.",
+      "eloquence|n|notiqlik, so‘z sehri|True eloquence blends simplicity and depth."
+    ],
+    phrasal: [
+      "get across|ma’noni tushunarli yetkazmoq|Examples help get across subtle rules.",
+      "pick up|tilni muhitdan tez o‘rganmoq|Kids pick up accents effortlessly.",
+      "read between the lines|yashirin ma’noni uqib olmoq|Read between the lines of his email.",
+      "slip out|og‘izdan bexosdan chiqib ketmoq|The secret slipped out during lunch.",
+      "come across as|taassurot qoldirmoq|Directness can come across as rude.",
+      "tone down|keskin ohangni yumshatmoq|Tone down your wording in formal letters.",
+      "dwell on|bir mavzuda uzoq to‘xtalmoq|Do not dwell on minor spelling slips.",
+      "touch upon|qisqacha to‘xtalib o‘tmoq|The lecture touched upon ancient scripts.",
+      "cut out|ortiqcha so‘zlarni olib tashlamoq|Cut out filler words to stay crisp.",
+      "sum up|xulosa qilib yakunlamoq|Sum up your main points in one sentence."
+    ],
+    wf: [
+      "linguistics|—|linguistic|linguistically|linguist|tilshunoslik",
+      "connotation|connote|connotative|—|denotation|hissiy ma’no",
+      "verbosity|—|verbose|verbosely|—|sergaplik",
+      "succinctness|—|succinct|succinctly|—|lo‘ndalik",
+      "tact|—|tactful|tactfully|tactless|odob / farosat",
+      "fluency|—|fluent|fluently|—|ravonlik",
+      "idiom|—|idiomatic|idiomatically|unidiomatic|ibora",
+      "ambiguity|—|ambiguous|ambiguously|unambiguous|ikki ma’nolilik",
+      "expression|express|expressive|expressively|inexpressive|ifoda",
+      "translation|translate|translatable|—|untranslatable|tarjima"
+    ],
+    reading: "Advanced proficiency goes far beyond <mark>syntax</mark> and <mark>phonetics</mark>. Mastering a <mark>lingua franca</mark> means sensing <mark>connotation</mark>, <mark>subtext</mark>, and <mark>idiomatic</mark> tone. While <mark>colloquial</mark> speech and local <mark>dialects</mark> enrich daily life, academic writing trims <mark>verbose</mark> <mark>jargon</mark> in favour of <mark>succinct</mark>, <mark>tactful</mark> prose—knowing when a polite <mark>euphemism</mark> softens a difficult message.",
+    readingUz: "Matn tilni yuqori darajada bilish shunchaki qoida emas, balki so‘zlarning hissiy ma’nosi (connotation), yashirin mazmun va lo‘nda ifoda san’ati ekanini ko‘rsatadi.",
+    mcqs: [
+      "A mild or indirect word substituted for a harsh one is a ___.|dialect|euphemism|loanword|syntax|1|‘Euphemism’ — qo‘pol yoki noxush fikrni yumshoqroq ifodalovchi so‘z.",
+      "Writing that uses far more words than necessary is ___.|succinct|tactful|verbose|idiomatic|2|‘Verbose’ — keragidan ortiqcha ko‘p so‘z ishlatilgan, cho‘ziq.",
+      "You should ___ your email so it sounds more polite and professional.|slip out|tone down|dwell on|pick up|1|‘Tone down’ — keskin ohang yoki tanqidni yumshatmoq."
+    ]
+  },
+  {
+    id: 13,
+    en: "Geopolitics & Conflict Resolution",
+    uz: "Geosiyosat va nizolarni hal etish",
+    words: [
+      "ceasefire|n|o‘t ochishni to‘xtatish|Mediators negotiated a fragile ceasefire.",
+      "mediation|n|vositachilik|Neutral mediation prevented further clashes.",
+      "insurgency|n|qurolli qo‘zg‘olon|Peacekeepers worked to quell the insurgency.",
+      "geopolitical|adj|geosiyosiy|Trade corridors carry geopolitical weight.",
+      "escalation|n|keskinlashuv|Hotlines help prevent accidental escalation.",
+      "repatriate|v|vataniga qaytarmoq|Agencies helped repatriate stranded citizens.",
+      "disarmament|n|qurolsizlanish|Treaties promoted nuclear disarmament.",
+      "buffer zone|n|bufer (oraliq) hudud|Monitors patrolled the demilitarized buffer zone.",
+      "annexation|n|hududni qo‘shib olish|The UN condemned the illegal annexation.",
+      "autonomy|n|muxtoriyat, o‘zini boshqarish|The province gained fiscal autonomy.",
+      "peacekeeping|n|tinchlikparvar missiya|Blue helmets led peacekeeping patrols.",
+      "diplomatic immunity|n|diplomatik daxlsizlik|Envoys operate under diplomatic immunity.",
+      "sanctuary|n|xavfsiz boshpana|Border towns offered sanctuary to families.",
+      "reconciliation|n|milliy yarashuv|Truth commissions fostered reconciliation.",
+      "stalemate|n|durang, siljishsiz holat|Months of fighting ended in a stalemate.",
+      "truce|n|vaqtinchalik sulh|A holiday truce allowed aid convoys.",
+      "volatility|n|mintaqaviy beqarorlik|Political volatility deterred investors.",
+      "proxy|n|vakil orqali (bilvosita)|Analysts warned against proxy disputes.",
+      "reconstruction|n|urushdan keyingi tiklanish|Donors pledged funds for reconstruction.",
+      "deterrence|n|tajovuzdan tiyib turish|Credible deterrence maintains stability."
+    ],
+    phrasal: [
+      "flare up|nizo qayta alangalanmoq|Border tensions flared up last week.",
+      "de-escalate|keskinlikni pasaytirmoq|Envoys worked overnight to de-escalate.",
+      "broker out|sulhga vositachilik qilmoq|Neighbors brokered out a corridor deal.",
+      "wind down|harbiy amaliyotni tugatmoq|Troops began to wind down operations.",
+      "stand down|qo‘shinni chekintirmoq|Both commanders agreed to stand down.",
+      "seal off|chegarani yopmoq|Guards sealed off the disputed crossing.",
+      "rally behind|tinchlik rejasini qo‘llamoq|Citizens rallied behind the peace accord.",
+      "fall apart|kelishuv barbod bo‘lmoq|The truce fell apart within days.",
+      "patch up|munosabatni tiklamoq|Talks helped patch up regional ties.",
+      "keep at bay|xavfni uzoqda tutmoq|Diplomacy kept wider conflict at bay."
+    ],
+    wf: [
+      "mediation|mediate|mediated|—|mediator|vositachilik",
+      "escalation|escalate|escalating|—|de-escalation|keskinlashuv",
+      "autonomy|—|autonomous|autonomously|—|muxtoriyat",
+      "reconstruction|reconstruct|reconstructive|—|—|tiklanish",
+      "disarmament|disarm|disarmed|—|armed|qurolsizlanish",
+      "repatriation|repatriate|repatriated|—|—|vatanga qaytarish",
+      "stability|stabilize|stable|stably|instability|barqarorlik",
+      "diplomacy|—|diplomatic|diplomatically|diplomat|diplomatiya",
+      "peace|pacify|peaceful|peacefully|peacekeeper|tinchlik",
+      "deterrence|deter|deterrent|—|undeterred|tiyib turish"
+    ],
+    reading: "Resolving <mark>geopolitical</mark> disputes demands patience before <mark>escalation</mark> turns into a costly <mark>stalemate</mark>. Neutral <mark>mediation</mark> can secure a temporary <mark>truce</mark> or <mark>ceasefire</mark>, establish a monitored <mark>buffer zone</mark>, and allow <mark>peacekeeping</mark> teams to deliver aid. Long-term peace, however, relies on <mark>disarmament</mark>, fair <mark>reconstruction</mark>, and genuine <mark>reconciliation</mark>.",
+    readingUz: "Matn geosiyosiy nizolarni hal qilishda vositachilik, o‘t ochishni to‘xtatish, tinchlikparvar missiyalar va qayta tiklanish jarayonining ahamiyatini ko‘rsatadi.",
+    mcqs: [
+      "A temporary agreement to stop fighting so aid can enter is a ___.|stalemate|truce|annexation|insurgency|1|‘Truce’ — vaqtinchalik sulh, jangovar harakatlarni to‘xtatish kelishuvi.",
+      "Old ethnic tensions suddenly ___ after the disputed election.|wound down|patched up|flared up|stood down|2|‘Flare up’ — tinchigan nizo yoki muammoning to‘satdan qayta alangalanishi.",
+      "Sending displaced citizens safely back to their home country is to ___.|repatriate|escalate|annex|deter|0|‘Repatriate’ — fuqarolarni o‘z vataniga qaytarish."
+    ]
+  },
+  {
+    id: 14,
+    en: "Epidemiology & Public Health Policy",
+    uz: "Epidemiologiya va jamoat salomatligi",
+    words: [
+      "outbreak|n|kasallik avj olishi|Swift testing contained the local outbreak.",
+      "pathogen|n|kasallik qo‘zg‘atuvchi mikrob|Labs identified the new pathogen rapidly.",
+      "transmission|n|yuqish, tarqalish|Masks reduced airborne transmission.",
+      "quarantine|n|karantin|Travelers completed a brief quarantine.",
+      "herd immunity|n|jamoaviy immunitet|High vaccination builds herd immunity.",
+      "mortality|n|o‘lim ko‘rsatkichi|Clean water slashed infant mortality.",
+      "sanitation|n|sanitariya, tozalik tizimi|Modern sanitation prevents cholera.",
+      "screening|n|ommaviy tibbiy tekshiruv|Early cancer screening saves lives.",
+      "endemic|adj|ma’lum hududga xos doimiy kasallik|Malaria remains endemic in tropical zones.",
+      "asymptomatic|adj|alomatlarsiz kechuvchi|Asymptomatic carriers can spread viruses.",
+      "efficacy|n|vaksina/dori samaradorligi|Trials proved 92% vaccine efficacy.",
+      "antimicrobial|adj|mikroblarga qarshi|Antimicrobial resistance is a global threat.",
+      "epidemiology|n|epidemiologiya|Epidemiology tracks disease patterns.",
+      "triage|n|bemorlarni og‘irligiga qarab saralash|ER nurses perform rapid triage.",
+      "prophylactic|adj|oldini oluvchi (profilaktik)|Prophylactic care lowers hospital costs.",
+      "incidence|n|kasallanish chastotasi|Flu incidence peaks every January.",
+      "vector|n|kasallik tashuvchi (chivin kabi)|Mosquitoes are a primary disease vector.",
+      "strain|n|virus shtammi|Vaccines adapt to each new strain.",
+      "surveillance|n|tibbiy-epidemiologik kuzatuv|Wastewater surveillance spots surges early.",
+      "eradicate|v|butunlay yo‘q qilmoq|Global campaigns eradicated smallpox."
+    ],
+    phrasal: [
+      "break out|epidemiya boshlanib ketmoq|Measles broke out in unvaccinated towns.",
+      "stamp out|kasallikni tag-tomiri bilan yo‘qotmoq|Health teams worked to stamp out polio.",
+      "ward off|kasallikni qaytarib qolmoq|Good nutrition helps ward off infections.",
+      "spread through|aholi orasida tez tarqalmoq|The virus spread through crowded halls.",
+      "roll out|emlash kampaniyasini boshlamoq|Clinics rolled out booster shots.",
+      "quarantine off|hududni izolyatsiya qilmoq|Officials quarantined off the affected ward.",
+      "build up|immunitetni shakllantirmoq|Vaccines build up protective antibodies.",
+      "die down|to‘lqin pasaymoq|Case numbers began to die down in April.",
+      "screen for|kasallikka tekshirmoq|Hospitals screen newborns for rare traits.",
+      "trace back|yuqish manbasini aniqlamoq|Experts traced the outbreak back to a well."
+    ],
+    wf: [
+      "epidemiology|—|epidemiological|—|epidemiologist|epidemiologiya",
+      "transmission|transmit|transmissible|—|—|yuqish",
+      "eradication|eradicate|eradicable|—|ineradicable|yo‘q qilish",
+      "mortality|—|mortal|mortally|immortal|o‘lim darajasi",
+      "efficacy|—|efficacious|—|ineffective|samaradorlik",
+      "sanitation|sanitize|sanitary|—|unsanitary|sanitariya",
+      "immunity|immunize|immune|—|immunization|immunitet",
+      "infection|infect|infectious|infectiously|disinfect|infeksiya",
+      "resistance|resist|resistant|—|irresistible|chidamlilik",
+      "prevention|prevent|preventive|preventively|preventable|profilaktika"
+    ],
+    reading: "Modern <mark>epidemiology</mark> combines wastewater <mark>surveillance</mark> with rapid <mark>screening</mark> to spot a <mark>pathogen</mark> before an <mark>outbreak</mark> escalates. Because <mark>asymptomatic</mark> carriers accelerate <mark>transmission</mark>, public health relies on clean <mark>sanitation</mark>, high vaccine <mark>efficacy</mark>, and <mark>herd immunity</mark>. Tackling <mark>antimicrobial</mark> resistance and <mark>vector</mark>-borne <mark>endemic</mark> illnesses can lower <mark>mortality</mark> and eventually <mark>eradicate</mark> deadly <mark>strains</mark>.",
+    readingUz: "Matn jamoat salomatligida epidemiologik kuzatuv, alomatlarsiz tashuvchilar, jamoaviy immunitet va mikroblarga chidamlilikka qarshi kurashni tushuntiradi.",
+    mcqs: [
+      "A person infected with a virus who shows no visible signs of illness is ___.|endemic|asymptomatic|prophylactic|antimicrobial|1|‘Asymptomatic’ — kasallik alomatlari ko‘rinmaydigan holat.",
+      "Global vaccination programs succeeded in ___ smallpox completely.|breaking out|warding off|eradicating|screening for|2|‘Eradicate’ — kasallikni yer yuzidan butunlay yo‘q qilmoq.",
+      "Sorting emergency patients by the urgency of their medical need is ___.|triage|incidence|sanitation|efficacy|0|‘Triage’ — shoshilinch yordamda bemorlarni holati og‘irligiga qarab saralash."
+    ]
+  },
+  {
+    id: 15,
+    en: "Aesthetics, Cinema & Performing Arts",
+    uz: "Estetika, kino va sahna san’ati",
+    words: [
+      "cinematography|n|operatorlik san’ati|The film won Oscars for cinematography.",
+      "avant-garde|adj|avangard, yangilikchi|Avant-garde theatre breaks classic rules.",
+      "catharsis|n|ruhiy poklanish, yengillashish|Great tragedy offers emotional catharsis.",
+      "evocative|adj|kuchli his-tuyg‘u uyg‘otuvchi|Her evocative score moved the audience.",
+      "screenplay|n|kinossenariy|He adapted the novel into a screenplay.",
+      "sublime|adj|yuksak, hayratomuz go‘zal|The symphony reached a sublime climax.",
+      "montage|n|montaj, kadrlar ketma-ketligi|A brief montage showed ten years passing.",
+      "prolific|adj|sermahsul (ijodkor)|She is a prolific playwright and poet.",
+      "nuanced|adj|nozik detallarga boy|The actor gave a nuanced performance.",
+      "premiere|n|ilk namoyish, premyera|Critics praised the festival premiere.",
+      "allegory|n|majoziy asar, allegoriya|The film is a clever political allegory.",
+      "acclaimed|adj|tanqidchilar e’tirof etgan|An acclaimed director helmed the project.",
+      "ensemble|n|ijrochilar ansambli|A talented ensemble carried the drama.",
+      "juxtapose|v|qiyoslab yonma-yon qo‘ymoq|The photo juxtaposes ruins and neon.",
+      "virtuoso|n|o‘ta mohir ijrochi|The violin virtuoso stunned the hall.",
+      "melodrama|n|hissiyotga boy melodrama|Subtle realism replaced loud melodrama.",
+      "overture|n|musiqiy muqaddima|The overture set a suspenseful mood.",
+      "unpretentious|adj|kamtarona, sun’iyliksiz|Its unpretentious charm won viewers.",
+      "visceral|adj|chuqur ichki hissiy ta’sirli|The battle scene had a visceral impact.",
+      "oeuvre|n|ijodkorning barcha asarlari|His entire oeuvre explores human memory."
+    ],
+    phrasal: [
+      "steal the show|hammaning e’tiborini tortmoq|A young newcomer stole the show.",
+      "bring out|ichki mohiyatni ochib bermoq|Warm lighting brought out rich textures.",
+      "play out|voqea rivojlanib yakunlanmoq|The finale plays out in total silence.",
+      "tap into|chuqur hissiyotga tegmoq|The drama taps into universal grief.",
+      "fall flat|kutilgan ta’sirni bermaslik|The forced jokes fell flat on stage.",
+      "build up to|kulminatsiyaga olib chiqmoq|Strings build up to a thrilling finale.",
+      "draw in|tomoshabinni o‘ziga rom etmoq|The opening shot draws viewers in.",
+      "pan out|kamera bilan sekin uzoqlashmoq|The lens panned out over the desert.",
+      "live on|abadiy yashab qolmoq|Classic cinema lives on for decades.",
+      "write off|yaroqsiz deb hisoblamoq|Critics wrote off the sequel too soon."
+    ],
+    wf: [
+      "evocation|evoke|evocative|evocatively|—|his uyg‘otish",
+      "acclaim|acclaim|acclaimed|—|—|e’tirof",
+      "juxtaposition|juxtapose|juxtaposed|—|—|yonma-yon qo‘yish",
+      "allegory|—|allegorical|allegorically|—|allegoriya",
+      "catharsis|—|cathartic|cathartically|—|poklanish",
+      "sublimity|—|sublime|sublimely|—|yuksak go‘zallik",
+      "nuance|nuance|nuanced|—|—|noziklik",
+      "pretension|pretend|pretentious|pretentiously|unpretentious|sun’iylik",
+      "prolificacy|—|prolific|prolifically|—|sermahsullik",
+      "cinema|—|cinematic|cinematically|cinematographer|kino"
+    ],
+    reading: "At this year’s <mark>premiere</mark>, an <mark>acclaimed</mark> <mark>avant-garde</mark> director unveiled a deeply <mark>evocative</mark> <mark>allegory</mark>. Pairing a <mark>nuanced</mark> <mark>screenplay</mark> with breathtaking <mark>cinematography</mark>, the film <mark>juxtaposes</mark> quiet intimacy and a <mark>visceral</mark> <mark>montage</mark>. Supported by a brilliant <mark>ensemble</mark> and a <mark>sublime</mark> musical score, the story delivers genuine <mark>catharsis</mark> without slipping into cheap <mark>melodrama</mark>.",
+    readingUz: "Matn zamonaviy kino san’atida nozik ssenariy, operatorlik mahorati, ansambl ijrosi va chuqur hissiy poklanish (catharsis) haqida.",
+    mcqs: [
+      "Placing two contrasting images side by side for artistic effect is to ___.|evoke|juxtapose|premiere|acclaim|1|‘Juxtapose’ — kontrast yaratish uchun ikki narsani yonma-yon qo‘ymoq.",
+      "The comedian’s new routine ___ because the audience found it predictable.|stole the show|fell flat|drew in|built up to|1|‘Fall flat’ — kutilgan kulgi yoki ta’sirni bermay muvaffaqiyatsiz chiqmoq.",
+      "An artist who produces a very large body of work is described as ___.|prolific|visceral|unpretentious|sublime|0|‘Prolific’ — ko‘p va sermahsul ijod qiluvchi."
+    ]
+  },
+  {
+    id: 16,
+    en: "Behavioral Economics & Decision Making",
+    uz: "Xulq-atvor iqtisodiyoti va qaror qabul qilish",
+    words: [
+      "nudge|n|yumshoq turtki (qarorga)|Healthy snacks at eye level act as a nudge.",
+      "heuristic|n|tezkor aqliy qoida|People rely on heuristics under time pressure.",
+      "sunk cost|n|qaytmas xarajat|Ignore sunk costs when a project fails.",
+      "loss aversion|n|yo‘qotishdan qo‘rqish moyilligi|Loss aversion makes people avoid risks.",
+      "anchoring|n|ilk raqamga bog‘lanib qolish|High list prices use anchoring to boost sales.",
+      "framing|n|ma’lumotni taqdim etish usuli|Positive framing increases donor sign-ups.",
+      "default|n|standart oldindan tanlangan holat|Auto-enrollment uses the power of default.",
+      "irrational|adj|mantiqsiz, hissiy|Panic selling is often irrational.",
+      "scarcity|n|tanqislik hissi|“Only 2 left!” triggers scarcity urgency.",
+      "status quo|n|mavjud holatni saqlash|Many prefer the status quo over change.",
+      "trade-off|n|murosa, biridan voz kechish|Every policy involves a clear trade-off.",
+      "herd mentality|n|ommaga ko‘r-ko‘rona ergashish|Herd mentality inflates market bubbles.",
+      "incentive|n|moddiy/ruhiy rag‘bat|Aligned incentives drive better choices.",
+      "delayed gratification|n|rohatni keyinga surish|Savings require delayed gratification.",
+      "bounded rationality|n|cheklangan oqilonalik|Bounded rationality reflects real limits.",
+      "overconfidence|n|ortiqcha o‘ziga ishonch|Overconfidence leads traders to overbet.",
+      "utility|n|foydalilik darajasi|Extra cash yields diminishing utility.",
+      "altruistic|adj|beg‘araz|Altruistic behavior defies pure greed.",
+      "cognitive dissonance|n|ichki fikr ziddiyati|Smokers experience cognitive dissonance.",
+      "opt-in|adj|ixtiyoriy qo‘shilish|Opt-in organ donation has lower rates."
+    ],
+    phrasal: [
+      "fall for|marketing hiylasiga aldanmoq|Shoppers fall for fake countdown timers.",
+      "factor in|muhim omilni hisobga olmoq|Always factor in hidden maintenance fees.",
+      "stick with|mavjud variantda qolmoq|Consumers stick with default phone apps.",
+      "weigh up|foyda-zararni taroziga solmoq|Take time to weigh up every trade-off.",
+      "give in to|vasvasaga bo‘ysunmoq|Do not give in to flash-sale urgency.",
+      "write off|qaytmas xarajatdan kechmoq|It is wiser to write off a bad investment.",
+      "hold out for|yaxshiroq taklifni kutmoq|She held out for a fairer salary.",
+      "pass up|imkoniyatni qo‘ldan chiqarmoq|He passed up a risky short-term gain.",
+      "skew toward|bir tomonga og‘ib ketmoq|Surveys can skew toward vocal critics.",
+      "nudge toward|to‘g‘ri tanlovga yo‘naltirmoq|Reminders nudge savers toward goals."
+    ],
+    wf: [
+      "rationality|rationalize|rational|rationally|irrational|oqilonalik",
+      "aversion|avert|averse|—|—|qochish / qo‘rqish",
+      "gratification|gratify|gratifying|—|—|qoniqish",
+      "framing|frame|framed|—|reframe|taqdim etish",
+      "scarcity|—|scarce|scarcely|—|tanqislik",
+      "utility|utilize|utilitarian|—|futile|foydalilik",
+      "confidence|confide|confident|confidently|overconfidence|ishonch",
+      "dissonance|—|dissonant|—|consonance|ziddiyat",
+      "decision|decide|decisive|decisively|indecisive|qaror",
+      "behavior|behave|behavioral|behaviorally|misbehave|xulq-atvor"
+    ],
+    reading: "Classical theory assumed humans maximize <mark>utility</mark>, yet behavioral economics shows we operate with <mark>bounded rationality</mark>. Mental shortcuts called <mark>heuristics</mark>, <mark>anchoring</mark>, and <mark>loss aversion</mark> often spark <mark>irrational</mark> choices—such as clinging to a <mark>sunk cost</mark> or following <mark>herd mentality</mark>. Smart policymakers use gentle <mark>nudges</mark>, ethical <mark>framing</mark>, and clever <mark>defaults</mark> to encourage <mark>delayed gratification</mark>.",
+    readingUz: "Matn inson qarorlari har doim ham mantiqiy emasligini, qaytmas xarajat (sunk cost), yo‘qotishdan qo‘rqish va yumshoq turtkilar (nudge) qanday ishlashini tushuntiradi.",
+    mcqs: [
+      "Continuing a failing project only because you already spent money on it is the ___ fallacy.|anchoring|sunk cost|status quo|framing|1|‘Sunk cost’ — allaqachon sarflanib, qaytarib bo‘lmaydigan xarajat.",
+      "Before signing a lease, remember to ___ utility bills and transport costs.|fall for|factor in|give in to|pass up|1|‘Factor in’ — qaror qabul qilishda qo‘shimcha omilni hisobga olmoq.",
+      "A gentle design change that guides people toward better choices without forcing them is a ___.|nudge|trade-off|default|heuristic|0|‘Nudge’ — majburlamasdan to‘g‘ri qarorga yo‘naltiruvchi yumshoq turtki."
+    ]
+  },
+  {
+    id: 17,
+    en: "Demographics & Aging Societies",
+    uz: "Demografiya va qarib borayotgan jamiyatlar",
+    words: [
+      "longevity|n|umr davomiyligi|Medical advances boosted global longevity.",
+      "fertility rate|n|tug‘ilish ko‘rsatkichi|Urbanization often lowers fertility rates.",
+      "pension|n|pensiya tizimi|Aging nations must reform pension funds.",
+      "workforce|n|ishchi kuchi|A shrinking workforce strains tax revenue.",
+      "dependency ratio|n|boqimandalar nisbati|The dependency ratio rises as elders live longer.",
+      "life expectancy|n|o‘rtacha umr ko‘rish|Life expectancy climbed past seventy-five.",
+      "intergenerational|adj|avlodlararo|Intergenerational housing fights loneliness.",
+      "depopulation|n|aholi kamayishi|Rural depopulation closed village schools.",
+      "brain drain|n|malakali kadrlar ketishi|Better labs help reverse brain drain.",
+      "urbanization|n|shaharlashuv|Rapid urbanization reshaped megacities.",
+      "geriatric|adj|keksalik tibbiyotiga oid|Hospitals need more geriatric specialists.",
+      "retirement|n|nafaqaga chiqish|Countries debated raising retirement age.",
+      "cohort|n|bir davrda tug‘ilgan avlod|Each demographic cohort has unique habits.",
+      "influx|n|aholi/migrantlar oqimi|A sudden influx raised rental demand.",
+      "subsidize|v|bolali oilalarni qo‘llamoq|States subsidize childcare to aid parents.",
+      "stagnant|adj|o‘smayotgan (aholi)|Stagnant population growth slows housing.",
+      "diaspora|n|xorijdagi vatandoshlar|The diaspora invests in local startups.",
+      "skewed|adj|nomutanosib og‘gan|A skewed age pyramid stresses healthcare.",
+      "vitality|n|hayotiy faollik|Youth entrepreneurship brings economic vitality.",
+      "demographic dividend|n|yosh aholi ustunligi foydasi|Education unlocks the demographic dividend."
+    ],
+    phrasal: [
+      "die down|tug‘ilish sur’ati pasaymoq|Birth rates died down after the boom.",
+      "phase up|nafaqa yoshini bosqichma-bosqich oshirmoq|Governments phased up the retirement age.",
+      "drain away|kadrlar oqib ketmoq|Low wages can drain away top engineers.",
+      "swell up|shahar aholisi keskin oshmoq|Suburbs swelled up over two decades.",
+      "care for|keksalarga g‘amxo‘rlik qilmoq|Families balance work while caring for elders.",
+      "draw back|mutaxassislarni yurtga qaytarmoq|Grants drew back scientists from abroad.",
+      "strain under|yuklama ostida qiynalmoq|Clinics strain under rising elder care.",
+      "bridge over|avlodlar o‘rtasini bog‘lamoq|Mentoring bridges over age divides.",
+      "settle down|oila qurib o‘rnashmoq|Young adults settle down later today.",
+      "thin out|qishloq aholisi siyraklashmoq|Mountain towns thinned out as youth left."
+    ],
+    wf: [
+      "demography|—|demographic|demographically|demographer|demografiya",
+      "depopulation|depopulate|depopulated|—|overpopulation|aholi kamayishi",
+      "retirement|retire|retired|—|retiree|nafaqa",
+      "fertility|fertilize|fertile|—|infertile|tug‘ilish/unumdorlik",
+      "expectancy|expect|expected|expectedly|unexpected|kutilma",
+      "vitality|vitalize|vital|vitally|revitalize|hayotiylik",
+      "migration|migrate|migratory|—|emigrant|migratsiya",
+      "longevity|—|long-lived|—|—|uzoq umr",
+      "dependency|depend|dependent|dependently|independent|bog‘liqlik",
+      "generation|generate|generational|—|intergenerational|avlod"
+    ],
+    reading: "While developing nations seek to harness a <mark>demographic dividend</mark>, many industrialized countries face <mark>depopulation</mark> and a <mark>skewed</mark> <mark>dependency ratio</mark>. Rising <mark>life expectancy</mark> and falling <mark>fertility rates</mark> shrink the <mark>workforce</mark> and pressure <mark>pension</mark> and <mark>geriatric</mark> systems. Reversing <mark>brain drain</mark>, engaging the <mark>diaspora</mark>, and fostering <mark>intergenerational</mark> support are key to sustaining social <mark>vitality</mark>.",
+    readingUz: "Matn aholining qarishi, tug‘ilish pasayishi, pensiya tizimiga bosim hamda yoshlar salohiyatidan (demographic dividend) foydalanish masalalarini yoritadi.",
+    mcqs: [
+      "The emigration of highly skilled professionals to other countries is ___.|depopulation|brain drain|diaspora|influx|1|‘Brain drain’ — malakali mutaxassislarning xorijga chiqib ketishi.",
+      "A large sudden arrival of people or resources into an area is an ___.|cohort|influx|vitality|pension|1|‘Influx’ — odamlar yoki kapitalning katta oqim bo‘lib kirib kelishi.",
+      "Medical care specifically focused on elderly patients is ___.|intergenerational|geriatric|stagnant|skewed|1|‘Geriatric’ — keksa yoshdagi bemorlarni davolashga ixtisoslashgan."
+    ]
+  },
+  {
+    id: 18,
+    en: "Investigative Reporting & Information Warfare",
+    uz: "Surishtiruv va axborot kurashi",
+    words: [
+      "whistleblower|n|qonunbuzarlikni fosh etuvchi|A whistleblower leaked internal safety memos.",
+      "disinformation|n|ataylab tarqatilgan yolg‘on|Bots spread state-backed disinformation.",
+      "propaganda|n|targ‘ibot, propaganda|Critical literacy helps spot propaganda.",
+      "corroborate|v|qo‘shimcha dalil bilan tasdiqlamoq|Two witnesses corroborated her timeline.",
+      "echo chamber|n|bir xil fikrlar muhiti|Algorithms trap users in echo chambers.",
+      "deepfake|n|sun’iy soxta video/audio|Deepfakes blur visual truth online.",
+      "defamation|n|tuhmat, obro‘sizlantirish|Strict defamation laws deter false claims.",
+      "unverified|adj|tekshirilmagan|Never publish unverified social rumors.",
+      "retraction|n|rasmiy raddiya (xatoni tan olish)|The paper printed a front-page retraction.",
+      "subpoena|n|sud chaqiruv qog‘ozi|Reporters resisted a source subpoena.",
+      "transparency|n|ochiq-oydinlik|Public records laws boost transparency.",
+      "scrutiny|n|sinchkov tekshiruv|Officials face intense media scrutiny.",
+      "redacted|adj|maxfiy qismi qoraytirilgan|The agency released a redacted file.",
+      "polarize|v|jamiyatni ikkiga bo‘lmoq|Outrage headlines polarize voters.",
+      "credibility|n|ishonch darajasi|One fabricated quote ruins credibility.",
+      "fabricate|v|uydirib to‘qib chiqarmoq|He was fired for fabricating interviews.",
+      "source|n|axborot manbasi|Journalists shield anonymous sources.",
+      "libel|n|yozma tuhmat|The magazine settled the libel suit.",
+      "fact-check|v|faktlarni tekshirmoq|Editors fact-check every statistic.",
+      "accountability|n|mas’uliyat va hisobdorlik|Free press strengthens public accountability."
+    ],
+    phrasal: [
+      "dig up|yashirin dalilni kovlab topmoq|Reporters dug up offshore bank records.",
+      "blow the whistle on|jinoyatni fosh qilmoq|She blew the whistle on toxic dumping.",
+      "cover up|mojaroni yashirmoq|Executives tried to cover up the flaw.",
+      "check out|dalilning rostligini tekshirmoq|Always check out viral screenshots.",
+      "ferret out|qiyinlik bilan sirni topmoq|Analysts ferreted out fake bot farms.",
+      "pass off as|soxtasini haqiqiy qilib ko‘rsatmoq|Scammers passed off AI clips as news.",
+      "water down|tanqidiy hisobotni yumshatmoq|Editors refused to water down the story.",
+      "bring to light|haqiqatni yuzaga chiqarmoq|The series brought systemic waste to light.",
+      "shoot down|yolg‘on mish-mishni rad etmoq|Fact-checkers shot down the hoax.",
+      "stand by|maqolasini himoya qilmoq|The newsroom stood by its investigation."
+    ],
+    wf: [
+      "corroboration|corroborate|corroborative|—|uncorroborated|tasdiqlash",
+      "fabrication|fabricate|fabricated|—|—|uydirma",
+      "polarization|polarize|polarizing|—|unpolarized|qutblashuv",
+      "scrutiny|scrutinize|scrutinized|—|unscrutinized|sinchkov tekshiruv",
+      "retraction|retract|retractable|—|—|raddiya",
+      "defamation|defame|defamatory|—|—|tuhmat",
+      "verification|verify|verifiable|—|unverified|tekshirish",
+      "credibility|credit|credible|credibly|incredible|ishonchlilik",
+      "transparency|—|transparent|transparently|opaque|shaffoflik",
+      "disclosure|disclose|disclosed|—|undisclosed|oshkor etish"
+    ],
+    reading: "In an era of <mark>deepfakes</mark> and algorithmic <mark>echo chambers</mark>, deliberate <mark>disinformation</mark> can <mark>polarize</mark> entire nations. Responsible journalists never rely on <mark>unverified</mark> tips; they <mark>corroborate</mark> leaks from <mark>whistleblowers</mark>, examine <mark>redacted</mark> files under intense <mark>scrutiny</mark>, and protect their <mark>credibility</mark> by issuing a prompt <mark>retraction</mark> if an error slips through.",
+    readingUz: "Matn dipfeyklar va ataylab tarqatilgan yolg‘on axborot davrida dalillarni tasdiqlash, fosh etuvchilar bilan ishlash va OAV ishonchliligini saqlash haqida.",
+    mcqs: [
+      "To confirm or give support to a statement with additional evidence is to ___.|fabricate|corroborate|polarize|redact|1|‘Corroborate’ — mavjud dalilni qo‘shimcha manba bilan tasdiqlamoq.",
+      "An insider who exposes illegal or unethical activity within an organization is a ___.|whistleblower|libel|retraction|echo chamber|0|‘Whistleblower’ — tashkilot ichidagi qonunbuzarlikni fosh etuvchi shaxs.",
+      "The investigation finally ___ hidden corruption in the supply chain.|watered down|covered up|brought to light|passed off as|2|‘Bring to light’ — yashirin haqiqatni ochib, yuzaga chiqarmoq."
+    ]
+  },
+  {
+    id: 19,
+    en: "Academic Research & Methodology",
+    uz: "Ilmiy tadqiqot va metodologiya",
+    words: [
+      "methodology|n|tadqiqot metodologiyasi|Sound methodology ensures valid results.",
+      "quantitative|adj|miqdoriy (raqamlarga oid)|Quantitative studies analyze large surveys.",
+      "qualitative|adj|sifatiy (intervyu/tahlil)|Qualitative interviews capture rich stories.",
+      "correlation|n|o‘zaro bog‘liqlik|Correlation does not prove causation.",
+      "causation|n|sabab-oqibat aloqasi|Controlled trials test true causation.",
+      "peer-reviewed|adj|mutaxassislar taqrizidan o‘tgan|Cite only peer-reviewed journals.",
+      "sample size|n|tanlama hajmi|A tiny sample size weakens conclusions.",
+      "variable|n|o‘zgaruvchi omil|Isolate one independent variable at a time.",
+      "longitudinal|adj|uzoq muddatli kuzatuvga oid|A longitudinal study tracked kids for 20 years.",
+      "replicable|adj|qayta takrorlanishi mumkin|Good experiments must be replicable.",
+      "outlier|n|umumiy qatordan keskin farqli qiymat|Check whether an outlier skews the mean.",
+      "abstract|n|ilmiy maqola annotatsiyasi|Read the abstract before the full paper.",
+      "citation|n|manbaga havola|Accurate citations prevent plagiarism.",
+      "extrapolate|v|mavjud ma’lumotdan xulosa chiqarmoq|Do not extrapolate beyond your data.",
+      "confounding|adj|chalkashtiruvchi (omil)|Age was a confounding variable in the test.",
+      "empirical|adj|tajribaviy, amaliy|Empirical data settled the theory debate.",
+      "rigorous|adj|qat’iy, sinchkov|Rigorous testing eliminates sloppy errors.",
+      "discrepancy|n|ma’lumotlar orasidagi tafovut|Auditors found a discrepancy in the figures.",
+      "plausible|adj|haqiqatga yaqin, mantiqli|She offered a plausible explanation.",
+      "paradigm shift|n|ilmiy qarashda tub burilish|Quantum mechanics caused a paradigm shift."
+    ],
+    phrasal: [
+      "rule out|boshqa sababni istisno qilmoq|Tests ruled out measurement bias.",
+      "carry out|tadqiqot o‘tkazmoq|They carried out a double-blind trial.",
+      "bear out|nazariyani tasdiqlamoq|New fossils bore out his prediction.",
+      "point to|biror xulosaga ishora qilmoq|All metrics point to steady recovery.",
+      "account for|sababini izohlab bermoq|Weather cannot account for the whole drop.",
+      "tease apart|aralash omillarni ajratib olmoq|Stats help tease apart complex causes.",
+      "follow up on|keyingi bosqichda tekshirmoq|Teams followed up on initial findings.",
+      "sift through|katta ma’lumotni tahlil qilmoq|Software sifts through millions of rows.",
+      "draw on|oldingi tadqiqotlarga tayanmoq|Her thesis draws on three decades of work.",
+      "narrow down|tadqiqot doirasini toraytirmoq|Narrow down your research question early."
+    ],
+    wf: [
+      "correlation|correlate|correlative|—|uncorrelated|bog‘liqlik",
+      "replication|replicate|replicable|—|irreplicable|takrorlanish",
+      "rigor|—|rigorous|rigorously|—|qat’iylik",
+      "plausibility|—|plausible|plausibly|implausible|haqiqatga yaqinlik",
+      "discrepancy|—|discrepant|—|—|tafovut",
+      "extrapolation|extrapolate|extrapolated|—|—|ekstrapolyatsiya",
+      "quantification|quantify|quantitative|quantitatively|unquantifiable|miqdoriy baholash",
+      "validity|validate|valid|validly|invalid|asoslilik",
+      "methodology|—|methodological|methodologically|—|metodologiya",
+      "empiricism|—|empirical|empirically|—|tajribaviylik"
+    ],
+    reading: "Credible science rests on <mark>rigorous</mark> <mark>methodology</mark> and <mark>replicable</mark> results published in <mark>peer-reviewed</mark> journals. Researchers combine <mark>quantitative</mark> <mark>sample sizes</mark> with <mark>qualitative</mark> insights, carefully distinguishing <mark>correlation</mark> from <mark>causation</mark>. By spotting <mark>outliers</mark>, controlling <mark>confounding</mark> <mark>variables</mark>, and explaining every <mark>discrepancy</mark>, scholars avoid over-<mark>extrapolating</mark> and build <mark>plausible</mark> <mark>empirical</mark> knowledge.",
+    readingUz: "Matn ilmiy tadqiqotda sifatli metodologiya, takrorlanuvchanlik, korrelyatsiya va sababiyat farqi hamda chalkashtiruvchi omillarni nazorat qilish haqida.",
+    mcqs: [
+      "A data point that differs dramatically from all other observations is an ___.|abstract|outlier|citation|variable|1|‘Outlier’ — umumiy statistik ko‘rsatkichlardan keskin ajralib turuvchi qiymat.",
+      "Later experiments gave the same results and ___ the scientist’s original hypothesis.|ruled out|bore out|narrowed down|teased apart|1|‘Bear out’ — taxmin yoki nazariyani amalda tasdiqlamoq.",
+      "Research that observes the same subjects over many years is ___.|quantitative|longitudinal|plausible|confounding|1|‘Longitudinal’ — bir guruhni uzoq yillar davomida uzluksiz kuzatuvchi tadqiqot."
+    ]
+  },
+  {
+    id: 20,
+    en: "Space Law & Interplanetary Future",
+    uz: "Koinot huquqi va sayyoralararo kelajak",
+    words: [
+      "orbital debris|n|kosmik chiqindilar|Orbital debris threatens active satellites.",
+      "terraforming|n|sayyorani yashashga moslashtirish|Terraforming Mars remains centuries away.",
+      "colonization|n|mustamlaka/aholi joylashtirish|Lunar colonization demands radiation shields.",
+      "propulsion|n|harakatlantiruvchi tortish kuchi|Ion propulsion enables deep-space travel.",
+      "extraterrestrial|adj|yerdan tashqari|Probes search for extraterrestrial microbes.",
+      "trajectory|n|parvoz trayektoriyasi|Computers calculated the exact trajectory.",
+      "zero-gravity|n|vaznsizlik holati|Zero-gravity alters fluid circulation.",
+      "asteroid|n|asteroid|Firms study rare-metal asteroid mining.",
+      "constellation|n|sun’iy yo‘ldoshlar turkumi|Satellite constellations deliver rural Wi-Fi.",
+      "jurisdiction|n|kosmik huquqiy vakolat|Space treaties ban national claims on moons.",
+      "reusable|adj|qayta ishlatiladigan (raketa)|Reusable boosters slashed launch costs.",
+      "biosphere|n|yopiq sun’iy ekotizim|Crew grew lettuce in a sealed biosphere.",
+      "interstellar|adj|yulduzlararo|Voyager entered interstellar space.",
+      "docking|n|kosmik stansiyaga tutashish|Automated docking succeeded flawlessly.",
+      "payload|n|foydali yuk (raketadagi)|The rocket carried a three-ton payload.",
+      "telemetry|n|masofaviy ma’lumot uzatish|Mission control monitored live telemetry.",
+      "habitable|adj|yashash uchun yaroqli|Astronomers hunt for habitable exoplanets.",
+      "commercialization|n|koinotni tijoratlashtirish|Space commercialization sparked new laws.",
+      "sustainability|n|kosmik muhit barqarorligi|Orbital sustainability requires clean-up rules.",
+      "frontier|n|yangi kashfiyot chegarasi|Deep space remains humanity’s final frontier."
+    ],
+    phrasal: [
+      "lift off|raketa start olib ko‘tarilmoq|The heavy booster lifted off at dawn.",
+      "touch down|sayyora yuzasiga qo‘nmoq|The lander touched down near the pole.",
+      "burn up|atmosferada yonib yo‘qolmoq|Old satellites burn up on reentry.",
+      "link up with|stansiyaga ulanmoq|The capsule linked up with the station.",
+      "map out|sayyora xaritasini tuzmoq|Orbiters mapped out Martian canyons.",
+      "clear out|orbitadagi chiqindini tozalamoq|Nets may help clear out orbital debris.",
+      "push back|imkoniyat chegarasini kengaytirmoq|Missions push back scientific frontiers.",
+      "beam back|Yerga signal/surat yubormoq|Rovers beam back high-res panoramas.",
+      "venture out|noma’lum hududga yo‘l olmoq|Crews will venture out beyond lunar orbit.",
+      "break away from|tortishish kuchidan chiqmoq|Rockets break away from Earth’s gravity."
+    ],
+    wf: [
+      "colonization|colonize|colonial|—|colonist|joylashtirish",
+      "habitability|inhabit|habitable|—|uninhabitable|yashashga yaroqlilik",
+      "propulsion|propel|propulsive|—|propellant|harakatlantirish",
+      "commercialization|commercialize|commercial|commercially|non-commercial|tijoratlashtirish",
+      "reusability|reuse|reusable|—|disposable|qayta foydalanish",
+      "exploration|explore|exploratory|—|explorer|tadqiqot",
+      "navigation|navigate|navigable|—|navigator|navigatsiya",
+      "gravity|gravitate|gravitational|—|—|tortishish",
+      "isolation|isolate|isolated|—|—|izolyatsiya",
+      "feasibility|—|feasible|feasibly|infeasible|amalga oshuvchanlik"
+    ],
+    reading: "Rapid <mark>commercialization</mark> and <mark>reusable</mark> rockets have lowered the cost of launching a <mark>payload</mark> into orbit, yet crowded <mark>satellite constellations</mark> multiply hazardous <mark>orbital debris</mark>. As agencies plan lunar <mark>colonization</mark>, sealed <mark>biospheres</mark>, and advanced <mark>propulsion</mark> toward <mark>habitable</mark> worlds, international <mark>jurisdiction</mark> must protect orbital <mark>sustainability</mark> across humanity’s newest <mark>frontier</mark>.",
+    readingUz: "Matn koinotni tijoratlashtirish, qayta foydalaniladigan raketalar, kosmik chiqindilar muammosi hamda sayyoralararo huquqiy tartibga solish haqida.",
+    mcqs: [
+      "The cargo or scientific equipment carried by a spacecraft is its ___.|telemetry|payload|trajectory|biosphere|1|‘Payload’ — raketa yoki kosmik kema olib chiqadigan foydali yuk.",
+      "The Mars rover continues to ___ crystal-clear photos to Earth.|beam back|burn up|clear out|lift off|0|‘Beam back’ — koinotdan Yerga signal yoki tasvir uzatmoq.",
+      "A planet with conditions suitable for human or biological life is ___.|interstellar|reusable|habitable|extraterrestrial|2|‘Habitable’ — yashash uchun sharoiti mos, yaroqli."
+    ]
+  }
+];
+
+function parseTopics(raw) {
+  return raw.map((t, idx) => ({
+    id: t.id,
+    en: t.en,
+    uz: t.uz,
+    gradient: GRADIENTS[idx % GRADIENTS.length],
+    words: t.words.map(s => { const [w,pos,uz,ex] = s.split("|"); return {w,pos,uz,ex}; }),
+    phrasal: t.phrasal.map(s => { const [pv,uz,ex] = s.split("|"); return {pv,uz,ex}; }),
+    wf: t.wf.map(s => { const [n,v,adj,adv,extra,uz] = s.split("|"); return {n,v,adj,adv,extra,uz}; }),
+    reading: t.reading,
+    readingUz: t.readingUz,
+    mcqs: t.mcqs.map(s => {
+      const p = s.split("|");
+      return { q: p[0], opts: [p[1],p[2],p[3],p[4]], ans: Number(p[5]), expl: p[6] };
+    })
+  }));
+}
+
+const TOPICS = parseTopics(RAW_TOPICS);
+let currentIdx = 0, ready = false;
+let currentTab = "vocab";
+let completed = loadDone();
+
+let matchState = { pairs: {}, selLeft: null, leftItems: [], rightItems: [], checked: false };
+let ddState = { items: [], bank: [], answers: {}, activeWord: null, checked: false };
+let mcqState = { items: [], chosen: {}, checked: false };
+
+/* Natija saytdagi "Natijalarim" va admin sahifasiga o'tadi: vm3-1 ... vm3-20 */
+function siteTests() { try { return JSON.parse(localStorage.getItem("zea-student-tests")) || {}; } catch (e) { return {}; } }
+function loadDone() {
+  const all = siteTests(), done = {};
+  TOPICS.forEach(t => { if (("vm3-" + t.id) in all) done[t.id] = true; });
+  return done;
+}
+// Mavzu uchala mashq tekshirilganda bajarilgan hisoblanadi
+function saveTopic() {
+  if (!(matchState.checked && ddState.checked && mcqState.checked)) return;
+  const right = matchState.leftItems.filter(x => matchState.pairs[x.en] === x.uz).length
+    + ddState.items.filter(x => (ddState.answers[x.id] || "").toLowerCase() === x.answer.toLowerCase()).length
+    + mcqState.items.filter((x, i) => mcqState.chosen[i] === x.ans).length;
+  const pct = Math.round(right / (matchState.leftItems.length + ddState.items.length + mcqState.items.length) * 100);
+  const all = siteTests(), key = "vm3-" + TOPICS[currentIdx].id;
+  all[key] = Math.max(pct, all[key] || 0);
+  try { localStorage.setItem("zea-student-tests", JSON.stringify(all)); } catch (e) {}
+  completed[TOPICS[currentIdx].id] = true;
+  saveProgress();
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function saveProgress() {
+  updateProgressUI();
+  renderSidebar(document.getElementById("topicSearch").value);
+}
+
+function updateProgressUI() {
+  const count = Object.keys(completed).length;
+  const pct = Math.round((count / TOPICS.length) * 100);
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("progressLabel").textContent = count + " / " + TOPICS.length + " mavzu bajarildi";
+  document.getElementById("progressPct").textContent = pct + "%";
+}
+
+function renderSidebar(filter = "") {
+  const list = document.getElementById("topicList");
+  const q = filter.trim().toLowerCase();
+  list.innerHTML = "";
+  TOPICS.forEach((t, idx) => {
+    if (q && !(t.en.toLowerCase().includes(q) || t.uz.toLowerCase().includes(q))) return;
+    const btn = document.createElement("button");
+    btn.className = "topic-btn" + (idx === currentIdx ? " active" : "");
+    btn.innerHTML = `
+      <span class="topic-num">${t.id}</span>
+      <span class="topic-meta">
+        <span class="topic-title">${t.en}</span>
+        <span class="topic-uz">${t.uz}</span>
+      </span>
+      ${completed[t.id] ? '<span class="done-dot">✓</span>' : ""}
+    `;
+    btn.onclick = () => selectTopic(idx);
+    list.appendChild(btn);
+  });
+}
+
+function selectTopic(idx) {
+  currentIdx = idx;
+  initExercises(TOPICS[idx]);
+  renderHero();
+  renderSidebar(document.getElementById("topicSearch").value);
+  renderContent();
+  renderPrintView();
+  if (matchMedia("(max-width: 900px)").matches && ready) document.getElementById("heroBox").scrollIntoView({ behavior: "smooth" });
+  else window.scrollTo({ top: 0, behavior: "smooth" });
+  ready = true;
+}
+
+function renderHero() {
+  const t = TOPICS[currentIdx];
+  const hero = document.getElementById("heroBox");
+  hero.style.background = t.gradient;
+  document.getElementById("heroBadge").textContent = `Topic ${t.id} / ${TOPICS.length} • CEFR B2–C1`;
+  document.getElementById("heroTitle").textContent = t.en;
+  document.getElementById("heroSub").textContent = t.uz + " — 20 so‘z, 10 phrasal verb, 10 word formation, reading va 3 xil mashq";
+}
+
+function initExercises(t) {
+  const sampleW = shuffle(t.words).slice(0, 5).map(x => ({ en: x.w, uz: x.uz, ex: x.ex }));
+  const sampleP = shuffle(t.phrasal).slice(0, 3).map(x => ({ en: x.pv, uz: x.uz, ex: x.ex }));
+  const combined = [...sampleW, ...sampleP];
+  matchState = {
+    pairs: {},
+    selLeft: null,
+    leftItems: shuffle(combined),
+    rightItems: shuffle(combined),
+    checked: false
+  };
+
+  const ddCandidates = shuffle(t.words).filter(x => {
+    const reg = new RegExp("\\b" + x.w.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&") + "\\b", "i");
+    return reg.test(x.ex);
+  }).slice(0, 6);
+  ddState = {
+    items: ddCandidates.map((x, i) => {
+      const reg = new RegExp("\\b" + x.w.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&") + "\\b", "i");
+      const m = x.ex.match(reg);
+      const exactWord = m ? m[0] : x.w;
+      return {
+        id: i,
+        sentence: x.ex.replace(reg, "___"),
+        answer: exactWord,
+        uz: x.uz,
+        full: x.ex
+      };
+    }),
+    bank: [],
+    answers: {},
+    activeWord: null,
+    checked: false
+  };
+  ddState.bank = shuffle(ddState.items.map(x => x.answer));
+
+  const extraMcqs = [];
+  const pPick = shuffle(t.phrasal).slice(0, 2);
+  pPick.forEach(p => {
+    const wrongs = shuffle(t.phrasal.filter(x => x.pv !== p.pv)).slice(0, 3).map(x => x.uz);
+    const opts = shuffle([p.uz, ...wrongs]);
+    extraMcqs.push({
+      q: `“${p.pv}” phrasal verbning to‘g‘ri o‘zbekcha ma’nosini toping:`,
+      opts,
+      ans: opts.indexOf(p.uz),
+      expl: `“${p.pv}” = ${p.uz}. Misol: ${p.ex}`
+    });
+  });
+  const wfPick = shuffle(t.wf.filter(x => x.adj !== "—" && x.n !== "—"))[0] || t.wf[0];
+  const wfWrongs = shuffle(t.wf.filter(x => x.n !== wfPick.n)).slice(0, 3).map(x => x.adj !== "—" ? x.adj : x.n);
+  const wfOpts = shuffle([wfPick.adj !== "—" ? wfPick.adj : wfPick.n, ...wfWrongs]);
+  extraMcqs.push({
+    q: `Word Formation: “${wfPick.n}” (${wfPick.uz}) so‘zining sifat (Adjective) shakli qaysi?`,
+    opts: wfOpts,
+    ans: wfOpts.indexOf(wfPick.adj !== "—" ? wfPick.adj : wfPick.n),
+    expl: `“${wfPick.n}” so‘zining sifat shakli — “${wfPick.adj}” (ma’nosi: ${wfPick.uz}).`
+  });
+
+  mcqState = {
+    items: [...t.mcqs, ...extraMcqs],
+    chosen: {},
+    checked: false
+  };
+}
+
+function renderContent() {
+  const area = document.getElementById("contentArea");
+  const t = TOPICS[currentIdx];
+  if (currentTab === "vocab") {
+    area.innerHTML = `
+      <div class="card">
+        <h3 class="section-title">📘 Asosiy B2–C1 lug‘at (${t.words.length} ta so‘z)</h3>
+        <p class="section-sub">Har bir so‘zning so‘z turkumi, o‘zbekcha tarjimasi va akademik kontekstdagi misolini o‘rganing.</p>
+        <div class="vocab-grid">
+          ${t.words.map((w, i) => `
+            <div class="vocab-card">
+              <div class="vocab-head">
+                <span class="vocab-word">${i+1}. ${w.w}</span>
+                <span class="pos-tag">${w.pos}</span>
+              </div>
+              <div class="vocab-uz">${w.uz}</div>
+              <p class="vocab-ex">“${w.ex}”</p>
+            </div>
+          `).join("")}
+        </div>
+      </div>`;
+  } else if (currentTab === "phrasal") {
+    area.innerHTML = `
+      <div class="card">
+        <h3 class="section-title">🚀 Phrasal Verbs (${t.phrasal.length} ta)</h3>
+        <p class="section-sub">B2–C1 darajadagi nutq, IELTS va maqolalarda ko‘p uchraydigan iborali fe’llar.</p>
+        <div class="pv-grid">
+          ${t.phrasal.map((p, i) => `
+            <div class="pv-card">
+              <div class="pv-word">${i+1}. ${p.pv}</div>
+              <div class="pv-uz">${p.uz}</div>
+              <p class="vocab-ex">“${p.ex}”</p>
+            </div>
+          `).join("")}
+        </div>
+      </div>`;
+  } else if (currentTab === "wf") {
+    area.innerHTML = `
+      <div class="card">
+        <h3 class="section-title">🧩 Word Formation (${t.wf.length} ta so‘z oilasi — 5 ta shakl)</h3>
+        <p class="section-sub">So‘z yasalishini mukammal bilish C1 Use of English va IELTS Writing ballini keskin oshiradi.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Noun (Ot)</th>
+                <th>Verb (Fe’l)</th>
+                <th>Adjective (Sifat)</th>
+                <th>Adverb (Ravish)</th>
+                <th>5-shakl (Shaxs / Inkor)</th>
+                <th>O‘zbekcha ma’nosi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${t.wf.map((r, i) => `
+                <tr>
+                  <td><b>${i+1}</b></td>
+                  <td><b>${r.n}</b></td>
+                  <td>${r.v}</td>
+                  <td>${r.adj}</td>
+                  <td>${r.adv}</td>
+                  <td>${r.extra}</td>
+                  <td><b>${r.uz}</b></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>`;
+  } else if (currentTab === "reading") {
+    area.innerHTML = `
+      <div class="card">
+        <h3 class="section-title">📖 Mavzuga oid akademik Reading matni</h3>
+        <p class="section-sub">Sariq rangda ajratilgan so‘zlar ushbu mavzuning asosiy B2–C1 lug‘atidir.</p>
+        <div class="reading-box">${t.reading}</div>
+        <div class="uz-note"><b>O‘zbekcha izoh:</b> ${t.readingUz}</div>
+      </div>`;
+  } else if (currentTab === "exercises") {
+    renderExercisesTab(area);
+  }
+}
+
+function renderExercisesTab(area) {
+  area.innerHTML = `
+    <div class="card">
+      <div class="ex-block" id="exMatch"></div>
+      <div class="ex-block" id="exDD"></div>
+      <div class="ex-block" id="exMCQ"></div>
+    </div>
+  `;
+  drawMatching();
+  drawDD();
+  drawMCQ();
+}
+
+function drawMatching() {
+  const box = document.getElementById("exMatch");
+  let score = 0;
+  if (matchState.checked) {
+    matchState.leftItems.forEach(item => {
+      if (matchState.pairs[item.en] === item.uz) score++;
+    });
+  }
+
+  box.innerHTML = `
+    <h3 class="section-title">1-mashq: Matching (Moslashtirish)</h3>
+    <p class="section-sub">Chap ustundan inglizcha so‘zni bosing, so‘ng o‘ng ustundan uning o‘zbekcha ma’nosini tanlang.</p>
+    <div class="match-grid">
+      <div class="match-col">
+        ${matchState.leftItems.map((it, idx) => {
+          const pairedUz = matchState.pairs[it.en];
+          let cls = "match-item";
+          if (matchState.checked) cls += pairedUz === it.uz ? " correct" : " wrong";
+          else if (matchState.selLeft === it.en) cls += " selected";
+          else if (pairedUz) cls += " paired";
+          const num = pairedUz ? Object.keys(matchState.pairs).indexOf(it.en) + 1 : "";
+          return `<div class="${cls}" data-left="${it.en.replace(/"/g,"&quot;")}">
+            <span>${idx+1}. ${it.en}</span>
+            ${num ? `<span class="pair-tag">#${num}</span>` : ""}
+          </div>`;
+        }).join("")}
+      </div>
+      <div class="match-col">
+        ${matchState.rightItems.map(it => {
+          const matchedKey = Object.keys(matchState.pairs).find(k => matchState.pairs[k] === it.uz);
+          let cls = "match-item";
+          if (matchState.checked) {
+            const orig = matchState.leftItems.find(x => x.en === matchedKey);
+            cls += orig && orig.uz === it.uz ? " correct" : " wrong";
+          } else if (matchedKey) cls += " paired";
+          const num = matchedKey ? Object.keys(matchState.pairs).indexOf(matchedKey) + 1 : "";
+          return `<div class="${cls}" data-right="${it.uz.replace(/"/g,"&quot;")}">
+            <span>${it.uz}</span>
+            ${num ? `<span class="pair-tag">#${num}</span>` : ""}
+          </div>`;
+        }).join("")}
+      </div>
+    </div>
+    <div class="ex-actions">
+      <button class="btn btn-primary" id="btnCheckMatch">✓ Tekshirish</button>
+      <button class="btn btn-outline" id="btnResetMatch">↻ Qayta boshlash</button>
+      ${matchState.checked ? `<span class="score-pill">Natija: ${score} / ${matchState.leftItems.length}</span>` : ""}
+    </div>
+    ${matchState.checked ? `
+      <div class="expl-box">
+        <b>Javoblar kaliti va o‘zbekcha tushuntirish:</b>
+        ${matchState.leftItems.map(it => {
+          const ok = matchState.pairs[it.en] === it.uz;
+          return `<div class="expl-item">${ok ? "✅" : "❌"} <b>${it.en}</b> = <b>${it.uz}</b>. <i>Misol: ${it.ex}</i></div>`;
+        }).join("")}
+      </div>` : ""}
+  `;
+
+  if (!matchState.checked) {
+    box.querySelectorAll("[data-left]").forEach(el => {
+      el.onclick = () => {
+        const key = el.getAttribute("data-left");
+        if (matchState.pairs[key]) { delete matchState.pairs[key]; matchState.selLeft = null; }
+        else matchState.selLeft = key;
+        drawMatching();
+      };
+    });
+    box.querySelectorAll("[data-right]").forEach(el => {
+      el.onclick = () => {
+        if (!matchState.selLeft) return;
+        const uz = el.getAttribute("data-right");
+        Object.keys(matchState.pairs).forEach(k => { if (matchState.pairs[k] === uz) delete matchState.pairs[k]; });
+        matchState.pairs[matchState.selLeft] = uz;
+        matchState.selLeft = null;
+        drawMatching();
+      };
+    });
+  }
+  document.getElementById("btnCheckMatch").onclick = () => {
+    matchState.checked = true;
+    markTopicDoneIfAllChecked();
+    drawMatching();
+  };
+  document.getElementById("btnResetMatch").onclick = () => {
+    matchState.pairs = {}; matchState.selLeft = null; matchState.checked = false;
+    drawMatching();
+  };
+}
+
+function drawDD() {
+  const box = document.getElementById("exDD");
+  const usedWords = Object.values(ddState.answers);
+  let score = 0;
+  if (ddState.checked) {
+    ddState.items.forEach(it => {
+      if ((ddState.answers[it.id] || "").toLowerCase() === it.answer.toLowerCase()) score++;
+    });
+  }
+
+  box.innerHTML = `
+    <h3 class="section-title">2-mashq: Drag & Drop / Bosib joylashtirish</h3>
+    <p class="section-sub">So‘zni sudrab (drag) bo‘sh joyga tashlang yoki so‘zni bosib, keyin kerakli bo‘sh joyga bosing.</p>
+    <div class="word-bank">
+      ${ddState.bank.map(w => {
+        const isUsed = usedWords.includes(w);
+        const isAct = ddState.activeWord === w;
+        return `<span class="chip ${isUsed ? "used" : ""} ${isAct ? "active-chip" : ""}" draggable="${!isUsed && !ddState.checked}" data-chip="${w.replace(/"/g,"&quot;")}">${w}</span>`;
+      }).join("")}
+    </div>
+    <div class="dd-list">
+      ${ddState.items.map((it, idx) => {
+        const val = ddState.answers[it.id] || "________";
+        let zCls = "drop-zone";
+        if (ddState.checked) {
+          zCls += (ddState.answers[it.id] || "").toLowerCase() === it.answer.toLowerCase() ? " correct" : " wrong";
+        }
+        const parts = it.sentence.split("___");
+        return `<div class="dd-row">
+          <b>${idx+1}.</b> ${parts[0]}<span class="${zCls}" data-drop="${it.id}">${val}</span>${parts[1] || ""}
+        </div>`;
+      }).join("")}
+    </div>
+    <div class="ex-actions">
+      <button class="btn btn-primary" id="btnCheckDD">✓ Tekshirish</button>
+      <button class="btn btn-outline" id="btnResetDD">↻ Qayta boshlash</button>
+      ${ddState.checked ? `<span class="score-pill">Natija: ${score} / ${ddState.items.length}</span>` : ""}
+    </div>
+    ${ddState.checked ? `
+      <div class="expl-box">
+        <b>Javoblar kaliti va tushuntirish:</b>
+        ${ddState.items.map((it, i) => {
+          const ok = (ddState.answers[it.id] || "").toLowerCase() === it.answer.toLowerCase();
+          return `<div class="expl-item">${ok ? "✅" : "❌"} <b>${i+1}.</b> To‘g‘ri so‘z: <b>${it.answer}</b> (${it.uz}). To‘liq gap: <i>${it.full}</i></div>`;
+        }).join("")}
+      </div>` : ""}
+  `;
+
+  if (!ddState.checked) {
+    box.querySelectorAll("[data-chip]").forEach(el => {
+      const w = el.getAttribute("data-chip");
+      if (usedWords.includes(w)) return;
+      el.onclick = () => {
+        ddState.activeWord = ddState.activeWord === w ? null : w;
+        drawDD();
+      };
+      el.ondragstart = e => { e.dataTransfer.setData("text/plain", w); };
+    });
+    box.querySelectorAll("[data-drop]").forEach(el => {
+      const id = Number(el.getAttribute("data-drop"));
+      el.ondragover = e => e.preventDefault();
+      el.ondrop = e => {
+        e.preventDefault();
+        const w = e.dataTransfer.getData("text/plain");
+        if (w) { ddState.answers[id] = w; ddState.activeWord = null; drawDD(); }
+      };
+      el.onclick = () => {
+        if (ddState.activeWord) { ddState.answers[id] = ddState.activeWord; ddState.activeWord = null; }
+        else if (ddState.answers[id]) delete ddState.answers[id];
+        drawDD();
+      };
+    });
+  }
+  document.getElementById("btnCheckDD").onclick = () => {
+    ddState.checked = true;
+    markTopicDoneIfAllChecked();
+    drawDD();
+  };
+  document.getElementById("btnResetDD").onclick = () => {
+    ddState.answers = {}; ddState.activeWord = null; ddState.checked = false;
+    drawDD();
+  };
+}
+
+function drawMCQ() {
+  const box = document.getElementById("exMCQ");
+  const letters = ["A", "B", "C", "D"];
+  let score = 0;
+  if (mcqState.checked) {
+    mcqState.items.forEach((it, i) => {
+      if (mcqState.chosen[i] === it.ans) score++;
+    });
+  }
+
+  box.innerHTML = `
+    <h3 class="section-title">3-mashq: A / B / C / D Test (Kontekst, Phrasal Verbs & Word Formation)</h3>
+    <p class="section-sub">Har bir savol uchun eng mos variantni tanlang va tekshiring.</p>
+    <div class="mcq-list">
+      ${mcqState.items.map((it, qi) => `
+        <div class="mcq-card">
+          <p class="mcq-q">${qi+1}. ${it.q}</p>
+          <div class="mcq-opts">
+            ${it.opts.map((o, oi) => {
+              let cls = "mcq-opt";
+              if (mcqState.checked) {
+                if (oi === it.ans) cls += " correct";
+                else if (mcqState.chosen[qi] === oi) cls += " wrong";
+              } else if (mcqState.chosen[qi] === oi) cls += " chosen";
+              return `<button class="${cls}" data-q="${qi}" data-o="${oi}"><b>${letters[oi]})</b> ${o}</button>`;
+            }).join("")}
+          </div>
+          ${mcqState.checked ? `<div class="expl-box" style="margin-top:10px;">
+            ${mcqState.chosen[qi] === it.ans ? "✅ To‘g‘ri!" : "❌ Noto‘g‘ri."} <b>Izoh:</b> ${it.expl}
+          </div>` : ""}
+        </div>
+      `).join("")}
+    </div>
+    <div class="ex-actions">
+      <button class="btn btn-success" id="btnCheckMCQ">✓ Testni tekshirish</button>
+      <button class="btn btn-outline" id="btnResetMCQ">↻ Qayta ishlash</button>
+      ${mcqState.checked ? `<span class="score-pill">Natija: ${score} / ${mcqState.items.length}</span>` : ""}
+    </div>
+  `;
+
+  if (!mcqState.checked) {
+    box.querySelectorAll("[data-q]").forEach(btn => {
+      btn.onclick = () => {
+        mcqState.chosen[Number(btn.getAttribute("data-q"))] = Number(btn.getAttribute("data-o"));
+        drawMCQ();
+      };
+    });
+  }
+  document.getElementById("btnCheckMCQ").onclick = () => {
+    mcqState.checked = true;
+    markTopicDoneIfAllChecked();
+    drawMCQ();
+  };
+  document.getElementById("btnResetMCQ").onclick = () => {
+    mcqState.chosen = {}; mcqState.checked = false;
+    drawMCQ();
+  };
+}
+
+function markTopicDoneIfAllChecked() {
+  saveTopic();
+}
+
+function renderPrintView() {
+  const t = TOPICS[currentIdx];
+  document.getElementById("printArea").innerHTML = `
+    <div class="card">
+      <h3 class="section-title">1. B2–C1 Lug‘at (${t.words.length} ta so‘z)</h3>
+      <div class="vocab-grid">
+        ${t.words.map((w, i) => `<div class="vocab-card"><b>${i+1}. ${w.w}</b> (${w.pos}) — ${w.uz}<br><i>${w.ex}</i></div>`).join("")}
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="section-title">2. Phrasal Verbs (${t.phrasal.length} ta)</h3>
+      <div class="pv-grid">
+        ${t.phrasal.map((p, i) => `<div class="pv-card"><b>${i+1}. ${p.pv}</b> — ${p.uz}<br><i>${p.ex}</i></div>`).join("")}
+      </div>
+    </div>
+    <div class="card">
+      <h3 class="section-title">3. Word Formation</h3>
+      <table>
+        <thead><tr><th>Noun</th><th>Verb</th><th>Adjective</th><th>Adverb</th><th>5-shakl</th><th>Ma’nosi</th></tr></thead>
+        <tbody>${t.wf.map(r => `<tr><td>${r.n}</td><td>${r.v}</td><td>${r.adj}</td><td>${r.adv}</td><td>${r.extra}</td><td>${r.uz}</td></tr>`).join("")}</tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3 class="section-title">4. Reading matni</h3>
+      <div class="reading-box">${t.reading}</div>
+      <div class="uz-note"><b>Izoh:</b> ${t.readingUz}</div>
+    </div>
+  `;
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentTab = btn.getAttribute("data-tab");
+    renderContent();
+  };
+});
+
+document.getElementById("topicSearch").oninput = e => renderSidebar(e.target.value);
+document.getElementById("btnPrint").onclick = () => window.print();
+document.getElementById("btnPrev").onclick = () => selectTopic((currentIdx - 1 + TOPICS.length) % TOPICS.length);
+document.getElementById("btnNext").onclick = () => selectTopic((currentIdx + 1) % TOPICS.length);
+document.getElementById("btnFullscreen").onclick = () => {
+  if (!document.fullscreenElement) document.documentElement.requestFullscreen?.()?.catch(() => {});
+  else document.exitFullscreen().catch(() => {});
+};
+
+updateProgressUI();
+selectTopic(0);
+</script>
+</body>
+</html>
