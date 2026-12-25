@@ -1,9 +1,11 @@
 // Admin sahifasi: POST /api/admin
 // Parol Cloudflare sozlamalarida, ADMIN_PASSWORD nomli maxfiy qiymatda (Secret) turadi.
-import { json, database, save, merge } from '../../server/lib.js';
+import { json, database, save, merge, today } from '../../server/lib.js';
 
 const OLD_SITE = 'https://zuxriddin-english.netlify.app/api/admin';
 const HOURS = 12, TRIES = 10, WINDOW = 15 * 60e3;
+const USAGE = `SELECT key, SUM(CASE WHEN day = ?1 THEN sec ELSE 0 END) AS today, SUM(CASE WHEN day >= ?2 THEN sec ELSE 0 END) AS week, SUM(sec) AS total
+  FROM (SELECT key, day, MIN(SUM(sec), 86400) AS sec FROM usage GROUP BY key, day) GROUP BY key`;
 const KEY = /^[0-9a-f]{64}$/;
 
 async function sign(secret, text) {
@@ -46,8 +48,13 @@ export async function onRequestPost({ request, env }) {
     // Yozuvlar bazada tayyor JSON: ochib-yopmasdan ulaymiz, server vaqti tejaladi
     return json(`{"canImport":true,"students":[${results.map(r => `{"key":"${r.key}",${r.data.slice(1)}`).join(',')}]}`);
   }
+  // Foydalanish vaqti, soniyada: bugun, oxirgi 7 kun va jami
+  if (body?.action === 'time') {
+    const { results } = await db.prepare(USAGE).bind(today(), today(6)).all();
+    return json({ usage: Object.fromEntries(results.map(r => [r.key, [r.today, r.week, r.total]])) });
+  }
   if (body?.action === 'delete' && KEY.test(body.key)) {
-    await db.prepare('DELETE FROM students WHERE key = ?').bind(body.key).run();
+    await db.batch([db.prepare('DELETE FROM students WHERE key = ?').bind(body.key), db.prepare('DELETE FROM usage WHERE key = ?').bind(body.key)]);
     return json({ ok: true });
   }
   if (body?.action === 'review' && KEY.test(body.key)) {

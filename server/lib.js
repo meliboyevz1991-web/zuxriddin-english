@@ -6,7 +6,8 @@ export async function database(env) {
   if (!env.DB) return null;
   ready ??= env.DB.batch([
     env.DB.prepare('CREATE TABLE IF NOT EXISTS students (key TEXT PRIMARY KEY, data TEXT NOT NULL, rev INTEGER NOT NULL DEFAULT 1)'),
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS attempts (ip TEXT NOT NULL, at INTEGER NOT NULL)')
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS attempts (ip TEXT NOT NULL, at INTEGER NOT NULL)'),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS usage (key TEXT NOT NULL, day TEXT NOT NULL, device TEXT NOT NULL, sec INTEGER NOT NULL, PRIMARY KEY (key, day, device)) WITHOUT ROWID')
   ]).catch(err => { ready = null; throw err; });
   await ready;
   return env.DB;
@@ -27,6 +28,9 @@ export async function save(db, key, change) {
   }
   return { busy: true };
 }
+
+// Toshkent vaqti bo'yicha kun (UTC+5), masalan 2026-12-25. today(6) - olti kun oldin
+export const today = (ago = 0) => new Date(Date.now() + 5 * 3600e3 - ago * 864e5).toISOString().slice(0, 10);
 
 export const cleanName = s => String(s ?? '').normalize('NFC').replace(/[‘’ʻʼ`´′]/g, "'").replace(/\s+/g, ' ').trim();
 export const validName = s => /^\p{L}[\p{L}\p{M}' -]{1,29}$/u.test(s);

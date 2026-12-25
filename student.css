@@ -700,3 +700,5 @@ html[data-theme=dark] .slogan strong{color:#5fe0a0}html[data-theme=dark] .slogan
 #topOpen{margin:0 14px}
 @media(min-width:1321px) and (max-width:1540px){.account-button{max-width:160px;overflow:hidden;white-space:nowrap}}
 @media(min-width:1321px) and (max-width:1440px){.slogan .motto{font-size:20px;gap:2px 7px}.slogan .motto b{min-width:38px;height:29px;font-size:17px}.slogan strong{font-size:20px}}
+.admin-tabs{margin:0 0 14px}.time-table .unused{color:var(--sub)}.time-table .unused b{font-weight:500}
+.time-bar{height:7px;width:150px;margin-top:5px;border-radius:4px;background:var(--primary-soft)}.time-bar i{display:block;height:100%;border-radius:4px;background:var(--primary)}

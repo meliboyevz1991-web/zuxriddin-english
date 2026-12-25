@@ -4,7 +4,7 @@ const VIDEOS = window.ZA_VIDEOS, READING = window.ZA_READING, GUIDES = window.ZA
 const box = document.getElementById('admin'), out = document.getElementById('logout');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const TOKEN = 'zea-admin-token';
-let students = [], canImport = false, query = '', openKey = '';
+let students = [], canImport = false, query = '', openKey = '', usage = null, view = 'list', span = 0;
 
 document.documentElement.dataset.theme = (() => { try { return JSON.parse(localStorage.getItem('zea-student-theme')) || 'light'; } catch { return 'light'; } })();
 
@@ -73,7 +73,7 @@ async function start() {
 async function load() {
   out.hidden = false;
   box.innerHTML = '<p class="note">O‘quvchilar yuklanmoqda…</p>';
-  try { const data = await api({action: 'list'}); canImport = !!data.canImport; students = data.students.sort((a, b) => b.seen.localeCompare(a.seen)); listView(); }
+  try { const [data, time] = await Promise.all([api({action: 'list'}), api({action: 'time'}).catch(() => null)]); usage = time?.usage ?? null; canImport = !!data.canImport; students = data.students.sort((a, b) => b.seen.localeCompare(a.seen)); listView(); }
   catch (err) { if (err.code) { sessionStorage.removeItem(TOKEN); loginView(err.message); } else { box.innerHTML = `<p class="note">${esc(err.message)}</p><p><button class="action" id="retry">Qayta urinish</button></p>`; document.getElementById('retry').onclick = load; } }
 }
 
@@ -150,10 +150,24 @@ function bindImport() {
   };
 }
 
+// Foydalanish vaqti: usage[key] = [bugun, 7 kun, jami] soniyada
+const SPANS = ['Bugun', '1 hafta', 'Jami'];
+const spent = sec => { const m = Math.floor(sec / 60); return !sec ? '—' : m < 1 ? '1 daqiqadan kam' : `${m >= 60 ? `${Math.floor(m / 60)} soat ` : ''}${m % 60 ? `${m % 60} daqiqa` : ''}`.trim(); };
+const viewTabs = () => `<div class="filter admin-tabs" role="group" aria-label="Ko‘rinish"><button type="button" class="chip" data-view="list" aria-pressed="${view === 'list'}">Natijalar</button><button type="button" class="chip" data-view="time" aria-pressed="${view === 'time'}">Foydalanish vaqti</button></div>`;
+function timeView() {
+  const of = s => usage?.[s.key] ?? [0, 0, 0], all = [...students].sort((a, b) => of(b)[span] - of(a)[span] || b.seen.localeCompare(a.seen));
+  const used = all.filter(s => of(s)[span]), top = used.length ? of(used[0])[span] : 0, sum = used.reduce((n, s) => n + of(s)[span], 0);
+  box.innerHTML = `<div class="page-head"><div><h1>Foydalanish vaqti</h1><p>${usage ? `${['Bugun', 'Oxirgi 7 kunda', 'Hisob boshlangandan beri'][span]} ${used.length} ta o‘quvchi foydalangan${sum ? `, hammasi bo‘lib ${spent(sum)}` : ''}.` : 'Vaqtlarni yuklab bo‘lmadi. “Yangilash”ni bosing.'}</p></div><button type="button" class="action secondary" id="refresh">Yangilash</button></div>
+  ${viewTabs()}<div class="filter admin-tabs" role="group" aria-label="Davr">${SPANS.map((t, i) => `<button type="button" class="chip" data-span="${i}" aria-pressed="${i === span}">${t}</button>`).join('')}</div>
+  <div class="table-wrap"><table class="students time-table"><thead><tr><th>№</th><th>O‘quvchi</th><th>${SPANS[span]}</th>${SPANS.map((t, i) => i === span ? '' : `<th>${t}</th>`).join('')}<th>Oxirgi kirish</th></tr></thead><tbody>${all.map((s, i) => { const t = of(s); return `<tr${t[span] ? '' : ' class="unused"'}><td>${t[span] ? i + 1 : ''}</td><td><b>${esc(s.first)} ${esc(s.last)}</b></td><td><b>${spent(t[span])}</b><div class="time-bar"><i style="width:${top ? t[span] / top * 100 : 0}%"></i></div></td>${SPANS.map((_, n) => n === span ? '' : `<td>${spent(t[n])}</td>`).join('')}<td>${when(s.seen)}</td></tr>`; }).join('') || '<tr><td colspan="6">Hali o‘quvchi yo‘q.</td></tr>'}</tbody></table></div>
+  <p class="muted small">Faqat sayt ochiq va o‘quvchi ishlayotgan vaqt hisoblanadi: 5 daqiqa harakatsiz tursa, hisob to‘xtaydi. Vaqt faqat ism bilan kirganlarda yoziladi.</p>`;
+  document.getElementById('refresh').onclick = load;
+}
 function listView() {
+  if (view === 'time') return timeView();
   const day = Date.now() - 7 * 864e5, active = students.filter(s => Date.parse(s.seen) > day).length;
   box.innerHTML = `<div class="page-head"><div><h1>O‘quvchilar</h1><p>${students.length} ta o‘quvchi, oxirgi 7 kunda ${active} tasi kirgan.<span id="waiting">${waiting()}</span></p></div><button type="button" class="action secondary" id="refresh">Yangilash</button></div>
-  ${students.length ? '<input type="search" id="search" class="search" placeholder="Ism yoki familiya bo‘yicha qidirish" aria-label="O‘quvchini qidirish"><div class="table-wrap"><table class="students"><thead><tr><th>O‘quvchi</th><th>Daraja</th><th>Videolar</th><th>Testlar</th><th>O‘rtacha ball</th><th>Matnli dars</th><th>Oxirgi kirish</th></tr></thead><tbody id="rows"></tbody></table></div>' : '<div class="empty-panel"><h2>Hali o‘quvchi yo‘q</h2><p>O‘quvchilar saytga ism va familiya bilan kirsa, shu yerda ko‘rinadi.</p></div>'}${canImport ? importForm : ''}`;
+  ${viewTabs()}${students.length ? '<input type="search" id="search" class="search" placeholder="Ism yoki familiya bo‘yicha qidirish" aria-label="O‘quvchini qidirish"><div class="table-wrap"><table class="students"><thead><tr><th>O‘quvchi</th><th>Daraja</th><th>Videolar</th><th>Testlar</th><th>O‘rtacha ball</th><th>Matnli dars</th><th>Oxirgi kirish</th></tr></thead><tbody id="rows"></tbody></table></div>' : '<div class="empty-panel"><h2>Hali o‘quvchi yo‘q</h2><p>O‘quvchilar saytga ism va familiya bilan kirsa, shu yerda ko‘rinadi.</p></div>'}${canImport ? importForm : ''}`;
   if (canImport) bindImport();
   document.getElementById('refresh').onclick = load;
   const search = document.getElementById('search');
@@ -167,6 +181,13 @@ function rows() {
   document.getElementById('rows').innerHTML = shown.map(s => `<tr><td><button type="button" class="name" data-open="${s.key}" aria-expanded="${s.key === openKey}">${esc(s.first)} ${esc(s.last)}</button><span data-badge="${s.key}">${badge(s)}</span></td><td>${s.placement ? esc(s.placement.level.replace('C2', 'C1')) : '—'}</td><td>${size(s.videos)} / ${VIDEOS.length}</td><td>${size(s.tests)} / ${QUIZ_COUNT}</td><td>${average(s)}</td><td>${size(s.progress)} / ${LESSONS.length}</td><td>${when(s.seen)}</td></tr>${s.key === openKey ? `<tr class="open"><td colspan="7">${details(s)}</td></tr>` : ''}`).join('') || '<tr><td colspan="7">Bunday o‘quvchi topilmadi.</td></tr>';
 }
 box.addEventListener('click', async e => {
+  const tab = e.target.closest('[data-view],[data-span]');
+  if (tab) {
+    if (tab.dataset.view) view = tab.dataset.view; else span = +tab.dataset.span;
+    listView();
+    box.querySelector(tab.dataset.view ? `[data-view="${view}"]` : `[data-span="${span}"]`)?.focus();
+    return;
+  }
   const open = e.target.closest('[data-open]'), del = e.target.closest('[data-delete]');
   if (open) { openKey = openKey === open.dataset.open ? '' : open.dataset.open; rows(); box.querySelector(`[data-open="${open.dataset.open}"]`)?.focus(); }
   if (del) {
