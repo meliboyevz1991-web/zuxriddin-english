@@ -670,3 +670,5 @@ html[data-theme=dark] .slogan strong{color:#5fe0a0}html[data-theme=dark] .slogan
 .pack-box summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 2px;list-style:none}.pack-box summary::-webkit-details-marker{display:none}.pack-box summary b{font:700 19px/1.25 var(--fun)}.pack-box summary b:before{content:'▸';display:inline-block;margin-right:9px;color:var(--primary);transition:transform .2s}.pack-box[open] summary b:before{transform:rotate(90deg)}.pack-box summary span{color:var(--sub);font-size:14px;text-align:right}.pack-box .pack-grid{padding-bottom:16px}
 .section-title+.note{margin:0 0 12px}
 .ml-tiles.pair.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+/* Matnli darslar tepada, videolar pastda */
+.level-group>.pack-box{margin-top:14px}.pack-box .video-grid{padding:2px 0 16px}#videos{scroll-margin-top:70px}

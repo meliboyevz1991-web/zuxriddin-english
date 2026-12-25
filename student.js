@@ -121,6 +121,8 @@ const packGrid = rows => `<div class="lesson-list pack-grid">${rows.map(packRow)
 const pack = (id, sub = '') => packGrid(PACKS[id].t.map((t, i) => [`${PACKS[id].u}${i + 1}.html`, t, PACKS[id].p?.[i] || sub, `${id}-${i + 1}`, i + 1]));
 const packBox = (title, sub, html, open = false) => `<details class="pack-box"${open ? ' open' : ''}><summary><b>${title}</b><span>${sub}</span></summary>${html}</details>`;
 const packVideos = k => PACK_VIDEOS[k] ? packBox('Qo‘shimcha YouTube darslari', `${PACK_VIDEOS[k].length} ta video`, packGrid(PACK_VIDEOS[k].map(([v, t, c], i) => ['https://www.youtube.com/watch?v=' + v, t, c, '', i + 1]))) : '';
+// Tartib hamma bo'limda bir xil: avval matnli darslar, keyin testlar, eng pastda videolar. Bu tugma videolarga tushiradi.
+const toVideos = `<button type="button" class="action secondary" data-jump="videos">${icon('play')} Videodarslar</button>`;
 // Bo'lim banneri va kartochkasi: hamma sahifada bir xil uslub.
 const hero = (key, title, sub, extra = '', pic = art(key)) => `<section class="ml-hero h-${key}"><div class="ml-copy"><h1>${esc(title)}</h1><p>${esc(sub)}</p>${extra}</div>${pic}</section>`;
 const tile = ({href, k, pic, title, uz = '', p = '', left = '', right = '', pct = null}) => {
@@ -172,10 +174,12 @@ function skillPage(key, level) {
   const seen = all.filter(v => watched[v.id]).length;
   const next = all.find(v => !watched[v.id] && (!level || v.l === level)) || all.find(v => !watched[v.id]);
   const texts = LESSONS.filter(l => l.skill === key);
+  // Hamma daraja ko'rinsa, videolar yig'iq turadi: faqat hozirgi daraja ochiq
+  const videos = (l, vs) => { const n = vs.filter(v => watched[v.id]).length, grid = `<div class="video-grid">${vs.map(v => videoCard(v, all.indexOf(v) + 1)).join('')}</div>`; return level ? `<h3 class="sub-title">Videodarslar</h3>${grid}` : packBox('Videodarslar', `${vs.length} ta video${n ? ` · ${n} ko‘rildi` : ''}`, grid, l === (next || all[0]).l); };
   const groups = LEVELS.filter(l => !level || l === level).map(l => {
     const vs = all.filter(v => v.l === l), ts = texts.filter(t => t.level === l);
     if (!vs.length && !ts.length) return '';
-    return `<section class="level-group"><div class="level-head lv${LEVELS.indexOf(l)}">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${vs.length ? `<div class="video-grid">${vs.map(v => videoCard(v, all.indexOf(v) + 1)).join('')}</div>` : ''}${key === 'writing' ? guideGroups(l) : ''}${key === 'listening' && EXTERNAL[l] ? `<a class="lesson-row ext-link" href="#listening/${l}"><span class="lesson-num">${icon('listening')}</span><span class="grow"><b>${EXTERNAL[l][1]} formatidagi testlar</b><small>${EXTERNAL[l][2]} ta to‘liq test, audiosi va javoblari bilan</small></span><span class="row-go">Ochish</span></a>` : ''}${ts.length ? `<h3 class="sub-title">Matnli dars va mini-testlar</h3>${list(ts)}` : ''}</section>`;
+    return `<section class="level-group"><div class="level-head lv${LEVELS.indexOf(l)}">${levelBadge(l)}<h2>${LEVEL_NAMES[LEVELS.indexOf(l)]}</h2>${vs.length ? `<span class="level-count">${vs.filter(v => watched[v.id]).length} / ${vs.length} video</span>` : ''}</div>${ts.length ? `<h3 class="sub-title">Matnli dars va mini-testlar</h3>${list(ts)}` : ''}${key === 'writing' ? guideGroups(l) : ''}${key === 'listening' && EXTERNAL[l] ? `<a class="lesson-row ext-link" href="#listening/${l}"><span class="lesson-num">${icon('listening')}</span><span class="grow"><b>${EXTERNAL[l][1]} formatidagi testlar</b><small>${EXTERNAL[l][2]} ta to‘liq test, audiosi va javoblari bilan</small></span><span class="row-go">Ochish</span></a>` : ''}${vs.length ? videos(l, vs) : ''}</section>`;
   }).join('');
   return banner(key, `${uz}. Mavzular osondan murakkabga qarab joylashgan.${{grammar: ' Har birida video, o‘zbekcha tushuntirish, mashqlar va 12 savollik test bor.', listening: ' Videoni tinglang, keyin tushunganingizni testda tekshiring.', speaking: ' Har birida video va gapirish mashqlari: ovozingizni yozib, namuna bilan solishtirasiz.', writing: ' Har birida video, mashqlar va o‘qituvchi tekshiradigan yozma topshiriq bor.', vocabulary: ' Har birida video, so‘zlar ro‘yxati va 12 savollik test bor.'}[key] || ''}`, next ? `<a class="action sun" href="#video/${next.id}">${icon('play')} ${seen ? 'Davom ettirish' : 'Birinchi darsni boshlash'}</a>` : '')
     + `<div class="path-bar"><div class="path-progress"><span><b>${seen}</b> / ${all.length} videodars ko‘rildi</span>${meter(percent(seen, all.length))}</div>${levelChips('general/' + key, level)}</div>`
@@ -1147,11 +1151,11 @@ function multiPage(a, b) {
       const [t, uz, time, about] = PARTS[part];
       return head(`${t}: ${uz}`, about, '#multilevel/speaking', `<a class="action sun" href="#multilevel/speaking/${MULTI[part][Math.floor(Math.random() * MULTI[part].length)].id}">Tasodifiy savol</a>`) + `<div class="lesson-list">${MULTI[part].map((x, i) => row('#multilevel/speaking/' + x.id, x.t, `${part === '1.1' ? x.q[0][2] : x.uz} · ${time}`, spoken[x.id], i + 1)).join('')}</div>`;
     }
-    return mlBanner('speaking', 'Imtihondagi to‘rt qism: savol, taymer, ovoz yozish va tabiiy namuna javob.') + `<div class="ml-parts wide k-speaking">${ORDER.map(p => partRow(p, true)).join('')}</div>` + basics('multi29');
+    return mlBanner('speaking', 'Imtihondagi to‘rt qism: savol, taymer, ovoz yozish va tabiiy namuna javob.') + basics('multi29') + `<h2 class="section-title">Imtihon qismlari</h2><div class="ml-parts wide k-speaking">${ORDER.map(p => partRow(p, true)).join('')}</div>`;
   }
   if (a === 'writing') { const x = LEARN.find(x => x.id === b); return x ? learnPage(x) : multiWriting(); }
-  if (a === 'listening') return mlBanner('listening', 'Tinglab tushunish: B1 dan C1 gacha.') + `<h2 class="section-title">Testli darslar</h2><div class="video-grid">${ML.listening()[0].map((v, i) => videoCard(v, i + 1)).join('')}</div>` + basics('multi26');
-  if (a === 'reading') return mlBanner('reading', 'O‘qib tushunish: strategiya, matn va mashqlar, B1 dan C1 gacha.') + rows('Darslar', ML.reading()[0].map((r, i) => row('#reading/' + r.id, r.s, `${r.l} · ${r.t}`, tests[r.id] >= PASS, i + 1))) + basics('multi27');
+  if (a === 'listening') return mlBanner('listening', 'Tinglab tushunish: B1 dan C1 gacha.') + basics('multi26') + `<h2 class="section-title">Testli videodarslar</h2><div class="video-grid">${ML.listening()[0].map((v, i) => videoCard(v, i + 1)).join('')}</div>`;
+  if (a === 'reading') return mlBanner('reading', 'O‘qib tushunish: strategiya, matn va mashqlar, B1 dan C1 gacha.') + basics('multi27') + rows('Darslar', ML.reading()[0].map((r, i) => row('#reading/' + r.id, r.s, `${r.l} · ${r.t}`, tests[r.id] >= PASS, i + 1)));
   return multiHome();
 }
 function bindMulti(id) {
@@ -1188,6 +1192,7 @@ const markOpened = e => {
   setTimeout(() => { if (['listening', 'general'].includes(route()[0])) { const y = scrollY; render(); scrollTo({top: y, behavior: 'instant'}); } }, 0);
 };
 main.addEventListener('click', markOpened);
+main.addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (b) $(b.dataset.jump)?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); });
 main.addEventListener('auxclick', markOpened);
 
 // Darajalar xaritasi: har bir orol General English'ning shu darajasini ochadi
@@ -1230,23 +1235,28 @@ const ieltsItems = k => {
   const skip = /fce|cae|cv-and|writing-a-re|job-interview/;
   return videosOf(k).filter(v => ['B2', 'C1'].includes(v.l) && !skip.test(v.id)).sort((a, b) => /ielts/.test(b.id) - /ielts/.test(a.id));
 };
+// Ko'nikmadagi matnli material: soni, nomi, natija kalitlari, "Boshlash" ochadigan sahifa
+const IELTS_TEXTS = {
+  grammar: [40, 'mavzu', ['ig', 'gm2'], '/ielts-grammar/'],
+  vocabulary: [60, 'mavzu', ['iv', 'vm2', 'vm3'], '/ielts-vocabulary/'],
+  listening: [PACKS.il?.t.length || 0, 'to‘liq test', ['il'], '/ielts-tests/listening-1.html'],
+  reading: [48 + ['rp1', 'rp2', 'rp3'].reduce((n, id) => n + (PACKS[id]?.t.length || 0), 0), 'passage testi', ['ir1', 'ir2', 'rp1', 'rp2', 'rp3']],
+  speaking: [20, 'mavzu', [], '/ielts-tests/speaking-topics.html'],
+  writing: [PACKS.iw?.t.length || 0, 'to‘liq test', ['iw'], '/ielts-tests/writing-task-2.html']
+};
 const ieltsGuides = () => ['guide-ielts-both-views', 'guide-problem-solution', 'guide-opinion-essay', 'guide-for-and-against'].map(id => GUIDES.find(g => g.id === id)).filter(Boolean);
 function examPage(k) {
   const done = x => x.q ? readDone(x) : watched[x.id];
   if (!SKILLS[k]) return hero('ielts', 'IELTS', 'Olti ko‘nikma bo‘yicha tayyorgarlik. Eng qiynalgan ko‘nikmangizdan boshlang.')
-    + tiles(Object.keys(IELTS).map(s => { const xs = ieltsItems(s), n = xs.filter(done).length; return {href: '#ielts/' + s, k: 'k-' + s, pic: art(s), title: SKILLS[s][0], p: IELTS[s][0], left: `${xs.length} ${s === 'reading' ? 'matn va mashq' : 'videodars'}`, right: n ? `${n} bajarildi` : '', pct: percent(n, xs.length)}; })) + '<h2 class="section-title">Imtihon sinovi</h2>' + examTiles('ielts');
+    + tiles(Object.keys(IELTS).map(s => { const xs = ieltsItems(s), [count, what, ids] = IELTS_TEXTS[s], n = xs.filter(done).length + ids.reduce((sum, id) => sum + didOf(id), 0); return {href: '#ielts/' + s, k: 'k-' + s, pic: art(s), title: SKILLS[s][0], p: IELTS[s][0], left: `${count} ${what} · ${xs.length} ${s === 'reading' ? 'dars' : 'video'}`, right: n ? `${n} bajarildi` : '', pct: percent(n, xs.length + (ids.length ? count : 0))}; })) + '<h2 class="section-title">Imtihon sinovi</h2>' + examTiles('ielts');
   const xs = ieltsItems(k), next = xs.find(x => !done(x)) || xs[0], first = LESSONS.filter(l => l.id === IELTS[k][1]);
   const block = (title, html) => `<h2 class="section-title">${title}</h2>${html}`;
-  return banner(k, IELTS[k][0], `<a class="action sun" href="#${k === 'reading' ? 'reading' : 'video'}/${next.id}">${icon('play')} ${xs.some(done) ? 'Davom ettirish' : 'Boshlash'}</a>`).replace(/^<a.*?<\/a>/, '<a class="backlink" href="#ielts">← IELTS</a>')
+  return banner(k, IELTS[k][0], k === 'reading' ? `<a class="action sun" href="#reading/${next.id}">${xs.some(done) ? 'Davom ettirish' : 'Boshlash'}</a>` : `<span class="actions"><a class="action sun" href="${IELTS_TEXTS[k][3]}">Boshlash</a>${toVideos}</span>`).replace(/^<a.*?<\/a>/, '<a class="backlink" href="#ielts">← IELTS</a>')
+    // 1. O'rganish
     + (IELTS_MASTERS[k] ? block('Mavzular to‘plami', `<div class="${IELTS_MASTERS[k].length > 1 ? 'masters' : ''}">${IELTS_MASTERS[k].map(m => masterCard(k, m)).join('')}</div>`) : '')
-    + (k === 'reading' ? block('Passage testlari', tiles([1, 2].map(n => { const did = Object.keys(tests).filter(t => t.startsWith(`ir${n}-`)).length; return {href: `/ielts-passage-${n}/`, k: n === 1 ? 'k-listening' : 'k-grammar', pic: `<b class="cover">P${n}</b>`, title: `Reading Passage ${n}`, p: 'Har biri 20 daqiqa: matn, savollar, o‘zbekcha izoh va lug‘at.', left: '24 ta test', right: did ? `${did} bajarildi` : '', pct: percent(did, 24)}; }), 'pair')) : '')
-    + (k === 'reading' ? '<div class="pack-boxes">' + [['rp1', 'Passage 1'], ['rp2', 'Passage 2'], ['rp3', 'Passage 3']].map(([id, t]) => packBox(`${t} · yangi matnlar`, `${PACKS[id].t.length} ta test${didOf(id) ? ` · ${didOf(id)} bajarildi` : ''}`, pack(id, '20 daqiqa · matn va savollar yonma-yon'))).join('') + '</div>' + block("Reading qo‘llanmasi", tiles([{href: "/ielts-tests/reading-maximiser.html", k: "k-reading", pic: cover("RM"), title: "Reading Maximiser", p: "O‘qish strategiyalari, 100 ta mashq va namuna matnlar — o‘zbekcha izoh bilan."}], "pair")) : "")
-    + (k === 'listening' ? block('To‘liq Listening testlari', '<p class="note">Har birida 4 qism, 40 ga yaqin savol va audio bor. Quloqchin taqing, audio bir marta eshitiladi deb ishlang.</p>' + pack('il', 'Audio · 4 qism · javoblar tahlili')) : '')
-    + (['listening', 'reading'].includes(k) ? block('Ikki ko‘nikma birga', packGrid([['/ielts-tests/full-1.html', 'Listening + Reading Full Test', '80 savol · audio 38 daqiqa, Reading 60 daqiqa', 'if-1', icon('tests')]])) : '')
-    + (k === 'reading' ? block('Strategiya va mashqlar', `<div class="lesson-list">${xs.map((r, i) => readRow(r, i + 1)).join('')}</div>`) : block('Videodarslar', `<div class="video-grid">${xs.map((v, i) => videoCard(v, i + 1)).join('')}</div>`))
-    + packVideos(k)
+    + (k === 'reading' ? block('Strategiya va mashqlar', `<div class="lesson-list">${xs.map((r, i) => readRow(r, i + 1)).join('')}</div>`) : '')
+    + (k === 'reading' ? block("Reading qo‘llanmasi", tiles([{href: "/ielts-tests/reading-maximiser.html", k: "k-reading", pic: cover("RM"), title: "Reading Maximiser", p: "O‘qish strategiyalari, 100 ta mashq va namuna matnlar — o‘zbekcha izoh bilan."}], "pair")) : '')
     + (k === 'speaking' ? block('Mavzular bo‘yicha gapirish', tiles([{href: '/ielts-tests/speaking-topics.html', k: 'k-speaking', pic: cover('20'), title: 'IELTS Speaking Topics', p: '20 ta mavzu: Part 1, 2, 3 savollari, tayyor iboralar, namuna javob va ovoz yozish.'}], 'pair')) : '')
-    + (k === 'writing' ? block('To‘liq Writing testlari', '<p class="note">Task 1 va Task 2 birga, 60 daqiqa. Matningizni o‘zingizda saqlab oling, keyin reja va namuna bilan solishtiring.</p>' + pack('iw', 'Task 1 + Task 2 · 60 daqiqa · namuna javob')) : '')
     + (k === 'writing' ? block('Yozishni o‘rgatadigan qo‘llanmalar', tiles([
       {href: '/ielts-tests/writing-task-1.html', k: 'k-listening', pic: cover('T1'), title: 'Task 1 Masterclass', p: 'Grafik, jadval, xarita va jarayon: tuzilish, lug‘at, namunalar.'},
       {href: '/ielts-tests/writing-task-2.html', k: 'k-vocabulary', pic: cover('T2'), title: 'Task 2 Masterclass', p: 'Insho turlari, lug‘at, grammatika va namunaviy insholar.'},
@@ -1254,7 +1264,16 @@ function examPage(k) {
       {href: '/ielts-tests/writing-workbook.html', k: 'k-speaking', pic: cover('WB'), title: 'Writing Skills Workbook', p: 'Interaktiv ish daftari: mashqlar, yozuvlar va javoblar.'}], 'pair two')) : '')
     + (k === 'writing' ? block('Insho qo‘llanmalari', `<div class="lesson-list">${ieltsGuides().map(guideRow).join('')}</div>`) : '')
     + (first.length && k !== 'reading' ? block('Qisqa kirish darsi', list(first)) : '')
-    + (k === 'writing' ? block('Qo‘shimcha', tiles([{href: '/books/ielts-writing-task2.pdf', k: 'k-writing', pic: cover('PDF'), title: 'Writing Task 2', p: 'Insho yozish qo‘llanmasi.'}])) : '');
+    + (k === 'writing' ? block('Qo‘shimcha', tiles([{href: '/books/ielts-writing-task2.pdf', k: 'k-writing', pic: cover('PDF'), title: 'Writing Task 2', p: 'Insho yozish qo‘llanmasi.'}])) : '')
+    // 2. Testlar
+    + (k === 'reading' ? block('Passage testlari', tiles([1, 2].map(n => { const did = Object.keys(tests).filter(t => t.startsWith(`ir${n}-`)).length; return {href: `/ielts-passage-${n}/`, k: n === 1 ? 'k-listening' : 'k-grammar', pic: `<b class="cover">P${n}</b>`, title: `Reading Passage ${n}`, p: 'Har biri 20 daqiqa: matn, savollar, o‘zbekcha izoh va lug‘at.', left: '24 ta test', right: did ? `${did} bajarildi` : '', pct: percent(did, 24)}; }), 'pair')) : '')
+    + (k === 'reading' ? '<div class="pack-boxes">' + [['rp1', 'Passage 1'], ['rp2', 'Passage 2'], ['rp3', 'Passage 3']].map(([id, t]) => packBox(`${t} · yangi matnlar`, `${PACKS[id].t.length} ta test${didOf(id) ? ` · ${didOf(id)} bajarildi` : ''}`, pack(id, '20 daqiqa · matn va savollar yonma-yon'))).join('') + '</div>' : '')
+    + (k === 'listening' ? block('To‘liq Listening testlari', '<p class="note">Har birida 4 qism, 40 ga yaqin savol va audio bor. Quloqchin taqing, audio bir marta eshitiladi deb ishlang.</p>' + pack('il', 'Audio · 4 qism · javoblar tahlili')) : '')
+    + (k === 'writing' ? block('To‘liq Writing testlari', '<p class="note">Task 1 va Task 2 birga, 60 daqiqa. Matningizni o‘zingizda saqlab oling, keyin reja va namuna bilan solishtiring.</p>' + pack('iw', 'Task 1 + Task 2 · 60 daqiqa · namuna javob')) : '')
+    + (['listening', 'reading'].includes(k) ? block('Ikki ko‘nikma birga', packGrid([['/ielts-tests/full-1.html', 'Listening + Reading Full Test', '80 savol · audio 38 daqiqa, Reading 60 daqiqa', 'if-1', icon('tests')]])) : '')
+    // 3. Videolar
+    + (k === 'reading' ? '' : '<div id="videos">' + block('Videodarslar', `<div class="video-grid">${xs.map((v, i) => videoCard(v, i + 1)).join('')}</div>`) + '</div>')
+    + packVideos(k);
 }
 
 /* ---------- Olimpiada va SAT ---------- */
@@ -1284,8 +1303,8 @@ function olympiadPage(a) {
       + '<p class="note">Javob kalitlari mustaqil tahlil asosida tuzilgan, rasmiy kalit emas.</p>';
   }
   if (a === 'prep') return head('Olimpiadaga tayyorgarlik', 'Avval mavzularni takrorlang, keyin aralash testlarni ishlang.', '#olympiad')
-    + '<h2 class="section-title">Aralash olimpiada testlari</h2>' + pack('op')
-    + '<h2 class="section-title">Destination: mavzular va testlar</h2>' + packGrid(DEST.map(([id, t, n], i) => { const d = didOf('od-' + id); return [`/olympiad/destination-${id}.html`, t, `${n} ta bo‘lim · qoida, mashq va testlar${d ? ` · ${d} bajarildi` : ''}`, '', t.split(' ')[1]]; }));
+    + '<h2 class="section-title">Destination: mavzular va testlar</h2>' + packGrid(DEST.map(([id, t, n], i) => { const d = didOf('od-' + id); return [`/olympiad/destination-${id}.html`, t, `${n} ta bo‘lim · qoida, mashq va testlar${d ? ` · ${d} bajarildi` : ''}`, '', t.split(' ')[1]]; }))
+    + '<h2 class="section-title">Aralash olimpiada testlari</h2>' + pack('op');
   if (a === 'world') return head('Xalqaro tanlovlar', 'Qatnashishdan oldin yosh, to‘lov va O‘zbekistondan ishtirok shartlarini rasmiy saytdan tekshiring.', '#olympiad')
     + packGrid(CONTESTS.map(([t, p, u], i) => [u, t, p, '', i + 1]));
   return hero('olympiad', 'Olympiad & Competition', 'Tuman va viloyat bosqichlari testlari, tayyorgarlik mashqlari va xalqaro tanlovlar.')
@@ -1402,7 +1421,7 @@ function founderPage() {
 const HELP = [
   ['Ism va familiya bilan kiring', ['Tepadagi sariq “Kirish” tugmasini bosib, ism va familiyangizni yozing. Parol kerak emas.', 'Har safar bir xil yozing. Shunda telefonda boshlagan darsni kompyuterda davom ettirasiz.']],
   ['Darajangizni aniqlang', ['“Darajamni aniqlash” testini ishlang, 5–10 daqiqa ketadi. Bilmagan savolga taxmin qilmang, “Bilmayman”ni bosing.', 'Oxirida darajangiz va qaysi darslardan boshlash kerakligi chiqadi. Ingliz tilini endi boshlayotgan bo‘lsangiz, testsiz A0 dan boshlang.'], ['#placement', 'Darajamni aniqlash']],
-  ['Bo‘lim va mavzuni tanlang', ['“General English”ni oching, darajangizni belgilang va ko‘nikmani tanlang: Grammar, Vocabulary, Listening, Reading, Speaking yoki Writing.', 'Mavzular osondan qiyinga joylashgan, shuning uchun 1-darsdan boshlab ketma-ket boring.'], ['#general', 'General English']],
+  ['Bo‘lim va mavzuni tanlang', ['“General English”ni oching, darajangizni belgilang va ko‘nikmani tanlang: Grammar, Vocabulary, Listening, Reading, Speaking yoki Writing.', 'Mavzular osondan qiyinga joylashgan, shuning uchun 1-darsdan boshlab ketma-ket boring.', 'Har bo‘limda matnli darslar va testlar tepada, videolar pastda turadi.'], ['#general', 'General English']],
   ['Videoni oxirigacha ko‘ring', ['Dars sahifasida video tepada turadi. Uni bosib ishga tushiring, daftar oling va qoida hamda misollarni yozib boring.', 'Tushunmagan joyda to‘xtating, orqaga qaytarib yana ko‘ring. Tez gapirsa, videodagi sozlamalardan tezlikni 0.75 qiling.', 'Ba’zi darslarda “O‘zbekcha tushuntirish” tugmasi bor. Avval o‘zbekchasini, keyin inglizchasini ko‘rsangiz osonroq bo‘ladi.', 'Video tugasa, dars “Ko‘rildi” deb belgilanadi va test ochiladi. O‘zi belgilanmasa, “Ko‘rdim deb belgilash” tugmasini bosing.']],
   ['Video tagidagi tushuntirishni o‘qing', ['Grammar darsida qoida o‘zbekcha tushuntirilgan, tagida mashqlar bor. Testdan oldin shularni ishlang.', 'Vocabulary darsida so‘zlar ro‘yxati bor. Karnay belgisini bosib talaffuzini eshiting, “Tarjimani yashirish” bilan o‘zingizni tekshiring.']],
   ['Testni ishlang', ['“Testni boshlash”ni bosing. Savol tagidagi javoblardan bittasini tanlang, to‘g‘ri yoki xatoligi darrov ko‘rinadi. “Keyingi savol” bilan davom eting.', 'Oxirida foiz va yulduzlar chiqadi. 70% va undan yuqori bo‘lsa, mavzu o‘zlashtirilgan hisoblanadi.', '70% dan past bo‘lsa, xavotir olmang: “Xatolar ustida ishlash”ni o‘qing, videoning kerakli joyini qayta ko‘ring va testni yana ishlang. Eng yaxshi natijangiz saqlanadi.', '“To‘liq ekran” tugmasi testni butun ekranga ochadi.']],
