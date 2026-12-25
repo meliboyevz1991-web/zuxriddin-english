@@ -95,12 +95,14 @@ const doneVideos = () => VIDEOS.filter(v => watched[v.id]).length;
 const PASS = 70;
 const TESTS = [...Object.keys(QUIZZES), ...Object.keys(WRITING), ...READING.map(r => r.id)];
 const passedTests = () => TESTS.filter(id => tests[id] >= PASS).length;
+// Reytingdagi ball ham shunday hisoblanadi (functions/api/top.js): birini o'zgartirsangiz, ikkinchisini ham o'zgartiring
+const xp = () => Object.keys(watched).length * 5 + Object.entries(tests).reduce((n, [id, p]) => n + (p >= PASS ? id.startsWith('ex-') ? 10 : 15 : 0), 0) + Object.values(progress).filter(p => p.score >= 80).length * 10;
 const percent = (n, total) => total ? Math.round(n / total * 100) : 0;
 const videosOf = skill => VIDEOS.filter(v => v.s === skill);
 
 const head = (title, sub, back = '', extra = '') => `${back ? `<a class="backlink" href="${back}">← Orqaga</a>` : ''}<div class="page-head"><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div>${extra}</div>`;
 const meter = value => `<div class="meter"><i style="width:${value}%"></i></div>`;
-const stats = () => `<div class="stat-grid"><div class="stat s1"><strong>${doneVideos()}<em> / ${VIDEOS.length}</em></strong><small>Ko‘rilgan videodars</small></div><div class="stat s2"><strong>${passedTests()}<em> / ${TESTS.length}</em></strong><small>Topshirilgan test</small></div><div class="stat s3"><strong>${doneLessons()}<em> / ${allLessons()}</em></strong><small>Bajarilgan matnli dars</small></div><div class="stat s4"><strong>${doneLessons() * 10 + doneVideos() * 5 + passedTests() * 15}</strong><small>XP ball</small></div></div>`;
+const stats = () => `<div class="stat-grid"><div class="stat s1"><strong>${doneVideos()}<em> / ${VIDEOS.length}</em></strong><small>Ko‘rilgan videodars</small></div><div class="stat s2"><strong>${passedTests()}<em> / ${TESTS.length}</em></strong><small>Topshirilgan test</small></div><div class="stat s3"><strong>${doneLessons()}<em> / ${allLessons()}</em></strong><small>Bajarilgan matnli dars</small></div><div class="stat s4"><strong>${xp()}</strong><small>XP ball</small></div></div>`;
 const list = ls => `<div class="lesson-list">${ls.map((l, i) => `<a class="lesson-row" href="#lesson/${l.id}"><span class="lesson-num${isDone(l) ? ' done' : ''}">${isDone(l) ? icon('check') : i + 1}</span><span class="grow"><b>${esc(l.title)}</b><small>${esc(l.uz)} · ${l.q.length} savol</small></span><span class="row-go">Ochish</span></a>`).join('') || '<p class="note">Bu bo‘lim uchun materiallar hali tayyorlanmagan.</p>'}</div>`;
 
 /* ---------- General English: ko'nikmalar va videodarslar ---------- */
@@ -1245,11 +1247,27 @@ function levelMap() {
   ${STOPS.map(([x, y], i) => { const l = LEVELS[i], vs = VIDEOS.filter(v => v.l === l), n = vs.filter(v => watched[v.id]).length; return `<a class="stop lv${i}${l === current ? ' here' : ''}" style="left:${x}%;top:${y}%" href="#general/${l}" aria-label="${l}, ${LEVEL_NAMES[i]}: ${vs.length} video, ${n} ko‘rildi"><span class="coin">${n === vs.length ? icon('star') : l}</span><span class="stop-name">${LEVEL_NAMES[i]}</span></a>`; }).join('')}</nav>`;
 }
 
+// Top 5: ro'yxat serverdan keladi, kelmasa yoki bo'sh bo'lsa bo'lim ko'rinmaydi
+let topList = null, topAt = 0;
+function topHtml() {
+  if (!topList?.length) return '';
+  return `<div class="top-head"><div><h2>Top ${topList.length} Students</h2><p>Eng ko‘p ball yig‘gan o‘quvchilar</p></div><svg viewBox="0 0 200 116" aria-hidden="true">${ART.olympiad}</svg></div>
+  <ol class="top-list">${topList.map((s, i) => `<li class="t${i + 1}"><span class="top-no">${i + 1}</span><b>${esc(s.name)}</b><span class="top-xp"><b>${s.xp}</b> ball</span></li>`).join('')}</ol>
+  <p class="top-foot">${user ? `Sizning ballingiz: <b>${xp()}</b>. ` : ''}Test 15, mashq 10, videodars 5 ball beradi. ${user ? '' : '<button type="button" id="topJoin">Ism bilan kiring</button> va reytingga qo‘shiling.'}</p>`;
+}
+function bindTop() {
+  const draw = () => { const box = $('topBox'); if (!box) return; box.innerHTML = topHtml(); box.hidden = !box.innerHTML; if ($('topJoin')) $('topJoin').onclick = () => $('account').click(); };
+  draw();
+  if (Date.now() - topAt < 60000) return;
+  topAt = Date.now();
+  fetch('/api/top').then(r => r.ok ? r.json() : Promise.reject()).then(d => { topList = d.top; draw(); }).catch(() => {});
+}
+
 function homePage() {
   const video = VIDEOS.find(v => v.id === lastVideo);
   const lesson = LESSONS.find(l => l.id === last);
   const resume = video ? ['#video/' + video.id, video.t] : lesson ? ['#lesson/' + lesson.id, lesson.title] : null;
-  return `<section class="hero-student"><div class="hero-text"><h1>Ingliz tili sayohatiga chiqamiz!</h1><p>${VIDEOS.length} ta videodars, o‘yin-testlar va yulduzlar. Darajangizni xaritadan tanlang.</p><div class="actions"><a class="action sun" href="${resume ? resume[0] : '#general/A0'}">${icon('play')} ${resume ? 'Davom ettirish: ' + esc(resume[1]) : 'Noldan boshlash'}</a><a class="action ghost" href="#placement">${placement ? 'O‘qish rejam' : 'Darajamni aniqlash'}</a></div></div>${levelMap()}</section>${placementCard()}${doneVideos() ? '' : '<a class="help-strip" href="#help"><span>' + icon('help') + '<b>Saytda birinchi martamisiz?</b> Video ko‘rishdan testgacha hammasi 7 qadamda tushuntirilgan.</span><span class="row-go">Qo‘llanmani ochish</span></a>'}${stats()}
+  return `<section class="hero-student"><div class="hero-text"><h1>Ingliz tili sayohatiga chiqamiz!</h1><p>${VIDEOS.length} ta videodars, o‘yin-testlar va yulduzlar. Darajangizni xaritadan tanlang.</p><div class="actions"><a class="action sun" href="${resume ? resume[0] : '#general/A0'}">${icon('play')} ${resume ? 'Davom ettirish: ' + esc(resume[1]) : 'Noldan boshlash'}</a><a class="action ghost" href="#placement">${placement ? 'O‘qish rejam' : 'Darajamni aniqlash'}</a></div></div>${levelMap()}</section>${placementCard()}${doneVideos() ? '' : '<a class="help-strip" href="#help"><span>' + icon('help') + '<b>Saytda birinchi martamisiz?</b> Video ko‘rishdan testgacha hammasi 7 qadamda tushuntirilgan.</span><span class="row-go">Qo‘llanmani ochish</span></a>'}${stats()}<section class="top-box" id="topBox" aria-label="Top 5 Students" hidden></section>
   <h2 class="section-title">Bugun nimani o‘rganamiz?</h2>${skillGrid()}
   <h2 class="section-title">Imtihon va qo‘shimcha materiallar</h2>${tiles([
     {href: '#ielts', k: 'k-reading', pic: art('ielts'), title: 'IELTS', p: 'Olti ko‘nikma bo‘yicha imtihonga tayyorgarlik.'},
@@ -1478,6 +1496,7 @@ const HELP_ASK = [
   ['Video ochilmayapti', 'Internetni tekshirib, sahifani yangilang. Bo‘lmasa, sahifa pastidagi “YouTube’da ko‘ring” havolasini bosing.'],
   ['Natijalarim yo‘qolib qoldi', 'Kirganingizni tekshiring. Ism va familiyani avvalgidek, xuddi o‘sha harflar bilan yozing.'],
   ['Ovoz eshitilmayapti', 'Saytni Chrome yoki Edge brauzerida oching va qurilma ovozini balandlating. Mikrofon uchun so‘rov chiqsa, ruxsat bering.'],
+  ['Top 5 ga qanday kiraman?', 'Ism va familiya bilan kiring va ball yig‘ing: 70% dan yuqori ishlangan test 15, mashq 10, ko‘rilgan videodars 5 ball beradi. Ro‘yxatda ism va familiyaning bosh harfi ko‘rinadi, u bir necha daqiqada yangilanadi.'],
   ['Imtihonga qanday tayyorlanaman?', 'IELTS yoki Multilevel bo‘limini oching. Avval ko‘nikmalarni, keyin Practice tests’ni, oxirida taymer bilan Mock testni ishlang.']
 ];
 function helpPage() {
@@ -1563,6 +1582,7 @@ function render() {
   main.className = 'k-' + (exam ? a : SKILLS[skill] ? skill : hub ? hub[1] : r);
   const back = main.querySelector('.backlink');
   if (hub && back && !['ielts', 'multilevel'].includes(r)) { back.href = '#' + hub.join('/'); back.textContent = `← ${hub[0] === 'ielts' ? 'IELTS' : 'Multilevel'} · ${SKILLS[hub[1]][0]}`; }
+  if (r === 'home') bindTop();
   if (video) bindVideo(video);
   if (lessonText) bindText(lessonText);
   if (r === 'multilevel' && a === 'speaking') bindMulti(b);
