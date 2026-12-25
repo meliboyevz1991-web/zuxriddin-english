@@ -420,6 +420,21 @@
             .right-pane { height: 52%; flex: none; }
         }
 
+        /* Part 2 va 3: javob joylari ro'yxatdan tepada turadi, surmasdan ko'rinadi */
+        .right-pane:has(.match-grid) { display:flex; flex-direction:column; }
+        .right-pane:has(.match-grid) > * { flex:none; }
+        .right-pane .match-grid { order:1; } .right-pane:has(.match-grid) .list-box { order:2; line-height:1.55; margin-bottom:0; }
+        .right-pane:has(.match-grid) .instruction-banner { margin-bottom:14px; }
+        .match-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; margin-bottom:14px; }
+        #part3-questions { grid-template-columns:repeat(3, minmax(0,1fr)); }
+        .match-card { margin:0; padding:9px 11px; display:flex; flex-direction:column; gap:6px; }
+        .match-card .select-ans { width:100%; min-width:0; padding:7px 6px; } .match-card .key-hint { margin-left:2px; }
+        @media (max-width: 850px) {
+            #part-1 .left-pane, #part-2 .left-pane { height:42%; } #part-1 .right-pane, #part-2 .right-pane { height:58%; }
+            .right-pane:has(.match-grid) .instruction-banner { font-size:13px; padding:8px 12px; line-height:1.4; margin-bottom:10px; }
+            .match-grid, #part3-questions { grid-template-columns:repeat(2, minmax(0,1fr)); gap:7px; }
+            .match-card { flex-direction:row; align-items:center; justify-content:space-between; padding:6px 9px; font-size:14px; } .match-card .select-ans { width:auto; flex:none; font-size:13px; padding:6px 2px; }
+        }
         /* Test vaqtida matn va savollar butun ekranni egallaydi */
         .container:has(#test-screen[style*="flex"]) { width:100%; max-width:none; margin:0; border-radius:0; box-shadow:none; }
         .container #test-screen { height:100vh; height:100dvh; }
@@ -613,7 +628,7 @@
                         <b>J)</b> A French villa with a golf course
                     </div>
 
-                    <div id="part2-questions"></div>
+                    <div id="part2-questions" class="match-grid"></div>
                 </div>
             </div>
         </div>
@@ -651,7 +666,7 @@
                         <b>H)</b> Muddy walking routes
                     </div>
 
-                    <div id="part3-questions"></div>
+                    <div id="part3-questions" class="match-grid"></div>
                 </div>
             </div>
         </div>
@@ -793,11 +808,11 @@ function saveScore(key, pct){
         let p2Html = '';
         for (let q = 7; q <= 14; q++) {
             p2Html += `
-                <div class="q-card" style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="q-title" style="margin:0;"><b>${q}.</b> Text ${q} matches statement:</span>
+                <div class="q-card match-card">
+                    <span class="q-title" style="margin:0;"><b>${q}.</b> Text ${q}</span>
                     <div>
                         <select class="select-ans" id="q${q}">
-                            <option value="">-- Tanlang --</option>
+                            <option value="">Tanlang</option>
                             ${['A','B','C','D','E','F','G','H','I','J'].map(l => `<option value="${l}">${l}</option>`).join('')}
                         </select>
                         <span class="key-hint" id="hint-${q}">[${answerKey[q].join(' / ')}]</span>
@@ -813,11 +828,11 @@ function saveScore(key, pct){
         for (let i = 0; i < 6; i++) {
             let q = 15 + i;
             p3Html += `
-                <div class="q-card" style="display:flex; justify-content:space-between; align-items:center;">
-                    <span class="q-title" style="margin:0;"><b>${q}.</b> ${paraNames[i]}:</span>
+                <div class="q-card match-card">
+                    <span class="q-title" style="margin:0;"><b>${q}.</b> ${paraNames[i]}</span>
                     <div>
                         <select class="select-ans" id="q${q}">
-                            <option value="">-- Tanlang --</option>
+                            <option value="">Tanlang</option>
                             ${['A','B','C','D','E','F','G','H'].map(l => `<option value="${l}">${l}</option>`).join('')}
                         </select>
                         <span class="key-hint" id="hint-${q}">[${answerKey[q].join(' / ')}]</span>
