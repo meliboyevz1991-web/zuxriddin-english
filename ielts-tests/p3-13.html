@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IELTS Reading · The Fruit Book</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:Arial,sans-serif;font-size:14px;color:#222;background:#fff;overflow:hidden}
+body{display:flex;flex-direction:column}
+#idScreen{position:fixed;inset:0;background:#f0f0ec;display:flex;align-items:center;justify-content:center;z-index:9000}
+.id-card{background:#fff;border-radius:6px;padding:40px 44px;box-shadow:0 8px 40px rgba(0,0,0,.18);width:380px;max-width:92vw;text-align:center}
+.logo-big{background:#c8102e;color:#fff;font-weight:900;font-size:28px;padding:6px 14px;letter-spacing:3px;display:inline-block;margin-bottom:22px}
+.id-card h2{font-size:17px;font-weight:700;margin-bottom:6px}
+.id-card p{font-size:13px;color:#666;margin-bottom:22px}
+.id-card input{width:100%;border:1.5px solid #ccc;border-radius:3px;padding:10px 14px;font-size:15px;outline:none;margin-bottom:6px;text-align:center;letter-spacing:1px}
+.id-card input:focus{border-color:#c8102e}
+.id-err{color:#c8102e;font-size:12px;min-height:16px;margin-bottom:10px}
+.id-card button{width:100%;background:#c8102e;color:#fff;border:none;padding:12px;font-size:15px;font-weight:700;cursor:pointer;border-radius:3px}
+.id-card button:hover{background:#a80e26}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:50px;border-bottom:2px solid #ddd;background:#fff;flex-shrink:0}
+.topbar-left{display:flex;align-items:center}
+.topbar-logo{background:#c8102e;color:#fff;font-weight:900;font-size:19px;padding:4px 9px;letter-spacing:2px}
+.tid{font-size:13px;color:#444;margin-left:12px;font-weight:600}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.timer{display:flex;align-items:center;gap:7px;border:1px solid #ccc;border-radius:3px;padding:5px 14px;font-size:15px;font-weight:700;color:#222;background:#f7f7f7}
+.timer svg{width:17px;height:17px}
+.submit-btn{background:#c8102e;color:#fff;border:none;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;border-radius:2px}
+.submit-btn:hover{background:#a80e26}
+.promo-banner{width:100%;background:#1d3557;border-bottom:1px solid #17304d;flex-shrink:0;line-height:0}
+.promo-banner a,.promo-banner img{display:block;width:100%;max-width:100%}
+.part-hdr{background:#f5f5f5;padding:10px 18px;border-bottom:1px solid #ccc;flex-shrink:0}
+.part-hdr strong{display:block;font-size:14px}
+.part-hdr span{font-size:13px;color:#555}
+.split{display:flex;flex:1;overflow:hidden}
+.left{width:52%;min-width:280px;overflow-y:auto;padding:26px 32px;line-height:1.78;font-size:14px;flex-shrink:0}
+.left h2{font-size:20px;font-weight:700;margin-bottom:6px;line-height:1.4;text-align:center}
+.subtitle{text-align:center;font-style:italic;margin-bottom:20px;color:#444}
+.left p{margin-bottom:12px;text-align:justify}
+.paragraph-block{margin:0 0 20px;scroll-margin-top:18px}
+.para-letter{font-size:20px;font-weight:700;margin-right:6px}
+.handle{width:9px;flex-shrink:0;background:#e0e0e0;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;display:flex;align-items:center;justify-content:center}
+.handle::after{content:'⋮';font-size:18px;color:#bbb;pointer-events:none}
+.handle:hover,.handle.active{background:#c8102e}
+.handle:hover::after,.handle.active::after{color:#fff}
+.right{flex:1;min-width:300px;overflow-y:auto;padding:22px 26px}
+.right h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.instr{font-size:13px;color:#333;line-height:1.55;margin-bottom:18px;padding:10px 14px;background:#fafaf8;border-left:3px solid #c8102e}
+.qblock{margin-bottom:14px;scroll-margin-top:20px}
+.match-row{display:grid;grid-template-columns:48px minmax(0,1fr) 96px;align-items:stretch;border:1px solid #c7c7c7;border-radius:4px;overflow:hidden;margin-bottom:9px;background:#fff}
+.match-row .qnum{min-height:58px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-right:1px solid #b9c2cc;font-weight:800}
+.match-row .person{padding:10px 12px;font-weight:600;line-height:1.45;display:flex;align-items:center}
+.q-select{font-size:14px;border:1.5px solid #ccc;border-radius:3px;padding:6px 8px;outline:none;cursor:pointer;background:#fff;align-self:center;margin:8px}
+.q-select:focus{border-color:#c8102e}
+.summary-box{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:2.15;margin-bottom:22px}
+.summary-box h4{font-size:15px;font-weight:800;text-align:center;margin-bottom:12px}
+.word-input{width:150px;border:1.5px solid #ccc;border-radius:3px;padding:4px 8px;outline:none;font-size:14px;text-align:center;background:#fff;margin:0 6px;vertical-align:middle}
+.word-input:focus{border-color:#c8102e}
+.inline-qnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid #888;border-radius:2px;font-size:12px;font-weight:700;vertical-align:middle;margin:0 4px}
+.multi-card{border:1px solid #c7c7c7;border-radius:4px;background:#fff;margin-bottom:22px;overflow:hidden;scroll-margin-top:20px}
+.multi-title{padding:12px 14px;background:#fafafa;border-bottom:1px solid #e1e1e1;font-weight:700;line-height:1.45}
+.multi-options{padding:8px 10px 10px}
+.multi-option{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:0;margin:7px 0;padding:9px 11px;border:1px solid #c7c7c7;border-radius:3px;background:#fff;cursor:pointer;transition:.12s;font-size:13px;line-height:1.45;user-select:none}
+.multi-option:hover{border-color:#888;background:#f7f7f7}
+.multi-option .letter{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border:1.5px solid #999;border-radius:2px;background:#fff;font-weight:800}
+.multi-option.selected{border-color:#c8102e;background:#fff4f4;box-shadow:0 0 0 1px rgba(200,16,46,.08)}
+.multi-option.selected .letter{border-color:#c8102e;color:#c8102e}
+.multi-note{font-size:11px;color:#666;padding:0 14px 12px}
+.bot{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-top:1px solid #ccc;background:#fff;flex-shrink:0}
+.bot-left{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.plabel{font-size:13px;font-weight:700;color:#333;margin-right:6px}
+.dot{width:28px;height:28px;border:1.5px solid #aaa;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;cursor:pointer;border-radius:2px;color:#555;background:#fff;transition:all .15s}
+.dot:hover{background:#f0f0f0;border-color:#888}
+.dot.ans{background:#555;color:#fff;border-color:#555}
+.dot.cur{border:2.5px solid #c8102e!important;color:#c8102e!important;background:#fff!important}
+.navbtns{display:flex;gap:8px}
+.nav{width:44px;height:38px;background:#555;color:#fff;border:none;font-size:20px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.nav:hover{background:#333} .nav:disabled{background:#ccc;cursor:not-allowed}
+.hl-yellow{background:#fff176;border-radius:2px}
+.hl-note{background:#b3e5fc;border-radius:2px;position:relative}
+.hl-note::after{content:attr(data-note);display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:#333;color:#fff;font-size:12px;line-height:1.45;padding:6px 10px;border-radius:4px;white-space:pre-wrap;max-width:240px;z-index:600;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.hl-note:hover::after{display:block}
+.ctx-menu{position:fixed;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:8999;min-width:140px;overflow:hidden;display:none}
+.ctx-menu.show{display:block}
+.ctx-item{padding:10px 16px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:9px;user-select:none}
+.ctx-item:hover{background:#f5f5f5} .ctx-sep{height:1px;background:#eee}
+.note-dialog{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9500;display:none;align-items:center;justify-content:center}
+.note-dialog.show{display:flex}
+.note-box{background:#fff;border-radius:4px;padding:22px 24px;width:340px;max-width:92vw;box-shadow:0 8px 32px rgba(0,0,0,.22)}
+.note-box h4{font-size:14px;font-weight:700;margin-bottom:10px}
+.note-box textarea{width:100%;height:90px;border:1px solid #ccc;border-radius:3px;padding:8px;font-size:13px;font-family:Arial,sans-serif;resize:none;outline:none}
+.note-btns{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.note-btns button{padding:7px 18px;border:none;border-radius:2px;font-size:13px;cursor:pointer;font-weight:600}
+.note-save{background:#c8102e;color:#fff} .note-cancel{background:#eee;color:#333}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:7000;align-items:center;justify-content:center}
+.overlay.on{display:flex}
+.revbox{background:#fff;border-radius:4px;padding:28px 32px;max-width:760px;width:93%;max-height:86vh;overflow-y:auto}
+.revbox h2{font-size:18px;font-weight:700;color:#c8102e;margin-bottom:18px}
+.scorecard{background:#f9f9f6;border:1px solid #ccc;padding:16px 20px;border-radius:3px;margin-bottom:20px}
+.band{font-size:44px;font-weight:900;color:#c8102e}
+.ritem{margin-bottom:12px;padding:10px 14px;border:1px solid #e0e0e0;border-radius:3px;font-size:13px}
+.ritem .rlabel{font-size:11px;font-weight:700;text-transform:uppercase;color:#999;margin-bottom:4px}
+.ok-lbl{color:#28a745;font-weight:700} .bad-lbl{color:#c8102e;font-weight:700}
+.explain-box{margin-top:9px;padding:10px 12px;background:#f7f9fb;border-left:3px solid #1d3557;border-radius:2px;line-height:1.55;color:#333}
+.explain-box b{color:#1d3557} .evidence{margin-top:6px;color:#555;font-style:italic}
+.close-btn{background:#c8102e;color:#fff;border:none;padding:10px 28px;font-size:14px;cursor:pointer;border-radius:2px;margin-top:16px;font-weight:700}
+@media(max-width:760px){
+  .topbar{padding:0 8px} .tid{display:none} .topbar-right{gap:6px} .timer{padding:5px 8px} .submit-btn{padding:8px 10px}
+  .split{display:block;overflow-y:auto} .left,.right{width:100%!important;min-width:0!important;overflow:visible;padding:18px} .handle{display:none}
+  .bot{padding:7px 8px} .dot{width:24px;height:24px;font-size:9px} .match-row{grid-template-columns:42px minmax(0,1fr) 88px}
+}
+</style>
+<style>
+.tfng-row{grid-template-columns:48px minmax(0,1fr) 150px}
+.tfng-row .q-select{width:132px;justify-self:center}
+.note-section{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:1.65;margin-bottom:22px}
+.note-section h4{font-size:15px;font-weight:800;margin:0 0 12px}
+.note-line{display:flex;align-items:flex-start;gap:8px;margin:10px 0;scroll-margin-top:20px}
+.note-bullet{font-weight:800;line-height:30px}
+.note-text{flex:1}
+.note-line .word-input{width:145px;margin:0 4px}
+@media(max-width:760px){
+  .tfng-row{grid-template-columns:42px minmax(0,1fr)}
+  .tfng-row .q-select{grid-column:2;width:150px;justify-self:start;margin:0 10px 10px}
+  .note-line{display:block}
+  .note-bullet{display:inline}
+  .note-line .word-input{width:135px;margin:6px 4px}
+}
+</style>
+<style>
+.completion-table{width:100%;border-collapse:collapse;margin:0 0 24px;font-size:13px}
+.completion-table th,.completion-table td{border:1px solid #c7c7c7;padding:9px 10px;vertical-align:top;line-height:1.5}
+.completion-table th{background:#eef3f9;font-weight:800;text-align:left}
+.completion-table td{background:#fff}
+.completion-table ul{margin:0;padding-left:18px}
+.completion-table li{margin:4px 0}
+.table-title{text-align:center;font-size:14px;font-weight:800;padding:10px;border:1px solid #c7c7c7;border-bottom:0;background:#fafafa}
+.museum-input{width:125px;max-width:100%;border:1.5px solid #aaa;border-radius:3px;padding:5px 7px;outline:none;font-size:13px;text-align:center;background:#fff}
+.museum-input:focus{border-color:#c8102e}
+.notes-card{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:1.75;margin-bottom:26px}
+.notes-card h4{text-align:center;font-size:15px;margin-bottom:10px}
+.note-item{margin:8px 0;scroll-margin-top:20px}
+.tfng-row{grid-template-columns:48px minmax(0,1fr) 150px}
+.tfng-row .q-select{width:132px;justify-self:center}
+@media(max-width:760px){
+  .completion-table{font-size:12px}
+  .completion-table th,.completion-table td{padding:6px}
+  .museum-input{width:100px}
+  .tfng-row{grid-template-columns:42px minmax(0,1fr) 112px}
+  .tfng-row .q-select{width:98px;font-size:12px}
+}
+</style>
+<style>
+.answer-choice:focus{outline:2px solid #c8102e;outline-offset:2px}
+.left .paragraph-block p{margin-bottom:0}
+</style>
+<style>
+/* ZA — post-test learning studio */
+#zaExplanationBtn{border:1px solid #c7d8e7;border-radius:7px;padding:9px 13px;background:#eaf2f7;color:#183b59;font-weight:750;cursor:pointer;font-size:13px;white-space:nowrap}#zaExplanationBtn:disabled{opacity:.52;cursor:not-allowed}#zaExplanationBtn:not(:disabled){background:#087d76;color:white;border-color:#087d76}.revbox{width:min(1220px,98vw)!important;max-width:none!important;max-height:94vh!important;overscroll-behavior:contain}.za-review{font-family:system-ui,-apple-system,Arial,sans-serif;color:#152a3d;line-height:1.55;font-size:14px;text-align:left}.za-review *{box-sizing:border-box}.za-review [hidden]{display:none!important}.za-review .za-intro{background:linear-gradient(125deg,#142e4a,#246b73);padding:18px 20px;color:white;border-radius:12px;margin:14px 0}.za-intro small{font-size:11px;letter-spacing:.1em;font-weight:800;color:#c1f2dc}.za-intro h3{margin:6px 0;font-size:22px;color:white}.za-intro p{margin:0;color:#e0eef2}.za-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;position:sticky;top:0;z-index:2;background:#fff}.za-tab,.za-control{border:1px solid #ccdce2;padding:9px 13px;border-radius:7px;background:#fff;color:#1b3f55;font-weight:700;cursor:pointer}.za-tab[aria-selected=true]{background:#087d76;color:white;border-color:#087d76}.za-tools{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 15px;align-items:center}.za-tools input{border:1px solid #cbd9e2;border-radius:7px;padding:10px;min-width:170px;flex:1;font-size:14px}.za-card{border:1px solid #d9e4e9;border-radius:12px;padding:17px;margin:12px 0;background:#fff}.za-card h4{font-size:17px;line-height:1.4;margin:0 0 8px;color:#102c43}.za-answer{display:inline-block;background:#e2f5ed;color:#08604b;padding:5px 10px;border-radius:6px;font-weight:750;margin-bottom:12px}.za-type{font-size:11px;letter-spacing:.04em;font-weight:750;color:#435f79;margin-left:8px}.za-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 12px}.za-pair>div{border-radius:8px;padding:13px;background:#edf2ff;border:1px solid #d8e2f6}.za-pair>div+div{background:#e8f6f2;border-color:#c7e7da}.za-label{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.065em;color:#4a6578;margin-bottom:6px}.za-pair strong{display:block;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.za-evidence{border-left:4px solid #158d83;background:#f1f7f7;padding:11px 14px;border-radius:4px;margin:12px 0;line-height:1.65}.za-review mark{background:#ffde7d;color:#253342;font-weight:750;padding:1px 2px;border-radius:3px}.za-method{margin-top:12px;padding:10px 12px;background:#f7f9fc;border-radius:7px}.za-card details{margin-top:10px}.za-card summary{color:#08786c;font-weight:700;cursor:pointer}.za-full{white-space:normal;background:#f7f9fc;padding:10px;margin-top:8px;border-radius:6px}.za-vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.za-word{border:1px solid #dbe6ed;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:55px}.za-word strong{font-size:15px;overflow-wrap:anywhere}.za-no{font-size:11px;font-weight:700;color:#617e8e;margin-right:8px}.za-uz{grid-column:1/-1;background:#eaf6f0;color:#12634d;font-weight:650;padding:8px;border-radius:6px}.za-translate{border:1px solid #bcd6d0;color:#08756b;background:#fff;padding:6px 10px;border-radius:6px;font-weight:bold;cursor:pointer}.za-warning{background:#fff3dc;color:#78511c;padding:9px 12px;border-radius:6px;margin:12px 0}.za-caption{color:#5d7280;font-size:12px}.za-test-title{font-size:12px;color:#425d75;font-weight:650}.za-finished #qPane .za-lock{pointer-events:none}@media(max-width:600px){.za-pair,.za-vgrid{grid-template-columns:1fr}.za-card{padding:12px}.revbox{padding:10px!important}.topbar-right{gap:4px!important}#zaExplanationBtn{font-size:11px;padding:6px}.submit-btn{padding:6px 9px!important;font-size:11px!important}.za-intro h3{font-size:18px}}
+
+
+/* Academy header */
+.topbar{height:auto;min-height:56px;gap:8px;padding:8px 18px;flex-wrap:wrap}
+.za-academy-brand{display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.2;text-align:left;color:#172b4d}
+.za-academy-brand strong{font-size:16px;font-weight:800;letter-spacing:-.15px}
+.za-academy-brand a{color:#087a78;font-size:13px;font-weight:700;text-decoration:none;width:fit-content}
+.za-academy-brand a:hover{text-decoration:underline}
+.za-academy-brand a:focus-visible{outline:2px solid #087a78;outline-offset:3px}
+@media(max-width:600px){.topbar{padding:8px 10px;align-items:flex-start}.za-academy-brand strong{font-size:14px}.topbar-right{gap:6px;flex-wrap:wrap}.topbar-right button{padding:7px 9px;font-size:12px}}
+
+.za-review [hidden]{display:none!important}.za-pair strong{overflow-wrap:anywhere}.za-card .za-source-q{font-size:13px;color:#475569;margin:7px 0 12px;line-height:1.5}.za-review .za-notice{padding:12px;border:1px solid #ecd4a5;background:#fff8e8;color:#805512;border-radius:9px;margin:12px 0}.za-vgrid .za-word{min-width:0}.za-review .za-evidence{white-space:normal}.za-academy-brand a{color:#12645c}.za-full{line-height:1.6}.za-method p{line-height:1.6}@media(max-width:650px){.topbar{padding:8px}.topbar-right{gap:6px;flex-wrap:wrap}.za-academy-brand{font-size:12px}.za-pair{grid-template-columns:1fr!important}.za-vgrid{grid-template-columns:1fr!important}.za-review .za-tabs{flex-wrap:wrap}}</style></head>
+<body>
+
+
+<div class="topbar">
+<div class="topbar-left za-academy-brand"><strong>English Academy | Zuxriddin</strong><a href="https://t.me/englishzuxriddin" rel="noopener noreferrer" target="_blank">🔗 @englishzuxriddin</a></div>
+<div class="topbar-right">
+<div class="timer" id="timerBox"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span id="timerTxt">00:00</span></div>
+<button class="submit-btn" onclick="openReview()">Check Answers</button>
+</div>
+</div>
+<div class="part-hdr"><strong>Reading Passage 3</strong><span>You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.</span></div>
+<div class="split" id="splitWrap">
+<div class="left" id="passagePane">
+<h2>The Fruit Book</h2>
+<div class="subtitle">A scientist who wrote a book for people who cannot read — and changed how Amazonian farmers value their trees.</div>
+<div class="paragraph-block"><p>It’s not every scientist who writes books for people who can’t read. And how many scientists want their books to look as dog-eared as possible? But Patricia Shanley, an ethnobotanist, wanted to give something back. After the poorest people of the Amazon allowed her to study their land and its ecology, she turned her research findings into a picture book that tells the local people how to get a good return on their trees without succumbing to the lure of a quick buck from a logging company. It has proved a big success.</p></div>
+<div class="paragraph-block"><p><span class="para-letter">A</span> The book is called Fruit Trees and Useful Plants in the Lives of Amazonians, but is better known simply as the ‘fruit book’. The second edition was produced at the request of politicians in western Amazonia. Its blend of hard science and local knowledge on the use and trade of 35 native forest species has been so well received (and well used) that no less a dignitary than Brazil’s environment minister, Marina Silva, has written the foreword. ‘There is nothing else like the Shanley book,’ says Adalberto Verrisimo, director of the Institute of People and the Environment of the Amazon. ‘It gives science back to the poor, to the people who really need it.’</p></div>
+<div class="paragraph-block"><p><span class="para-letter">B</span> Shanley’s work on the book began a decade ago, with a plea for help from the Rural Workers’ Union of Paragominas, a Brazilian town whose prosperity is based on exploitation of timber. The union realised that logging companies would soon be knocking on the doors of the caboclos, peasant farmers living on the Rio Capim, an Amazon tributary in the Brazilian state of Para. Isolated and illiterate, the caboclos would have little concept of the true value of their trees; communities downstream had already sold off large blocks of forest for a pittance. ‘What they wanted to know was how valuable the forests were,’ recalls Shanley, then a researcher in the area for the Massachusetts-based Woods Hole Research Centre.</p></div>
+<div class="paragraph-block"><p><span class="para-letter">C</span> The Rural Workers’ Union wanted to know whether harvesting wild fruits would make economic sense in the Rio Capim. ‘There was a lot of interest in trading non-timber forest products (NTFPs),’ Shanley says. At the time, environmental groups and green-minded businesses were promoting the idea. This was the view presented in a seminal paper, Valuation of an Amazonian Rainforest, published in Nature in 1989. The researchers had calculated that revenues from the sale of fruits could far exceed those from a one-off sale of trees to loggers. ‘The union was keen to discover whether it made more sense conserving the forest for subsistence use and the possible sale of fruit, game and medicinal plants, than selling trees for timber,’ says Shanley. Whether it would work for the caboclos was far from clear.</p></div>
+<div class="paragraph-block"><p><span class="para-letter">D</span> Although Shanley had been invited to work in the Rio Capim, some caboclos were suspicious. ‘When Patricia asked if she could study my forest,’ says Joao Fernando Moreira Brito, ‘my neighbours said she was a foreigner who’d come to rob me of my trees.’ In the end, Moreira Brito, or Mangueira as he is known, welcomed Shanley and worked on her study. His land, an hour’s walk from the Rio Capim, is almost entirely covered with primary forest. A study of this and other tracts of forest selected by the communities enabled Shanley to identify three trees, found throughout the Amazon, whose fruit was much favoured by the caboclos: bacuri (Platonia insignis), uxi (Endopleura uchi) and piquia (Caryocar villosum). The caboclos used their fruits, extracted oils, and knew what sort of wildlife they attracted. But, in the face of aggressive tactics from the logging companies, they had no measure of the trees’ financial worth. The only way to find out, Shanley decided, was to start from scratch with a scientific study. ‘From a scientific point of view, hardly anything was known about these trees,’ she says. But six years of field research yielded a mass of data on their flowering and fruiting behaviour. During 1993 and 1994, 30 families weighed everything they used from the forest — game, fruit, fibre, medicinal plants — and documented its source.</p></div>
+<div class="paragraph-block"><p><span class="para-letter">E</span> After three logging sales and a major fire in 1997, the researchers were also able to study the ecosystem’s reaction to logging and disturbance. They carried out a similar, though less exhaustive, study in 1999, this time with 15 families. The changes were striking. Average annual household consumption of forest fruit had fallen from 89 to 28 kilogrammes between 1993 and 1999. ‘What we found,’ says Shanley, ‘was that fruit collection could coexist with a certain amount of logging, but after the forest fire it dropped dramatically.’ Over the same period, fibre use also dropped from around 20 to 4 kilogrammes. The fire and logging also changed the nature of the caboclo diet. In 1993 most households ate game two or three times a month. By 1999 some were fortunate if they ate game more than two or three times a year.</p></div>
+<div class="paragraph-block"><p><span class="para-letter">F</span> The loss of certain species of tree was especially significant. Shanley’s team persuaded local hunters to weigh their catch, noting the trees under which the animals were caught. Over the year, they trapped five species of game averaging 232 kilogrammes under piquia trees. Under copaiba, they caught just two species averaging 63 kilogrammes; and under uxi, four species weighing 38 kilogrammes. At last, the team was getting a handle on which trees were worth keeping, and which could reasonably be sold. ‘This showed that selling piquia trees to loggers for a few dollars made little sense,’ explains Shanley. ‘Their local value lies in providing a prized fruit, as well as flowers which attract more game than any other species.’</p></div>
+<div class="paragraph-block"><p><span class="para-letter">G</span> As a result of these studies, Shanley had to tell the Rural Workers’ Union of Paragominas that the Nature thesis could not be applied wholesale to their community — harvesting NTFPs would not always yield more than timber sales. Fruiting patterns of trees such as uxi were unpredictable, for example. In 1994, one household collected 3,654 uxi fruits; the following year, none at all.</p></div>
+<div class="paragraph-block"><p><span class="para-letter">H</span> This is not to say that wild fruit trees were unimportant. On the contrary, argues Shanley, they are critical for subsistence, something that is often ignored in much of the current research on NTFPs, which tends to focus on their commercial potential. Geography was another factor preventing the Rio Capim caboclos from establishing a serious trade in wild fruit: villagers in remote areas could not compete with communities collecting NTFPs close to urban markets, although they could sell them to passing river boats.</p></div>
+<div class="paragraph-block"><p><span class="para-letter">I</span> But Shanley and her colleagues decided to do more than just report their results to the union. Together with two of her research colleagues, Shanley wrote the fruit book. This, the Bible and a publication on medicinal plants co-authored by Shanley and designed for people with minimal literacy skills are about the only books you will see along this stretch of the Rio Capim. The first print ran to only 3,000 copies, but the fruit book has been remarkably influential, and is used by colleges, peasant unions, industries and the caboclos themselves. Its success is largely due to the fact that people with poor literacy skills can understand much of the information it contains about the non-timber forest products, thanks to its illustrations, anecdotes, stories and songs. ‘The book doesn’t tell people what to do,’ says Shanley, ‘but it does provide them with choices.’ The caboclos who have used the book now have a much better understanding of which trees to sell to the loggers, and which to protect.</p></div>
+</div>
+<div class="handle" id="dragHandle"></div>
+<div class="right" id="qPane">
+<h3>Questions 27–32</h3>
+<div class="instr">Reading Passage 3 has nine paragraphs, <b>A–I</b>.<br/>
+      Which paragraph contains the following information?<br/>
+      Select the correct letter, <b>A–I</b>.
+    </div>
+<div class="match-row tfng-row qblock" id="qb-27">
+<div class="qnum">27</div>
+<div class="person">a description of Shanley’s initial data collection</div>
+<select aria-label="Question 27" class="q-select answer-select" data-q="q27">
+<option value="">—</option><option value="A">A — Paragraph A</option><option value="B">B — Paragraph B</option><option value="C">C — Paragraph C</option><option value="D">D — Paragraph D</option><option value="E">E — Paragraph E</option><option value="F">F — Paragraph F</option><option value="G">G — Paragraph G</option><option value="H">H — Paragraph H</option><option value="I">I — Paragraph I</option>
+</select>
+</div>
+<div class="match-row tfng-row qblock" id="qb-28">
+<div class="qnum">28</div>
+<div class="person">why a government official also contributes to the book</div>
+<select aria-label="Question 28" class="q-select answer-select" data-q="q28">
+<option value="">—</option><option value="A">A — Paragraph A</option><option value="B">B — Paragraph B</option><option value="C">C — Paragraph C</option><option value="D">D — Paragraph D</option><option value="E">E — Paragraph E</option><option value="F">F — Paragraph F</option><option value="G">G — Paragraph G</option><option value="H">H — Paragraph H</option><option value="I">I — Paragraph I</option>
+</select>
+</div>
+<div class="match-row tfng-row qblock" id="qb-29">
+<div class="qnum">29</div>
+<div class="person">reasons why the community asked Shanley to conduct the research</div>
+<select aria-label="Question 29" class="q-select answer-select" data-q="q29">
+<option value="">—</option><option value="A">A — Paragraph A</option><option value="B">B — Paragraph B</option><option value="C">C — Paragraph C</option><option value="D">D — Paragraph D</option><option value="E">E — Paragraph E</option><option value="F">F — Paragraph F</option><option value="G">G — Paragraph G</option><option value="H">H — Paragraph H</option><option value="I">I — Paragraph I</option>
+</select>
+</div>
+<div class="match-row tfng-row qblock" id="qb-30">
+<div class="qnum">30</div>
+<div class="person">reference to the starting point of her research</div>
+<select aria-label="Question 30" class="q-select answer-select" data-q="q30">
+<option value="">—</option><option value="A">A — Paragraph A</option><option value="B">B — Paragraph B</option><option value="C">C — Paragraph C</option><option value="D">D — Paragraph D</option><option value="E">E — Paragraph E</option><option value="F">F — Paragraph F</option><option value="G">G — Paragraph G</option><option value="H">H — Paragraph H</option><option value="I">I — Paragraph I</option>
+</select>
+</div>
+<div class="match-row tfng-row qblock" id="qb-31">
+<div class="qnum">31</div>
+<div class="person">two factors that alter food consumption patterns</div>
+<select aria-label="Question 31" class="q-select answer-select" data-q="q31">
+<option value="">—</option><option value="A">A — Paragraph A</option><option value="B">B — Paragraph B</option><option value="C">C — Paragraph C</option><option value="D">D — Paragraph D</option><option value="E">E — Paragraph E</option><option value="F">F — Paragraph F</option><option value="G">G — Paragraph G</option><option value="H">H — Paragraph H</option><option value="I">I — Paragraph I</option>
+</select>
+</div>
+<div class="match-row tfng-row qblock" id="qb-32">
+<div class="qnum">32</div>
+<div class="person">why the book is successful</div>
+<select aria-label="Question 32" class="q-select answer-select" data-q="q32">
+<option value="">—</option><option value="A">A — Paragraph A</option><option value="B">B — Paragraph B</option><option value="C">C — Paragraph C</option><option value="D">D — Paragraph D</option><option value="E">E — Paragraph E</option><option value="F">F — Paragraph F</option><option value="G">G — Paragraph G</option><option value="H">H — Paragraph H</option><option value="I">I — Paragraph I</option>
+</select>
+</div>
+<h3 style="margin-top:26px">Questions 33–40</h3>
+<div class="instr">Complete the summary below.<br/>
+      Choose <b>NO MORE THAN THREE WORDS</b> from the passage for each answer.
+    </div>
+<div class="summary-box">
+<h4 style="text-align:center;margin-bottom:12px">Findings of the Rio Capim study</h4>
+<div style="line-height:2.55">
+<div>Forest fire has caused local villagers to consume less:</div>
+<div style="margin-left:20px">
+<span class="inline-qnum" id="qb-33">33</span>
+<input autocomplete="off" class="word-input answer-input" data-q="q33" placeholder="33" type="text"/>
+</div>
+<div style="margin-left:20px">
+<span class="inline-qnum" id="qb-34">34</span>
+<input autocomplete="off" class="word-input answer-input" data-q="q34" placeholder="34" type="text"/>
+</div>
+<div style="margin-left:20px">game</div>
+<p style="line-height:2.55;margin-top:12px">
+          There is the least amount of game hunted under
+          <span class="inline-qnum" id="qb-35">35</span>
+<input autocomplete="off" class="word-input answer-input" data-q="q35" placeholder="35" type="text"/>,
+          and its fruit yield is also
+          <span class="inline-qnum" id="qb-36">36</span>
+<input autocomplete="off" class="word-input answer-input" data-q="q36" placeholder="36" type="text"/>.
+          Thus, it is more reasonable to keep
+          <span class="inline-qnum" id="qb-37">37</span>
+<input autocomplete="off" class="word-input answer-input" data-q="q37" placeholder="37" type="text"/>.
+          All the trees can also be used for
+          <span class="inline-qnum" id="qb-38">38</span>
+<input autocomplete="off" class="word-input answer-input" data-q="q38" placeholder="38" type="text"/>
+          besides being sold to loggers. However, this is often ignored, because most research usually focuses on the
+          <span class="inline-qnum" id="qb-39">39</span>
+<input autocomplete="off" class="word-input answer-input" data-q="q39" placeholder="39" type="text"/>
+          of the trees.
+        </p>
+<p style="line-height:2.55">
+          The purpose of the book: to give information about
+          <span class="inline-qnum" id="qb-40">40</span>
+<input autocomplete="off" class="word-input answer-input" data-q="q40" placeholder="40" type="text"/>.
+        </p>
+</div>
+</div>
+</div>
+</div>
+<div class="bot"><div class="bot-left" id="dotsBar"></div><div class="navbtns"><button class="nav" id="btnPrev" onclick="navQ(-1)">←</button><button class="nav" id="btnNext" onclick="navQ(1)">→</button></div></div>
+<div class="ctx-menu" id="ctxMenu">
+<div class="ctx-item" id="ctxHL" onclick="doHighlight()">🖊  Highlight</div>
+<div class="ctx-sep" id="ctxSep1"></div>
+<div class="ctx-item" id="ctxNote" onclick="openNoteDialog()">📝  Note</div>
+<div class="ctx-sep" id="ctxSep2" style="display:none"></div>
+<div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑  Clear</div>
+</div>
+<div class="note-dialog" id="noteDialog"><div class="note-box"><h4>📝 Add Note</h4><textarea id="noteText" placeholder="Type your note here…"></textarea><div class="note-btns"><button class="note-cancel" onclick="closeNote()">Cancel</button><button class="note-save" onclick="saveNote()">Save Note</button></div></div></div>
+<div class="overlay" id="overlay"><div class="revbox"><h2>📋 Test Results</h2><div class="scorecard" id="scoreCard"></div><div id="revItems"></div><button class="close-btn" onclick="closeReview()">✕ Close</button></div></div>
+<script>
+const CORRECT={
+  "q27": "D",
+  "q28": "A",
+  "q29": "C",
+  "q30": "B",
+  "q31": "E",
+  "q32": "I",
+  "q33": "forest fruit",
+  "q34": "fibre",
+  "q35": "uxi",
+  "q36": "unpredictable",
+  "q37": "piquia trees",
+  "q38": "subsistence use",
+  "q39": "commercial potential",
+  "q40": "non-timber forest products"
+};
+const ACCEPT={
+  "q33": [
+    "forest fruit",
+    "fruit"
+  ],
+  "q37": [
+    "piquia trees",
+    "piquia"
+  ],
+  "q38": [
+    "subsistence use",
+    "subsistence"
+  ],
+  "q40": [
+    "non-timber forest products",
+    "NTFPs",
+    "ntfps"
+  ]
+};
+const EXPLAIN={
+  "q27": "Paragraph D says that during 1993 and 1994, 30 families weighed everything they used from the forest and documented its source.",
+  "q28": "Paragraph A states that Brazil’s environment minister, Marina Silva, wrote the foreword.",
+  "q29": "Paragraph C explains that the Rural Workers’ Union wanted to know whether harvesting wild fruits made economic sense and whether conservation was more worthwhile than timber sales.",
+  "q30": "Paragraph B says Shanley’s work began with a plea for help from the Rural Workers’ Union of Paragominas.",
+  "q31": "Paragraph E explains that fire and logging changed consumption of forest fruit, fibre and game.",
+  "q32": "Paragraph I says the book succeeds because people with poor literacy skills can understand it through illustrations, anecdotes, stories and songs.",
+  "q33": "Average annual household consumption of forest fruit fell from 89 to 28 kilogrammes.",
+  "q34": "Fibre use dropped from around 20 to 4 kilogrammes.",
+  "q35": "Under uxi trees, hunters caught game weighing only 38 kilogrammes, the lowest amount listed.",
+  "q36": "Paragraph G says fruiting patterns of trees such as uxi were unpredictable.",
+  "q37": "Selling piquia trees for a few dollars made little sense because of their valuable fruit and the game their flowers attract.",
+  "q38": "Paragraph H says wild fruit trees are critical for subsistence.",
+  "q39": "Research on NTFPs often focuses on their commercial potential.",
+  "q40": "Paragraph I says the book contains information about non-timber forest products."
+};
+const Q_IDS=["q27", "q28", "q29", "q30", "q31", "q32", "q33", "q34", "q35", "q36", "q37", "q38", "q39", "q40"];
+const Q_LABELS=["27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40"];
+const QTEXT={
+  "q27": "a description of Shanley’s initial data collection",
+  "q28": "why a government official also contributes to the book",
+  "q29": "reasons why the community asked Shanley to conduct the research",
+  "q30": "reference to the starting point of her research",
+  "q31": "two factors that alter food consumption patterns",
+  "q32": "why the book is successful",
+  "q33": "Forest fire caused villagers to consume less _____.",
+  "q34": "Forest fire caused villagers to consume less _____.",
+  "q35": "The least amount of game was hunted under _____.",
+  "q36": "Its fruit yield is also _____.",
+  "q37": "It is more reasonable to keep _____.",
+  "q38": "All the trees can also be used for _____ besides being sold to loggers.",
+  "q39": "Most research usually focuses on the _____ of the trees.",
+  "q40": "The book gives information about _____."
+};
+const answers={};
+let currentQ=0;
+
+function normalizeAnswer(v){return String(v||'').trim().toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ');}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function answersMatch(id,user){
+ const u=normalizeAnswer(user); if(!u)return false;
+ const list=ACCEPT[id]||[CORRECT[id]];
+ return list.some(x=>normalizeAnswer(x)===u);
+}
+function setCurrent(id){const i=Q_IDS.indexOf(id);if(i>=0){currentQ=i;renderDots();}}
+function isAnswered(id){return normalizeAnswer(answers[id])!=='';}
+
+document.querySelectorAll('.answer-select').forEach(el=>{
+ el.addEventListener('change',()=>{answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+ el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+document.querySelectorAll('.answer-input').forEach(el=>{
+ el.addEventListener('input',()=>{answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+ el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+
+function renderDots(){
+ let d='<span class="plabel">Passage 3</span>';
+ Q_IDS.forEach((id,i)=>{d+=`<div class="dot ${isAnswered(id)?'ans':''} ${i===currentQ?'cur':''}" onclick="jumpToQ(${i})">${Q_LABELS[i]}</div>`;});
+ document.getElementById('dotsBar').innerHTML=d;
+ document.getElementById('btnPrev').disabled=currentQ===0;
+ document.getElementById('btnNext').disabled=currentQ===Q_IDS.length-1;
+}
+function jumpToQ(i){
+ currentQ=Math.max(0,Math.min(Q_IDS.length-1,i));
+ const n=Q_LABELS[currentQ], el=document.getElementById('qb-'+n);
+ if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+ const inp=document.querySelector(`[data-q="q${n}"]`); if(inp&&inp.focus)inp.focus();
+ renderDots();
+}
+function navQ(dir){jumpToQ(currentQ+dir);}
+
+// Highlight + notes
+const ctxMenu=document.getElementById('ctxMenu');let savedRange=null,clickedHL=null;
+function show(id){document.getElementById(id).style.display='';} function hide(id){document.getElementById(id).style.display='none';}
+function showMenu(e){ctxMenu.style.left=e.pageX+'px';ctxMenu.style.top=e.pageY+'px';ctxMenu.classList.add('show');}
+function onMU(e){
+ if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName))return;
+ const sel=window.getSelection(),txt=sel?sel.toString().trim():'',hlT=e.target.closest('.hl-yellow,.hl-note');
+ if(txt.length>0){savedRange=sel.getRangeAt(0).cloneRange();clickedHL=null;show('ctxHL');show('ctxSep1');show('ctxNote');hide('ctxSep2');hide('ctxClear');showMenu(e);e.stopPropagation();}
+ else if(hlT){clickedHL=hlT;savedRange=null;hide('ctxHL');hide('ctxSep1');hide('ctxNote');show('ctxSep2');show('ctxClear');showMenu(e);e.stopPropagation();}
+}
+document.getElementById('passagePane').addEventListener('mouseup',onMU);
+document.getElementById('qPane').addEventListener('mouseup',onMU);
+document.addEventListener('mousedown',e=>{if(!ctxMenu.contains(e.target))ctxMenu.classList.remove('show');});
+function wrapRange(cls,note){if(!savedRange)return;try{const sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;savedRange.surroundContents(sp);}catch(err){const f=savedRange.extractContents(),sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;sp.appendChild(f);savedRange.insertNode(sp);}window.getSelection().removeAllRanges();savedRange=null;}
+function doHighlight(){ctxMenu.classList.remove('show');wrapRange('hl-yellow',null);}
+function openNoteDialog(){ctxMenu.classList.remove('show');document.getElementById('noteText').value='';document.getElementById('noteDialog').classList.add('show');}
+function closeNote(){document.getElementById('noteDialog').classList.remove('show');savedRange=null;}
+function saveNote(){const v=document.getElementById('noteText').value.trim();if(!v||!savedRange){closeNote();return;}wrapRange('hl-note',v);closeNote();}
+function doClear(){ctxMenu.classList.remove('show');if(!clickedHL)return;const p=clickedHL.parentNode;while(clickedHL.firstChild)p.insertBefore(clickedHL.firstChild,clickedHL);p.removeChild(clickedHL);clickedHL=null;}
+
+// Draggable divider
+(function(){
+ const handle=document.getElementById('dragHandle');let dragging=false,startX=0,startW=0;
+ handle.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startW=document.getElementById('passagePane').offsetWidth;handle.classList.add('active');document.body.style.cursor='col-resize';document.body.style.userSelect='none';e.preventDefault();});
+ document.addEventListener('mousemove',e=>{if(!dragging)return;const total=document.getElementById('splitWrap').offsetWidth-handle.offsetWidth;let w=Math.max(240,Math.min(total-280,startW+(e.clientX-startX)));const p=document.getElementById('passagePane');p.style.width=w+'px';p.style.minWidth=w+'px';});
+ document.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;handle.classList.remove('active');document.body.style.cursor='';document.body.style.userSelect='';});
+})();
+
+function startTest(){startTimer();}
+let secs=0,timerStarted=false,timerStopped=false,timerInterval=null;
+function renderTimer(){const mins=Math.floor(secs/60),seconds=secs%60;document.getElementById('timerTxt').textContent=String(mins).padStart(2,'0')+':'+String(seconds).padStart(2,'0');}
+function startTimer(){if(timerStarted||timerStopped)return;timerStarted=true;renderTimer();timerInterval=setInterval(()=>{secs++;renderTimer();},1000);}
+function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}timerStarted=false;timerStopped=true;}
+
+function openReview(){
+ stopTimer();
+ let score=0, items='';
+ Q_IDS.forEach(id=>{
+   const user=answers[id]||'', ok=answersMatch(id,user);
+   if(ok)score++;
+   items+=`<div class="ritem"><div class="rlabel">Question ${id.slice(1)}</div><div style="margin-bottom:5px">${escapeHTML(QTEXT[id])}</div><div>Your answer: <b>${escapeHTML(user||'—')}</b> &nbsp; ${ok?'<span class="ok-lbl">✓ Correct</span>':'<span class="bad-lbl">✗ Incorrect</span> &nbsp; Correct: <b>'+escapeHTML(CORRECT[id])+'</b>'}</div><div class="explain-box"><b>Explanation:</b> ${escapeHTML(EXPLAIN[id]||'')}</div></div>`;
+ });
+ document.getElementById('scoreCard').innerHTML=`<div class="band">${score} / ${Q_IDS.length}</div><div><b>Correct answers:</b> ${score} &nbsp; | &nbsp; <b>Time:</b> ${document.getElementById('timerTxt').textContent}</div>`;
+ document.getElementById('revItems').innerHTML=items;
+ document.getElementById('overlay').classList.add('on');
+}
+function closeReview(){document.getElementById('overlay').classList.remove('on');}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeReview();});
+renderDots();
+</script>
+<section class="za-review" hidden="" id="zaReview"><div class="za-intro"><small>IELTS READING REVIEW</small><h3>The Fruit Book</h3><p>14 savol tahlili · 50 ta matndan olingan so‘z va ibora · O‘zbekcha izoh</p><p id="zaElapsed"></p></div><div class="za-tabs" role="tablist"><button aria-selected="true" class="za-tab" data-za-tab="analysis" type="button">Answer analysis · 14</button><button aria-selected="false" class="za-tab" data-za-tab="words" type="button">Vocabulary · 50</button><button aria-selected="false" class="za-tab" data-za-tab="results" type="button">Test results</button></div><section data-za-panel="analysis"><p class="za-caption">Savol va javob variantidagi kalit mazmunni matndagi aniq ifoda bilan solishtiring. NOT GIVEN uchun ko‘rsatilgan jumla faqat izlash yo‘nalishi.</p><article class="za-card" data-question="q27"><h4>Question 27 · Section D</h4><span class="za-answer">Source answer: D</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">a description of Shanley’s initial data collection</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>initial data collection</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>30 families weighed everything they used from the forest</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section D</span>During 1993 and 1994, <mark>30 families weighed everything they used from the forest</mark> — game, fruit, fibre, medicinal plants — and documented its source.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>D bo‘limida birinchi o‘lchov: 30 oila mahsulotlarni tortib, manbasini yozgan.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section D</summary><div class="za-full">D Although Shanley had been invited to work in the Rio Capim, some caboclos were suspicious. ‘When Patricia asked if she could study my forest,’ says Joao Fernando Moreira Brito, ‘my neighbours said she was a foreigner who’d come to rob me of my trees.’ In the end, Moreira Brito, or Mangueira as he is known, welcomed Shanley and worked on her study. His land, an hour’s walk from the Rio Capim, is almost entirely covered with primary forest. A study of this and other tracts of forest selected by the communities enabled Shanley to identify three trees, found throughout the Amazon, whose fruit was much favoured by the caboclos: bacuri (Platonia insignis), uxi (Endopleura uchi) and piquia (Caryocar villosum). The caboclos used their fruits, extracted oils, and knew what sort of wildlife they attracted. But, in the face of aggressive tactics from the logging companies, they had no measure of the trees’ financial worth. The only way to find out, Shanley decided, was to start from scratch with a scientific study. ‘From a scientific point of view, hardly anything was known about these trees,’ she says. But six years of field research yielded a mass of data on their flowering and fruiting behaviour. During 1993 and 1994, <mark>30 families weighed everything they used from the forest</mark> — game, fruit, fibre, medicinal plants — and documented its source.</div></details></article><article class="za-card" data-question="q28"><h4>Question 28 · Section A</h4><span class="za-answer">Source answer: A</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">why a government official also contributes to the book</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>government official also contributes</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>has written the foreword</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section A</span>Its blend of hard science and local knowledge on the use and trade of 35 native forest species has been so well received (and well used) that no less a dignitary than Brazil’s environment minister, Marina Silva, <mark>has written the foreword</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>A da vazir kitob ilmiy va mahalliy bilimni muvaffaqiyatli birlashtirgani sabab so‘zboshi yozgani keltiriladi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section A</summary><div class="za-full">A The book is called Fruit Trees and Useful Plants in the Lives of Amazonians, but is better known simply as the ‘fruit book’. The second edition was produced at the request of politicians in western Amazonia. Its blend of hard science and local knowledge on the use and trade of 35 native forest species has been so well received (and well used) that no less a dignitary than Brazil’s environment minister, Marina Silva, <mark>has written the foreword</mark>. ‘There is nothing else like the Shanley book,’ says Adalberto Verrisimo, director of the Institute of People and the Environment of the Amazon. ‘It gives science back to the poor, to the people who really need it.’</div></details></article><article class="za-card" data-question="q29"><h4>Question 29 · Section C</h4><span class="za-answer">Source answer: C</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">reasons why the community asked Shanley to conduct the research</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>reasons why the community asked</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>whether harvesting wild fruits would make economic sense</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section C</span>C The Rural Workers’ Union wanted to know <mark>whether harvesting wild fruits would make economic sense</mark> in the Rio Capim.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>C da jamoa meva yig‘ish daraxt sotishdan foydalimi deb bilishni istagan.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section C</summary><div class="za-full">C The Rural Workers’ Union wanted to know <mark>whether harvesting wild fruits would make economic sense</mark> in the Rio Capim. ‘There was a lot of interest in trading non-timber forest products (NTFPs),’ Shanley says. At the time, environmental groups and green-minded businesses were promoting the idea. This was the view presented in a seminal paper, Valuation of an Amazonian Rainforest, published in Nature in 1989. The researchers had calculated that revenues from the sale of fruits could far exceed those from a one-off sale of trees to loggers. ‘The union was keen to discover whether it made more sense conserving the forest for subsistence use and the possible sale of fruit, game and medicinal plants, than selling trees for timber,’ says Shanley. Whether it would work for the caboclos was far from clear.</div></details></article><article class="za-card" data-question="q30"><h4>Question 30 · Section B</h4><span class="za-answer">Source answer: B</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">reference to the starting point of her research</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>starting point</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>with a plea for help</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section B</span>B Shanley’s work on the book began a decade ago, <mark>with a plea for help</mark> from the Rural Workers’ Union of Paragominas, a Brazilian town whose prosperity is based on exploitation of timber.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>B da tadqiqot kasaba uyushmasining yordam so‘rovidan boshlangani aytilgan.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section B</summary><div class="za-full">B Shanley’s work on the book began a decade ago, <mark>with a plea for help</mark> from the Rural Workers’ Union of Paragominas, a Brazilian town whose prosperity is based on exploitation of timber. The union realised that logging companies would soon be knocking on the doors of the caboclos, peasant farmers living on the Rio Capim, an Amazon tributary in the Brazilian state of Para. Isolated and illiterate, the caboclos would have little concept of the true value of their trees; communities downstream had already sold off large blocks of forest for a pittance. ‘What they wanted to know was how valuable the forests were,’ recalls Shanley, then a researcher in the area for the Massachusetts-based Woods Hole Research Centre.</div></details></article><article class="za-card" data-question="q31"><h4>Question 31 · Section E</h4><span class="za-answer">Source answer: E</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">two factors that alter food consumption patterns</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>two factors that alter food consumption</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>The fire and logging also changed the nature of the caboclo diet</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section E</span><mark>The fire and logging also changed the nature of the caboclo diet</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>E: fire va logging ikki sabab, diet esa iste’mol tartibi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section E</summary><div class="za-full">E After three logging sales and a major fire in 1997, the researchers were also able to study the ecosystem’s reaction to logging and disturbance. They carried out a similar, though less exhaustive, study in 1999, this time with 15 families. The changes were striking. Average annual household consumption of forest fruit had fallen from 89 to 28 kilogrammes between 1993 and 1999. ‘What we found,’ says Shanley, ‘was that fruit collection could coexist with a certain amount of logging, but after the forest fire it dropped dramatically.’ Over the same period, fibre use also dropped from around 20 to 4 kilogrammes. <mark>The fire and logging also changed the nature of the caboclo diet</mark>. In 1993 most households ate game two or three times a month. By 1999 some were fortunate if they ate game more than two or three times a year.</div></details></article><article class="za-card" data-question="q32"><h4>Question 32 · Section I</h4><span class="za-answer">Source answer: I</span> <span class="za-type">Heading · asosiy g‘oya</span><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>why the book is successful</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>people with poor literacy skills can understand much of the information</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section I</span>Its success is largely due to the fact that <mark>people with poor literacy skills can understand much of the information</mark> it contains about the non-timber forest products, thanks to its illustrations, anecdotes, stories and songs.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>I: tasvirlar, hikoyalar va qo‘shiqlar savodi kam odamga ham tushunarli qilgan.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section I</summary><div class="za-full">I But Shanley and her colleagues decided to do more than just report their results to the union. Together with two of her research colleagues, Shanley wrote the fruit book. This, the Bible and a publication on medicinal plants co-authored by Shanley and designed for people with minimal literacy skills are about the only books you will see along this stretch of the Rio Capim. The first print ran to only 3,000 copies, but the fruit book has been remarkably influential, and is used by colleges, peasant unions, industries and the caboclos themselves. Its success is largely due to the fact that <mark>people with poor literacy skills can understand much of the information</mark> it contains about the non-timber forest products, thanks to its illustrations, anecdotes, stories and songs. ‘The book doesn’t tell people what to do,’ says Shanley, ‘but it does provide them with choices.’ The caboclos who have used the book now have a much better understanding of which trees to sell to the loggers, and which to protect.</div></details></article><article class="za-card" data-question="q33"><h4>Question 33 · Section E</h4><span class="za-answer">Source answer: forest fruit</span> <span class="za-type">Matndan so‘z olish</span><p class="za-source-q">Forest fire caused villagers to consume less _____.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>consume less</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>consumption of forest fruit had fallen</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section E</span>Average annual household <mark>consumption of forest fruit had fallen</mark> from 89 to 28 kilogrammes between 1993 and 1999.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Fallen = kamaygan; 89 dan 28 kg ga tushgan mahsulot forest fruit.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section E</summary><div class="za-full">E After three logging sales and a major fire in 1997, the researchers were also able to study the ecosystem’s reaction to logging and disturbance. They carried out a similar, though less exhaustive, study in 1999, this time with 15 families. The changes were striking. Average annual household <mark>consumption of forest fruit had fallen</mark> from 89 to 28 kilogrammes between 1993 and 1999. ‘What we found,’ says Shanley, ‘was that fruit collection could coexist with a certain amount of logging, but after the forest fire it dropped dramatically.’ Over the same period, fibre use also dropped from around 20 to 4 kilogrammes. The fire and logging also changed the nature of the caboclo diet. In 1993 most households ate game two or three times a month. By 1999 some were fortunate if they ate game more than two or three times a year.</div></details></article><article class="za-card" data-question="q34"><h4>Question 34 · Section E</h4><span class="za-answer">Source answer: fibre</span> <span class="za-type">Matndan so‘z olish</span><p class="za-source-q">Forest fire caused villagers to consume less _____.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>consume less</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>fibre use also dropped</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section E</span>‘What we found,’ says Shanley, ‘was that fruit collection could coexist with a certain amount of logging, but after the forest fire it dropped dramatically.’ Over the same period, <mark>fibre use also dropped</mark> from around 20 to 4 kilogrammes.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Dropped = kamaygan; ikkinchi mahsulot fibre.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section E</summary><div class="za-full">E After three logging sales and a major fire in 1997, the researchers were also able to study the ecosystem’s reaction to logging and disturbance. They carried out a similar, though less exhaustive, study in 1999, this time with 15 families. The changes were striking. Average annual household consumption of forest fruit had fallen from 89 to 28 kilogrammes between 1993 and 1999. ‘What we found,’ says Shanley, ‘was that fruit collection could coexist with a certain amount of logging, but after the forest fire it dropped dramatically.’ Over the same period, <mark>fibre use also dropped</mark> from around 20 to 4 kilogrammes. The fire and logging also changed the nature of the caboclo diet. In 1993 most households ate game two or three times a month. By 1999 some were fortunate if they ate game more than two or three times a year.</div></details></article><article class="za-card" data-question="q35"><h4>Question 35 · Section F</h4><span class="za-answer">Source answer: uxi</span> <span class="za-type">Matndan so‘z olish</span><p class="za-source-q">The least amount of game was hunted under _____.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>least amount of game</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>under uxi, four species weighing 38 kilogrammes</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section F</span>Under copaiba, they caught just two species averaging 63 kilogrammes; and <mark>under uxi, four species weighing 38 kilogrammes</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>38 kg boshqa keltirilgan miqdorlardan kam, shuning uchun uxi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section F</summary><div class="za-full">F The loss of certain species of tree was especially significant. Shanley’s team persuaded local hunters to weigh their catch, noting the trees under which the animals were caught. Over the year, they trapped five species of game averaging 232 kilogrammes under piquia trees. Under copaiba, they caught just two species averaging 63 kilogrammes; and <mark>under uxi, four species weighing 38 kilogrammes</mark>. At last, the team was getting a handle on which trees were worth keeping, and which could reasonably be sold. ‘This showed that selling piquia trees to loggers for a few dollars made little sense,’ explains Shanley. ‘Their local value lies in providing a prized fruit, as well as flowers which attract more game than any other species.’</div></details></article><article class="za-card" data-question="q36"><h4>Question 36 · Section G</h4><span class="za-answer">Source answer: unpredictable</span> <span class="za-type">Matndan so‘z olish</span><p class="za-source-q">Its fruit yield is also _____.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>fruit yield</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>Fruiting patterns of trees such as uxi were unpredictable</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section G</span><mark>Fruiting patterns of trees such as uxi were unpredictable</mark>, for example.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Meva berish xususiyati yildan yilga keskin farq qilgan; unpredictable.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section G</summary><div class="za-full">G As a result of these studies, Shanley had to tell the Rural Workers’ Union of Paragominas that the Nature thesis could not be applied wholesale to their community — harvesting NTFPs would not always yield more than timber sales. <mark>Fruiting patterns of trees such as uxi were unpredictable</mark>, for example. In 1994, one household collected 3,654 uxi fruits; the following year, none at all.</div></details></article><article class="za-card" data-question="q37"><h4>Question 37 · Section F</h4><span class="za-answer">Source answer: piquia trees</span> <span class="za-type">Matndan so‘z olish</span><p class="za-source-q">It is more reasonable to keep _____.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>more reasonable to keep</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>selling piquia trees to loggers for a few dollars made little sense</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section F</span>‘This showed that <mark>selling piquia trees to loggers for a few dollars made little sense</mark>,’ explains Shanley.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Sotish ma’qul emas degani saqlash ma’qul; piquia ov hayvonlarini ham jalb qiladi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section F</summary><div class="za-full">F The loss of certain species of tree was especially significant. Shanley’s team persuaded local hunters to weigh their catch, noting the trees under which the animals were caught. Over the year, they trapped five species of game averaging 232 kilogrammes under piquia trees. Under copaiba, they caught just two species averaging 63 kilogrammes; and under uxi, four species weighing 38 kilogrammes. At last, the team was getting a handle on which trees were worth keeping, and which could reasonably be sold. ‘This showed that <mark>selling piquia trees to loggers for a few dollars made little sense</mark>,’ explains Shanley. ‘Their local value lies in providing a prized fruit, as well as flowers which attract more game than any other species.’</div></details></article><article class="za-card" data-question="q38"><h4>Question 38 · Section C</h4><span class="za-answer">Source answer: subsistence use</span> <span class="za-type">Matndan so‘z olish</span><p class="za-source-q">All the trees can also be used for _____ besides being sold to loggers.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>can also be used for</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>subsistence use</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section C</span>‘The union was keen to discover whether it made more sense conserving the forest for <mark>subsistence use</mark> and the possible sale of fruit, game and medicinal plants, than selling trees for timber,’ says Shanley.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>C va H da o‘rmon kundalik tirikchilik uchun zarurligi aytilgan.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section C</summary><div class="za-full">C The Rural Workers’ Union wanted to know whether harvesting wild fruits would make economic sense in the Rio Capim. ‘There was a lot of interest in trading non-timber forest products (NTFPs),’ Shanley says. At the time, environmental groups and green-minded businesses were promoting the idea. This was the view presented in a seminal paper, Valuation of an Amazonian Rainforest, published in Nature in 1989. The researchers had calculated that revenues from the sale of fruits could far exceed those from a one-off sale of trees to loggers. ‘The union was keen to discover whether it made more sense conserving the forest for <mark>subsistence use</mark> and the possible sale of fruit, game and medicinal plants, than selling trees for timber,’ says Shanley. Whether it would work for the caboclos was far from clear.</div></details></article><article class="za-card" data-question="q39"><h4>Question 39 · Section H</h4><span class="za-answer">Source answer: commercial potential</span> <span class="za-type">Matndan so‘z olish</span><p class="za-source-q">Most research usually focuses on the _____ of the trees.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>research usually focuses on</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>focus on their commercial potential</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section H</span>On the contrary, argues Shanley, they are critical for subsistence, something that is often ignored in much of the current research on NTFPs, which tends to <mark>focus on their commercial potential</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Focus on bir xil ifoda; daromad olish imkoniyatini anglatadi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section H</summary><div class="za-full">H This is not to say that wild fruit trees were unimportant. On the contrary, argues Shanley, they are critical for subsistence, something that is often ignored in much of the current research on NTFPs, which tends to <mark>focus on their commercial potential</mark>. Geography was another factor preventing the Rio Capim caboclos from establishing a serious trade in wild fruit: villagers in remote areas could not compete with communities collecting NTFPs close to urban markets, although they could sell them to passing river boats.</div></details></article><article class="za-card" data-question="q40"><h4>Question 40 · Section I</h4><span class="za-answer">Source answer: non-timber forest products</span> <span class="za-type">Matndan so‘z olish</span><p class="za-source-q">The book gives information about _____.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>book gives information about</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>information it contains about the non-timber forest products</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section I</span>Its success is largely due to the fact that people with poor literacy skills can understand much of the <mark>information it contains about the non-timber forest products</mark>, thanks to its illustrations, anecdotes, stories and songs.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Contains information = ma’lumot beradi; aynan shu iborani oling.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section I</summary><div class="za-full">I But Shanley and her colleagues decided to do more than just report their results to the union. Together with two of her research colleagues, Shanley wrote the fruit book. This, the Bible and a publication on medicinal plants co-authored by Shanley and designed for people with minimal literacy skills are about the only books you will see along this stretch of the Rio Capim. The first print ran to only 3,000 copies, but the fruit book has been remarkably influential, and is used by colleges, peasant unions, industries and the caboclos themselves. Its success is largely due to the fact that people with poor literacy skills can understand much of the <mark>information it contains about the non-timber forest products</mark>, thanks to its illustrations, anecdotes, stories and songs. ‘The book doesn’t tell people what to do,’ says Shanley, ‘but it does provide them with choices.’ The caboclos who have used the book now have a much better understanding of which trees to sell to the loggers, and which to protect.</div></details></article></section><section data-za-panel="words" hidden=""><div class="za-tools"><input aria-label="Lug‘at qidirish" id="zaVocabSearch" placeholder="Search English / Uzbek" type="search"/><button class="za-control" id="zaRevealAll" type="button">Show all UZ</button><button class="za-control" id="zaHideAll" type="button">Hide all</button></div><div class="za-vgrid"><div class="za-word" data-search="dog-eared varaqlari bukilib eskirgan"><strong><span class="za-no">01</span> dog-eared</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">varaqlari bukilib eskirgan <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="ethnobotanist etnobotanik"><strong><span class="za-no">02</span> ethnobotanist</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">etnobotanik <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="ecology ekologiya"><strong><span class="za-no">03</span> ecology</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ekologiya <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="research findings tadqiqot natijalari"><strong><span class="za-no">04</span> research findings</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">tadqiqot natijalari <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="good return yaxshi daromad"><strong><span class="za-no">05</span> good return</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yaxshi daromad <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="succumbing berilib ketish"><strong><span class="za-no">06</span> succumbing</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">berilib ketish <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="lure joziba"><strong><span class="za-no">07</span> lure</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">joziba <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="quick buck tez pul"><strong><span class="za-no">08</span> quick buck</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">tez pul <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="logging company daraxt kesish kompaniyasi"><strong><span class="za-no">09</span> logging company</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">daraxt kesish kompaniyasi <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="edition nashr"><strong><span class="za-no">10</span> edition</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">nashr <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="at the request of iltimosiga binoan"><strong><span class="za-no">11</span> at the request of</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">iltimosiga binoan <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="blend uyg'unlashma"><strong><span class="za-no">12</span> blend</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">uyg‘unlashma <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="native forest species mahalliy o'rmon turlari"><strong><span class="za-no">13</span> native forest species</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">mahalliy o‘rmon turlari <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="dignitary yuqori martabali shaxs"><strong><span class="za-no">14</span> dignitary</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yuqori martabali shaxs <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="foreword so'zboshi"><strong><span class="za-no">15</span> foreword</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">so‘zboshi <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="plea for help yordam so'rovi"><strong><span class="za-no">16</span> plea for help</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yordam so‘rovi <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="prosperity farovonlik"><strong><span class="za-no">17</span> prosperity</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">farovonlik <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="exploitation foydalanish"><strong><span class="za-no">18</span> exploitation</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">foydalanish <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="timber yog'och"><strong><span class="za-no">19</span> timber</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yog‘och <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="peasant farmers dehqonlar"><strong><span class="za-no">20</span> peasant farmers</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">dehqonlar <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="tributary irmoq"><strong><span class="za-no">21</span> tributary</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">irmoq <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="isolated ajralgan"><strong><span class="za-no">22</span> isolated</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ajralgan <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="illiterate savodsiz"><strong><span class="za-no">23</span> illiterate</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">savodsiz <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="downstream oqimning quyi qismida"><strong><span class="za-no">24</span> downstream</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">oqimning quyi qismida <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="pittance arzimas pul"><strong><span class="za-no">25</span> pittance</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">arzimas pul <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="harvesting yig'ib olish"><strong><span class="za-no">26</span> harvesting</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yig‘ib olish <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="economic sense iqtisodiy jihatdan ma'qul"><strong><span class="za-no">27</span> economic sense</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">iqtisodiy jihatdan ma’qul <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="non-timber forest products yog'ochdan tashqari o'rmon mahsulotlari"><strong><span class="za-no">28</span> non-timber forest products</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yog‘ochdan tashqari o‘rmon mahsulotlari <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="seminal paper asos soluvchi maqola"><strong><span class="za-no">29</span> seminal paper</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">asos soluvchi maqola <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="valuation qiymatni baholash"><strong><span class="za-no">30</span> valuation</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">qiymatni baholash <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="revenues daromadlar"><strong><span class="za-no">31</span> revenues</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">daromadlar <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="exceed oshmoq"><strong><span class="za-no">32</span> exceed</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">oshmoq <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="one-off sale bir martalik savdo"><strong><span class="za-no">33</span> one-off sale</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">bir martalik savdo <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="subsistence use tirikchilik uchun foydalanish"><strong><span class="za-no">34</span> subsistence use</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">tirikchilik uchun foydalanish <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="medicinal plants dorivor o'simliklar"><strong><span class="za-no">35</span> medicinal plants</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">dorivor o‘simliklar <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="suspicious shubhali"><strong><span class="za-no">36</span> suspicious</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">shubhali <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="primary forest birlamchi o'rmon"><strong><span class="za-no">37</span> primary forest</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">birlamchi o‘rmon <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="tracts yer maydonlari"><strong><span class="za-no">38</span> tracts</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yer maydonlari <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="aggressive tactics tajovuzkor usullar"><strong><span class="za-no">39</span> aggressive tactics</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">tajovuzkor usullar <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="financial worth moliyaviy qiymat"><strong><span class="za-no">40</span> financial worth</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">moliyaviy qiymat <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="start from scratch noldan boshlamoq"><strong><span class="za-no">41</span> start from scratch</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">noldan boshlamoq <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="field research joyida tadqiqot"><strong><span class="za-no">42</span> field research</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">joyida tadqiqot <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="yielded natija berdi"><strong><span class="za-no">43</span> yielded</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">natija berdi <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="exhaustive batafsil"><strong><span class="za-no">44</span> exhaustive</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">batafsil <span class="za-caption">· Xatboshi 6</span></div></div><div class="za-word" data-search="household consumption xonadon iste'moli"><strong><span class="za-no">45</span> household consumption</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">xonadon iste’moli <span class="za-caption">· Xatboshi 6</span></div></div><div class="za-word" data-search="coexist birga mavjud bo'lmoq"><strong><span class="za-no">46</span> coexist</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">birga mavjud bo‘lmoq <span class="za-caption">· Xatboshi 6</span></div></div><div class="za-word" data-search="trapped tutib olgan"><strong><span class="za-no">47</span> trapped</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">tutib olgan <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="prized qadrlangan"><strong><span class="za-no">48</span> prized</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">qadrlangan <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="unpredictable oldindan aytib bo'lmaydigan"><strong><span class="za-no">49</span> unpredictable</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">oldindan aytib bo‘lmaydigan <span class="za-caption">· Xatboshi 8</span></div></div><div class="za-word" data-search="commercial potential tijoriy salohiyat"><strong><span class="za-no">50</span> commercial potential</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">tijoriy salohiyat <span class="za-caption">· Xatboshi 9</span></div></div></div></section><section data-za-panel="results" hidden=""><p class="za-caption">Sizning javoblaringiz va manbadagi javob kaliti.</p></section></section><script>
+(function(){
+const overlay=document.getElementById('overlay'), score=document.getElementById('scoreCard'), originalItems=document.getElementById('revItems'), panel=document.getElementById('zaReview'), header=document.querySelector('.topbar-right'), finishBtn=document.querySelector('[onclick="openReview()"]'), btn=document.createElement('button');
+btn.type='button';btn.id='zaExplanationBtn';btn.disabled=true;btn.textContent='🔒 Explanation';btn.title='Finish / Yakunlash tugmasidan keyin ochiladi';header.insertBefore(btn,finishBtn);finishBtn.textContent='Finish / Yakunlash';
+score.after(panel);panel.hidden=true;
+let finished=false,clock=null,deadline=0,started=false;
+const originalReview=openReview;
+const timer=document.getElementById('timerTxt');
+const format=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+let left=1200;timer.textContent=format(left);
+startTimer=function(){if(started||finished)return;started=true;deadline=Date.now()+1200000;clock=setInterval(()=>{left=Math.max(0,Math.ceil((deadline-Date.now())/1000));timer.textContent=format(left);if(left<=180)timer.closest('.timer')?.classList.add('warn');if(left===0)openReview();},250);};
+function tab(name){panel.querySelectorAll('[data-za-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.zaTab===name)));panel.querySelectorAll('[data-za-panel]').forEach(el=>el.hidden=el.dataset.zaPanel!==name);originalItems.hidden=name!=='results';}
+panel.querySelectorAll('[data-za-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.zaTab)));
+function translate(b,show){const el=b.closest('.za-word').querySelector('.za-uz');el.hidden=!show;b.setAttribute('aria-expanded',String(show));b.textContent=show?'Hide':'UZ';}
+panel.querySelectorAll('.za-translate').forEach(b=>b.addEventListener('click',()=>translate(b,b.getAttribute('aria-expanded')!=='true')));
+panel.querySelector('#zaRevealAll').addEventListener('click',()=>panel.querySelectorAll('.za-translate').forEach(b=>translate(b,true)));
+panel.querySelector('#zaHideAll').addEventListener('click',()=>panel.querySelectorAll('.za-translate').forEach(b=>translate(b,false)));
+panel.querySelector('#zaVocabSearch').addEventListener('input',e=>{let t=e.target.value.toLowerCase().trim();panel.querySelectorAll('.za-word').forEach(x=>x.hidden=!x.dataset.search.includes(t));});
+const freeze=()=>{document.querySelectorAll('#qPane input,#qPane select,#qPane textarea,#qPane button').forEach(el=>el.disabled=true);document.querySelectorAll('#qPane [draggable]').forEach(el=>el.draggable=false);document.querySelectorAll('#qPane [contenteditable]').forEach(el=>el.contentEditable='false');document.body.classList.add('za-finished');};
+const q=document.getElementById('qPane');['click','change','input','drop','dragstart','keydown'].forEach(ev=>q.addEventListener(ev,e=>{if(finished&&e.target.closest('input,select,textarea,button,[onclick],[draggable],[contenteditable],.drop-zone,.multi-option,.choice,.option')){e.preventDefault();e.stopImmediatePropagation();}},true));
+const show=()=>{overlay.classList.add('on');panel.hidden=false;tab('analysis');const box=overlay.querySelector('.revbox');if(box)box.scrollTop=0;};
+openReview=function(){if(finished){show();return;}if(!started)return;clearInterval(clock);left=Math.max(0,Math.ceil((deadline-Date.now())/1000));timer.textContent=format(left);originalReview();const correct=originalItems.querySelectorAll('.ok-lbl').length;score.innerHTML='<div style="font-weight:800;font-size:13px;color:#526578">PASSAGE RESULT · NATIJA</div><div class="band">'+correct+' / '+Q_IDS.length+'</div><div style="font-size:13px;color:#526578">'+Math.round(correct/Q_IDS.length*100)+'% · Bu bitta passage natijasi, to‘liq IELTS band emas.</div>';finished=true;timer.textContent=format(left);freeze();btn.disabled=false;btn.textContent='Explanation';btn.title='Review vocabulary and evidence';finishBtn.textContent='View results';panel.querySelector('#zaElapsed').textContent='Time used: '+format(1200-left)+' · Remaining: '+format(left);show();};
+btn.addEventListener('click',()=>{if(finished)show();});
+})();
+</script><script>startTest();</script><script src="/pack.js" data-at=".topbar" data-back="/#ielts/reading" data-key="rp3-13" data-read="#overlay.on #scoreCard"></script>
+</body>
+</html>

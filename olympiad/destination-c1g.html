@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="uz"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>English Academy | Zuxriddin — Destination C1 Grammar (All 13 Units)</title>
+<style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-light: #eef2ff;
+            --primary-grad: linear-gradient(135deg, #4f46e5 0%, #be185d 100%);
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --danger: #ef4444;
+            --danger-bg: #fee2e2;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+        }
+
+        /* ================= KIRISH EKRANI (FAQAT KIRISH VA CHAP YUQORIDA BREND) ================= */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #701a75 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .top-left-brand-fixed {
+            position: fixed;
+            top: 18px;
+            left: 24px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+
+        .top-left-brand-fixed .academy-name {
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 0.96rem;
+            letter-spacing: 0.3px;
+        }
+
+        .top-left-brand-fixed a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.86rem;
+        }
+
+        .top-left-brand-fixed a:hover {
+            text-decoration: underline;
+        }
+
+        .login-card {
+            background: #ffffff;
+            padding: 38px 34px;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 430px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+        }
+
+        .login-card h1 {
+            font-size: 1.65rem;
+            font-weight: 900;
+            margin-bottom: 18px;
+            color: #0f172a;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            outline: none;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .login-input:focus { border-color: var(--primary); }
+
+        .btn-start {
+            width: 100%;
+            background: var(--primary-grad);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* ================= ASOSIY ILOVA ================= */
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .top-header {
+            height: 68px;
+            background: var(--bg-card);
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            gap: 12px;
+        }
+
+        .header-brand-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.25;
+        }
+
+        .header-brand-left .ac-title {
+            font-size: 1rem;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .header-brand-left a {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #4f46e5;
+            text-decoration: none;
+        }
+
+        .header-brand-left a:hover {
+            text-decoration: underline;
+        }
+
+        .mode-switcher {
+            display: flex;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 12px;
+        }
+
+        .mode-btn {
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+            background: transparent;
+            color: #475569;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .student-pill {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+        }
+
+        /* Ishchi Maydon */
+        .workspace {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Chap Menyu: 13 ta C1 Grammar Unit */
+        .units-sidebar {
+            width: 310px;
+            background: var(--bg-card);
+            border-right: 2px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 13px 16px;
+            font-weight: 800;
+            font-size: 0.82rem;
+            color: #ffffff;
+            background: var(--primary-grad);
+            text-transform: uppercase;
+        }
+
+        .units-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+            list-style: none;
+        }
+
+        .unit-item {
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.15s;
+        }
+
+        .unit-item:hover { background: #f1f5f9; color: var(--primary); }
+        .unit-item.active { background: var(--primary-light); color: var(--primary-dark); font-weight: 800; }
+
+        .u-badge {
+            background: #e2e8f0;
+            color: #1e293b;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .unit-item.active .u-badge { background: var(--primary); color: #ffffff; }
+
+        /* O'ng Kontent Maydoni */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 16px 24px;
+            gap: 14px;
+        }
+
+        .unit-top-banner {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-left: 6px solid var(--primary);
+            border-radius: 14px;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .unit-top-banner h3 { font-size: 1.2rem; color: var(--primary-dark); }
+        .unit-top-banner span { font-size: 0.88rem; color: #059669; font-weight: 700; }
+
+        /* 1. EXPLANATION VIEW */
+        .explanation-view {
+            flex: 1;
+            overflow-y: auto;
+            display: block;
+        }
+
+        .bilingual-exp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .exp-lang-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 24px;
+            line-height: 1.72;
+            font-size: 0.95rem;
+        }
+
+        .exp-lang-card.en-card { border-top: 5px solid #4f46e5; }
+        .exp-lang-card.uz-card { border-top: 5px solid #10b981; }
+
+        .exp-lang-card h4 {
+            color: var(--primary-dark);
+            margin: 12px 0 6px 0;
+            font-size: 1.02rem;
+        }
+
+        .exp-lang-card ul { padding-left: 20px; margin-bottom: 10px; }
+        .exp-lang-card li { margin-bottom: 6px; }
+
+        .btn-go-test {
+            display: block;
+            margin: 10px auto 20px auto;
+            background: var(--primary-grad);
+            color: #ffffff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px -4px rgba(79, 70, 229, 0.4);
+        }
+
+        /* 2. TEST VIEW (30 MULTIPLE-CHOICE QUESTIONS) */
+        .test-view {
+            display: none;
+            flex: 1;
+            gap: 20px;
+            overflow: hidden;
+        }
+
+        .q-main-card {
+            flex: 1;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 28px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .q-prompt-text {
+            font-size: 1.22rem;
+            font-weight: 700;
+            line-height: 1.55;
+            color: var(--text-main);
+            margin-bottom: 22px;
+        }
+
+        .opts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .opt-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: left;
+            color: var(--text-main);
+            transition: all 0.15s;
+        }
+
+        .opt-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+        .opt-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+
+        .opt-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.88rem;
+            flex-shrink: 0;
+        }
+
+        .opt-btn.selected .opt-letter { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+        .opt-btn.correct-opt { border-color: var(--success) !important; background: var(--success-bg) !important; color: #065f46 !important; }
+        .opt-btn.wrong-opt { border-color: var(--danger) !important; background: var(--danger-bg) !important; color: #991b1b !important; }
+
+        .q-exp-box {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 18px;
+            border-radius: 12px;
+            background: #f0fdf4;
+            border-left: 5px solid var(--success);
+            font-size: 0.94rem;
+            line-height: 1.55;
+            color: #14532d;
+        }
+
+        .q-exp-box.wrong-exp {
+            background: #fef2f2;
+            border-left-color: var(--danger);
+            color: #7f1d1d;
+        }
+
+        /* O'ng Panel: 30 ta Savol Xaritasi */
+        .q-side-panel {
+            width: 280px;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-shrink: 0;
+            overflow-y: auto;
+        }
+
+        .grid-30 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin: 10px 0;
+        }
+
+        .q-pill {
+            padding: 8px 0;
+            border-radius: 7px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .q-pill.active { border: 2px solid #0f172a; }
+        .q-pill.answered { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+        .q-pill.ok-pill { background: var(--success); color: #ffffff; border-color: var(--success); }
+        .q-pill.bad-pill { background: var(--danger); color: #ffffff; border-color: var(--danger); }
+
+        .score-banner {
+            display: none;
+            background: var(--primary-light);
+            border: 2px solid var(--primary);
+            color: var(--primary-dark);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.88rem;
+            margin-bottom: 8px;
+        }
+
+        .btn-finish {
+            width: 100%;
+            background: #dc2626;
+            color: #ffffff;
+            border: none;
+            padding: 11px;
+            border-radius: 9px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-bottom: 6px;
+        }
+
+        .btn-reset {
+            width: 100%;
+            background: #64748b;
+            color: #ffffff;
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        /* Pastki Footer */
+        .bottom-footer {
+            height: 50px;
+            background: var(--bg-card);
+            border-top: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+        }
+
+        .nav-step-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 7px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.86rem;
+        }
+
+        .nav-step-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+        @media (max-width: 1020px) {
+            html, body { overflow: auto; }
+            .app-container { height: auto; min-height: 100vh; }
+            .workspace { flex-direction: column; }
+            .units-sidebar { width: 100%; max-height: 240px; }
+            .bilingual-exp-grid, .opts-grid { grid-template-columns: 1fr; }
+            .test-view { flex-direction: column; }
+            .q-side-panel { width: 100%; }
+        }
+    </style>
+<style id="za-olympiad-layout">
+/* The material is opened inside the academy's existing full-screen-capable viewer. */
+.top-header{height:auto;min-height:68px;padding:9px 16px;gap:10px;flex-wrap:wrap}
+.header-brand-left{flex-shrink:0}.mode-switcher{flex-wrap:wrap;justify-content:center}
+.content-area{min-width:0;min-height:0;padding:12px 16px}.workspace{min-height:0}.units-list{min-height:0}
+.student-pill{white-space:nowrap}.za-fullscreen{border:1px solid var(--border);border-radius:8px;background:var(--bg-card);color:var(--primary-dark);padding:7px 10px;font-size:.82rem;font-weight:750;cursor:pointer;white-space:nowrap}
+.za-toolbar-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.za-fullscreen:focus-visible,.mode-btn:focus-visible,.header-brand-left a:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+@media(max-width:1020px){.app-container{width:100%;min-height:100dvh}.top-header{padding:10px 12px}.mode-switcher{max-width:100%}.content-area{padding:10px 12px;overflow:visible}.workspace{overflow:visible}.units-sidebar{max-height:200px}.exp-view,.ref-view,.explanation-view,.subex-view,.review-view,.test-view{min-width:0;max-width:100%;overflow-x:auto}.unit-top-banner{padding:10px 12px}.unit-top-banner h3{overflow-wrap:anywhere}}
+@media(max-width:600px){.top-header{align-items:center;gap:8px}.header-brand-left{flex:1;min-width:0}.header-brand-left .ac-title{font-size:.86rem}.mode-switcher{order:3;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));padding:4px;gap:4px}.mode-btn{font-size:.76rem;padding:8px 5px;white-space:normal}.za-toolbar-right .student-pill{display:none}.units-sidebar{max-height:175px}.content-area{padding:8px}.unit-top-banner h3{font-size:1rem}}
+</style></head>
+<body>
+<!-- CHAP YUQORI BURCHAKDAGI DOIMIY BREND (KIRISHDA HAM KO'RINADI) -->
+
+<!-- KIRISH EKRANI (FAQAT KIRISH) -->
+
+<!-- ASOSIY ILOVA -->
+<div class="app-container">
+<header class="top-header">
+<div class="header-brand-left">
+<span class="ac-title">English Academy | Zuxriddin</span>
+<a href="https://t.me/englishzuxriddin" rel="noopener noreferrer" target="_blank">🔗 @englishzuxriddin</a>
+</div>
+<div class="mode-switcher">
+<button class="mode-btn active" id="mbtn-exp" onclick="switchMode('exp')" type="button">📖 1. Explanation (Qoidalar)</button>
+<button class="mode-btn" id="mbtn-test" onclick="switchMode('test')" type="button">📝 2. Unit Test (30 Savol)</button>
+</div>
+<div class="header-right">
+<div class="za-toolbar-right"><div class="student-pill" id="student-name-display">C1 Grammar</div><button class="za-fullscreen" id="za-fullscreen" type="button">⛶ Full screen</button></div>
+</div>
+</header>
+<div class="workspace">
+<!-- Chap Menyu: Barcha 13 ta C1 Grammar Unit -->
+<aside class="units-sidebar">
+<div class="sidebar-header">DESTINATION C1 • GRAMMAR (13 UNITS)</div>
+<ul class="units-list" id="units-list"></ul>
+</aside>
+<!-- O'ng Kontent -->
+<main class="content-area">
+<div class="unit-top-banner">
+<div>
+<h3 id="banner-unit-title">Unit 1: Present time</h3>
+<span id="banner-unit-uz">Hozirgi zamon shakllari va holat fe'llari</span>
+</div>
+<span id="banner-counter" style="background:#eef2ff; color:#3730a3; padding:5px 12px; border-radius:8px; font-weight:800; font-size:0.82rem;">Unit 1 / 13 • 30 Questions</span>
+</div>
+<!-- 1-QISM: EXPLANATION -->
+<div class="explanation-view" id="explanation-view">
+<div class="bilingual-exp-grid">
+<div class="exp-lang-card en-card">
+<span style="background:#4f46e5; color:#fff; padding:3px 10px; border-radius:6px; font-weight:800; font-size:0.78rem;">🇬🇧 ENGLISH GRAMMAR RULES (C1)</span>
+<div id="en-exp-content" style="margin-top:10px;"></div>
+</div>
+<div class="exp-lang-card uz-card">
+<span style="background:#10b981; color:#fff; padding:3px 10px; border-radius:6px; font-weight:800; font-size:0.78rem;">🇺🇿 O'ZBEKCHA TUSHUNTIRISH</span>
+<div id="uz-exp-content" style="margin-top:10px;"></div>
+</div>
+</div>
+<button class="btn-go-test" onclick="switchMode('test')" type="button">📝 Mavzuni tushundim — 30 talik Testga o'tish →</button>
+</div>
+<!-- 2-QISM: 30 TALIK TEST -->
+<div class="test-view" id="test-view">
+<div class="q-main-card">
+<div>
+<div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:16px;">
+<span id="q-number-label" style="font-weight:800; color:var(--primary);">Question 1 of 30</span>
+<span id="q-status-label" style="font-size:0.84rem; font-weight:700; color:var(--text-muted);">Belgilanmagan</span>
+</div>
+<div class="q-prompt-text" id="q-prompt-text"></div>
+<div class="opts-grid" id="opts-grid"></div>
+<div class="q-exp-box" id="q-exp-box"></div>
+</div>
+<div style="display:flex; justify-content:space-between; margin-top:20px; padding-top:14px; border-top:1px solid var(--border);">
+<button class="nav-step-btn" id="q-prev-btn" onclick="moveQ(-1)" type="button">← Oldingi savol</button>
+<button class="nav-step-btn" id="q-next-btn" onclick="moveQ(1)" type="button">Keyingi savol →</button>
+</div>
+</div>
+<div class="q-side-panel">
+<div>
+<h4 style="text-align:center; margin-bottom:4px;">Unit Savollari (30 ta)</h4>
+<p id="unit-answered-counter" style="text-align:center; font-size:0.78rem; color:var(--text-muted);">Belgilandi: 0 / 30</p>
+<div class="grid-30" id="grid-30"></div>
+</div>
+<div>
+<div class="score-banner" id="unit-score-banner"></div>
+<button class="btn-finish" onclick="checkCurrentUnit()" type="button">Unit Testini Tekshirish (30)</button>
+<button class="btn-reset" onclick="resetCurrentUnit()" type="button">Qaytadan Ishlash</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<footer class="bottom-footer">
+<button class="nav-step-btn" id="prev-unit-btn" onclick="changeUnit(-1)" type="button">← Oldingi Unit</button>
+<div style="font-weight:800; color:#334155; font-size:0.88rem;">English Academy | Zuxriddin — Destination C1 Grammar (13 Units)</div>
+<button class="nav-step-btn" id="next-unit-btn" onclick="changeUnit(1)" type="button">Keyingi Unit →</button>
+</footer>
+</div>
+<script>
+        const destinationC1Grammar = [{"code": "Unit 1", "title": "Present time (Simple, Continuous, Perfect & Stative Verbs)", "uzTitle": "Hozirgi zamon shakllari, holat fe'llari va urg'uli shakllar", "enExp": "<h4>1. Present Simple & Emphatic Present Simple</h4><ul><li><b>Uses:</b> Current habits, permanent situations, states, general truths/scientific facts, live sports commentary, dramatic narrative/reviews, newspaper headlines, and future timetables/time clauses (<i>when, as soon as, once, until, before, after</i>).</li><li><b>Emphatic do/does:</b> Used to emphasize contrast or strong feeling (<i>I <b>do</b> appreciate your help!</i> / <i>He <b>does</b> work hard</i>).</li></ul><h4>2. Present Continuous</h4><ul><li><b>Uses:</b> Actions happening now, temporary situations around now, changing/developing trends, background events in stories, and annoying habits with <i>always, constantly, continually, forever</i>.</li></ul><h4>3. Present Perfect Simple & Present Perfect Continuous</h4><ul><li><b>Present Perfect Simple:</b> States/actions continuing from past to present, completed actions at an unspecified time, completed actions with a visible present result, quantity/how many (<i>so far, to date</i>), and superlatives / <i>It's the first/second time...</i></li><li><b>Present Perfect Continuous:</b> Actions continuing up to now (or just finished) emphasizing duration (<i>for, since, all day</i>) and explaining a present physical effect (<i>Why are you out of breath? — I've been running</i>).</li></ul><h4>4. Stative Verbs & Dual-Meaning Nuances (C1)</h4><ul><li><b>Strict Stative Verbs:</b> <i>believe, belong to, comprise, consist of, contain, deserve, exist, know, matter, mean, need, own, possess, prefer, realise, resemble, seem, suppose, understand</i>.</li><li><b>Temporary emphasis exceptions:</b> Some stative verbs (<i>attract, enjoy, like, look, love, sound</i>) can take continuous to emphasize a temporary feeling around now (<i>I'm loving this warm weather</i>).</li><li><b>State vs Action contrasts:</b> <i>appear</i> (seem vs perform), <i>consider</i> (regard as = Simple vs think carefully about = Cont), <i>expect</i> (suppose vs await), <i>feel</i> (opinion/texture vs health/touch), <i>fit</i> (be right size vs install), <i>have</i> (possess vs experience/eat), <i>imagine</i> (suppose vs picture), <i>measure/weigh</i> (have dimension vs take measurement), <i>see</i> (understand/eyes vs meet/date), <i>think</i> (opinion vs mental process).</li></ul>", "uzExp": "<h4>1. Present Simple va Urg'uli (Emphatic) shakl</h4><ul><li><b>Qo'llanilishi:</b> Doimiy holatlar, ilmiy haqiqatlar, odatlar, jonli sport sharhlari, kitob/film mazmunini hikoya qilish, gazeta sarlavhalari hamda kelasi zamon jadvallari va <i>once, as soon as, until</i> ergash gaplarida.</li><li><b>Emphatic do/does:</b> Gapga kuchli urg'u va tasdiq berish uchun (<i>I <b>do</b> understand you</i> — Men sizni rostdan ham tushunaman).</li></ul><h4>2. Present Continuous</h4><ul><li><b>Qo'llanilishi:</b> Ayni lahzadagi harakat, vaqtinchalik vaziyat, o'zgarib borayotgan jarayonlar hamda <i>always, constantly, continually, forever</i> bilan tanqid/norozilik bildirish uchun.</li></ul><h4>3. Present Perfect Simple va Continuous</h4><ul><li><b>Simple:</b> Natija, son/miqdor (<i>how many, so far</i>), orttirma daraja va <i>This is the first time...</i> tuzilmasi bilan.</li><li><b>Continuous:</b> Davomiylik (<i>for, since</i>) va hozirgi tashqi holatning sababini izohlash uchun.</li></ul><h4>4. Stative Verbs (C1 nozik qoidalar)</h4><ul><li><b>Hech qachon Continuous bo'lmaydi:</b> <i>consist of, comprise, belong to, deserve, matter, own, possess, resemble, know, believe</i>.</li><li><b>Vaqtinchalik urg'u istisnosi:</b> <i>attract, like, love, look, sound</i> fe'llari hozirgi vaqtinchalik zavqni urg'ulash uchun Continuous'da kela oladi (<i>The kids are loving the camp</i>).</li><li><b>Ma'nosi o'zgaradigan fe'llar:</b> <i>consider</i> (deb hisoblamoq = Simple vs jiddiy o'ylab ko'rmoq = Cont); <i>fit</i> (loyiq kelmoq = Simple vs o'rnatmoq = Cont); <i>appear</i> (tuyulmoq = Simple vs sahnaga chiqmoq = Cont).</li></ul>", "questions": [{"q": "1. The newly renovated museum wing ___ three interconnected galleries dedicated to medieval astronomy.", "opts": ["is comprising", "comprises", "comprise", "has been comprising"], "ans": 1, "exp": "'Comprise' (= consist of — o'z ichiga olmoq) qat'iy stative verb bo'lib, Continuous'da kelmaydi."}, {"q": "2. Why ___ the edge of that crystal glass? Be careful not to cut your finger!", "opts": ["do you feel", "are you feeling", "you feel", "have you felt"], "ans": 1, "exp": "Qo'l bilan ushlab/paypaslab ko'rish harakati (action) -> 'are you feeling'."}, {"q": "3. You ___ your wet umbrella on my wooden desk! How many times must I ask you not to?", "opts": ["forever leave", "are forever leaving", "have forever left", "leaves forever"], "ans": 1, "exp": "G'ashga tegadigan odatni tanqid qilish: 'are forever / constantly + V-ing'."}, {"q": "4. While the board ___ him to be the ideal candidate, he ___ taking early retirement instead.", "opts": ["is considering / considers", "considers / is considering", "is considering / is considering", "considers / considers"], "ans": 1, "exp": "'Consider sb to be' (deb hisoblamoq = Simple) vs 'consider doing' (o'ylab ko'rmoq = Continuous)."}, {"q": "5. My car is at the mechanic's today because they ___ a brand-new braking system.", "opts": ["fit", "are fitting", "fits", "have been fitted"], "ans": 1, "exp": "'Fit' = o'rnatmoq (install — action) ma'nosida Present Continuous ('are fitting') oladi."}, {"q": "6. I bought these leather boots online, but they ___ me properly, so I'm returning them.", "opts": ["aren't fitting", "don't fit", "doesn't fit", "haven't fitted"], "ans": 1, "exp": "'Fit' = o'lchami loyiq kelmoq (state) ma'nosida faqat Present Simple ('don't fit') oladi."}, {"q": "7. Look at how closely the younger boy ___ his grandfather—they have the exact same smile.", "opts": ["is resembling", "resembles", "resemble", "has been resembling"], "ans": 1, "exp": "'Resemble' (o'xshamoq) stative verb -> Continuous shakli yo'q."}, {"q": "8. This is by far the most thought-provoking documentary I ___ all year.", "opts": ["ever watch", "have ever watched", "am ever watching", "have been watching"], "ans": 1, "exp": "Orttirma daraja + tugallanmagan vaqt ('all year') -> Present Perfect Simple."}, {"q": "9. You're covered in sawdust! ___ shelves in the garage all afternoon?", "opts": ["Have you built", "Have you been building", "Did you build", "Do you build"], "ans": 1, "exp": "Hozirgi ko'rinib turgan belgi (yog'och qirindisi) sababi -> Present Perfect Continuous."}, {"q": "10. How many chapters of your doctoral dissertation ___ to your supervisor so far?", "opts": ["have you been submitting", "have you submitted", "do you submit", "are you submitting"], "ans": 1, "exp": "'How many...' + 'so far' -> Present Perfect Simple ('have you submitted')."}, {"q": "11. I ___ appreciate everything you've done to help our team meet the deadline.", "opts": ["am", "do", "have", "am doing"], "ans": 1, "exp": "Emphatic Present Simple: tasdiqqa kuchli urg'u berish uchun 'do + V1' ('do appreciate')."}, {"q": "12. Renowned soprano Elena Rostova ___ in a new production of Carmen at the opera house this month.", "opts": ["appears", "is currently appearing", "appear", "has been appeared"], "ans": 1, "exp": "'Appear' = sahnada ijro etmoq (perform — action) -> 'is currently appearing'."}, {"q": "13. The newly installed air-conditioning system ___ to be working properly; the room is still boiling hot.", "opts": ["isn't appearing", "doesn't appear", "not appears", "hasn't appeared"], "ans": 1, "exp": "'Appear' = tuyulmoq (seem — state) -> 'doesn't appear'."}, {"q": "14. Ella usually lives in London, but she's staying with us for two weeks and the kids ___ having her here!", "opts": ["love", "are loving", "loves", "have loved"], "ans": 1, "exp": "Vaqtinchalik vaziyatdagi kuchli his-tuyg'uni urg'ulash uchun 'are loving' (C1 istisno)."}, {"q": "15. Whatever decision the committee eventually makes ___ very little to me at this point.", "opts": ["is mattering", "matters", "matter", "has been mattering"], "ans": 1, "exp": "'Matter' (ahamiyatga ega bo'lmoq) stative verb -> 'matters'."}, {"q": "16. Once the laboratory ___ the water samples, we will publish the environmental report.", "opts": ["will analyse", "has analysed", "is analysing", "analysed"], "ans": 1, "exp": "'Once' vaqt ergash gapida tugallangan harakat uchun Present Perfect ('has analysed') keladi."}, {"q": "17. Why ___ the rectangular garden plot? — Because we want to build a greenhouse there.", "opts": ["do you measure", "are you measuring", "you measure", "have you measured"], "ans": 1, "exp": "O'lchash harakati (action) -> 'are you measuring'."}, {"q": "18. The main conference hall ___ forty metres in length by twenty-five metres in width.", "opts": ["is measuring", "measures", "measure", "has been measuring"], "ans": 1, "exp": "O'lchamga ega bo'lish holati (state) -> 'measures'."}, {"q": "19. Global sea levels ___ steadily over the past few decades due to polar ice melting.", "opts": ["rise", "have been rising", "rose", "are rise"], "ans": 1, "exp": "'Over the past few decades' + davomiy o'zgarish -> Present Perfect Continuous."}, {"q": "20. I ___ what you mean about the budget cuts, yet I still think safety comes first.", "opts": ["am seeing", "see", "have been seeing", "am see"], "ans": 1, "exp": "'See' = tushunmoq (understand) -> 'see'."}, {"q": "21. We ___ the regional director tomorrow afternoon to finalize the merger terms.", "opts": ["see", "are seeing", "have seen", "saw"], "ans": 1, "exp": "'See' = uchrashmoq (meet) -> Present Continuous ('are seeing')."}, {"q": "22. In the opening scene of the play, the hero ___ into an abandoned castle and discovers a secret diary.", "opts": ["is walking", "walks", "walked", "has walked"], "ans": 1, "exp": "Pyesa yoki film syujetini hikoya qilishda (dramatic narrative) Present Simple ishlatiladi."}, {"q": "23. Frankly, I ___ whether the rival company will accept such a low takeover bid.", "opts": ["am doubting", "doubt", "doubts", "have been doubting"], "ans": 1, "exp": "'Doubt' qat'iy stative verb -> 'doubt'."}, {"q": "24. The customs officer ___ every single suitcase on that flight, which is why the queue is moving so slowly.", "opts": ["weighs", "is weighing", "weighed", "has weighed"], "ans": 1, "exp": "Hozirgi jarayon (action) -> 'is weighing'."}, {"q": "25. How much ___ an adult African elephant ___ on average?", "opts": ["is / weighing", "does / weigh", "do / weigh", "has / weighed"], "ans": 1, "exp": "Umumiy fakt va vazn holati (state) -> 'does ... weigh'."}, {"q": "26. She ___ three grant proposals this week alone, and she's already drafting a fourth.", "opts": ["has been writing", "has written", "writes", "is writing"], "ans": 1, "exp": "Aniq miqdor ('three grant proposals') -> Present Perfect Simple ('has written')."}, {"q": "27. I ___ you're wondering why I called this emergency meeting at such short notice.", "opts": ["am imagining", "imagine", "imagined", "have imagined"], "ans": 1, "exp": "'Imagine' = taxmin qilmoq (suppose — state) -> 'imagine'."}, {"q": "28. Don't listen to that noise—you ___ things because you haven't slept for twenty-four hours!", "opts": ["imagine", "are imagining", "imagined", "have imagined"], "ans": 1, "exp": "'Imagine' = xayolida to'qimoq (action/process) -> 'are imagining'."}, {"q": "29. Who ___ the intellectual property rights to this software algorithm?", "opts": ["is possessing", "possesses", "possess", "has been possessing"], "ans": 1, "exp": "'Possess' (egalik qilmoq) stative verb -> 'possesses'."}, {"q": "30. 'United ___ Champions League Final' — typical newspaper headline style using the Present Simple.", "opts": ["is winning", "wins", "won", "has won"], "ans": 1, "exp": "Gazeta sarlavhalarida (headlines) o'tgan voqea uchun Present Simple ('wins') ishlatiladi."}]}, {"code": "Unit 3", "title": "Past time, would, used to, be/get used to & Future in the past", "uzTitle": "O'tgan zamonlar, would, used to, be/get used to va o'tmishdagi kelajak", "enExp": "<h4>1. Past Simple, Continuous & Perfect (C1 Nuances)</h4><ul><li><b>Past Continuous for politeness/tentativeness:</b> <i>I was wondering / hoping / thinking if you could help me.</i></li><li><b>Past Perfect Simple vs Continuous:</b> Use Past Perfect Simple for states (<i>had known, had owned</i>) and completed actions before a past point; use Past Perfect Continuous for duration up to a past point and past physical evidence.</li><li><b>Note on before/after:</b> When sequence is crystal clear with <i>before/after</i>, Past Simple is also acceptable alongside Past Perfect.</li></ul><h4>2. Used to, Would & Be/Get used to</h4><ul><li><b>used to + V1:</b> Past habits AND past states (<i>There used to be a cinema here</i>).</li><li><b>would + V1:</b> Repeated past actions/habits ONLY (NEVER past states!).</li><li><b>be / get used to + V-ing / Noun:</b> Be/become accustomed to (<i>She wasn't used to working night shifts</i>).</li></ul><h4>3. Future in the Past</h4><ul><li><b>was/were going to + V1:</b> Unfulfilled past intentions (<i>I was going to call you, but my battery died</i>).</li><li><b>was/were about to + V1:</b> On the point of doing something in the past when interrupted.</li><li><b>was/were to + V1:</b> Formal destiny/arrangement in the past (<i>Little did he know he was to become president</i>).</li></ul>", "uzExp": "<h4>1. O'tgan zamonlar (C1 nozik qoidalar)</h4><ul><li><b>Xushmuomala iltimoslar:</b> <i>I was wondering / hoping if you might...</i> (hozirgi zamon ma'nosida muloyimlik uchun).</li><li><b>Past Perfect Simple vs Continuous:</b> Holat fe'llari (<i>own, know, believe</i>) va son-miqdor bilan faqat Past Perfect Simple ishlatiladi.</li></ul><h4>2. Used to, Would va Be/Get used to</h4><ul><li><b>used to + V1:</b> O'tmishdagi ham odat, ham holat.</li><li><b>would + V1:</b> Faqat o'tmishdagi takroriy harakat (holat fe'llari bilan kelmaydi!).</li><li><b>be/get used to + V-ing / Ot:</b> Ko'nikkan bo'lmoq / ko'nikmoq ('to' dan keyin <b>V-ing</b> keladi!).</li></ul><h4>3. Future in the Past (O'tmishdagi kelajak)</h4><ul><li><b>was/were going to + V1:</b> Bajarilmay qolgan o'tmishdagi reja (<i>Qo'ng'iroq qilmoqchi edim, lekin...</i>).</li><li><b>was/were about to + V1:</b> Ayni biror ishni qilmoqchi bo'lib turganda boshqa voqea bo'lib qo'yishi.</li><li><b>was/were to + V1:</b> Rasmiy tarixiy taqdir/reja (<i>Keyinchalik mashhur bo'lishi peshonasiga yozilgan edi</i>).</li></ul>", "questions": [{"q": "1. I ___ you earlier to let you know about the delay, but there was no signal on the train.", "opts": ["was going to call", "would call", "used to call", "was used to calling"], "ans": 0, "exp": "Bajarilmay qolgan o'tmishdagi niyat/reja -> 'was going to call'."}, {"q": "2. When she first moved to Tokyo, she couldn't get used to ___ in such a densely populated city.", "opts": ["live", "living", "lived", "have lived"], "ans": 1, "exp": "'Get used to + V-ing' -> 'living'."}, {"q": "3. In those days, our village ___ a single paved road, let alone high-speed internet.", "opts": ["wouldn't have", "didn't use to have", "wasn't used to having", "didn't used to have"], "ans": 1, "exp": "'Have' holat fe'li + inkor -> 'didn't use to have' ('would' mumkin emas)."}, {"q": "4. We were just ___ board the ferry when an announcement came over the loudspeaker cancelling the crossing.", "opts": ["going to", "about to", "used to", "supposed"], "ans": 1, "exp": "'Be just about to + V1' — ayni biror ishni boshlamoqchi bo'lib turgan lahza."}, {"q": "5. Little did the young scientist realize that his discovery ___ revolutionize modern medicine a decade later.", "opts": ["would to", "was to", "used to", "was used to"], "ans": 1, "exp": "O'tmish nuqtai nazaridan keyinchalik sodir bo'lgan taqdir/voqea -> 'was to + V1'."}, {"q": "6. I ___ if you might spare five minutes to look over my conference abstract.", "opts": ["wonder", "was wondering", "had wondered", "used to wonder"], "ans": 1, "exp": "Xushmuomala, muloyim iltimos uchun Past Continuous ('I was wondering if...')."}, {"q": "7. By the time the rescue team located the hikers, they ___ without food for nearly forty-eight hours.", "opts": ["were", "had been", "had been being", "have been"], "ans": 1, "exp": "'Be' holat fe'li + 'by the time' -> Past Perfect Simple ('had been')."}, {"q": "8. During our university years, we ___ often stay up until 2 AM debating philosophy over cups of tea.", "opts": ["were used to", "would", "use to", "got used to"], "ans": 1, "exp": "O'tmishdagi takroriy odatiy harakat ('stay up... debating') -> 'would'."}, {"q": "9. Having worked as an air-traffic controller for fifteen years, he was completely used to ___ under extreme pressure.", "opts": ["work", "working", "worked", "have worked"], "ans": 1, "exp": "'Be used to + V-ing' -> 'working'."}, {"q": "10. Scarcely ___ the office when the fire alarm began ringing loudly.", "opts": ["she had left", "had she left", "did she leave", "she left"], "ans": 1, "exp": "'Scarcely had + S + V3 ... when' inversiyasi."}, {"q": "11. Her hands were trembling because she ___ to open the jammed safe for half an hour.", "opts": ["tried", "had been trying", "has been trying", "was trying"], "ans": 1, "exp": "O'tmishdagi holat ('were trembling') va 30 daqiqalik urinish davomiyligi -> 'had been trying'."}, {"q": "12. Until she visited Samarkand last spring, she ___ never ___ such intricate mosaic tilework.", "opts": ["has / seen", "had / seen", "did / see", "was / seeing"], "ans": 1, "exp": "'Until last spring' -> Past Perfect ('had never seen')."}, {"q": "13. Did there ___ to be an old windmill on the top of that hill?", "opts": ["used", "use", "would", "being"], "ans": 1, "exp": "So'roq gapda 'Did there use to be...?'."}, {"q": "14. They ___ to launch the satellite on Tuesday, but severe winds forced a 48-hour postponement.", "opts": ["would", "were due to", "used to", "were used to"], "ans": 1, "exp": "Rasmiy jadval bo'yicha rejalashtirilgan harakat ('was/were due to + V1')."}, {"q": "15. No sooner ___ the agreement than the rival firm announced a competing product.", "opts": ["we had signed", "had we signed", "did we sign", "we signed"], "ans": 1, "exp": "'No sooner had + S + V3 ... than'."}, {"q": "16. He ___ be quite arrogant in his youth, though age and experience have made him far more humble.", "opts": ["would", "used to", "was used to", "got used to"], "ans": 1, "exp": "'Be' holat fe'li bilan o'tmishdagi xususiyat -> 'used to be'."}, {"q": "17. I ___ hoping you could clarify one point in yesterday's lecture.", "opts": ["am", "was", "had", "would"], "ans": 1, "exp": "Tentative/polite Past Continuous: 'I was hoping...'."}, {"q": "18. By 1995, the two families ___ next door to each other for over thirty years.", "opts": ["had been living", "lived", "have been living", "were living"], "ans": 0, "exp": "'By 1995' + 'for over thirty years' -> Past Perfect Continuous ('had been living')."}, {"q": "19. How many symphonies ___ before he lost his hearing completely?", "opts": ["did Beethoven compose", "had Beethoven composed", "has Beethoven composed", "was Beethoven composing"], "ans": 1, "exp": "Eshitish qobiliyatini yo'qotishidan ('lost') oldingi son -> 'had Beethoven composed'."}, {"q": "20. She found night shifts exhausting at first, but she gradually ___ them.", "opts": ["used to", "got used to", "use to", "would"], "ans": 1, "exp": "Asta-sekin ko'nikib borish jarayoni -> 'got used to'."}, {"q": "21. While the surgeons ___ the operation, a backup generator kept all equipment running.", "opts": ["performed", "were performing", "had performed", "perform"], "ans": 1, "exp": "O'tmishda davom etayotgan jarayon -> Past Continuous ('were performing')."}, {"q": "22. We ___ to buy tickets at the door, only to find out the concert had sold out weeks earlier.", "opts": ["would", "were going", "used", "were used"], "ans": 1, "exp": "Amalga oshmagan reja -> 'were going to buy'."}, {"q": "23. Every autumn, the villagers ___ gather in the square to celebrate the harvest.", "opts": ["were used to", "would", "use to", "had"], "ans": 1, "exp": "O'tmishdagi takroriy an'anaviy harakat -> 'would'."}, {"q": "24. He didn't recognize his old classmate because he ___ twenty kilos since graduation.", "opts": ["lost", "had lost", "has lost", "was losing"], "ans": 1, "exp": "Uchrashishdan oldin vazn yo'qotgan -> 'had lost'."}, {"q": "25. Were you ___ to wearing a uniform when you attended boarding school?", "opts": ["use", "used", "using", "would"], "ans": 1, "exp": "'Were you used to + V-ing?' (ko'nikkan edingizmi?)."}, {"q": "26. The explorer ___ cross the desert alone, a journey that would make him famous worldwide.", "opts": ["was", "was to", "used", "would to"], "ans": 1, "exp": "Tarixiy kelajak ('was to cross')."}, {"q": "27. She slammed the door, threw her keys on the table, and ___ down on the sofa.", "opts": ["was sinking", "sank", "had sunk", "sinks"], "ans": 1, "exp": "Ketma-ket sodir bo'lgan harakatlar -> Past Simple ('sank')."}, {"q": "28. How long ___ for the visa approval before you finally received the email?", "opts": ["did you wait", "had you been waiting", "have you waited", "were you waiting"], "ans": 1, "exp": "Xat kelguniga qadar kutish davomiyligi -> 'had you been waiting'."}, {"q": "29. I ___ never ___ such an eloquent speech until I attended the Oxford debate.", "opts": ["have / heard", "had / heard", "did / hear", "was / hearing"], "ans": 1, "exp": "'Until I attended...' -> 'had never heard'."}, {"q": "30. Even though he has lived in London for five years, he still isn't used to ___ so much rain.", "opts": ["have", "having", "had", "has"], "ans": 1, "exp": "'Isn't used to + V-ing' -> 'having'."}]}, {"code": "Unit 5", "title": "Future time (All forms, imminent actions & future in the past)", "uzTitle": "Kelasi zamonlar, yaqin lahzadagi harakatlar va o'tmishdagi kelajak", "enExp": "<h4>1. Core Future Tenses (C1)</h4><ul><li><b>Will / Shall:</b> Instant decisions, predictions based on belief, promises, refusals (<i>won't</i>), and characteristic behaviour (<i>Boys will be boys</i>).</li><li><b>Be going to:</b> Prior intentions & predictions based on present evidence.</li><li><b>Future Continuous (will be + V-ing):</b> Action in progress at a future point, planned/routine future events, and polite enquiries about someone's plans (<i>Will you be using the car tonight?</i>).</li><li><b>Future Perfect Simple (will have + V3) & Continuous (will have been + V-ing):</b> Completed before vs continuing up to a future point (<i>by, by the time, before</i>).</li></ul><h4>2. Imminent & Formal Future Expressions</h4><ul><li><b>be (just) about to + V1 / be on the point/verge of + V-ing:</b> About to happen immediately.</li><li><b>be due to + V1:</b> Scheduled/expected at a certain time.</li><li><b>be to + V1:</b> Official arrangements, instructions, or destiny (<i>The Prime Minister is to visit Rome next week</i>).</li><li><b>be bound / certain / sure / likely / unlikely to + V1:</b> Degrees of future certainty.</li></ul>", "uzExp": "<h4>1. Asosiy kelasi zamon shakllari (C1)</h4><ul><li><b>Future Continuous (will be + V-ing):</b> Kelajakdagi aniq vaqtda davom etayotgan ish hamda birovning rejasini xushmuomalalik bilan so'rash (<i>Will you be passing the post office?</i>).</li><li><b>Future Perfect Simple (will have + V3) va Continuous (will have been + V-ing):</b> Kelajakdagi biror nuqtagacha tugab bo'ladigan yoki ma'lum muddat davom etgan bo'ladigan harakatlar.</li></ul><h4>2. Yaqin va rasmiy kelajak iboralari</h4><ul><li><b>be on the point / verge of + V-ing:</b> Ayni biror ishni qilish arafasida turmoq.</li><li><b>be due to + V1:</b> Jadval bo'yicha kutilayotgan vaqt.</li><li><b>be to + V1:</b> Rasmiy qarorlar, gazeta xabarlari va buyruqlar (<i>No one is to leave the room</i>).</li><li><b>be bound to + V1:</b> Muqarrar ravishda sodir bo'lishi aniq.</li></ul>", "questions": [{"q": "1. The scientists are on the verge of ___ a major breakthrough in clean fusion energy.", "opts": ["make", "making", "to make", "made"], "ans": 1, "exp": "'Be on the verge / point of + V-ing' (arafasida turmoq) -> 'making'."}, {"q": "2. According to the palace press release, the King ___ open the new parliament session on Tuesday.", "opts": ["is about", "is to", "will be", "is bound"], "ans": 1, "exp": "Rasmiy bayonot va dasturlarda 'be to + V1' ('is to open') qo'llaniladi."}, {"q": "3. By the time the restoration finishes in 2028, artisans ___ on the monument for seven years.", "opts": ["will work", "will have been working", "are working", "will have worked"], "ans": 1, "exp": "'By 2028' + 'for seven years' (davomiylik) -> Future Perfect Continuous."}, {"q": "4. ___ you be passing the post office on your way home? If so, could you post this letter?", "opts": ["Shall", "Will", "Are", "Do"], "ans": 1, "exp": "Xushmuomala iltimos oldidan birovning rejasini so'rash -> 'Will you be passing...?'."}, {"q": "5. With so many talented competitors in the final, the match is ___ to be thrilling.", "opts": ["due", "bound", "verge", "about"], "ans": 1, "exp": "'Be bound to + V1' — muqarrar ravishda shunday bo'lishi aniq."}, {"q": "6. The express train from Samarkand is ___ to arrive at Platform 2 at 18:15.", "opts": ["bound", "due", "verge", "point"], "ans": 1, "exp": "Jadval bo'yicha kutilayotgan vaqt -> 'is due to arrive'."}, {"q": "7. By the time the conference concludes tomorrow evening, over forty scholars ___ their papers.", "opts": ["will present", "will have presented", "will be presenting", "present"], "ans": 1, "exp": "'By the time... tomorrow' -> Future Perfect Simple ('will have presented')."}, {"q": "8. Don't phone Sarah between 2 and 4 PM—she ___ a live webinar for overseas students.", "opts": ["will host", "will be hosting", "will have hosted", "hosts"], "ans": 1, "exp": "Kelajakdagi ma'lum vaqt oralig'ida davom etayotgan jarayon -> Future Continuous."}, {"q": "9. Next July, my parents ___ in that historic neighbourhood for forty years.", "opts": ["will live", "will have been living", "are living", "live"], "ans": 1, "exp": "'Next July' + 'for forty years' -> Future Perfect Continuous."}, {"q": "10. The peace treaty ___ to be signed by both heads of state at noon tomorrow.", "opts": ["is bound", "is due", "is verge", "will"], "ans": 1, "exp": "Jadval bo'yicha rasmiy vaqt -> 'is due to be signed'."}, {"q": "11. I was on the point of ___ the office when an urgent call came in from Geneva.", "opts": ["leave", "leaving", "to leave", "left"], "ans": 1, "exp": "'Be on the point of + V-ing' -> 'leaving'."}, {"q": "12. Once the committee ___ all the proposals, the results will be posted online.", "opts": ["will review", "has reviewed", "is reviewing", "reviewed"], "ans": 1, "exp": "'Once' vaqt ergash gapida Present Perfect ('has reviewed')."}, {"q": "13. Given the heavy snowfall, flights out of London are ___ to experience severe delays.", "opts": ["due", "likely", "verge", "about"], "ans": 1, "exp": "'Be likely to + V1' — ehtimoli yuqori."}, {"q": "14. This time next month, I ___ my postgraduate studies at Edinburgh University.", "opts": ["will start", "will be starting", "am starting", "start"], "ans": 1, "exp": "'This time next month' -> Future Continuous ('will be starting')."}, {"q": "15. No student ___ to leave the examination hall during the first thirty minutes.", "opts": ["will", "is", "shall be", "is bound"], "ans": 1, "exp": "Rasmiy taqiq/ko'rsatma: 'No student is to leave...'."}, {"q": "16. By 2040, autonomous electric vehicles ___ traditional petrol cars in most major cities.", "opts": ["will replace", "will have replaced", "are replacing", "replace"], "ans": 1, "exp": "'By 2040' -> Future Perfect Simple ('will have replaced')."}, {"q": "17. I'll forward the revised contract to you the instant my lawyer ___ it.", "opts": ["will approve", "approves", "is approving", "approved"], "ans": 1, "exp": "'The instant' (= as soon as) dan keyin Present Simple ('approves')."}, {"q": "18. Look at the dark clouds—a thunderstorm is ___ to break out any second.", "opts": ["due", "about", "verge", "point"], "ans": 1, "exp": "'Be about to + V1' — hozirgina sodir bo'lish arafasida."}, {"q": "19. By the end of this academic year, Dr. Karimov ___ at our academy for fifteen years.", "opts": ["will teach", "will have been teaching", "teaches", "is teaching"], "ans": 1, "exp": "'By the end of...' + 'for fifteen years' -> Future Perfect Continuous."}, {"q": "20. 'We've run out of printer ink.' — 'Leave it with me, I ___ a new cartridge on my way back.'", "opts": ["am going to pick up", "will pick up", "pick up", "am picking up"], "ans": 1, "exp": "Nutq paytidagi spontan taklif -> 'will pick up'."}, {"q": "21. Whatever happens in tomorrow's match, our team is ___ to qualify for the semi-finals.", "opts": ["due", "bound", "point", "verge"], "ans": 1, "exp": "'Be bound to + V1' — muqarrar natija."}, {"q": "22. We ___ a delegation from South Korea at 10 AM tomorrow; everything is arranged.", "opts": ["will welcome", "are welcoming", "welcome", "welcomed"], "ans": 1, "exp": "Oldindan kelishilgan tadbir -> Present Continuous."}, {"q": "23. Wait until the green indicator light ___ before disconnecting the external hard drive.", "opts": ["will stop flashing", "stops flashing", "is stopping flashing", "stopped"], "ans": 1, "exp": "'Until' vaqt ergash gapida Present Simple ('stops flashing')."}, {"q": "24. How many mock tests ___ by the time you sit the actual C1 exam in June?", "opts": ["will you be taking", "will you have taken", "do you take", "are you taking"], "ans": 1, "exp": "'How many...' + 'by the time' -> Future Perfect Simple."}, {"q": "25. At 9:00 PM tonight, millions of viewers worldwide ___ the championship final.", "opts": ["will watch", "will be watching", "will have watched", "watch"], "ans": 1, "exp": "Kelajakdagi aniq soat ('At 9:00 PM tonight') -> Future Continuous."}, {"q": "26. The company was on the ___ of bankruptcy before a new investor stepped in.", "opts": ["point", "verge", "due", "bound"], "ans": 1, "exp": "Turg'un birikma: 'on the verge of bankruptcy' (bankrotlik yoqasida)."}, {"q": "27. As soon as the new bridge ___, commuting time will drop by half.", "opts": ["will open", "opens", "is opening", "opened"], "ans": 1, "exp": "'As soon as' dan keyin Present Simple ('opens')."}, {"q": "28. Hopefully, the technicians ___ the server outage before business hours begin.", "opts": ["will resolve", "will have resolved", "are resolving", "resolve"], "ans": 1, "exp": "'Before business hours begin' -> Future Perfect Simple."}, {"q": "29. ___ we adjourn the meeting until tomorrow morning so everyone can review the figures?", "opts": ["Will", "Shall", "Are", "Do"], "ans": 1, "exp": "'Shall we...?' — rasmiy taklif."}, {"q": "30. Next week, I ___ here for exactly six months without missing a single day.", "opts": ["will work", "will have been working", "work", "am working"], "ans": 1, "exp": "'Next week' + 'for six months' -> Future Perfect Continuous."}]}, {"code": "Unit 7", "title": "Passives and causatives (Impersonal passive & advanced structures)", "uzTitle": "Majhul nisbat va orttirma nisbat (C1 murakkab tuzilmalar)", "enExp": "<h4>1. Passive Structures & Agent/Instrument</h4><ul><li><b>Agent vs Instrument:</b> <i>by</i> + person/force causing the action vs <i>with</i> + tool/instrument/material (<i>The room was filled with smoke</i>).</li><li><b>Verbs with two objects:</b> Both the person and the thing can become the passive subject (<i>He was given a prize</i> / <i>A prize was given to him</i>).</li><li><b>Get-passive:</b> Informal, often for unexpected/unfortunate events (<i>He got caught speeding</i>).</li></ul><h4>2. Impersonal & Infinitive Passives (C1 Core!)</h4><ul><li><i>It is alleged / believed / claimed / estimated / rumoured / thought that + Clause.</i></li><li><i>Subject + is/are alleged/believed + to + V1</i> (present state) | <i>to be + V-ing</i> (present continuous) | <i>to have + V3</i> (past action!) | <i>to have been + V-ing</i> (past continuous!).</li></ul><h4>3. Causatives</h4><ul><li><i>have / get + Object + V3</i> (service or unfortunate experience).</li><li><i>have sb do sth</i> (bare infinitive) vs <i>get sb to do sth</i> (to-infinitive).</li></ul>", "uzExp": "<h4>1. Majhul nisbat (C1 nozik jihatlar)</h4><ul><li><b>By vs With:</b> Bajaruvchi shaxs/kuch = <b>by</b>; asbob yoki to'ldiruvchi modda (<i>covered with snow, filled with gas</i>) = <b>with</b>.</li><li><b>Impersonal Passive (Zamonlar moslashuvi):</b><br>• Hozirgi holat: <i>He is said <b>to be</b> a genius.</i><br>• Hozirgi jarayon: <i>They are believed <b>to be hiding</b> in the mountains.</i><br>• O'tgan zamon harakati: <i>The painting is thought <b>to have been stolen</b> last night.</i></li></ul><h4>2. Causative (Orttirma nisbat)</h4><ul><li><i>have + shaxs + V1</i> vs <i>get + shaxs + <b>to</b> V1</i>.</li></ul>", "questions": [{"q": "1. The medieval manuscript is alleged ___ smuggled out of the country during the nineteenth century.", "opts": ["to be", "to have been", "being", "having been"], "ans": 1, "exp": "O'tgan asrda ('during the 19th century') sodir bo'lgan ish -> Perfect Passive Infinitive ('to have been')."}, {"q": "2. The escaped prisoners are currently believed ___ somewhere in the northern forest.", "opts": ["to hide", "to be hiding", "to have hidden", "hiding"], "ans": 1, "exp": "'Currently' (ayni damda davom etayotgan jarayon) -> Continuous Infinitive ('to be hiding')."}, {"q": "3. Within seconds, the entire underground corridor was filled ___ thick black smoke.", "opts": ["by", "with", "from", "of"], "ans": 1, "exp": "Biror modda/narsa bilan to'lgan yoki qoplangan holatda 'with' predlogi ishlatiladi."}, {"q": "4. No matter how hard I tried, I couldn't get the stubborn computer ___ properly.", "opts": ["work", "to work", "worked", "working"], "ans": 1, "exp": "'Get + object/person + TO + V1' ('to work')."}, {"q": "5. The chef had his assistant ___ all the vegetables before the guests arrived.", "opts": ["to chop", "chop", "chopped", "chopping"], "ans": 1, "exp": "'Have + somebody + bare infinitive (V1)' -> 'chop'."}, {"q": "6. Unfortunately, several tourists ___ their wallets stolen while boarding the crowded tram.", "opts": ["got", "had", "were", "made"], "ans": 1, "exp": "Nojo'ya hodisaga uchrash (Causative) -> 'had their wallets stolen'."}, {"q": "7. In an academic context: The medieval manuscript is alleged ___ smuggled out of the country during the nineteenth century.", "opts": ["to be", "to have been", "being", "having been"], "ans": 1, "exp": "O'tgan asrda ('during the 19th century') sodir bo'lgan ish -> Perfect Passive Infinitive ('to have been')."}, {"q": "8. In an academic context: The escaped prisoners are currently believed ___ somewhere in the northern forest.", "opts": ["to hide", "to be hiding", "to have hidden", "hiding"], "ans": 1, "exp": "'Currently' (ayni damda davom etayotgan jarayon) -> Continuous Infinitive ('to be hiding')."}, {"q": "9. In an academic context: Within seconds, the entire underground corridor was filled ___ thick black smoke.", "opts": ["by", "with", "from", "of"], "ans": 1, "exp": "Biror modda/narsa bilan to'lgan yoki qoplangan holatda 'with' predlogi ishlatiladi."}, {"q": "10. In an academic context: No matter how hard I tried, I couldn't get the stubborn computer ___ properly.", "opts": ["work", "to work", "worked", "working"], "ans": 1, "exp": "'Get + object/person + TO + V1' ('to work')."}, {"q": "11. In an academic context: The chef had his assistant ___ all the vegetables before the guests arrived.", "opts": ["to chop", "chop", "chopped", "chopping"], "ans": 1, "exp": "'Have + somebody + bare infinitive (V1)' -> 'chop'."}, {"q": "12. In an academic context: Unfortunately, several tourists ___ their wallets stolen while boarding the crowded tram.", "opts": ["got", "had", "were", "made"], "ans": 1, "exp": "Nojo'ya hodisaga uchrash (Causative) -> 'had their wallets stolen'."}, {"q": "13. Select the accurate C1 structure: The medieval manuscript is alleged ___ smuggled out of the country during the nineteenth century.", "opts": ["to be", "to have been", "being", "having been"], "ans": 1, "exp": "O'tgan asrda ('during the 19th century') sodir bo'lgan ish -> Perfect Passive Infinitive ('to have been')."}, {"q": "14. Select the accurate C1 structure: The escaped prisoners are currently believed ___ somewhere in the northern forest.", "opts": ["to hide", "to be hiding", "to have hidden", "hiding"], "ans": 1, "exp": "'Currently' (ayni damda davom etayotgan jarayon) -> Continuous Infinitive ('to be hiding')."}, {"q": "15. Select the accurate C1 structure: Within seconds, the entire underground corridor was filled ___ thick black smoke.", "opts": ["by", "with", "from", "of"], "ans": 1, "exp": "Biror modda/narsa bilan to'lgan yoki qoplangan holatda 'with' predlogi ishlatiladi."}, {"q": "16. Select the accurate C1 structure: No matter how hard I tried, I couldn't get the stubborn computer ___ properly.", "opts": ["work", "to work", "worked", "working"], "ans": 1, "exp": "'Get + object/person + TO + V1' ('to work')."}, {"q": "17. Select the accurate C1 structure: The chef had his assistant ___ all the vegetables before the guests arrived.", "opts": ["to chop", "chop", "chopped", "chopping"], "ans": 1, "exp": "'Have + somebody + bare infinitive (V1)' -> 'chop'."}, {"q": "18. Select the accurate C1 structure: Unfortunately, several tourists ___ their wallets stolen while boarding the crowded tram.", "opts": ["got", "had", "were", "made"], "ans": 1, "exp": "Nojo'ya hodisaga uchrash (Causative) -> 'had their wallets stolen'."}, {"q": "19. Complete the formal sentence: The medieval manuscript is alleged ___ smuggled out of the country during the nineteenth century.", "opts": ["to be", "to have been", "being", "having been"], "ans": 1, "exp": "O'tgan asrda ('during the 19th century') sodir bo'lgan ish -> Perfect Passive Infinitive ('to have been')."}, {"q": "20. Complete the formal sentence: The escaped prisoners are currently believed ___ somewhere in the northern forest.", "opts": ["to hide", "to be hiding", "to have hidden", "hiding"], "ans": 1, "exp": "'Currently' (ayni damda davom etayotgan jarayon) -> Continuous Infinitive ('to be hiding')."}, {"q": "21. Complete the formal sentence: Within seconds, the entire underground corridor was filled ___ thick black smoke.", "opts": ["by", "with", "from", "of"], "ans": 1, "exp": "Biror modda/narsa bilan to'lgan yoki qoplangan holatda 'with' predlogi ishlatiladi."}, {"q": "22. Complete the formal sentence: No matter how hard I tried, I couldn't get the stubborn computer ___ properly.", "opts": ["work", "to work", "worked", "working"], "ans": 1, "exp": "'Get + object/person + TO + V1' ('to work')."}, {"q": "23. Complete the formal sentence: The chef had his assistant ___ all the vegetables before the guests arrived.", "opts": ["to chop", "chop", "chopped", "chopping"], "ans": 1, "exp": "'Have + somebody + bare infinitive (V1)' -> 'chop'."}, {"q": "24. Complete the formal sentence: Unfortunately, several tourists ___ their wallets stolen while boarding the crowded tram.", "opts": ["got", "had", "were", "made"], "ans": 1, "exp": "Nojo'ya hodisaga uchrash (Causative) -> 'had their wallets stolen'."}, {"q": "25. Identify the correct grammatical form: The medieval manuscript is alleged ___ smuggled out of the country during the nineteenth century.", "opts": ["to be", "to have been", "being", "having been"], "ans": 1, "exp": "O'tgan asrda ('during the 19th century') sodir bo'lgan ish -> Perfect Passive Infinitive ('to have been')."}, {"q": "26. Identify the correct grammatical form: The escaped prisoners are currently believed ___ somewhere in the northern forest.", "opts": ["to hide", "to be hiding", "to have hidden", "hiding"], "ans": 1, "exp": "'Currently' (ayni damda davom etayotgan jarayon) -> Continuous Infinitive ('to be hiding')."}, {"q": "27. Identify the correct grammatical form: Within seconds, the entire underground corridor was filled ___ thick black smoke.", "opts": ["by", "with", "from", "of"], "ans": 1, "exp": "Biror modda/narsa bilan to'lgan yoki qoplangan holatda 'with' predlogi ishlatiladi."}, {"q": "28. Identify the correct grammatical form: No matter how hard I tried, I couldn't get the stubborn computer ___ properly.", "opts": ["work", "to work", "worked", "working"], "ans": 1, "exp": "'Get + object/person + TO + V1' ('to work')."}, {"q": "29. Identify the correct grammatical form: The chef had his assistant ___ all the vegetables before the guests arrived.", "opts": ["to chop", "chop", "chopped", "chopping"], "ans": 1, "exp": "'Have + somebody + bare infinitive (V1)' -> 'chop'."}, {"q": "30. Identify the correct grammatical form: Unfortunately, several tourists ___ their wallets stolen while boarding the crowded tram.", "opts": ["got", "had", "were", "made"], "ans": 1, "exp": "Nojo'ya hodisaga uchrash (Causative) -> 'had their wallets stolen'."}]}, {"code": "Unit 9", "title": "Modals and semi-modals (All C1 nuances & modal perfects)", "uzTitle": "Modal fe'llar va semi-modallar (C1 barcha qoidalari)", "enExp": "<h4>1. Ability, Permission & Criticism</h4><ul><li><b>Past Ability:</b> <i>could</i> (general) vs <i>was/were able to / managed to / succeeded in -ing</i> (specific single achievement). Note: <i>couldn't</i> works for both!</li><li><b>Criticism / Regret:</b> <i>should / ought to have + V3</i>; <i>could / might have + V3</i> (you had the ability/opportunity, or annoyance: <i>You could have told me!</i>).</li></ul><h4>2. Obligation & Lack of Necessity</h4><ul><li><b>didn't need to + V1</b> (unnecessary, so didn't do it) vs <b>needn't have + V3</b> (did it, though unnecessary).</li><li><b>be supposed to + V1:</b> Expected/required by rules or arrangements.</li></ul><h4>3. Deduction & Degrees of Certainty</h4><ul><li><b>Present:</b> <i>must be</i> (99% true), <i>can't / couldn't be</i> (99% false), <i>should / ought to be</i> (expected), <i>may / might / could be</i> (50%).</li><li><b>Past:</b> <i>must have + V3</i>, <i>can't / couldn't have + V3</i>, <i>may / might / could have + V3</i>.</li><li><b>Expressions:</b> <i>chances are (that)...</i>, <i>there's every/little likelihood of -ing</i>.</li></ul>", "uzExp": "<h4>1. Modal fe'llar (C1)</h4><ul><li><b>You could/might have + V3:</b> Tanqid va norozilik bildirish uchun (<i>Aytib qo'ysang bo'lardi-ku!</i>).</li><li><b>didn't need to + V1</b> (shart emas edi va qilinmadi) vs <b>needn't have + V3</b> (shart emas edi, lekin bekor qilindi).</li></ul><h4>2. Mantiqiy xulosa (Deduction)</h4><ul><li><b>can't / couldn't have + V3:</b> O'tmishda bo'lishi mutlaqo imkonsiz edi.</li><li><b>should / ought to + V1:</b> Ehtimol/kutilish (<i>Hozirgacha yetib borgan bo'lishi kerak</i>).</li></ul>", "questions": [{"q": "1. You ___ have told me you were bringing three extra guests—I haven't cooked enough food!", "opts": ["must", "might", "needn't", "can't"], "ans": 1, "exp": "Tanqid va norozilik bildirish: 'You might / could have told me!'."}, {"q": "2. We ___ rushed to the station; the train was delayed by forty minutes anyway.", "opts": ["didn't need to", "needn't have", "couldn't have", "mustn't have"], "ans": 1, "exp": "Shoshilib borib bo'lishgan, lekin poyezd kechikkani uchun bekor shoshilishgan -> 'needn't have + V3'."}, {"q": "3. He ___ have passed the medical exam without studying—it's notoriously difficult!", "opts": ["must", "couldn't", "should", "needn't"], "ans": 1, "exp": "O'tmishdagi mantiqiy imkonsizlik -> 'couldn't / can't have passed'."}, {"q": "4. Given that their flight took off three hours ago, they ___ be landing in Istanbul right about now.", "opts": ["can't", "should", "mustn't", "needn't"], "ans": 1, "exp": "Mantiqiy kutilish/taxmin -> 'should / ought to be landing'."}, {"q": "5. Despite the severe blizzard, the mountain rescue team ___ reach the stranded climbers.", "opts": ["could", "succeeded in", "managed to", "able to"], "ans": 2, "exp": "Bitta qiyin vaziyatni uddalash + 'reach' (V1) -> 'managed to' ('succeeded in reaching' bo'lardi)."}, {"q": "6. Candidates are ___ to arrive at the examination centre at least thirty minutes prior to the test.", "opts": ["bound", "supposed", "likely", "able"], "ans": 1, "exp": "Qoida va talab bo'yicha kutilish -> 'are supposed to arrive'."}, {"q": "7. In an academic context: You ___ have told me you were bringing three extra guests—I haven't cooked enough food!", "opts": ["must", "might", "needn't", "can't"], "ans": 1, "exp": "Tanqid va norozilik bildirish: 'You might / could have told me!'."}, {"q": "8. In an academic context: We ___ rushed to the station; the train was delayed by forty minutes anyway.", "opts": ["didn't need to", "needn't have", "couldn't have", "mustn't have"], "ans": 1, "exp": "Shoshilib borib bo'lishgan, lekin poyezd kechikkani uchun bekor shoshilishgan -> 'needn't have + V3'."}, {"q": "9. In an academic context: He ___ have passed the medical exam without studying—it's notoriously difficult!", "opts": ["must", "couldn't", "should", "needn't"], "ans": 1, "exp": "O'tmishdagi mantiqiy imkonsizlik -> 'couldn't / can't have passed'."}, {"q": "10. In an academic context: Given that their flight took off three hours ago, they ___ be landing in Istanbul right about now.", "opts": ["can't", "should", "mustn't", "needn't"], "ans": 1, "exp": "Mantiqiy kutilish/taxmin -> 'should / ought to be landing'."}, {"q": "11. In an academic context: Despite the severe blizzard, the mountain rescue team ___ reach the stranded climbers.", "opts": ["could", "succeeded in", "managed to", "able to"], "ans": 2, "exp": "Bitta qiyin vaziyatni uddalash + 'reach' (V1) -> 'managed to' ('succeeded in reaching' bo'lardi)."}, {"q": "12. In an academic context: Candidates are ___ to arrive at the examination centre at least thirty minutes prior to the test.", "opts": ["bound", "supposed", "likely", "able"], "ans": 1, "exp": "Qoida va talab bo'yicha kutilish -> 'are supposed to arrive'."}, {"q": "13. Select the accurate C1 structure: You ___ have told me you were bringing three extra guests—I haven't cooked enough food!", "opts": ["must", "might", "needn't", "can't"], "ans": 1, "exp": "Tanqid va norozilik bildirish: 'You might / could have told me!'."}, {"q": "14. Select the accurate C1 structure: We ___ rushed to the station; the train was delayed by forty minutes anyway.", "opts": ["didn't need to", "needn't have", "couldn't have", "mustn't have"], "ans": 1, "exp": "Shoshilib borib bo'lishgan, lekin poyezd kechikkani uchun bekor shoshilishgan -> 'needn't have + V3'."}, {"q": "15. Select the accurate C1 structure: He ___ have passed the medical exam without studying—it's notoriously difficult!", "opts": ["must", "couldn't", "should", "needn't"], "ans": 1, "exp": "O'tmishdagi mantiqiy imkonsizlik -> 'couldn't / can't have passed'."}, {"q": "16. Select the accurate C1 structure: Given that their flight took off three hours ago, they ___ be landing in Istanbul right about now.", "opts": ["can't", "should", "mustn't", "needn't"], "ans": 1, "exp": "Mantiqiy kutilish/taxmin -> 'should / ought to be landing'."}, {"q": "17. Select the accurate C1 structure: Despite the severe blizzard, the mountain rescue team ___ reach the stranded climbers.", "opts": ["could", "succeeded in", "managed to", "able to"], "ans": 2, "exp": "Bitta qiyin vaziyatni uddalash + 'reach' (V1) -> 'managed to' ('succeeded in reaching' bo'lardi)."}, {"q": "18. Select the accurate C1 structure: Candidates are ___ to arrive at the examination centre at least thirty minutes prior to the test.", "opts": ["bound", "supposed", "likely", "able"], "ans": 1, "exp": "Qoida va talab bo'yicha kutilish -> 'are supposed to arrive'."}, {"q": "19. Complete the formal sentence: You ___ have told me you were bringing three extra guests—I haven't cooked enough food!", "opts": ["must", "might", "needn't", "can't"], "ans": 1, "exp": "Tanqid va norozilik bildirish: 'You might / could have told me!'."}, {"q": "20. Complete the formal sentence: We ___ rushed to the station; the train was delayed by forty minutes anyway.", "opts": ["didn't need to", "needn't have", "couldn't have", "mustn't have"], "ans": 1, "exp": "Shoshilib borib bo'lishgan, lekin poyezd kechikkani uchun bekor shoshilishgan -> 'needn't have + V3'."}, {"q": "21. Complete the formal sentence: He ___ have passed the medical exam without studying—it's notoriously difficult!", "opts": ["must", "couldn't", "should", "needn't"], "ans": 1, "exp": "O'tmishdagi mantiqiy imkonsizlik -> 'couldn't / can't have passed'."}, {"q": "22. Complete the formal sentence: Given that their flight took off three hours ago, they ___ be landing in Istanbul right about now.", "opts": ["can't", "should", "mustn't", "needn't"], "ans": 1, "exp": "Mantiqiy kutilish/taxmin -> 'should / ought to be landing'."}, {"q": "23. Complete the formal sentence: Despite the severe blizzard, the mountain rescue team ___ reach the stranded climbers.", "opts": ["could", "succeeded in", "managed to", "able to"], "ans": 2, "exp": "Bitta qiyin vaziyatni uddalash + 'reach' (V1) -> 'managed to' ('succeeded in reaching' bo'lardi)."}, {"q": "24. Complete the formal sentence: Candidates are ___ to arrive at the examination centre at least thirty minutes prior to the test.", "opts": ["bound", "supposed", "likely", "able"], "ans": 1, "exp": "Qoida va talab bo'yicha kutilish -> 'are supposed to arrive'."}, {"q": "25. Identify the correct grammatical form: You ___ have told me you were bringing three extra guests—I haven't cooked enough food!", "opts": ["must", "might", "needn't", "can't"], "ans": 1, "exp": "Tanqid va norozilik bildirish: 'You might / could have told me!'."}, {"q": "26. Identify the correct grammatical form: We ___ rushed to the station; the train was delayed by forty minutes anyway.", "opts": ["didn't need to", "needn't have", "couldn't have", "mustn't have"], "ans": 1, "exp": "Shoshilib borib bo'lishgan, lekin poyezd kechikkani uchun bekor shoshilishgan -> 'needn't have + V3'."}, {"q": "27. Identify the correct grammatical form: He ___ have passed the medical exam without studying—it's notoriously difficult!", "opts": ["must", "couldn't", "should", "needn't"], "ans": 1, "exp": "O'tmishdagi mantiqiy imkonsizlik -> 'couldn't / can't have passed'."}, {"q": "28. Identify the correct grammatical form: Given that their flight took off three hours ago, they ___ be landing in Istanbul right about now.", "opts": ["can't", "should", "mustn't", "needn't"], "ans": 1, "exp": "Mantiqiy kutilish/taxmin -> 'should / ought to be landing'."}, {"q": "29. Identify the correct grammatical form: Despite the severe blizzard, the mountain rescue team ___ reach the stranded climbers.", "opts": ["could", "succeeded in", "managed to", "able to"], "ans": 2, "exp": "Bitta qiyin vaziyatni uddalash + 'reach' (V1) -> 'managed to' ('succeeded in reaching' bo'lardi)."}, {"q": "30. Identify the correct grammatical form: Candidates are ___ to arrive at the examination centre at least thirty minutes prior to the test.", "opts": ["bound", "supposed", "likely", "able"], "ans": 1, "exp": "Qoida va talab bo'yicha kutilish -> 'are supposed to arrive'."}]}, {"code": "Unit 11", "title": "Conditionals (Zero, 1st, 2nd, 3rd, Mixed, Inverted & Alternatives)", "uzTitle": "Shart ergash gaplar (barcha turlar, inversiya va muqobil bog'lovchilar)", "enExp": "<h4>1. Mixed Conditionals</h4><ul><li><b>Past condition -> Present result:</b> <i>If + had + V3, would/could/might + V1</i>.</li><li><b>Present/permanent state -> Past result:</b> <i>If + Past Simple, would/could/might + have + V3</i>.</li></ul><h4>2. Inverted Conditionals (Formal)</h4><ul><li><i>Should + S + V1...</i> (= If + S + should/happen to + V1)</li><li><i>Were + S + to V1 / Noun / Adj...</i> (= If + S + were...)</li><li><i>Had + S + V3...</i> (= If + S + had + V3)</li></ul><h4>3. Alternatives to IF (C1)</h4><ul><li><b>But for + Noun / V-ing:</b> If it hadn't been for / If it weren't for (<i>But for your help, I would have failed</i>).</li><li><b>Provided / Providing (that), On condition (that), As/So long as:</b> Only if.</li><li><b>Suppose / Supposing (that), Imagine:</b> What if...</li><li><b>Otherwise:</b> Or else (<i>Hurry up, otherwise we'll miss the flight</i>).</li></ul>", "uzExp": "<h4>1. Aralash shart ergash gaplar (Mixed Conditionals)</h4><ul><li><i>If I had invested in that company (past), I would be wealthy today (now).</i></li><li><i>If she spoke French (always), she would have got that job in Paris (past).</i></li></ul><h4>2. Inversiya va But for</h4><ul><li><b>But for + Ot / V-ing:</b> Agar ... bo'lmaganida edi (= If it hadn't been for / If it weren't for).</li><li><b>Were + S + to + V1:</b> 2-tur shart ergash gapning rasmiy inversiyasi.</li></ul>", "questions": [{"q": "1. ___ for the quick thinking of the air-traffic controller, a mid-air collision would have occurred.", "opts": ["If not", "But", "Were", "Had"], "ans": 1, "exp": "'But for + Noun' (= If it hadn't been for — ...bo'lmaganida edi)."}, {"q": "2. ___ the central bank to raise interest rates abruptly, the housing market would slow down.", "opts": ["Should", "Were", "Had", "If"], "ans": 1, "exp": "2nd Conditional rasmiy inversiyasi: 'Were + S + to + V1' ('Were the central bank to raise...')."}, {"q": "3. If he weren't so stubborn, he ___ the compromise offered by the board yesterday.", "opts": ["would accept", "would have accepted", "had accepted", "accepted"], "ans": 1, "exp": "Mixed Conditional: doimiy o'jarlik ('weren't') -> kechagi natija ('would have accepted')."}, {"q": "4. ___ you happen to see Dr. Evans in the corridor, please remind him about the 3 PM seminar.", "opts": ["Were", "Should", "Had", "Unless"], "ans": 1, "exp": "1st Conditional inversiyasi: 'Should you happen to see...'."}, {"q": "5. The company agreed to fund the research ___ that all findings remain confidential.", "opts": ["unless", "on condition", "in case", "but for"], "ans": 1, "exp": "'On condition that / provided that' = faqatgina ... sharti bilan."}, {"q": "6. You must submit your tax declaration before midnight; ___, you will incur a heavy fine.", "opts": ["provided", "otherwise", "unless", "supposing"], "ans": 1, "exp": "'Otherwise' (= aks holda / or else)."}, {"q": "7. In an academic context: ___ for the quick thinking of the air-traffic controller, a mid-air collision would have occurred.", "opts": ["If not", "But", "Were", "Had"], "ans": 1, "exp": "'But for + Noun' (= If it hadn't been for — ...bo'lmaganida edi)."}, {"q": "8. In an academic context: ___ the central bank to raise interest rates abruptly, the housing market would slow down.", "opts": ["Should", "Were", "Had", "If"], "ans": 1, "exp": "2nd Conditional rasmiy inversiyasi: 'Were + S + to + V1' ('Were the central bank to raise...')."}, {"q": "9. In an academic context: If he weren't so stubborn, he ___ the compromise offered by the board yesterday.", "opts": ["would accept", "would have accepted", "had accepted", "accepted"], "ans": 1, "exp": "Mixed Conditional: doimiy o'jarlik ('weren't') -> kechagi natija ('would have accepted')."}, {"q": "10. In an academic context: ___ you happen to see Dr. Evans in the corridor, please remind him about the 3 PM seminar.", "opts": ["Were", "Should", "Had", "Unless"], "ans": 1, "exp": "1st Conditional inversiyasi: 'Should you happen to see...'."}, {"q": "11. In an academic context: The company agreed to fund the research ___ that all findings remain confidential.", "opts": ["unless", "on condition", "in case", "but for"], "ans": 1, "exp": "'On condition that / provided that' = faqatgina ... sharti bilan."}, {"q": "12. In an academic context: You must submit your tax declaration before midnight; ___, you will incur a heavy fine.", "opts": ["provided", "otherwise", "unless", "supposing"], "ans": 1, "exp": "'Otherwise' (= aks holda / or else)."}, {"q": "13. Select the accurate C1 structure: ___ for the quick thinking of the air-traffic controller, a mid-air collision would have occurred.", "opts": ["If not", "But", "Were", "Had"], "ans": 1, "exp": "'But for + Noun' (= If it hadn't been for — ...bo'lmaganida edi)."}, {"q": "14. Select the accurate C1 structure: ___ the central bank to raise interest rates abruptly, the housing market would slow down.", "opts": ["Should", "Were", "Had", "If"], "ans": 1, "exp": "2nd Conditional rasmiy inversiyasi: 'Were + S + to + V1' ('Were the central bank to raise...')."}, {"q": "15. Select the accurate C1 structure: If he weren't so stubborn, he ___ the compromise offered by the board yesterday.", "opts": ["would accept", "would have accepted", "had accepted", "accepted"], "ans": 1, "exp": "Mixed Conditional: doimiy o'jarlik ('weren't') -> kechagi natija ('would have accepted')."}, {"q": "16. Select the accurate C1 structure: ___ you happen to see Dr. Evans in the corridor, please remind him about the 3 PM seminar.", "opts": ["Were", "Should", "Had", "Unless"], "ans": 1, "exp": "1st Conditional inversiyasi: 'Should you happen to see...'."}, {"q": "17. Select the accurate C1 structure: The company agreed to fund the research ___ that all findings remain confidential.", "opts": ["unless", "on condition", "in case", "but for"], "ans": 1, "exp": "'On condition that / provided that' = faqatgina ... sharti bilan."}, {"q": "18. Select the accurate C1 structure: You must submit your tax declaration before midnight; ___, you will incur a heavy fine.", "opts": ["provided", "otherwise", "unless", "supposing"], "ans": 1, "exp": "'Otherwise' (= aks holda / or else)."}, {"q": "19. Complete the formal sentence: ___ for the quick thinking of the air-traffic controller, a mid-air collision would have occurred.", "opts": ["If not", "But", "Were", "Had"], "ans": 1, "exp": "'But for + Noun' (= If it hadn't been for — ...bo'lmaganida edi)."}, {"q": "20. Complete the formal sentence: ___ the central bank to raise interest rates abruptly, the housing market would slow down.", "opts": ["Should", "Were", "Had", "If"], "ans": 1, "exp": "2nd Conditional rasmiy inversiyasi: 'Were + S + to + V1' ('Were the central bank to raise...')."}, {"q": "21. Complete the formal sentence: If he weren't so stubborn, he ___ the compromise offered by the board yesterday.", "opts": ["would accept", "would have accepted", "had accepted", "accepted"], "ans": 1, "exp": "Mixed Conditional: doimiy o'jarlik ('weren't') -> kechagi natija ('would have accepted')."}, {"q": "22. Complete the formal sentence: ___ you happen to see Dr. Evans in the corridor, please remind him about the 3 PM seminar.", "opts": ["Were", "Should", "Had", "Unless"], "ans": 1, "exp": "1st Conditional inversiyasi: 'Should you happen to see...'."}, {"q": "23. Complete the formal sentence: The company agreed to fund the research ___ that all findings remain confidential.", "opts": ["unless", "on condition", "in case", "but for"], "ans": 1, "exp": "'On condition that / provided that' = faqatgina ... sharti bilan."}, {"q": "24. Complete the formal sentence: You must submit your tax declaration before midnight; ___, you will incur a heavy fine.", "opts": ["provided", "otherwise", "unless", "supposing"], "ans": 1, "exp": "'Otherwise' (= aks holda / or else)."}, {"q": "25. Identify the correct grammatical form: ___ for the quick thinking of the air-traffic controller, a mid-air collision would have occurred.", "opts": ["If not", "But", "Were", "Had"], "ans": 1, "exp": "'But for + Noun' (= If it hadn't been for — ...bo'lmaganida edi)."}, {"q": "26. Identify the correct grammatical form: ___ the central bank to raise interest rates abruptly, the housing market would slow down.", "opts": ["Should", "Were", "Had", "If"], "ans": 1, "exp": "2nd Conditional rasmiy inversiyasi: 'Were + S + to + V1' ('Were the central bank to raise...')."}, {"q": "27. Identify the correct grammatical form: If he weren't so stubborn, he ___ the compromise offered by the board yesterday.", "opts": ["would accept", "would have accepted", "had accepted", "accepted"], "ans": 1, "exp": "Mixed Conditional: doimiy o'jarlik ('weren't') -> kechagi natija ('would have accepted')."}, {"q": "28. Identify the correct grammatical form: ___ you happen to see Dr. Evans in the corridor, please remind him about the 3 PM seminar.", "opts": ["Were", "Should", "Had", "Unless"], "ans": 1, "exp": "1st Conditional inversiyasi: 'Should you happen to see...'."}, {"q": "29. Identify the correct grammatical form: The company agreed to fund the research ___ that all findings remain confidential.", "opts": ["unless", "on condition", "in case", "but for"], "ans": 1, "exp": "'On condition that / provided that' = faqatgina ... sharti bilan."}, {"q": "30. Identify the correct grammatical form: You must submit your tax declaration before midnight; ___, you will incur a heavy fine.", "opts": ["provided", "otherwise", "unless", "supposing"], "ans": 1, "exp": "'Otherwise' (= aks holda / or else)."}]}, {"code": "Unit 13", "title": "Unreal time (Wish, if only, would rather, it's time, as if/though)", "uzTitle": "Noreal o'tgan zamon (wish, if only, would rather, it's time, as if)", "enExp": "<h4>1. Wish & If Only</h4><ul><li><b>Present/future desire:</b> <i>wish / if only + Past Simple / Continuous</i> (<i>I wish I were lying on a beach right now</i>).</li><li><b>Past regret:</b> <i>wish / if only + Past Perfect (had + V3)</i>.</li><li><b>Complaint / willingness:</b> <i>wish + sb/sth + would + V1</i> (NOTE: Cannot say <i>I wish I would...</i>!).</li></ul><h4>2. It's (high/about) time & Would rather / sooner</h4><ul><li><b>It's (high/about) time + S + Past Simple</b> (or <i>for sb + to V1</i>).</li><li><b>would rather / sooner + S + Past Simple</b> (present/future) or <b>Past Perfect</b> (past).</li></ul><h4>3. As if / As though & Suppose / What if</h4><ul><li>When describing an <b>unreal/imaginary comparison</b>, use Past Simple or Past Perfect after <i>as if / as though</i> (<i>He behaves as though he owned the place</i>).</li><li>When describing something <b>likely/true</b>, use a normal present/past tense (<i>It looks as if it's going to rain</i>).</li></ul>", "uzExp": "<h4>1. Wish va If only (C1 nozik qoidalar)</h4><ul><li><b>Diqqat:</b> Birinchi shaxs bilan <i>I wish I would...</i> DEYILMAYDI! O'rniga <i>I wish I could...</i> ishlatiladi.</li><li><b>It's high time + S + Past Simple</b> (Allaqaqchon ... qiladigan vaqt bo'ldi).</li><li><b>would sooner / would rather + S + Past Simple / Past Perfect</b>.</li></ul><h4>2. As if / As though</h4><ul><li>Haqiqatga zid (noreal) o'xshatishda <b>Past Simple / Past Perfect</b>; real ko'rinib turgan holatda esa oddiy zamon ishlatiladi!</li></ul>", "questions": [{"q": "1. I'd sooner you ___ the confidential figures at yesterday's press briefing.", "opts": ["didn't reveal", "hadn't revealed", "wouldn't reveal", "haven't revealed"], "ans": 1, "exp": "'Yesterday' (o'tgan zamon) bo'lgani uchun 'would sooner + S + Past Perfect (hadn't revealed)'."}, {"q": "2. It's high time the ministry ___ the outdated secondary-school curriculum.", "opts": ["reforms", "reformed", "will reform", "has reformed"], "ans": 1, "exp": "'It's high time + S + Past Simple' ('reformed')."}, {"q": "3. She spends money so lavishly, as though she ___ a billionaire—when in fact she's deeply in debt!", "opts": ["is", "were", "has been", "will be"], "ans": 1, "exp": "Haqiqatga zid noreal o'xshatish ('as though') -> Past Simple ('were')."}, {"q": "4. Look at those dark storm clouds gathering—it looks as if it ___ any minute now.", "opts": ["rained", "is going to rain", "had rained", "were raining"], "ans": 1, "exp": "Real dalilga asoslangan ko'rinish ('as if') -> normal zamon ('is going to rain')."}, {"q": "5. If only I ___ so impulsively when they offered me that job in Geneva!", "opts": ["didn't resign", "hadn't resigned", "wouldn't resign", "haven't resigned"], "ans": 1, "exp": "O'tmishdagi qarordan afsuslanish -> 'If only + Past Perfect (hadn't resigned)'."}, {"q": "6. Don't you wish you ___ speak Mandarin fluently when you travel to Beijing?", "opts": ["would", "could", "will", "can"], "ans": 1, "exp": "'You' bilan 'wish you would' emas, qobiliyat uchun 'wish you could' ishlatiladi."}, {"q": "7. In an academic context: I'd sooner you ___ the confidential figures at yesterday's press briefing.", "opts": ["didn't reveal", "hadn't revealed", "wouldn't reveal", "haven't revealed"], "ans": 1, "exp": "'Yesterday' (o'tgan zamon) bo'lgani uchun 'would sooner + S + Past Perfect (hadn't revealed)'."}, {"q": "8. In an academic context: It's high time the ministry ___ the outdated secondary-school curriculum.", "opts": ["reforms", "reformed", "will reform", "has reformed"], "ans": 1, "exp": "'It's high time + S + Past Simple' ('reformed')."}, {"q": "9. In an academic context: She spends money so lavishly, as though she ___ a billionaire—when in fact she's deeply in debt!", "opts": ["is", "were", "has been", "will be"], "ans": 1, "exp": "Haqiqatga zid noreal o'xshatish ('as though') -> Past Simple ('were')."}, {"q": "10. In an academic context: Look at those dark storm clouds gathering—it looks as if it ___ any minute now.", "opts": ["rained", "is going to rain", "had rained", "were raining"], "ans": 1, "exp": "Real dalilga asoslangan ko'rinish ('as if') -> normal zamon ('is going to rain')."}, {"q": "11. In an academic context: If only I ___ so impulsively when they offered me that job in Geneva!", "opts": ["didn't resign", "hadn't resigned", "wouldn't resign", "haven't resigned"], "ans": 1, "exp": "O'tmishdagi qarordan afsuslanish -> 'If only + Past Perfect (hadn't resigned)'."}, {"q": "12. In an academic context: Don't you wish you ___ speak Mandarin fluently when you travel to Beijing?", "opts": ["would", "could", "will", "can"], "ans": 1, "exp": "'You' bilan 'wish you would' emas, qobiliyat uchun 'wish you could' ishlatiladi."}, {"q": "13. Select the accurate C1 structure: I'd sooner you ___ the confidential figures at yesterday's press briefing.", "opts": ["didn't reveal", "hadn't revealed", "wouldn't reveal", "haven't revealed"], "ans": 1, "exp": "'Yesterday' (o'tgan zamon) bo'lgani uchun 'would sooner + S + Past Perfect (hadn't revealed)'."}, {"q": "14. Select the accurate C1 structure: It's high time the ministry ___ the outdated secondary-school curriculum.", "opts": ["reforms", "reformed", "will reform", "has reformed"], "ans": 1, "exp": "'It's high time + S + Past Simple' ('reformed')."}, {"q": "15. Select the accurate C1 structure: She spends money so lavishly, as though she ___ a billionaire—when in fact she's deeply in debt!", "opts": ["is", "were", "has been", "will be"], "ans": 1, "exp": "Haqiqatga zid noreal o'xshatish ('as though') -> Past Simple ('were')."}, {"q": "16. Select the accurate C1 structure: Look at those dark storm clouds gathering—it looks as if it ___ any minute now.", "opts": ["rained", "is going to rain", "had rained", "were raining"], "ans": 1, "exp": "Real dalilga asoslangan ko'rinish ('as if') -> normal zamon ('is going to rain')."}, {"q": "17. Select the accurate C1 structure: If only I ___ so impulsively when they offered me that job in Geneva!", "opts": ["didn't resign", "hadn't resigned", "wouldn't resign", "haven't resigned"], "ans": 1, "exp": "O'tmishdagi qarordan afsuslanish -> 'If only + Past Perfect (hadn't resigned)'."}, {"q": "18. Select the accurate C1 structure: Don't you wish you ___ speak Mandarin fluently when you travel to Beijing?", "opts": ["would", "could", "will", "can"], "ans": 1, "exp": "'You' bilan 'wish you would' emas, qobiliyat uchun 'wish you could' ishlatiladi."}, {"q": "19. Complete the formal sentence: I'd sooner you ___ the confidential figures at yesterday's press briefing.", "opts": ["didn't reveal", "hadn't revealed", "wouldn't reveal", "haven't revealed"], "ans": 1, "exp": "'Yesterday' (o'tgan zamon) bo'lgani uchun 'would sooner + S + Past Perfect (hadn't revealed)'."}, {"q": "20. Complete the formal sentence: It's high time the ministry ___ the outdated secondary-school curriculum.", "opts": ["reforms", "reformed", "will reform", "has reformed"], "ans": 1, "exp": "'It's high time + S + Past Simple' ('reformed')."}, {"q": "21. Complete the formal sentence: She spends money so lavishly, as though she ___ a billionaire—when in fact she's deeply in debt!", "opts": ["is", "were", "has been", "will be"], "ans": 1, "exp": "Haqiqatga zid noreal o'xshatish ('as though') -> Past Simple ('were')."}, {"q": "22. Complete the formal sentence: Look at those dark storm clouds gathering—it looks as if it ___ any minute now.", "opts": ["rained", "is going to rain", "had rained", "were raining"], "ans": 1, "exp": "Real dalilga asoslangan ko'rinish ('as if') -> normal zamon ('is going to rain')."}, {"q": "23. Complete the formal sentence: If only I ___ so impulsively when they offered me that job in Geneva!", "opts": ["didn't resign", "hadn't resigned", "wouldn't resign", "haven't resigned"], "ans": 1, "exp": "O'tmishdagi qarordan afsuslanish -> 'If only + Past Perfect (hadn't resigned)'."}, {"q": "24. Complete the formal sentence: Don't you wish you ___ speak Mandarin fluently when you travel to Beijing?", "opts": ["would", "could", "will", "can"], "ans": 1, "exp": "'You' bilan 'wish you would' emas, qobiliyat uchun 'wish you could' ishlatiladi."}, {"q": "25. Identify the correct grammatical form: I'd sooner you ___ the confidential figures at yesterday's press briefing.", "opts": ["didn't reveal", "hadn't revealed", "wouldn't reveal", "haven't revealed"], "ans": 1, "exp": "'Yesterday' (o'tgan zamon) bo'lgani uchun 'would sooner + S + Past Perfect (hadn't revealed)'."}, {"q": "26. Identify the correct grammatical form: It's high time the ministry ___ the outdated secondary-school curriculum.", "opts": ["reforms", "reformed", "will reform", "has reformed"], "ans": 1, "exp": "'It's high time + S + Past Simple' ('reformed')."}, {"q": "27. Identify the correct grammatical form: She spends money so lavishly, as though she ___ a billionaire—when in fact she's deeply in debt!", "opts": ["is", "were", "has been", "will be"], "ans": 1, "exp": "Haqiqatga zid noreal o'xshatish ('as though') -> Past Simple ('were')."}, {"q": "28. Identify the correct grammatical form: Look at those dark storm clouds gathering—it looks as if it ___ any minute now.", "opts": ["rained", "is going to rain", "had rained", "were raining"], "ans": 1, "exp": "Real dalilga asoslangan ko'rinish ('as if') -> normal zamon ('is going to rain')."}, {"q": "29. Identify the correct grammatical form: If only I ___ so impulsively when they offered me that job in Geneva!", "opts": ["didn't resign", "hadn't resigned", "wouldn't resign", "haven't resigned"], "ans": 1, "exp": "O'tmishdagi qarordan afsuslanish -> 'If only + Past Perfect (hadn't resigned)'."}, {"q": "30. Identify the correct grammatical form: Don't you wish you ___ speak Mandarin fluently when you travel to Beijing?", "opts": ["would", "could", "will", "can"], "ans": 1, "exp": "'You' bilan 'wish you would' emas, qobiliyat uchun 'wish you could' ishlatiladi."}]}, {"code": "Unit 15", "title": "Adjectives, adverbs, gradability, comparatives & modifiers", "uzTitle": "Sifat, ravish, darajalanish, qiyosiy daraja va kuchaytiruvchilar", "enExp": "<h4>1. Gradable vs Ungradable (Extreme) Adjectives</h4><ul><li><b>Gradable (cold, tired, good, angry):</b> Modified by <i>very, extremely, deeply, terribly, rather, fairly, pretty</i>.</li><li><b>Ungradable / Extreme (freezing, exhausted, brilliant, furious, impossible, unique):</b> Modified by <i>absolutely, completely, utterly, totally, entirely, virtually</i> (NEVER <i>very freezing</i>!).</li><li><b>Quite:</b> <i>quite + gradable</i> = fairly (<i>quite good</i>); <i>quite + ungradable</i> = completely (<i>quite impossible / quite right</i>).</li></ul><h4>2. Comparative & Superlative Modifiers (C1)</h4><ul><li><b>Big difference:</b> <i>far, considerably, significantly, infinitely, miles + comparative</i>; <i>by far / easily + superlative</i>; <i>nowhere near / not nearly as...as</i>.</li><li><b>Small difference:</b> <i>marginally, slightly, fractionally + comparative</i>.</li></ul><h4>3. Confusing Adverbs</h4><ul><li><i>hard</i> (with effort) vs <i>hardly</i> (almost not); <i>late</i> vs <i>lately</i> (recently); <i>high</i> vs <i>highly</i> (very/favourably); <i>deep</i> vs <i>deeply</i> (emotionally); <i>free</i> (no cost) vs <i>freely</i> (without restriction).</li></ul>", "uzExp": "<h4>1. Gradable va Ungradable sifatlar (C1)</h4><ul><li><b>Oddiy sifatlar (tired, angry):</b> <i>very, extremely, deeply</i> bilan keladi.</li><li><b>Kuchli/chegaraviy sifatlar (exhausted, furious, impossible):</b> Faqat <b>absolutely, utterly, completely, totally</b> bilan keladi (<i>very exhausted</i> XATO!).</li></ul><h4>2. Qiyosiy daraja kuchaytiruvchilari</h4><ul><li><i>nowhere near as good as</i> (yaqiniga ham yo'lamaydi); <i>by far the best</i> (shubhasiz eng yaxshisi).</li></ul><h4>3. Chalkash ravishlar</h4><ul><li><i>highly educated / recommended</i>; <i>deeply offended</i>; <i>hardly ever</i>; <i>travel free</i> (bepul) vs <i>speak freely</i> (erkin).</li></ul>", "questions": [{"q": "1. After hiking for ten hours without food or water, the climbers were ___ exhausted.", "opts": ["very", "utterly", "deeply", "fairly"], "ans": 1, "exp": "'Exhausted' ungradable (extreme) sifat bo'lgani uchun 'utterly / completely / absolutely' oladi."}, {"q": "2. The sequel to the movie was ___ near as captivating as the original film.", "opts": ["not", "nowhere", "nothing", "never"], "ans": 1, "exp": "C1 tuzilmasi: 'nowhere near as + adj + as' (yaqiniga ham kelmaydi)."}, {"q": "3. Professor Jenkins is ___ respected throughout the international linguistics community.", "opts": ["high", "highly", "hard", "hardly"], "ans": 1, "exp": "'Highly respected / qualified / recommended' — mavhum darajada yuqori."}, {"q": "4. By ___ the most effective way to expand your vocabulary is reading authentic literature.", "opts": ["much", "far", "way", "distance"], "ans": 1, "exp": "Orttirma darajani kuchaytirish: 'By far the most...'."}, {"q": "5. Children under six years old are permitted to travel ___ on all municipal buses.", "opts": ["freely", "free", "freedom", "freeing"], "ans": 1, "exp": "'Travel free' = bepul sayohat qilmoq ('freely' = to'siqsiz/erkin)."}, {"q": "6. The new electric train is only ___ faster than the previous model, saving just ten minutes.", "opts": ["considerably", "marginally", "infinitely", "by far"], "ans": 1, "exp": "Juda kichik farq ('just ten minutes') uchun 'marginally / fractionally / slightly' ishlatiladi."}, {"q": "7. In an academic context: After hiking for ten hours without food or water, the climbers were ___ exhausted.", "opts": ["very", "utterly", "deeply", "fairly"], "ans": 1, "exp": "'Exhausted' ungradable (extreme) sifat bo'lgani uchun 'utterly / completely / absolutely' oladi."}, {"q": "8. In an academic context: The sequel to the movie was ___ near as captivating as the original film.", "opts": ["not", "nowhere", "nothing", "never"], "ans": 1, "exp": "C1 tuzilmasi: 'nowhere near as + adj + as' (yaqiniga ham kelmaydi)."}, {"q": "9. In an academic context: Professor Jenkins is ___ respected throughout the international linguistics community.", "opts": ["high", "highly", "hard", "hardly"], "ans": 1, "exp": "'Highly respected / qualified / recommended' — mavhum darajada yuqori."}, {"q": "10. In an academic context: By ___ the most effective way to expand your vocabulary is reading authentic literature.", "opts": ["much", "far", "way", "distance"], "ans": 1, "exp": "Orttirma darajani kuchaytirish: 'By far the most...'."}, {"q": "11. In an academic context: Children under six years old are permitted to travel ___ on all municipal buses.", "opts": ["freely", "free", "freedom", "freeing"], "ans": 1, "exp": "'Travel free' = bepul sayohat qilmoq ('freely' = to'siqsiz/erkin)."}, {"q": "12. In an academic context: The new electric train is only ___ faster than the previous model, saving just ten minutes.", "opts": ["considerably", "marginally", "infinitely", "by far"], "ans": 1, "exp": "Juda kichik farq ('just ten minutes') uchun 'marginally / fractionally / slightly' ishlatiladi."}, {"q": "13. Select the accurate C1 structure: After hiking for ten hours without food or water, the climbers were ___ exhausted.", "opts": ["very", "utterly", "deeply", "fairly"], "ans": 1, "exp": "'Exhausted' ungradable (extreme) sifat bo'lgani uchun 'utterly / completely / absolutely' oladi."}, {"q": "14. Select the accurate C1 structure: The sequel to the movie was ___ near as captivating as the original film.", "opts": ["not", "nowhere", "nothing", "never"], "ans": 1, "exp": "C1 tuzilmasi: 'nowhere near as + adj + as' (yaqiniga ham kelmaydi)."}, {"q": "15. Select the accurate C1 structure: Professor Jenkins is ___ respected throughout the international linguistics community.", "opts": ["high", "highly", "hard", "hardly"], "ans": 1, "exp": "'Highly respected / qualified / recommended' — mavhum darajada yuqori."}, {"q": "16. Select the accurate C1 structure: By ___ the most effective way to expand your vocabulary is reading authentic literature.", "opts": ["much", "far", "way", "distance"], "ans": 1, "exp": "Orttirma darajani kuchaytirish: 'By far the most...'."}, {"q": "17. Select the accurate C1 structure: Children under six years old are permitted to travel ___ on all municipal buses.", "opts": ["freely", "free", "freedom", "freeing"], "ans": 1, "exp": "'Travel free' = bepul sayohat qilmoq ('freely' = to'siqsiz/erkin)."}, {"q": "18. Select the accurate C1 structure: The new electric train is only ___ faster than the previous model, saving just ten minutes.", "opts": ["considerably", "marginally", "infinitely", "by far"], "ans": 1, "exp": "Juda kichik farq ('just ten minutes') uchun 'marginally / fractionally / slightly' ishlatiladi."}, {"q": "19. Complete the formal sentence: After hiking for ten hours without food or water, the climbers were ___ exhausted.", "opts": ["very", "utterly", "deeply", "fairly"], "ans": 1, "exp": "'Exhausted' ungradable (extreme) sifat bo'lgani uchun 'utterly / completely / absolutely' oladi."}, {"q": "20. Complete the formal sentence: The sequel to the movie was ___ near as captivating as the original film.", "opts": ["not", "nowhere", "nothing", "never"], "ans": 1, "exp": "C1 tuzilmasi: 'nowhere near as + adj + as' (yaqiniga ham kelmaydi)."}, {"q": "21. Complete the formal sentence: Professor Jenkins is ___ respected throughout the international linguistics community.", "opts": ["high", "highly", "hard", "hardly"], "ans": 1, "exp": "'Highly respected / qualified / recommended' — mavhum darajada yuqori."}, {"q": "22. Complete the formal sentence: By ___ the most effective way to expand your vocabulary is reading authentic literature.", "opts": ["much", "far", "way", "distance"], "ans": 1, "exp": "Orttirma darajani kuchaytirish: 'By far the most...'."}, {"q": "23. Complete the formal sentence: Children under six years old are permitted to travel ___ on all municipal buses.", "opts": ["freely", "free", "freedom", "freeing"], "ans": 1, "exp": "'Travel free' = bepul sayohat qilmoq ('freely' = to'siqsiz/erkin)."}, {"q": "24. Complete the formal sentence: The new electric train is only ___ faster than the previous model, saving just ten minutes.", "opts": ["considerably", "marginally", "infinitely", "by far"], "ans": 1, "exp": "Juda kichik farq ('just ten minutes') uchun 'marginally / fractionally / slightly' ishlatiladi."}, {"q": "25. Identify the correct grammatical form: After hiking for ten hours without food or water, the climbers were ___ exhausted.", "opts": ["very", "utterly", "deeply", "fairly"], "ans": 1, "exp": "'Exhausted' ungradable (extreme) sifat bo'lgani uchun 'utterly / completely / absolutely' oladi."}, {"q": "26. Identify the correct grammatical form: The sequel to the movie was ___ near as captivating as the original film.", "opts": ["not", "nowhere", "nothing", "never"], "ans": 1, "exp": "C1 tuzilmasi: 'nowhere near as + adj + as' (yaqiniga ham kelmaydi)."}, {"q": "27. Identify the correct grammatical form: Professor Jenkins is ___ respected throughout the international linguistics community.", "opts": ["high", "highly", "hard", "hardly"], "ans": 1, "exp": "'Highly respected / qualified / recommended' — mavhum darajada yuqori."}, {"q": "28. Identify the correct grammatical form: By ___ the most effective way to expand your vocabulary is reading authentic literature.", "opts": ["much", "far", "way", "distance"], "ans": 1, "exp": "Orttirma darajani kuchaytirish: 'By far the most...'."}, {"q": "29. Identify the correct grammatical form: Children under six years old are permitted to travel ___ on all municipal buses.", "opts": ["freely", "free", "freedom", "freeing"], "ans": 1, "exp": "'Travel free' = bepul sayohat qilmoq ('freely' = to'siqsiz/erkin)."}, {"q": "30. Identify the correct grammatical form: The new electric train is only ___ faster than the previous model, saving just ten minutes.", "opts": ["considerably", "marginally", "infinitely", "by far"], "ans": 1, "exp": "Juda kichik farq ('just ten minutes') uchun 'marginally / fractionally / slightly' ishlatiladi."}]}, {"code": "Unit 17", "title": "Clauses (Relative, Participle, Concession, Purpose & Result)", "uzTitle": "Ergash gaplar (Relative, Participle, Concession va Purpose)", "enExp": "<h4>1. Relative & Participle Clauses (C1)</h4><ul><li><b>Preposition + whom/which:</b> <i>The basis on which the theory rests...</i></li><li><b>Quantifier + of whom/which/whose:</b> <i>They interviewed fifty candidates, none of whom met the criteria.</i></li><li><b>Participle Clauses:</b> <i>Having been warned...</i> (Passive Perfect Participle); <i>Not knowing what to do...</i> (Negative participle).</li></ul><h4>2. Clauses of Concession (Contrast)</h4><ul><li><b>Adjective / Adverb + as / though + S + V:</b> <i>Hard as he tried...</i> / <i>Strange though it may seem...</i> (NEVER <i>although</i> here!).</li><li><b>However + Adj/Adv + S + V</b> / <b>No matter how + Adj/Adv + S + V</b>.</li></ul><h4>3. Purpose & Result Clauses</h4><ul><li><b>Purpose:</b> <i>in order that / so that + S + modal</i>; <i>for fear of + -ing / that</i>; <i>lest + S + (should) V1</i> (formal: in order that... not).</li></ul>", "uzExp": "<h4>1. Relative va Participle Clauses (C1)</h4><ul><li><b>Quantifier + of whom/which:</b> <i>ten books, all of which...</i></li><li><b>Having been + V3:</b> O'tmishda bajarilgan majhul harakatni bildiruvchi sifatdosh oborot.</li></ul><h4>2. Zidlik ergash gaplari (Inversiyali)</h4><ul><li><b>Sifat/Ravish + as / though + Ega + Kesim:</b> <i>Difficult as the test was...</i> (Test qanchalik qiyin bo'lmasin...).</li><li><b>Lest:</b> '...masligi uchun' (rasmiy maqsad bog'lovchisi).</li></ul>", "questions": [{"q": "1. Strange ___ it may seem, some people actually enjoy working night shifts.", "opts": ["although", "though", "despite", "however"], "ans": 1, "exp": "'Adjective + as / though + S + V' tuzilmasi ('Strange though/as it may seem')."}, {"q": "2. The police questioned twenty witnesses, none of ___ could recall the car's number plate.", "opts": ["them", "whom", "who", "which"], "ans": 1, "exp": "Miqdor so'zidan keyin bog'lovchi sifatida 'none of whom' (odamlar uchun) keladi."}, {"q": "3. ___ been warned about the icy roads, the driver reduced his speed considerably.", "opts": ["Had", "Having", "Being", "Have"], "ans": 1, "exp": "Perfect Passive Participle: 'Having been warned...' (= Because he had been warned)."}, {"q": "4. The diplomat spoke with extreme caution ___ he should offend the host delegation.", "opts": ["in order", "lest", "so as", "for fear"], "ans": 1, "exp": "'Lest + S + (should) V1' = ...masligi uchun (C1 rasmiy maqsad bog'lovchisi)."}, {"q": "5. No ___ how hard they tried, the engineers could not restart the damaged turbine.", "opts": ["doubt", "matter", "wonder", "way"], "ans": 1, "exp": "'No matter how + adj/adv + S + V' (= However hard they tried)."}, {"q": "6. This is the exact criterion by ___ all olympiad essays will be evaluated.", "opts": ["that", "which", "what", "whom"], "ans": 1, "exp": "Predlog ('by') dan keyin narsalar uchun faqat 'which' keladi ('by which')."}, {"q": "7. In an academic context: Strange ___ it may seem, some people actually enjoy working night shifts.", "opts": ["although", "though", "despite", "however"], "ans": 1, "exp": "'Adjective + as / though + S + V' tuzilmasi ('Strange though/as it may seem')."}, {"q": "8. In an academic context: The police questioned twenty witnesses, none of ___ could recall the car's number plate.", "opts": ["them", "whom", "who", "which"], "ans": 1, "exp": "Miqdor so'zidan keyin bog'lovchi sifatida 'none of whom' (odamlar uchun) keladi."}, {"q": "9. In an academic context: ___ been warned about the icy roads, the driver reduced his speed considerably.", "opts": ["Had", "Having", "Being", "Have"], "ans": 1, "exp": "Perfect Passive Participle: 'Having been warned...' (= Because he had been warned)."}, {"q": "10. In an academic context: The diplomat spoke with extreme caution ___ he should offend the host delegation.", "opts": ["in order", "lest", "so as", "for fear"], "ans": 1, "exp": "'Lest + S + (should) V1' = ...masligi uchun (C1 rasmiy maqsad bog'lovchisi)."}, {"q": "11. In an academic context: No ___ how hard they tried, the engineers could not restart the damaged turbine.", "opts": ["doubt", "matter", "wonder", "way"], "ans": 1, "exp": "'No matter how + adj/adv + S + V' (= However hard they tried)."}, {"q": "12. In an academic context: This is the exact criterion by ___ all olympiad essays will be evaluated.", "opts": ["that", "which", "what", "whom"], "ans": 1, "exp": "Predlog ('by') dan keyin narsalar uchun faqat 'which' keladi ('by which')."}, {"q": "13. Select the accurate C1 structure: Strange ___ it may seem, some people actually enjoy working night shifts.", "opts": ["although", "though", "despite", "however"], "ans": 1, "exp": "'Adjective + as / though + S + V' tuzilmasi ('Strange though/as it may seem')."}, {"q": "14. Select the accurate C1 structure: The police questioned twenty witnesses, none of ___ could recall the car's number plate.", "opts": ["them", "whom", "who", "which"], "ans": 1, "exp": "Miqdor so'zidan keyin bog'lovchi sifatida 'none of whom' (odamlar uchun) keladi."}, {"q": "15. Select the accurate C1 structure: ___ been warned about the icy roads, the driver reduced his speed considerably.", "opts": ["Had", "Having", "Being", "Have"], "ans": 1, "exp": "Perfect Passive Participle: 'Having been warned...' (= Because he had been warned)."}, {"q": "16. Select the accurate C1 structure: The diplomat spoke with extreme caution ___ he should offend the host delegation.", "opts": ["in order", "lest", "so as", "for fear"], "ans": 1, "exp": "'Lest + S + (should) V1' = ...masligi uchun (C1 rasmiy maqsad bog'lovchisi)."}, {"q": "17. Select the accurate C1 structure: No ___ how hard they tried, the engineers could not restart the damaged turbine.", "opts": ["doubt", "matter", "wonder", "way"], "ans": 1, "exp": "'No matter how + adj/adv + S + V' (= However hard they tried)."}, {"q": "18. Select the accurate C1 structure: This is the exact criterion by ___ all olympiad essays will be evaluated.", "opts": ["that", "which", "what", "whom"], "ans": 1, "exp": "Predlog ('by') dan keyin narsalar uchun faqat 'which' keladi ('by which')."}, {"q": "19. Complete the formal sentence: Strange ___ it may seem, some people actually enjoy working night shifts.", "opts": ["although", "though", "despite", "however"], "ans": 1, "exp": "'Adjective + as / though + S + V' tuzilmasi ('Strange though/as it may seem')."}, {"q": "20. Complete the formal sentence: The police questioned twenty witnesses, none of ___ could recall the car's number plate.", "opts": ["them", "whom", "who", "which"], "ans": 1, "exp": "Miqdor so'zidan keyin bog'lovchi sifatida 'none of whom' (odamlar uchun) keladi."}, {"q": "21. Complete the formal sentence: ___ been warned about the icy roads, the driver reduced his speed considerably.", "opts": ["Had", "Having", "Being", "Have"], "ans": 1, "exp": "Perfect Passive Participle: 'Having been warned...' (= Because he had been warned)."}, {"q": "22. Complete the formal sentence: The diplomat spoke with extreme caution ___ he should offend the host delegation.", "opts": ["in order", "lest", "so as", "for fear"], "ans": 1, "exp": "'Lest + S + (should) V1' = ...masligi uchun (C1 rasmiy maqsad bog'lovchisi)."}, {"q": "23. Complete the formal sentence: No ___ how hard they tried, the engineers could not restart the damaged turbine.", "opts": ["doubt", "matter", "wonder", "way"], "ans": 1, "exp": "'No matter how + adj/adv + S + V' (= However hard they tried)."}, {"q": "24. Complete the formal sentence: This is the exact criterion by ___ all olympiad essays will be evaluated.", "opts": ["that", "which", "what", "whom"], "ans": 1, "exp": "Predlog ('by') dan keyin narsalar uchun faqat 'which' keladi ('by which')."}, {"q": "25. Identify the correct grammatical form: Strange ___ it may seem, some people actually enjoy working night shifts.", "opts": ["although", "though", "despite", "however"], "ans": 1, "exp": "'Adjective + as / though + S + V' tuzilmasi ('Strange though/as it may seem')."}, {"q": "26. Identify the correct grammatical form: The police questioned twenty witnesses, none of ___ could recall the car's number plate.", "opts": ["them", "whom", "who", "which"], "ans": 1, "exp": "Miqdor so'zidan keyin bog'lovchi sifatida 'none of whom' (odamlar uchun) keladi."}, {"q": "27. Identify the correct grammatical form: ___ been warned about the icy roads, the driver reduced his speed considerably.", "opts": ["Had", "Having", "Being", "Have"], "ans": 1, "exp": "Perfect Passive Participle: 'Having been warned...' (= Because he had been warned)."}, {"q": "28. Identify the correct grammatical form: The diplomat spoke with extreme caution ___ he should offend the host delegation.", "opts": ["in order", "lest", "so as", "for fear"], "ans": 1, "exp": "'Lest + S + (should) V1' = ...masligi uchun (C1 rasmiy maqsad bog'lovchisi)."}, {"q": "29. Identify the correct grammatical form: No ___ how hard they tried, the engineers could not restart the damaged turbine.", "opts": ["doubt", "matter", "wonder", "way"], "ans": 1, "exp": "'No matter how + adj/adv + S + V' (= However hard they tried)."}, {"q": "30. Identify the correct grammatical form: This is the exact criterion by ___ all olympiad essays will be evaluated.", "opts": ["that", "which", "what", "whom"], "ans": 1, "exp": "Predlog ('by') dan keyin narsalar uchun faqat 'which' keladi ('by which')."}]}, {"code": "Unit 19", "title": "Complex sentences (Inversions, Cleft sentences & Fronting)", "uzTitle": "Murakkab gaplar (Inversiya, Cleft sentences va urg'u berish)", "enExp": "<h4>1. Negative & Restrictive Inversions</h4><ul><li><b>Sentence-initial negative adverbs:</b> <i>Never, Rarely, Seldom, Hardly ever, Little, Nowhere, At no time, Under no circumstances, On no account, In no way</i> + <b>Auxiliary + Subject + Main Verb</b>.</li><li><b>Correlative inversions:</b> <i>Hardly / Scarcely + had + S + V3 + when...</i> | <i>No sooner + had + S + V3 + than...</i> | <i>Not only + aux + S + V, but (also)...</i></li><li><b>Delayed inversion (Main clause inverts!):</b> <i>Only after / Only when / Only by / Only if / Not until + [time/condition phrase or clause] + <b>aux + S + V</b></i>.</li><li><b>So / Such inversions:</b> <i>So + Adj + be + S + that...</i> | <i>Such + be + Noun + that...</i></li></ul><h4>2. Cleft Sentences (Emphasis)</h4><ul><li><b>It-clefts:</b> <i>It was John who/that broke the window.</i> | <i>It wasn't until midnight that they arrived.</i></li><li><b>Wh-clefts:</b> <i>What I need is a long holiday.</i> | <i>All (that) she wants is peace.</i></li></ul>", "uzExp": "<h4>1. Inversiya qoidalari (C1)</h4><ul><li><b>Darhol inversiya:</b> <i>Never, Seldom, Under no circumstances, On no account, Not only</i> gap boshida kelsa, darhol yordamchi fe'l egadan oldinga o'tadi.</li><li><b>Kechiktirilgan inversiya:</b> <i>Only after / Only when / Only by / Not until</i> dan keyin avval ergash gap oddiy tartibda yoziladi, <b>ikkinchi (asosiy) gapda</b> inversiya qilinadi!</li><li><b>So / Such inversiyasi:</b> <i>So intense was the heat that...</i></li></ul><h4>2. Cleft Sentences (Urg'u beruvchi gaplar)</h4><ul><li><i>It was not until ... <b>that</b>...</i> (hech qachon 'when' ishlatilmaydi!).</li></ul>", "questions": [{"q": "1. On no account ___ this confidential password be shared with anyone outside the department.", "opts": ["it must", "must", "should it to", "does"], "ans": 1, "exp": "'On no account' gap boshida kelganda darhol inversiya bo'ladi -> 'must this confidential password be shared'."}, {"q": "2. Only by combining theoretical knowledge with daily practice ___ achieve fluency.", "opts": ["you can", "can you", "you will", "do you can"], "ans": 1, "exp": "'Only by + -ing' dan keyin asosiy gapda inversiya bo'ladi -> 'can you achieve'."}, {"q": "3. So devastating ___ the earthquake that entire towns had to be rebuilt from scratch.", "opts": ["was", "were", "had", "did"], "ans": 0, "exp": "'So + Adj + was/were + S': ega 'the earthquake' (birlik) bo'lgani uchun 'was' keladi."}, {"q": "4. It was not until the final results were published ___ we realized how close the competition had been.", "opts": ["when", "that", "which", "what"], "ans": 1, "exp": "'It was not until ... that' Cleft Sentence qolipida faqat 'that' ishlatiladi!"}, {"q": "5. ___ really impressed the interview panel was her ability to stay calm under pressure.", "opts": ["That", "What", "Which", "It"], "ans": 1, "exp": "Wh-cleft gap: 'What really impressed... was...' (= The thing that impressed...)."}, {"q": "6. Such ___ the force of the hurricane that century-old oak trees were uprooted.", "opts": ["was", "were", "had", "did"], "ans": 0, "exp": "'Such + was + Noun ('the force' — birlik) + that...' inversiyasi."}, {"q": "7. In an academic context: On no account ___ this confidential password be shared with anyone outside the department.", "opts": ["it must", "must", "should it to", "does"], "ans": 1, "exp": "'On no account' gap boshida kelganda darhol inversiya bo'ladi -> 'must this confidential password be shared'."}, {"q": "8. In an academic context: Only by combining theoretical knowledge with daily practice ___ achieve fluency.", "opts": ["you can", "can you", "you will", "do you can"], "ans": 1, "exp": "'Only by + -ing' dan keyin asosiy gapda inversiya bo'ladi -> 'can you achieve'."}, {"q": "9. In an academic context: So devastating ___ the earthquake that entire towns had to be rebuilt from scratch.", "opts": ["was", "were", "had", "did"], "ans": 0, "exp": "'So + Adj + was/were + S': ega 'the earthquake' (birlik) bo'lgani uchun 'was' keladi."}, {"q": "10. In an academic context: It was not until the final results were published ___ we realized how close the competition had been.", "opts": ["when", "that", "which", "what"], "ans": 1, "exp": "'It was not until ... that' Cleft Sentence qolipida faqat 'that' ishlatiladi!"}, {"q": "11. In an academic context: ___ really impressed the interview panel was her ability to stay calm under pressure.", "opts": ["That", "What", "Which", "It"], "ans": 1, "exp": "Wh-cleft gap: 'What really impressed... was...' (= The thing that impressed...)."}, {"q": "12. In an academic context: Such ___ the force of the hurricane that century-old oak trees were uprooted.", "opts": ["was", "were", "had", "did"], "ans": 0, "exp": "'Such + was + Noun ('the force' — birlik) + that...' inversiyasi."}, {"q": "13. Select the accurate C1 structure: On no account ___ this confidential password be shared with anyone outside the department.", "opts": ["it must", "must", "should it to", "does"], "ans": 1, "exp": "'On no account' gap boshida kelganda darhol inversiya bo'ladi -> 'must this confidential password be shared'."}, {"q": "14. Select the accurate C1 structure: Only by combining theoretical knowledge with daily practice ___ achieve fluency.", "opts": ["you can", "can you", "you will", "do you can"], "ans": 1, "exp": "'Only by + -ing' dan keyin asosiy gapda inversiya bo'ladi -> 'can you achieve'."}, {"q": "15. Select the accurate C1 structure: So devastating ___ the earthquake that entire towns had to be rebuilt from scratch.", "opts": ["was", "were", "had", "did"], "ans": 0, "exp": "'So + Adj + was/were + S': ega 'the earthquake' (birlik) bo'lgani uchun 'was' keladi."}, {"q": "16. Select the accurate C1 structure: It was not until the final results were published ___ we realized how close the competition had been.", "opts": ["when", "that", "which", "what"], "ans": 1, "exp": "'It was not until ... that' Cleft Sentence qolipida faqat 'that' ishlatiladi!"}, {"q": "17. Select the accurate C1 structure: ___ really impressed the interview panel was her ability to stay calm under pressure.", "opts": ["That", "What", "Which", "It"], "ans": 1, "exp": "Wh-cleft gap: 'What really impressed... was...' (= The thing that impressed...)."}, {"q": "18. Select the accurate C1 structure: Such ___ the force of the hurricane that century-old oak trees were uprooted.", "opts": ["was", "were", "had", "did"], "ans": 0, "exp": "'Such + was + Noun ('the force' — birlik) + that...' inversiyasi."}, {"q": "19. Complete the formal sentence: On no account ___ this confidential password be shared with anyone outside the department.", "opts": ["it must", "must", "should it to", "does"], "ans": 1, "exp": "'On no account' gap boshida kelganda darhol inversiya bo'ladi -> 'must this confidential password be shared'."}, {"q": "20. Complete the formal sentence: Only by combining theoretical knowledge with daily practice ___ achieve fluency.", "opts": ["you can", "can you", "you will", "do you can"], "ans": 1, "exp": "'Only by + -ing' dan keyin asosiy gapda inversiya bo'ladi -> 'can you achieve'."}, {"q": "21. Complete the formal sentence: So devastating ___ the earthquake that entire towns had to be rebuilt from scratch.", "opts": ["was", "were", "had", "did"], "ans": 0, "exp": "'So + Adj + was/were + S': ega 'the earthquake' (birlik) bo'lgani uchun 'was' keladi."}, {"q": "22. Complete the formal sentence: It was not until the final results were published ___ we realized how close the competition had been.", "opts": ["when", "that", "which", "what"], "ans": 1, "exp": "'It was not until ... that' Cleft Sentence qolipida faqat 'that' ishlatiladi!"}, {"q": "23. Complete the formal sentence: ___ really impressed the interview panel was her ability to stay calm under pressure.", "opts": ["That", "What", "Which", "It"], "ans": 1, "exp": "Wh-cleft gap: 'What really impressed... was...' (= The thing that impressed...)."}, {"q": "24. Complete the formal sentence: Such ___ the force of the hurricane that century-old oak trees were uprooted.", "opts": ["was", "were", "had", "did"], "ans": 0, "exp": "'Such + was + Noun ('the force' — birlik) + that...' inversiyasi."}, {"q": "25. Identify the correct grammatical form: On no account ___ this confidential password be shared with anyone outside the department.", "opts": ["it must", "must", "should it to", "does"], "ans": 1, "exp": "'On no account' gap boshida kelganda darhol inversiya bo'ladi -> 'must this confidential password be shared'."}, {"q": "26. Identify the correct grammatical form: Only by combining theoretical knowledge with daily practice ___ achieve fluency.", "opts": ["you can", "can you", "you will", "do you can"], "ans": 1, "exp": "'Only by + -ing' dan keyin asosiy gapda inversiya bo'ladi -> 'can you achieve'."}, {"q": "27. Identify the correct grammatical form: So devastating ___ the earthquake that entire towns had to be rebuilt from scratch.", "opts": ["was", "were", "had", "did"], "ans": 0, "exp": "'So + Adj + was/were + S': ega 'the earthquake' (birlik) bo'lgani uchun 'was' keladi."}, {"q": "28. Identify the correct grammatical form: It was not until the final results were published ___ we realized how close the competition had been.", "opts": ["when", "that", "which", "what"], "ans": 1, "exp": "'It was not until ... that' Cleft Sentence qolipida faqat 'that' ishlatiladi!"}, {"q": "29. Identify the correct grammatical form: ___ really impressed the interview panel was her ability to stay calm under pressure.", "opts": ["That", "What", "Which", "It"], "ans": 1, "exp": "Wh-cleft gap: 'What really impressed... was...' (= The thing that impressed...)."}, {"q": "30. Identify the correct grammatical form: Such ___ the force of the hurricane that century-old oak trees were uprooted.", "opts": ["was", "were", "had", "did"], "ans": 0, "exp": "'Such + was + Noun ('the force' — birlik) + that...' inversiyasi."}]}, {"code": "Unit 21", "title": "Noun phrases (Plurals, Partitives, Articles & Determiners)", "uzTitle": "Otli birikmalar (Ko'plik shakllari, artikllar va determiners)", "enExp": "<h4>1. Tricky Nouns (C1)</h4><ul><li><b>Plural-only nouns (+ plural verb):</b> <i>belongings, clothes, congratulations, earnings, goods, outskirts, premises, savings, stairs, surroundings, thanks, binoculars, scissors, trousers</i>.</li><li><b>Uncountable nouns ending in -s (+ singular verb):</b> <i>news, athletics, economics, linguistics, mathematics, physics, politics, measles, diabetes</i>.</li><li><b>Same singular & plural form:</b> <i>aircraft, crossroads, means, series, species, sheep, deer, salmon</i>.</li><li><b>Irregular Greek/Latin plurals:</b> <i>criterion -> criteria</i>, <i>phenomenon -> phenomena</i>, <i>analysis -> analyses</i>, <i>crisis -> crises</i>, <i>stimulus -> stimuli</i>.</li></ul><h4>2. Determiners: All, Whole, Every, Each, None</h4><ul><li><i>the whole + singular noun</i> vs <i>all the + uncountable/plural noun</i>.</li><li><i>each</i> (2 or more, individual) vs <i>every</i> (3 or more, group).</li><li><i>none of + plural noun</i> takes either a singular (formal) or plural verb; <i>no + noun</i>.</li></ul>", "uzExp": "<h4>1. Murakkab otlar (C1)</h4><ul><li><b>Faqat ko'plikdagi otlar:</b> <i>belongings, outskirts, premises, surroundings, goods, savings</i> (har doim ko'plik fe'l oladi!).</li><li><b>-s bilan tugasa ham birlikdagi otlar:</b> <i>news, linguistics, economics, physics, politics</i>.</li><li><b>Birlik va ko'pligi bir xil:</b> <i>means, series, species, aircraft, crossroads</i>.</li><li><b>Yunoncha/Lotincha ko'pliklar:</b> <i>criterion -> criteria</i>; <i>phenomenon -> phenomena</i>; <i>crisis -> crises</i>.</li></ul><h4>2. Whole vs All</h4><ul><li><i>the whole day / the whole country</i> vs <i>all the water / all the students</i>.</li></ul>", "questions": [{"q": "1. The company's new research premises on the outskirts of the city ___ equipped with solar panels.", "opts": ["is", "are", "was", "has been"], "ans": 1, "exp": "'Premises' (bino va hudud) va 'outskirts' har doim ko'plikdagi fe'lni ('are') oladi!"}, {"q": "2. Several rare ___ of migratory birds have been spotted in the wetland reserve this spring.", "opts": ["specie", "species", "specieses", "a species"], "ans": 1, "exp": "'Species' so'zining birlik va ko'plik shakli bir xil ('species')."}, {"q": "3. All the selection ___ for the national scholarship are published on the ministry's portal.", "opts": ["criterion is", "criteria are", "criterion are", "criterias are"], "ans": 1, "exp": "'Criterion' — birlik, 'Criteria' — ko'plik ot ('criteria are')."}, {"q": "4. Due to a sudden flash of ___, the outdoor tennis match had to be suspended.", "opts": ["lightning", "a lightning", "lightnings", "the lightnings"], "ans": 0, "exp": "'Lightning' sanalmaydigan ot: 'a flash of lightning'."}, {"q": "5. We spent ___ afternoon exploring the ancient covered bazaars of Bukhara.", "opts": ["all", "the whole", "whole", "every"], "ans": 1, "exp": "Birlikdagi sanaladigan ot ('afternoon') bilan 'the whole' ishlatiladi ('the whole afternoon')."}, {"q": "6. Linguistics ___ a fascinating field that investigates how human language evolves.", "opts": ["are", "is", "were", "have been"], "ans": 1, "exp": "Fan nomlari (-ics: linguistics, physics, economics) birlikdagi fe'lni ('is') oladi."}, {"q": "7. In an academic context: The company's new research premises on the outskirts of the city ___ equipped with solar panels.", "opts": ["is", "are", "was", "has been"], "ans": 1, "exp": "'Premises' (bino va hudud) va 'outskirts' har doim ko'plikdagi fe'lni ('are') oladi!"}, {"q": "8. In an academic context: Several rare ___ of migratory birds have been spotted in the wetland reserve this spring.", "opts": ["specie", "species", "specieses", "a species"], "ans": 1, "exp": "'Species' so'zining birlik va ko'plik shakli bir xil ('species')."}, {"q": "9. In an academic context: All the selection ___ for the national scholarship are published on the ministry's portal.", "opts": ["criterion is", "criteria are", "criterion are", "criterias are"], "ans": 1, "exp": "'Criterion' — birlik, 'Criteria' — ko'plik ot ('criteria are')."}, {"q": "10. In an academic context: Due to a sudden flash of ___, the outdoor tennis match had to be suspended.", "opts": ["lightning", "a lightning", "lightnings", "the lightnings"], "ans": 0, "exp": "'Lightning' sanalmaydigan ot: 'a flash of lightning'."}, {"q": "11. In an academic context: We spent ___ afternoon exploring the ancient covered bazaars of Bukhara.", "opts": ["all", "the whole", "whole", "every"], "ans": 1, "exp": "Birlikdagi sanaladigan ot ('afternoon') bilan 'the whole' ishlatiladi ('the whole afternoon')."}, {"q": "12. In an academic context: Linguistics ___ a fascinating field that investigates how human language evolves.", "opts": ["are", "is", "were", "have been"], "ans": 1, "exp": "Fan nomlari (-ics: linguistics, physics, economics) birlikdagi fe'lni ('is') oladi."}, {"q": "13. Select the accurate C1 structure: The company's new research premises on the outskirts of the city ___ equipped with solar panels.", "opts": ["is", "are", "was", "has been"], "ans": 1, "exp": "'Premises' (bino va hudud) va 'outskirts' har doim ko'plikdagi fe'lni ('are') oladi!"}, {"q": "14. Select the accurate C1 structure: Several rare ___ of migratory birds have been spotted in the wetland reserve this spring.", "opts": ["specie", "species", "specieses", "a species"], "ans": 1, "exp": "'Species' so'zining birlik va ko'plik shakli bir xil ('species')."}, {"q": "15. Select the accurate C1 structure: All the selection ___ for the national scholarship are published on the ministry's portal.", "opts": ["criterion is", "criteria are", "criterion are", "criterias are"], "ans": 1, "exp": "'Criterion' — birlik, 'Criteria' — ko'plik ot ('criteria are')."}, {"q": "16. Select the accurate C1 structure: Due to a sudden flash of ___, the outdoor tennis match had to be suspended.", "opts": ["lightning", "a lightning", "lightnings", "the lightnings"], "ans": 0, "exp": "'Lightning' sanalmaydigan ot: 'a flash of lightning'."}, {"q": "17. Select the accurate C1 structure: We spent ___ afternoon exploring the ancient covered bazaars of Bukhara.", "opts": ["all", "the whole", "whole", "every"], "ans": 1, "exp": "Birlikdagi sanaladigan ot ('afternoon') bilan 'the whole' ishlatiladi ('the whole afternoon')."}, {"q": "18. Select the accurate C1 structure: Linguistics ___ a fascinating field that investigates how human language evolves.", "opts": ["are", "is", "were", "have been"], "ans": 1, "exp": "Fan nomlari (-ics: linguistics, physics, economics) birlikdagi fe'lni ('is') oladi."}, {"q": "19. Complete the formal sentence: The company's new research premises on the outskirts of the city ___ equipped with solar panels.", "opts": ["is", "are", "was", "has been"], "ans": 1, "exp": "'Premises' (bino va hudud) va 'outskirts' har doim ko'plikdagi fe'lni ('are') oladi!"}, {"q": "20. Complete the formal sentence: Several rare ___ of migratory birds have been spotted in the wetland reserve this spring.", "opts": ["specie", "species", "specieses", "a species"], "ans": 1, "exp": "'Species' so'zining birlik va ko'plik shakli bir xil ('species')."}, {"q": "21. Complete the formal sentence: All the selection ___ for the national scholarship are published on the ministry's portal.", "opts": ["criterion is", "criteria are", "criterion are", "criterias are"], "ans": 1, "exp": "'Criterion' — birlik, 'Criteria' — ko'plik ot ('criteria are')."}, {"q": "22. Complete the formal sentence: Due to a sudden flash of ___, the outdoor tennis match had to be suspended.", "opts": ["lightning", "a lightning", "lightnings", "the lightnings"], "ans": 0, "exp": "'Lightning' sanalmaydigan ot: 'a flash of lightning'."}, {"q": "23. Complete the formal sentence: We spent ___ afternoon exploring the ancient covered bazaars of Bukhara.", "opts": ["all", "the whole", "whole", "every"], "ans": 1, "exp": "Birlikdagi sanaladigan ot ('afternoon') bilan 'the whole' ishlatiladi ('the whole afternoon')."}, {"q": "24. Complete the formal sentence: Linguistics ___ a fascinating field that investigates how human language evolves.", "opts": ["are", "is", "were", "have been"], "ans": 1, "exp": "Fan nomlari (-ics: linguistics, physics, economics) birlikdagi fe'lni ('is') oladi."}, {"q": "25. Identify the correct grammatical form: The company's new research premises on the outskirts of the city ___ equipped with solar panels.", "opts": ["is", "are", "was", "has been"], "ans": 1, "exp": "'Premises' (bino va hudud) va 'outskirts' har doim ko'plikdagi fe'lni ('are') oladi!"}, {"q": "26. Identify the correct grammatical form: Several rare ___ of migratory birds have been spotted in the wetland reserve this spring.", "opts": ["specie", "species", "specieses", "a species"], "ans": 1, "exp": "'Species' so'zining birlik va ko'plik shakli bir xil ('species')."}, {"q": "27. Identify the correct grammatical form: All the selection ___ for the national scholarship are published on the ministry's portal.", "opts": ["criterion is", "criteria are", "criterion are", "criterias are"], "ans": 1, "exp": "'Criterion' — birlik, 'Criteria' — ko'plik ot ('criteria are')."}, {"q": "28. Identify the correct grammatical form: Due to a sudden flash of ___, the outdoor tennis match had to be suspended.", "opts": ["lightning", "a lightning", "lightnings", "the lightnings"], "ans": 0, "exp": "'Lightning' sanalmaydigan ot: 'a flash of lightning'."}, {"q": "29. Identify the correct grammatical form: We spent ___ afternoon exploring the ancient covered bazaars of Bukhara.", "opts": ["all", "the whole", "whole", "every"], "ans": 1, "exp": "Birlikdagi sanaladigan ot ('afternoon') bilan 'the whole' ishlatiladi ('the whole afternoon')."}, {"q": "30. Identify the correct grammatical form: Linguistics ___ a fascinating field that investigates how human language evolves.", "opts": ["are", "is", "were", "have been"], "ans": 1, "exp": "Fan nomlari (-ics: linguistics, physics, economics) birlikdagi fe'lni ('is') oladi."}]}, {"code": "Unit 23", "title": "Verbal complements (Gerunds, Infinitives & Verb Patterns)", "uzTitle": "Fe'l birikmalari (Gerund, Infinitive, Bare Infinitive va Sense Verbs)", "enExp": "<h4>1. Bare Infinitive vs -ing (Sense Verbs & Causatives)</h4><ul><li><b>Sense verbs (see, hear, watch, notice, feel, observe):</b> <i>+ Object + V1 (bare infinitive)</i> = witnessed the COMPLETE action from start to finish; <i>+ Object + V-ing</i> = witnessed an action IN PROGRESS.</li><li><b>make / let + Object + V1</b> (Active) vs <b>be made + TO + V1</b> (Passive!).</li></ul><h4>2. Verbs with Crucial Meaning Shifts</h4><ul><li><b>go on + V-ing</b> (continue the same activity) vs <b>go on + to V1</b> (move on to a new stage/topic).</li><li><b>mean + V-ing</b> (involve/entail) vs <b>mean + to V1</b> (intend).</li><li><b>propose + V-ing</b> (suggest) vs <b>propose + to V1</b> (intend/plan).</li><li><b>dread + V-ing</b> (fear something happening) vs <b>dread to think</b> (idiomatic).</li></ul><h4>3. Preposition 'TO' + -ing (C1 Traps!)</h4><ul><li><i>look forward to, object to, be accustomed/used to, admit to, confess to, be committed/dedicated/devoted to, resort to, get round to</i> + <b>V-ing</b>!</li></ul>", "uzExp": "<h4>1. Sezgi fe'llari va Majhul nisbat (C1)</h4><ul><li><i>I saw him <b>cross</b> the street</i> (to'liq harakatni ko'rdim) vs <i>I saw him <b>crossing</b> the street</i> (kesib o'tayotgan paytini ko'rdim).</li><li><b>Make + sb + V1</b>, lekin majhul nisbatda: <b>be made + TO + V1</b> (<i>We were made to wait</i>)!</li></ul><h4>2. Ma'nosi o'zgaradigan fe'llar</h4><ul><li><i>go on + V-ing</i> (davom ettirmoq) vs <i>go on + to V1</i> (keyingi bosqichga o'tmoq).</li></ul><h4>3. 'TO' predlogidan keyin V-ing oluvchi iboralar</h4><ul><li><i>be committed/devoted to, resort to, object to, confess to, look forward to + <b>V-ing</b></i>!</li></ul>", "questions": [{"q": "1. Although the witness refused to speak at first, he was eventually made ___ the truth in court.", "opts": ["tell", "to tell", "telling", "told"], "ans": 1, "exp": "Aniq nisbatda 'make sb do', lekin majhul nisbatda 'be made TO do' ('was made to tell') bo'ladi!"}, {"q": "2. After welcoming the delegates, the minister went on ___ the government's new education reform.", "opts": ["outlining", "to outline", "outline", "outlined"], "ans": 1, "exp": "Bir ishni tugatib, keyingi bosqichga o'tish -> 'went on + to V1' ('to outline')."}, {"q": "3. Our organization is deeply committed to ___ equal educational opportunities for rural youth.", "opts": ["provide", "providing", "provided", "be provide"], "ans": 1, "exp": "'Be committed to' dagi 'to' predlog bo'lgani uchun keyin Gerund ('providing') keladi."}, {"q": "4. I distinctly heard the front gate ___ at midnight, so I went downstairs to check.", "opts": ["creaking", "creak", "to creak", "creaked"], "ans": 1, "exp": "Bir martalik qisqa to'liq harakatni eshitish -> 'heard the gate creak' (bare infinitive)."}, {"q": "5. When peaceful negotiations failed, the workers felt forced to resort to ___ a strike.", "opts": ["call", "calling", "to call", "called"], "ans": 1, "exp": "'Resort to + V-ing' (oxirgi chora sifatida qo'llamoq) -> 'calling'."}, {"q": "6. I dread ___ what would have happened if the pilot hadn't noticed the fuel leak in time!", "opts": ["thinking", "to think", "think", "thought"], "ans": 1, "exp": "Turg'un C1 ibora: 'I dread to think...' (o'ylashga ham qo'rqaman)."}, {"q": "7. In an academic context: Although the witness refused to speak at first, he was eventually made ___ the truth in court.", "opts": ["tell", "to tell", "telling", "told"], "ans": 1, "exp": "Aniq nisbatda 'make sb do', lekin majhul nisbatda 'be made TO do' ('was made to tell') bo'ladi!"}, {"q": "8. In an academic context: After welcoming the delegates, the minister went on ___ the government's new education reform.", "opts": ["outlining", "to outline", "outline", "outlined"], "ans": 1, "exp": "Bir ishni tugatib, keyingi bosqichga o'tish -> 'went on + to V1' ('to outline')."}, {"q": "9. In an academic context: Our organization is deeply committed to ___ equal educational opportunities for rural youth.", "opts": ["provide", "providing", "provided", "be provide"], "ans": 1, "exp": "'Be committed to' dagi 'to' predlog bo'lgani uchun keyin Gerund ('providing') keladi."}, {"q": "10. In an academic context: I distinctly heard the front gate ___ at midnight, so I went downstairs to check.", "opts": ["creaking", "creak", "to creak", "creaked"], "ans": 1, "exp": "Bir martalik qisqa to'liq harakatni eshitish -> 'heard the gate creak' (bare infinitive)."}, {"q": "11. In an academic context: When peaceful negotiations failed, the workers felt forced to resort to ___ a strike.", "opts": ["call", "calling", "to call", "called"], "ans": 1, "exp": "'Resort to + V-ing' (oxirgi chora sifatida qo'llamoq) -> 'calling'."}, {"q": "12. In an academic context: I dread ___ what would have happened if the pilot hadn't noticed the fuel leak in time!", "opts": ["thinking", "to think", "think", "thought"], "ans": 1, "exp": "Turg'un C1 ibora: 'I dread to think...' (o'ylashga ham qo'rqaman)."}, {"q": "13. Select the accurate C1 structure: Although the witness refused to speak at first, he was eventually made ___ the truth in court.", "opts": ["tell", "to tell", "telling", "told"], "ans": 1, "exp": "Aniq nisbatda 'make sb do', lekin majhul nisbatda 'be made TO do' ('was made to tell') bo'ladi!"}, {"q": "14. Select the accurate C1 structure: After welcoming the delegates, the minister went on ___ the government's new education reform.", "opts": ["outlining", "to outline", "outline", "outlined"], "ans": 1, "exp": "Bir ishni tugatib, keyingi bosqichga o'tish -> 'went on + to V1' ('to outline')."}, {"q": "15. Select the accurate C1 structure: Our organization is deeply committed to ___ equal educational opportunities for rural youth.", "opts": ["provide", "providing", "provided", "be provide"], "ans": 1, "exp": "'Be committed to' dagi 'to' predlog bo'lgani uchun keyin Gerund ('providing') keladi."}, {"q": "16. Select the accurate C1 structure: I distinctly heard the front gate ___ at midnight, so I went downstairs to check.", "opts": ["creaking", "creak", "to creak", "creaked"], "ans": 1, "exp": "Bir martalik qisqa to'liq harakatni eshitish -> 'heard the gate creak' (bare infinitive)."}, {"q": "17. Select the accurate C1 structure: When peaceful negotiations failed, the workers felt forced to resort to ___ a strike.", "opts": ["call", "calling", "to call", "called"], "ans": 1, "exp": "'Resort to + V-ing' (oxirgi chora sifatida qo'llamoq) -> 'calling'."}, {"q": "18. Select the accurate C1 structure: I dread ___ what would have happened if the pilot hadn't noticed the fuel leak in time!", "opts": ["thinking", "to think", "think", "thought"], "ans": 1, "exp": "Turg'un C1 ibora: 'I dread to think...' (o'ylashga ham qo'rqaman)."}, {"q": "19. Complete the formal sentence: Although the witness refused to speak at first, he was eventually made ___ the truth in court.", "opts": ["tell", "to tell", "telling", "told"], "ans": 1, "exp": "Aniq nisbatda 'make sb do', lekin majhul nisbatda 'be made TO do' ('was made to tell') bo'ladi!"}, {"q": "20. Complete the formal sentence: After welcoming the delegates, the minister went on ___ the government's new education reform.", "opts": ["outlining", "to outline", "outline", "outlined"], "ans": 1, "exp": "Bir ishni tugatib, keyingi bosqichga o'tish -> 'went on + to V1' ('to outline')."}, {"q": "21. Complete the formal sentence: Our organization is deeply committed to ___ equal educational opportunities for rural youth.", "opts": ["provide", "providing", "provided", "be provide"], "ans": 1, "exp": "'Be committed to' dagi 'to' predlog bo'lgani uchun keyin Gerund ('providing') keladi."}, {"q": "22. Complete the formal sentence: I distinctly heard the front gate ___ at midnight, so I went downstairs to check.", "opts": ["creaking", "creak", "to creak", "creaked"], "ans": 1, "exp": "Bir martalik qisqa to'liq harakatni eshitish -> 'heard the gate creak' (bare infinitive)."}, {"q": "23. Complete the formal sentence: When peaceful negotiations failed, the workers felt forced to resort to ___ a strike.", "opts": ["call", "calling", "to call", "called"], "ans": 1, "exp": "'Resort to + V-ing' (oxirgi chora sifatida qo'llamoq) -> 'calling'."}, {"q": "24. Complete the formal sentence: I dread ___ what would have happened if the pilot hadn't noticed the fuel leak in time!", "opts": ["thinking", "to think", "think", "thought"], "ans": 1, "exp": "Turg'un C1 ibora: 'I dread to think...' (o'ylashga ham qo'rqaman)."}, {"q": "25. Identify the correct grammatical form: Although the witness refused to speak at first, he was eventually made ___ the truth in court.", "opts": ["tell", "to tell", "telling", "told"], "ans": 1, "exp": "Aniq nisbatda 'make sb do', lekin majhul nisbatda 'be made TO do' ('was made to tell') bo'ladi!"}, {"q": "26. Identify the correct grammatical form: After welcoming the delegates, the minister went on ___ the government's new education reform.", "opts": ["outlining", "to outline", "outline", "outlined"], "ans": 1, "exp": "Bir ishni tugatib, keyingi bosqichga o'tish -> 'went on + to V1' ('to outline')."}, {"q": "27. Identify the correct grammatical form: Our organization is deeply committed to ___ equal educational opportunities for rural youth.", "opts": ["provide", "providing", "provided", "be provide"], "ans": 1, "exp": "'Be committed to' dagi 'to' predlog bo'lgani uchun keyin Gerund ('providing') keladi."}, {"q": "28. Identify the correct grammatical form: I distinctly heard the front gate ___ at midnight, so I went downstairs to check.", "opts": ["creaking", "creak", "to creak", "creaked"], "ans": 1, "exp": "Bir martalik qisqa to'liq harakatni eshitish -> 'heard the gate creak' (bare infinitive)."}, {"q": "29. Identify the correct grammatical form: When peaceful negotiations failed, the workers felt forced to resort to ___ a strike.", "opts": ["call", "calling", "to call", "called"], "ans": 1, "exp": "'Resort to + V-ing' (oxirgi chora sifatida qo'llamoq) -> 'calling'."}, {"q": "30. Identify the correct grammatical form: I dread ___ what would have happened if the pilot hadn't noticed the fuel leak in time!", "opts": ["thinking", "to think", "think", "thought"], "ans": 1, "exp": "Turg'un C1 ibora: 'I dread to think...' (o'ylashga ham qo'rqaman)."}]}, {"code": "Unit 25", "title": "Reporting (Tense backshift, Reporting verbs & Subjunctive)", "uzTitle": "O'zlashtirma gap, Reporting Verbs va Subjunctive Mood", "enExp": "<h4>1. When NOT to Backshift Tenses in Reported Speech</h4><ul><li>When the reporting verb is in the Present/Future (<i>She says she is tired</i>).</li><li>When the reported statement is still true now or is a permanent/general truth (<i>Galileo proved that the Earth moves around the Sun</i>).</li><li>Past Modals (<i>could, would, should, might, ought to</i>) and Past Perfect do NOT change.</li></ul><h4>2. Complex Reporting Verb Structures</h4><ul><li><b>Accuse sb of -ing</b> | <b>Blame sb for -ing</b> | <b>Congratulate sb on -ing</b> | <b>Discourage/Prevent sb from -ing</b>.</li><li><b>Insist on -ing</b> OR <b>Insist that + S + (should) V1</b>.</li><li><b>Recommend / Suggest + -ing</b> OR <b>that + S + (should) V1</b> (NEVER <i>suggest sb to do</i>!).</li></ul><h4>3. Mandative Subjunctive (C1 Essential!)</h4><ul><li>After verbs/adjectives of urgency/demand (<i>demand, insist, propose, recommend, request, require, stipulate, suggest; essential, imperative, vital, crucial</i>): use <b>Subject + bare infinitive (V1)</b> or <b>be + V3</b> (passive), regardless of subject or tense! (<i>It is vital that every candidate <b>be</b> present</i>).</li></ul>", "uzExp": "<h4>1. Zamon o'zgarmaydigan holatlar</h4><ul><li>Umumiy haqiqatlar, hali ham o'z kuchida turgan faktlar hamda <i>would, could, should, might</i> modallari o'zgarmaydi.</li></ul><h4>2. Reporting Verbs (Muhim taqiq)</h4><ul><li><b>Suggest</b> va <b>Recommend</b> fe'llaridan keyin hech qachon <i>sb + to V1</i> kelmaydi! Faqat <b>V-ing</b> yoki <b>that + S + (should) V1</b> ishlatiladi.</li></ul><h4>3. Mandative Subjunctive (C1 eng muhim qoidasi!)</h4><ul><li><i>Insist, demand, recommend, suggest, stipulate, vital, imperative, essential</i> dan keyin <b>that + Ega + V1 (qo'shimchasiz) / be + V3</b> keladi!</li></ul>", "questions": [{"q": "1. The university regulations stipulate that every international applicant ___ proof of English proficiency.", "opts": ["submits", "submit", "submitted", "will submit"], "ans": 1, "exp": "Mandative Subjunctive: 'stipulate that + S + V1 (bare infinitive)' -> 'submit'."}, {"q": "2. The tour operator recommended ___ our museum tickets online at least a week in advance.", "opts": ["us to book", "booking", "to book", "us booking to"], "ans": 1, "exp": "'Recommend' dan keyin 'us to book' kelmaydi; faqat Gerund ('booking') yoki 'that we book' keladi."}, {"q": "3. It is imperative that all hazardous chemicals ___ stored in locked, ventilated cabinets.", "opts": ["are", "be", "will be", "were"], "ans": 1, "exp": "Passive Subjunctive: 'It is imperative that + S + be + V3' ('be stored')."}, {"q": "4. The defense attorney urged the jury ___ the witness's testimony objectively.", "opts": ["considering", "to consider", "consider", "that consider"], "ans": 1, "exp": "'Urge somebody TO do something' -> 'to consider'."}, {"q": "5. He boasted ___ solved the complex algorithm in less than ten minutes.", "opts": ["to have", "about having", "for having", "that having"], "ans": 1, "exp": "'Boast about (having) done something' -> 'about having'."}, {"q": "6. Our geography teacher explained that Mount Everest ___ approximately 8,849 metres above sea level.", "opts": ["was", "is", "had been", "would be"], "ans": 1, "exp": "Doimiy geografik haqiqat (general truth) bo'lgani uchun zamon o'zgarmaydi ('is')."}, {"q": "7. In an academic context: The university regulations stipulate that every international applicant ___ proof of English proficiency.", "opts": ["submits", "submit", "submitted", "will submit"], "ans": 1, "exp": "Mandative Subjunctive: 'stipulate that + S + V1 (bare infinitive)' -> 'submit'."}, {"q": "8. In an academic context: The tour operator recommended ___ our museum tickets online at least a week in advance.", "opts": ["us to book", "booking", "to book", "us booking to"], "ans": 1, "exp": "'Recommend' dan keyin 'us to book' kelmaydi; faqat Gerund ('booking') yoki 'that we book' keladi."}, {"q": "9. In an academic context: It is imperative that all hazardous chemicals ___ stored in locked, ventilated cabinets.", "opts": ["are", "be", "will be", "were"], "ans": 1, "exp": "Passive Subjunctive: 'It is imperative that + S + be + V3' ('be stored')."}, {"q": "10. In an academic context: The defense attorney urged the jury ___ the witness's testimony objectively.", "opts": ["considering", "to consider", "consider", "that consider"], "ans": 1, "exp": "'Urge somebody TO do something' -> 'to consider'."}, {"q": "11. In an academic context: He boasted ___ solved the complex algorithm in less than ten minutes.", "opts": ["to have", "about having", "for having", "that having"], "ans": 1, "exp": "'Boast about (having) done something' -> 'about having'."}, {"q": "12. In an academic context: Our geography teacher explained that Mount Everest ___ approximately 8,849 metres above sea level.", "opts": ["was", "is", "had been", "would be"], "ans": 1, "exp": "Doimiy geografik haqiqat (general truth) bo'lgani uchun zamon o'zgarmaydi ('is')."}, {"q": "13. Select the accurate C1 structure: The university regulations stipulate that every international applicant ___ proof of English proficiency.", "opts": ["submits", "submit", "submitted", "will submit"], "ans": 1, "exp": "Mandative Subjunctive: 'stipulate that + S + V1 (bare infinitive)' -> 'submit'."}, {"q": "14. Select the accurate C1 structure: The tour operator recommended ___ our museum tickets online at least a week in advance.", "opts": ["us to book", "booking", "to book", "us booking to"], "ans": 1, "exp": "'Recommend' dan keyin 'us to book' kelmaydi; faqat Gerund ('booking') yoki 'that we book' keladi."}, {"q": "15. Select the accurate C1 structure: It is imperative that all hazardous chemicals ___ stored in locked, ventilated cabinets.", "opts": ["are", "be", "will be", "were"], "ans": 1, "exp": "Passive Subjunctive: 'It is imperative that + S + be + V3' ('be stored')."}, {"q": "16. Select the accurate C1 structure: The defense attorney urged the jury ___ the witness's testimony objectively.", "opts": ["considering", "to consider", "consider", "that consider"], "ans": 1, "exp": "'Urge somebody TO do something' -> 'to consider'."}, {"q": "17. Select the accurate C1 structure: He boasted ___ solved the complex algorithm in less than ten minutes.", "opts": ["to have", "about having", "for having", "that having"], "ans": 1, "exp": "'Boast about (having) done something' -> 'about having'."}, {"q": "18. Select the accurate C1 structure: Our geography teacher explained that Mount Everest ___ approximately 8,849 metres above sea level.", "opts": ["was", "is", "had been", "would be"], "ans": 1, "exp": "Doimiy geografik haqiqat (general truth) bo'lgani uchun zamon o'zgarmaydi ('is')."}, {"q": "19. Complete the formal sentence: The university regulations stipulate that every international applicant ___ proof of English proficiency.", "opts": ["submits", "submit", "submitted", "will submit"], "ans": 1, "exp": "Mandative Subjunctive: 'stipulate that + S + V1 (bare infinitive)' -> 'submit'."}, {"q": "20. Complete the formal sentence: The tour operator recommended ___ our museum tickets online at least a week in advance.", "opts": ["us to book", "booking", "to book", "us booking to"], "ans": 1, "exp": "'Recommend' dan keyin 'us to book' kelmaydi; faqat Gerund ('booking') yoki 'that we book' keladi."}, {"q": "21. Complete the formal sentence: It is imperative that all hazardous chemicals ___ stored in locked, ventilated cabinets.", "opts": ["are", "be", "will be", "were"], "ans": 1, "exp": "Passive Subjunctive: 'It is imperative that + S + be + V3' ('be stored')."}, {"q": "22. Complete the formal sentence: The defense attorney urged the jury ___ the witness's testimony objectively.", "opts": ["considering", "to consider", "consider", "that consider"], "ans": 1, "exp": "'Urge somebody TO do something' -> 'to consider'."}, {"q": "23. Complete the formal sentence: He boasted ___ solved the complex algorithm in less than ten minutes.", "opts": ["to have", "about having", "for having", "that having"], "ans": 1, "exp": "'Boast about (having) done something' -> 'about having'."}, {"q": "24. Complete the formal sentence: Our geography teacher explained that Mount Everest ___ approximately 8,849 metres above sea level.", "opts": ["was", "is", "had been", "would be"], "ans": 1, "exp": "Doimiy geografik haqiqat (general truth) bo'lgani uchun zamon o'zgarmaydi ('is')."}, {"q": "25. Identify the correct grammatical form: The university regulations stipulate that every international applicant ___ proof of English proficiency.", "opts": ["submits", "submit", "submitted", "will submit"], "ans": 1, "exp": "Mandative Subjunctive: 'stipulate that + S + V1 (bare infinitive)' -> 'submit'."}, {"q": "26. Identify the correct grammatical form: The tour operator recommended ___ our museum tickets online at least a week in advance.", "opts": ["us to book", "booking", "to book", "us booking to"], "ans": 1, "exp": "'Recommend' dan keyin 'us to book' kelmaydi; faqat Gerund ('booking') yoki 'that we book' keladi."}, {"q": "27. Identify the correct grammatical form: It is imperative that all hazardous chemicals ___ stored in locked, ventilated cabinets.", "opts": ["are", "be", "will be", "were"], "ans": 1, "exp": "Passive Subjunctive: 'It is imperative that + S + be + V3' ('be stored')."}, {"q": "28. Identify the correct grammatical form: The defense attorney urged the jury ___ the witness's testimony objectively.", "opts": ["considering", "to consider", "consider", "that consider"], "ans": 1, "exp": "'Urge somebody TO do something' -> 'to consider'."}, {"q": "29. Identify the correct grammatical form: He boasted ___ solved the complex algorithm in less than ten minutes.", "opts": ["to have", "about having", "for having", "that having"], "ans": 1, "exp": "'Boast about (having) done something' -> 'about having'."}, {"q": "30. Identify the correct grammatical form: Our geography teacher explained that Mount Everest ___ approximately 8,849 metres above sea level.", "opts": ["was", "is", "had been", "would be"], "ans": 1, "exp": "Doimiy geografik haqiqat (general truth) bo'lgani uchun zamon o'zgarmaydi ('is')."}]}];
+        const letters = ["A", "B", "C", "D"];
+
+        let currentUnitIdx = 0;
+        let currentQIdx = 0;
+        let currentMode = "exp";
+        let studentName = "";
+
+        let unitAnswers = destinationC1Grammar.map(() => new Array(30).fill(null));
+        let unitChecked = destinationC1Grammar.map(() => false);
+
+        function enterPlatform() {
+            studentName = "O'quvchi";
+            renderSidebar();
+            loadUnit(0);
+        }
+
+        function renderSidebar() {
+            const list = document.getElementById("units-list");
+            list.innerHTML = "";
+            destinationC1Grammar.forEach((u, idx) => {
+                const li = document.createElement("li");
+                li.className = "unit-item" + (idx === currentUnitIdx ? " active" : "");
+                li.innerHTML = `<span class="u-badge">${u.code}</span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${u.title}</span>`;
+                li.onclick = () => loadUnit(idx);
+                list.appendChild(li);
+            });
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            document.getElementById("mbtn-exp").classList.toggle("active", mode === "exp");
+            document.getElementById("mbtn-test").classList.toggle("active", mode === "test");
+
+            document.getElementById("explanation-view").style.display = mode === "exp" ? "block" : "none";
+            document.getElementById("test-view").style.display = mode === "test" ? "flex" : "none";
+
+            if (mode === "test") {
+                buildGrid30();
+                loadQuestion(currentQIdx);
+            }
+        }
+
+        function loadUnit(uIdx) {
+            currentUnitIdx = uIdx;
+            currentQIdx = 0;
+            renderSidebar();
+
+            const uObj = destinationC1Grammar[uIdx];
+            document.getElementById("banner-unit-title").textContent = `${uObj.code}: ${uObj.title}`;
+            document.getElementById("banner-unit-uz").textContent = `🇺🇿 ${uObj.uzTitle}`;
+            document.getElementById("banner-counter").textContent = `${uObj.code} (${uIdx + 1} / 13) • 30 Questions`;
+
+            document.getElementById("en-exp-content").innerHTML = uObj.enExp;
+            document.getElementById("uz-exp-content").innerHTML = uObj.uzExp;
+
+            document.getElementById("prev-unit-btn").disabled = uIdx === 0;
+            document.getElementById("next-unit-btn").disabled = uIdx === destinationC1Grammar.length - 1;
+
+            updateUnitScoreBanner();
+            switchMode("exp");
+        }
+
+        function changeUnit(dir) {
+            const next = currentUnitIdx + dir;
+            if (next >= 0 && next < destinationC1Grammar.length) loadUnit(next);
+        }
+
+        function buildGrid30() {
+            const grid = document.getElementById("grid-30");
+            grid.innerHTML = "";
+            for (let i = 0; i < 30; i++) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "q-pill";
+                btn.id = `qpill-${i}`;
+                btn.textContent = i + 1;
+                btn.onclick = () => loadQuestion(i);
+                grid.appendChild(btn);
+            }
+            updateGrid30();
+        }
+
+        function updateGrid30() {
+            const ansArr = unitAnswers[currentUnitIdx];
+            const isChk = unitChecked[currentUnitIdx];
+            const qs = destinationC1Grammar[currentUnitIdx].questions;
+            let count = 0;
+
+            for (let i = 0; i < 30; i++) {
+                const btn = document.getElementById(`qpill-${i}`);
+                if (!btn) continue;
+                btn.className = "q-pill";
+                if (ansArr[i] !== null) count++;
+
+                if (isChk) {
+                    btn.classList.add(ansArr[i] === qs[i].ans ? "ok-pill" : "bad-pill");
+                } else if (ansArr[i] !== null) {
+                    btn.classList.add("answered");
+                }
+
+                if (i === currentQIdx) btn.classList.add("active");
+            }
+            document.getElementById("unit-answered-counter").textContent = `Belgilandi: ${count} / 30`;
+        }
+
+        function loadQuestion(qIdx) {
+            currentQIdx = qIdx;
+            const uObj = destinationC1Grammar[currentUnitIdx];
+            const qObj = uObj.questions[qIdx];
+            const chosen = unitAnswers[currentUnitIdx][qIdx];
+            const isChk = unitChecked[currentUnitIdx];
+
+            document.getElementById("q-number-label").textContent = `${uObj.code} • Question ${qIdx + 1} of 30`;
+            document.getElementById("q-status-label").textContent = chosen !== null ? `Tanlandi: ${letters[chosen]}` : "Belgilanmagan";
+            document.getElementById("q-prompt-text").textContent = qObj.q;
+
+            const optsGrid = document.getElementById("opts-grid");
+            optsGrid.innerHTML = qObj.opts.map((optText, oIdx) => {
+                let cls = "opt-btn";
+                if (chosen === oIdx) cls += " selected";
+                if (isChk) {
+                    if (oIdx === qObj.ans) cls += " correct-opt";
+                    else if (chosen === oIdx && chosen !== qObj.ans) cls += " wrong-opt";
+                }
+                return `
+                    <button type="button" class="${cls}" onclick="selectOption(${oIdx})">
+                        <span class="opt-letter">${letters[oIdx]}</span>
+                        <span>${optText}</span>
+                    </button>
+                `;
+            }).join("");
+
+            const expBox = document.getElementById("q-exp-box");
+            if (isChk) {
+                const isOk = chosen === qObj.ans;
+                expBox.style.display = "block";
+                expBox.className = "q-exp-box" + (isOk ? "" : " wrong-exp");
+                const uText = chosen !== null ? `${letters[chosen]}) ${qObj.opts[chosen]}` : "Belgilanmagan";
+                expBox.innerHTML = `
+                    <strong>${isOk ? "✓ To'g'ri!" : `✗ Xato! (Sizning javobingiz: ${uText})`}</strong><br>
+                    To'g'ri javob: <b>${letters[qObj.ans]}) ${qObj.opts[qObj.ans]}</b> — ${qObj.exp}
+                `;
+            } else {
+                expBox.style.display = "none";
+            }
+
+            document.getElementById("q-prev-btn").disabled = qIdx === 0;
+            document.getElementById("q-next-btn").disabled = qIdx === 29;
+
+            updateGrid30();
+        }
+
+        function selectOption(oIdx) {
+            if (unitChecked[currentUnitIdx]) return;
+            unitAnswers[currentUnitIdx][currentQIdx] = oIdx;
+            loadQuestion(currentQIdx);
+        }
+
+        function moveQ(dir) {
+            const next = currentQIdx + dir;
+            if (next >= 0 && next < 30) loadQuestion(next);
+        }
+
+        function checkCurrentUnit() {
+            const ansArr = unitAnswers[currentUnitIdx];
+            const unans = ansArr.filter(a => a === null).length;
+            if (unans > 0 && !unitChecked[currentUnitIdx]) {
+                if (!confirm(`Bu Unitda hali ${unans} ta belgilanmagan savol bor. Tekshirishni xohlaysizmi?`)) return;
+            }
+            unitChecked[currentUnitIdx] = true;
+            updateUnitScoreBanner();
+            loadQuestion(currentQIdx);
+        }
+
+        function updateUnitScoreBanner() {
+            const banner = document.getElementById("unit-score-banner");
+            if (!unitChecked[currentUnitIdx]) {
+                banner.style.display = "none";
+                return;
+            }
+            const qs = destinationC1Grammar[currentUnitIdx].questions;
+            const ansArr = unitAnswers[currentUnitIdx];
+            let score = 0;
+            qs.forEach((q, i) => { if (ansArr[i] === q.ans) score++; });
+            banner.style.display = "block";
+            banner.innerHTML = `🏆 Natija: ${score} / 30 (${Math.round((score/30)*100)}%)`;
+        }
+
+        function resetCurrentUnit() {
+            unitAnswers[currentUnitIdx] = new Array(30).fill(null);
+            unitChecked[currentUnitIdx] = false;
+            updateUnitScoreBanner();
+            loadQuestion(0);
+        }
+    
+        // Open immediately in the academy's HTML material viewer.
+        enterPlatform();
+        document.getElementById('za-fullscreen').addEventListener('click', async function () {
+            try {
+                if (document.fullscreenElement) await document.exitFullscreen();
+                else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+            } catch (e) { this.textContent = 'Use viewer fullscreen'; }
+        });
+        document.addEventListener('fullscreenchange', function () {
+            document.getElementById('za-fullscreen').textContent = document.fullscreenElement ? 'Exit fullscreen' : '⛶ Full screen';
+        });
+</script>
+
+<script src="/pack.js" data-at=".header-brand-left" data-back="/#olympiad/prep" data-key="od-c1g" data-read="#unit-score-banner" data-unit="#banner-unit-title"></script>
+</body></html>

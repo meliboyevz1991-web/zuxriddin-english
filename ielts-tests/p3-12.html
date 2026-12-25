@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IELTS Reading · The fortunes of human societies</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:Arial,sans-serif;font-size:14px;color:#222;background:#fff;overflow:hidden}
+body{display:flex;flex-direction:column}
+#idScreen{position:fixed;inset:0;background:#f0f0ec;display:flex;align-items:center;justify-content:center;z-index:9000}
+.id-card{background:#fff;border-radius:6px;padding:40px 44px;box-shadow:0 8px 40px rgba(0,0,0,.18);width:380px;max-width:92vw;text-align:center}
+.logo-big{background:#c8102e;color:#fff;font-weight:900;font-size:28px;padding:6px 14px;letter-spacing:3px;display:inline-block;margin-bottom:22px}
+.id-card h2{font-size:17px;font-weight:700;margin-bottom:6px}
+.id-card p{font-size:13px;color:#666;margin-bottom:22px}
+.id-card input{width:100%;border:1.5px solid #ccc;border-radius:3px;padding:10px 14px;font-size:15px;outline:none;margin-bottom:6px;text-align:center;letter-spacing:1px}
+.id-card input:focus{border-color:#c8102e}
+.id-err{color:#c8102e;font-size:12px;min-height:16px;margin-bottom:10px}
+.id-card button{width:100%;background:#c8102e;color:#fff;border:none;padding:12px;font-size:15px;font-weight:700;cursor:pointer;border-radius:3px}
+.id-card button:hover{background:#a80e26}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:50px;border-bottom:2px solid #ddd;background:#fff;flex-shrink:0}
+.topbar-left{display:flex;align-items:center}
+.topbar-logo{background:#c8102e;color:#fff;font-weight:900;font-size:19px;padding:4px 9px;letter-spacing:2px}
+.tid{font-size:13px;color:#444;margin-left:12px;font-weight:600}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.timer{display:flex;align-items:center;gap:7px;border:1px solid #ccc;border-radius:3px;padding:5px 14px;font-size:15px;font-weight:700;color:#222;background:#f7f7f7}
+.timer svg{width:17px;height:17px}
+.submit-btn{background:#c8102e;color:#fff;border:none;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;border-radius:2px}
+.submit-btn:hover{background:#a80e26}
+.promo-banner{width:100%;background:#1d3557;border-bottom:1px solid #17304d;flex-shrink:0;line-height:0}
+.promo-banner a,.promo-banner img{display:block;width:100%;max-width:100%}
+.part-hdr{background:#f5f5f5;padding:10px 18px;border-bottom:1px solid #ccc;flex-shrink:0}
+.part-hdr strong{display:block;font-size:14px}
+.part-hdr span{font-size:13px;color:#555}
+.split{display:flex;flex:1;overflow:hidden}
+.left{width:52%;min-width:280px;overflow-y:auto;padding:26px 32px;line-height:1.78;font-size:14px;flex-shrink:0}
+.left h2{font-size:20px;font-weight:700;margin-bottom:6px;line-height:1.4;text-align:center}
+.subtitle{text-align:center;font-style:italic;margin-bottom:20px;color:#444}
+.left p{margin-bottom:12px;text-align:justify}
+.paragraph-block{margin:0 0 20px;scroll-margin-top:18px}
+.para-letter{font-size:20px;font-weight:700;margin-right:6px}
+.handle{width:9px;flex-shrink:0;background:#e0e0e0;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;display:flex;align-items:center;justify-content:center}
+.handle::after{content:'⋮';font-size:18px;color:#bbb;pointer-events:none}
+.handle:hover,.handle.active{background:#c8102e}
+.handle:hover::after,.handle.active::after{color:#fff}
+.right{flex:1;min-width:300px;overflow-y:auto;padding:22px 26px}
+.right h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.instr{font-size:13px;color:#333;line-height:1.55;margin-bottom:18px;padding:10px 14px;background:#fafaf8;border-left:3px solid #c8102e}
+.qblock{margin-bottom:14px;scroll-margin-top:20px}
+.match-row{display:grid;grid-template-columns:48px minmax(0,1fr) 96px;align-items:stretch;border:1px solid #c7c7c7;border-radius:4px;overflow:hidden;margin-bottom:9px;background:#fff}
+.match-row .qnum{min-height:58px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-right:1px solid #b9c2cc;font-weight:800}
+.match-row .person{padding:10px 12px;font-weight:600;line-height:1.45;display:flex;align-items:center}
+.q-select{font-size:14px;border:1.5px solid #ccc;border-radius:3px;padding:6px 8px;outline:none;cursor:pointer;background:#fff;align-self:center;margin:8px}
+.q-select:focus{border-color:#c8102e}
+.summary-box{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:2.15;margin-bottom:22px}
+.summary-box h4{font-size:15px;font-weight:800;text-align:center;margin-bottom:12px}
+.word-input{width:150px;border:1.5px solid #ccc;border-radius:3px;padding:4px 8px;outline:none;font-size:14px;text-align:center;background:#fff;margin:0 6px;vertical-align:middle}
+.word-input:focus{border-color:#c8102e}
+.inline-qnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid #888;border-radius:2px;font-size:12px;font-weight:700;vertical-align:middle;margin:0 4px}
+.multi-card{border:1px solid #c7c7c7;border-radius:4px;background:#fff;margin-bottom:22px;overflow:hidden;scroll-margin-top:20px}
+.multi-title{padding:12px 14px;background:#fafafa;border-bottom:1px solid #e1e1e1;font-weight:700;line-height:1.45}
+.multi-options{padding:8px 10px 10px}
+.multi-option{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:0;margin:7px 0;padding:9px 11px;border:1px solid #c7c7c7;border-radius:3px;background:#fff;cursor:pointer;transition:.12s;font-size:13px;line-height:1.45;user-select:none}
+.multi-option:hover{border-color:#888;background:#f7f7f7}
+.multi-option .letter{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border:1.5px solid #999;border-radius:2px;background:#fff;font-weight:800}
+.multi-option.selected{border-color:#c8102e;background:#fff4f4;box-shadow:0 0 0 1px rgba(200,16,46,.08)}
+.multi-option.selected .letter{border-color:#c8102e;color:#c8102e}
+.multi-note{font-size:11px;color:#666;padding:0 14px 12px}
+.bot{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-top:1px solid #ccc;background:#fff;flex-shrink:0}
+.bot-left{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.plabel{font-size:13px;font-weight:700;color:#333;margin-right:6px}
+.dot{width:28px;height:28px;border:1.5px solid #aaa;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;cursor:pointer;border-radius:2px;color:#555;background:#fff;transition:all .15s}
+.dot:hover{background:#f0f0f0;border-color:#888}
+.dot.ans{background:#555;color:#fff;border-color:#555}
+.dot.cur{border:2.5px solid #c8102e!important;color:#c8102e!important;background:#fff!important}
+.navbtns{display:flex;gap:8px}
+.nav{width:44px;height:38px;background:#555;color:#fff;border:none;font-size:20px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.nav:hover{background:#333} .nav:disabled{background:#ccc;cursor:not-allowed}
+.hl-yellow{background:#fff176;border-radius:2px}
+.hl-note{background:#b3e5fc;border-radius:2px;position:relative}
+.hl-note::after{content:attr(data-note);display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:#333;color:#fff;font-size:12px;line-height:1.45;padding:6px 10px;border-radius:4px;white-space:pre-wrap;max-width:240px;z-index:600;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.hl-note:hover::after{display:block}
+.ctx-menu{position:fixed;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:8999;min-width:140px;overflow:hidden;display:none}
+.ctx-menu.show{display:block}
+.ctx-item{padding:10px 16px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:9px;user-select:none}
+.ctx-item:hover{background:#f5f5f5} .ctx-sep{height:1px;background:#eee}
+.note-dialog{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9500;display:none;align-items:center;justify-content:center}
+.note-dialog.show{display:flex}
+.note-box{background:#fff;border-radius:4px;padding:22px 24px;width:340px;max-width:92vw;box-shadow:0 8px 32px rgba(0,0,0,.22)}
+.note-box h4{font-size:14px;font-weight:700;margin-bottom:10px}
+.note-box textarea{width:100%;height:90px;border:1px solid #ccc;border-radius:3px;padding:8px;font-size:13px;font-family:Arial,sans-serif;resize:none;outline:none}
+.note-btns{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.note-btns button{padding:7px 18px;border:none;border-radius:2px;font-size:13px;cursor:pointer;font-weight:600}
+.note-save{background:#c8102e;color:#fff} .note-cancel{background:#eee;color:#333}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:7000;align-items:center;justify-content:center}
+.overlay.on{display:flex}
+.revbox{background:#fff;border-radius:4px;padding:28px 32px;max-width:760px;width:93%;max-height:86vh;overflow-y:auto}
+.revbox h2{font-size:18px;font-weight:700;color:#c8102e;margin-bottom:18px}
+.scorecard{background:#f9f9f6;border:1px solid #ccc;padding:16px 20px;border-radius:3px;margin-bottom:20px}
+.band{font-size:44px;font-weight:900;color:#c8102e}
+.ritem{margin-bottom:12px;padding:10px 14px;border:1px solid #e0e0e0;border-radius:3px;font-size:13px}
+.ritem .rlabel{font-size:11px;font-weight:700;text-transform:uppercase;color:#999;margin-bottom:4px}
+.ok-lbl{color:#28a745;font-weight:700} .bad-lbl{color:#c8102e;font-weight:700}
+.explain-box{margin-top:9px;padding:10px 12px;background:#f7f9fb;border-left:3px solid #1d3557;border-radius:2px;line-height:1.55;color:#333}
+.explain-box b{color:#1d3557} .evidence{margin-top:6px;color:#555;font-style:italic}
+.close-btn{background:#c8102e;color:#fff;border:none;padding:10px 28px;font-size:14px;cursor:pointer;border-radius:2px;margin-top:16px;font-weight:700}
+@media(max-width:760px){
+.topbar{padding:0 8px} .tid{display:none} .topbar-right{gap:6px} .timer{padding:5px 8px} .submit-btn{padding:8px 10px}
+.split{display:block;overflow-y:auto} .left,.right{width:100%!important;min-width:0!important;overflow:visible;padding:18px} .handle{display:none}
+.bot{padding:7px 8px} .dot{width:24px;height:24px;font-size:9px} .match-row{grid-template-columns:42px minmax(0,1fr) 88px}
+}
+
+
+/* Passage 3 additions, matched to the original IELTS style */
+.mcq-card{border:1px solid #c7c7c7;border-radius:4px;background:#fff;margin-bottom:18px;overflow:hidden;scroll-margin-top:20px}
+.mcq-title{padding:11px 14px;background:#fafafa;border-bottom:1px solid #e1e1e1;font-weight:700;line-height:1.45}
+.mcq-options{padding:8px 10px 10px}
+.mcq-option{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;margin:7px 0;padding:9px 11px;border:1px solid #c7c7c7;border-radius:3px;background:#fff;cursor:pointer;transition:.12s;font-size:13px;line-height:1.45;user-select:none}
+.mcq-option:hover{border-color:#888;background:#f7f7f7}
+.mcq-option input{position:absolute;opacity:0;pointer-events:none}
+.mcq-option .letter{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border:1.5px solid #999;border-radius:2px;background:#fff;font-weight:800}
+.mcq-option.selected{border-color:#c8102e;background:#fff4f4;box-shadow:0 0 0 1px rgba(200,16,46,.08)}
+.mcq-option.selected .letter{border-color:#c8102e;color:#c8102e}
+.section-title{font-size:15px;font-weight:800;margin:26px 0 8px}
+.info-row{display:grid;grid-template-columns:48px minmax(0,1fr) 96px;align-items:stretch;border:1px solid #c7c7c7;border-radius:4px;overflow:hidden;margin-bottom:9px;background:#fff;scroll-margin-top:20px}
+.info-row .qnum{min-height:58px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-right:1px solid #b9c2cc;font-weight:800}
+.info-row .person{padding:10px 12px;line-height:1.45;display:flex;align-items:center}
+.note-section{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:2.05;margin-bottom:22px}
+.note-line{margin:9px 0;scroll-margin-top:20px}
+.note-line .word-input{width:150px}
+@media(max-width:720px){.info-row{grid-template-columns:42px minmax(0,1fr) 88px}.q-select{margin:6px;padding:5px}.mcq-option{grid-template-columns:32px minmax(0,1fr)}}
+
+/* Taste-buds passage additions */
+.word-bank{border:1px solid #c7c7c7;background:#fafafa;border-radius:4px;margin:0 0 18px;overflow:hidden}
+.word-bank-title{font-weight:800;text-align:center;padding:10px 12px;border-bottom:1px solid #ddd;background:#f5f5f5}
+.word-bank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.word-bank-item{padding:8px 12px;border-right:1px solid #e2e2e2;border-bottom:1px solid #e2e2e2;font-size:13px}
+.summary-line{margin:8px 0;line-height:2.15;scroll-margin-top:20px}
+.summary-line .q-select{display:inline-block;min-width:70px;margin:0 5px;padding:4px 7px;vertical-align:middle}
+@media(max-width:760px){.word-bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+/* ZA — post-test learning studio */
+#zaExplanationBtn{border:1px solid #c7d8e7;border-radius:7px;padding:9px 13px;background:#eaf2f7;color:#183b59;font-weight:750;cursor:pointer;font-size:13px;white-space:nowrap}#zaExplanationBtn:disabled{opacity:.52;cursor:not-allowed}#zaExplanationBtn:not(:disabled){background:#087d76;color:white;border-color:#087d76}.revbox{width:min(1220px,98vw)!important;max-width:none!important;max-height:94vh!important;overscroll-behavior:contain}.za-review{font-family:system-ui,-apple-system,Arial,sans-serif;color:#152a3d;line-height:1.55;font-size:14px;text-align:left}.za-review *{box-sizing:border-box}.za-review [hidden]{display:none!important}.za-review .za-intro{background:linear-gradient(125deg,#142e4a,#246b73);padding:18px 20px;color:white;border-radius:12px;margin:14px 0}.za-intro small{font-size:11px;letter-spacing:.1em;font-weight:800;color:#c1f2dc}.za-intro h3{margin:6px 0;font-size:22px;color:white}.za-intro p{margin:0;color:#e0eef2}.za-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;position:sticky;top:0;z-index:2;background:#fff}.za-tab,.za-control{border:1px solid #ccdce2;padding:9px 13px;border-radius:7px;background:#fff;color:#1b3f55;font-weight:700;cursor:pointer}.za-tab[aria-selected=true]{background:#087d76;color:white;border-color:#087d76}.za-tools{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 15px;align-items:center}.za-tools input{border:1px solid #cbd9e2;border-radius:7px;padding:10px;min-width:170px;flex:1;font-size:14px}.za-card{border:1px solid #d9e4e9;border-radius:12px;padding:17px;margin:12px 0;background:#fff}.za-card h4{font-size:17px;line-height:1.4;margin:0 0 8px;color:#102c43}.za-answer{display:inline-block;background:#e2f5ed;color:#08604b;padding:5px 10px;border-radius:6px;font-weight:750;margin-bottom:12px}.za-type{font-size:11px;letter-spacing:.04em;font-weight:750;color:#435f79;margin-left:8px}.za-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 12px}.za-pair>div{border-radius:8px;padding:13px;background:#edf2ff;border:1px solid #d8e2f6}.za-pair>div+div{background:#e8f6f2;border-color:#c7e7da}.za-label{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.065em;color:#4a6578;margin-bottom:6px}.za-pair strong{display:block;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.za-evidence{border-left:4px solid #158d83;background:#f1f7f7;padding:11px 14px;border-radius:4px;margin:12px 0;line-height:1.65}.za-review mark{background:#ffde7d;color:#253342;font-weight:750;padding:1px 2px;border-radius:3px}.za-method{margin-top:12px;padding:10px 12px;background:#f7f9fc;border-radius:7px}.za-card details{margin-top:10px}.za-card summary{color:#08786c;font-weight:700;cursor:pointer}.za-full{white-space:normal;background:#f7f9fc;padding:10px;margin-top:8px;border-radius:6px}.za-vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.za-word{border:1px solid #dbe6ed;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:55px}.za-word strong{font-size:15px;overflow-wrap:anywhere}.za-no{font-size:11px;font-weight:700;color:#617e8e;margin-right:8px}.za-uz{grid-column:1/-1;background:#eaf6f0;color:#12634d;font-weight:650;padding:8px;border-radius:6px}.za-translate{border:1px solid #bcd6d0;color:#08756b;background:#fff;padding:6px 10px;border-radius:6px;font-weight:bold;cursor:pointer}.za-warning{background:#fff3dc;color:#78511c;padding:9px 12px;border-radius:6px;margin:12px 0}.za-caption{color:#5d7280;font-size:12px}.za-test-title{font-size:12px;color:#425d75;font-weight:650}.za-finished #qPane .za-lock{pointer-events:none}@media(max-width:600px){.za-pair,.za-vgrid{grid-template-columns:1fr}.za-card{padding:12px}.revbox{padding:10px!important}.topbar-right{gap:4px!important}#zaExplanationBtn{font-size:11px;padding:6px}.submit-btn{padding:6px 9px!important;font-size:11px!important}.za-intro h3{font-size:18px}}
+
+
+/* Academy header */
+.topbar{height:auto;min-height:56px;gap:8px;padding:8px 18px;flex-wrap:wrap}
+.za-academy-brand{display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.2;text-align:left;color:#172b4d}
+.za-academy-brand strong{font-size:16px;font-weight:800;letter-spacing:-.15px}
+.za-academy-brand a{color:#087a78;font-size:13px;font-weight:700;text-decoration:none;width:fit-content}
+.za-academy-brand a:hover{text-decoration:underline}
+.za-academy-brand a:focus-visible{outline:2px solid #087a78;outline-offset:3px}
+@media(max-width:600px){.topbar{padding:8px 10px;align-items:flex-start}.za-academy-brand strong{font-size:14px}.topbar-right{gap:6px;flex-wrap:wrap}.topbar-right button{padding:7px 9px;font-size:12px}}
+
+.za-review [hidden]{display:none!important}.za-pair strong{overflow-wrap:anywhere}.za-card .za-source-q{font-size:13px;color:#475569;margin:7px 0 12px;line-height:1.5}.za-review .za-notice{padding:12px;border:1px solid #ecd4a5;background:#fff8e8;color:#805512;border-radius:9px;margin:12px 0}.za-vgrid .za-word{min-width:0}.za-review .za-evidence{white-space:normal}.za-academy-brand a{color:#12645c}.za-full{line-height:1.6}.za-method p{line-height:1.6}@media(max-width:650px){.topbar{padding:8px}.topbar-right{gap:6px;flex-wrap:wrap}.za-academy-brand{font-size:12px}.za-pair{grid-template-columns:1fr!important}.za-vgrid{grid-template-columns:1fr!important}.za-review .za-tabs{flex-wrap:wrap}}</style></head>
+<body>
+
+
+<div class="topbar">
+<div class="topbar-left za-academy-brand"><strong>English Academy | Zuxriddin</strong><a href="https://t.me/englishzuxriddin" rel="noopener noreferrer" target="_blank">🔗 @englishzuxriddin</a></div>
+<div class="topbar-right">
+<div class="timer" id="timerBox"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span id="timerTxt">20:00</span></div>
+<button class="submit-btn" onclick="openReview()">Check Answers</button>
+</div>
+</div>
+<div class="part-hdr"><strong>Reading Passage 3</strong><span>You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.</span></div>
+<div class="split" id="splitWrap">
+<div class="left" id="passagePane">
+<h2>The fortunes of human societies</h2>
+<div class="subtitle">A prominent U.S. scientist looks at factors affecting the survival of societies.</div>
+<div class="paragraph-block"><p>In an effort to understand the reasons why some past societies collapsed completely, while others survived, and to draw tentative conclusions regarding the present, I have arrived at a five-point framework of important factors. In any particular case four of those factors – environmental damage, climate change, hostile neighbors, and friendly trade partners – may or may not prove significant. However, the fifth – a society’s responses to its problems – is always crucial.</p></div>
+<div class="paragraph-block"><p>The damage that people inadvertently inflict on their environment is one potential factor affecting a society’s destiny. The extent and reversibility of that damage depend partly on characteristics of people, for example, how many trees they cut down per acre per year, and partly on characteristics of the environment, for example, characteristics determining how many seedlings germinate per acre of land, and how rapidly saplings grow. Hence the reasons why only certain societies suffered environmental collapses might in principle involve either the exceptional carelessness of people, the exceptional fragility of some aspects of the environment, or both.</p></div>
+<div class="paragraph-block"><p>A next consideration in my five-point framework is climate change, a term that today we tend to associate with global warming caused by humans. In fact, climates may also change because of changes in natural forces, such as the amount of heat put out by the sun, volcanic eruptions that inject dust into the atmosphere, the orientation of the Earth’s axis with respect to its orbit, and the distribution of land and ocean over the face of the Earth. Frequently discussed cases of natural climate change include the advance and retreat of continental ice sheets during the Ice Ages beginning over two million years ago, the so-called Little Ice Age from about A.D. 1400 to 1800, and the global cooling following the enormous volcanic eruption of Indonesia’s Mount Tambora in 1815.</p></div>
+<div class="paragraph-block"><p>A third consideration is hostile neighbors. All but a few historical societies have been geographically close enough to other societies to have had at least some contact with them. Relations with neighboring societies may be intermittently or chronically hostile. A society may be able to hold off its enemies as long as it is strong, only to succumb when it becomes weakened for any reason. The immediate cause of the collapse will then be military conquest, but the ultimate cause will have been the factor that caused the weakening. Hence collapses for ecological or other reasons often masquerade as military defeats.</p></div>
+<div class="paragraph-block"><p>The most familiar debate in this respect involves the fall of the Western Roman Empire. Rome became increasingly beset by barbarian invasions, with the conventional date for the Empire’s fall being taken somewhat arbitrarily as A.D. 476, the year in which the last emperor of the West was deposed. However, even before the rise of the Roman Empire, there had been ‘barbarian’ tribes who periodically attacked the civilizations of Mediterranean Europe, as well as those of China and India. For over a thousand years, Rome had successfully held off the barbarians, but eventually, it was the barbarians rather than Romans who won the battles.</p></div>
+<div class="paragraph-block"><p>What was the fundamental reason for that shift in fortune? Was it because of changes in the barbarians themselves, such that they became more numerous or better organized, or acquired better weapons or more horses, or profited from climate change in the Central Asian steppes? Or was it instead that the barbarians were always waiting on the Roman Empire’s frontiers, and that they couldn’t prevail until Rome became weakened by internal problems? In that case we would blame Rome’s fall on its own problems, with the barbarians just providing the decisive blow. Essentially the same question has been debated for the fall of the Khmer Empire centered on Angkor Wat in relation to invasions by Thai neighbors, for the decline in the Harappan Indus Valley civilization in relation to Aryan invasions, and for the fall of Mycenaean Greece and other Bronze Age Mediterranean societies.</p></div>
+<div class="paragraph-block"><p>The fourth factor is the converse of the third set: decreased support from friendly neighbors, as opposed to increased attacks by hostile neighbors. All but a few historical societies have had friendly trade partners as well as neighboring enemies. Often, the partner and the enemy are one and the same neighbor, whose behavior shifts back and forth between friendly and hostile. Most societies depend to some extent on friendly neighbors, either for imports of essential trade goods, like U.S. imports of oil, and Japanese imports of wood and seafood, or else for cultural ties that lend cohesion to the society, such as Australia’s cultural identity being largely imported from Britain in the 18th century. Hence the risk arises that, if your trade partner becomes weakened for any reason and can no longer supply the essential import or the cultural tie, your own society may become weakened as a result.</p></div>
+<div class="paragraph-block"><p>The last factor in my five-point framework involves the question of the society’s responses to its problems, whatever those problems are. Different societies respond differently to similar problems. For instance, problems of deforestation arose for many past societies, among which Highland New Guinea, Japan, and Tonga developed successful forest management and continued to prosper, while Easter Island and Norse Greenland failed to develop successful forest management, and collapsed as a result. How can we understand such differing outcomes? A society’s responses depend on its political, economic, and social institutions and on its cultural values, and these affect whether the society solves, or even tries to solve, its problems.</p></div>
+</div>
+<div class="handle" id="dragHandle"></div>
+<div class="right" id="qPane">
+<h3>Questions 27–30</h3>
+<div class="instr">Choose the correct answer, <b>A, B, C or D</b>.</div>
+<div class="mcq-card qblock" id="qb-27">
+<div class="mcq-title"><span class="inline-qnum">27</span> When considering the historical causes of societal collapse, the writer says that</div>
+<div class="mcq-options"><label class="mcq-option">
+<input data-q="q27" name="q27" type="radio" value="A"/>
+<span class="letter">A</span><span>no two cases are the same.</span>
+</label><label class="mcq-option">
+<input data-q="q27" name="q27" type="radio" value="B"/>
+<span class="letter">B</span><span>there is one common factor.</span>
+</label><label class="mcq-option">
+<input data-q="q27" name="q27" type="radio" value="C"/>
+<span class="letter">C</span><span>environmental damage was the most destructive.</span>
+</label><label class="mcq-option">
+<input data-q="q27" name="q27" type="radio" value="D"/>
+<span class="letter">D</span><span>there are clear implications for the present.</span>
+</label></div>
+</div>
+<div class="mcq-card qblock" id="qb-28">
+<div class="mcq-title"><span class="inline-qnum">28</span> When discussing climate change, the writer</div>
+<div class="mcq-options"><label class="mcq-option">
+<input data-q="q28" name="q28" type="radio" value="A"/>
+<span class="letter">A</span><span>is mainly concerned with global warming.</span>
+</label><label class="mcq-option">
+<input data-q="q28" name="q28" type="radio" value="B"/>
+<span class="letter">B</span><span>refers to little-known cases.</span>
+</label><label class="mcq-option">
+<input data-q="q28" name="q28" type="radio" value="C"/>
+<span class="letter">C</span><span>gives examples of various causes.</span>
+</label><label class="mcq-option">
+<input data-q="q28" name="q28" type="radio" value="D"/>
+<span class="letter">D</span><span>discounts its long-term impact.</span>
+</label></div>
+</div>
+<div class="mcq-card qblock" id="qb-29">
+<div class="mcq-title"><span class="inline-qnum">29</span> What is the meaning of ‘masquerade as’ in the fourth paragraph?</div>
+<div class="mcq-options"><label class="mcq-option">
+<input data-q="q29" name="q29" type="radio" value="A"/>
+<span class="letter">A</span><span>are as common as</span>
+</label><label class="mcq-option">
+<input data-q="q29" name="q29" type="radio" value="B"/>
+<span class="letter">B</span><span>share characteristics with</span>
+</label><label class="mcq-option">
+<input data-q="q29" name="q29" type="radio" value="C"/>
+<span class="letter">C</span><span>take place prior to</span>
+</label><label class="mcq-option">
+<input data-q="q29" name="q29" type="radio" value="D"/>
+<span class="letter">D</span><span>wrongly appear to be</span>
+</label></div>
+</div>
+<div class="mcq-card qblock" id="qb-30">
+<div class="mcq-title"><span class="inline-qnum">30</span> What is the writer’s purpose in the fifth paragraph?</div>
+<div class="mcq-options"><label class="mcq-option">
+<input data-q="q30" name="q30" type="radio" value="A"/>
+<span class="letter">A</span><span>to illustrate the strength of a historical civilisation</span>
+</label><label class="mcq-option">
+<input data-q="q30" name="q30" type="radio" value="B"/>
+<span class="letter">B</span><span>to defend a widely held point of view</span>
+</label><label class="mcq-option">
+<input data-q="q30" name="q30" type="radio" value="C"/>
+<span class="letter">C</span><span>to explain the tactics of an enemy force</span>
+</label><label class="mcq-option">
+<input data-q="q30" name="q30" type="radio" value="D"/>
+<span class="letter">D</span><span>to describe the context in which a society collapsed</span>
+</label></div>
+</div>
+<h3 style="margin-top:26px">Questions 31–35</h3>
+<div class="instr">Complete the summary.<br/>Choose the correct word from the list for each gap.</div>
+<div class="word-bank">
+<div class="word-bank-title">List of words</div>
+<div class="word-bank-grid">
+<div class="word-bank-item">strategies</div><div class="word-bank-item">number</div><div class="word-bank-item">weaknesses</div><div class="word-bank-item">risks</div><div class="word-bank-item">uncertainty</div><div class="word-bank-item">resistance</div><div class="word-bank-item">success</div><div class="word-bank-item">resources</div><div class="word-bank-item">cause</div><div class="word-bank-item">failure</div>
+</div>
+</div>
+<div class="summary-box">
+<h4>The fall of the Western Roman Empire</h4>
+<p>
+    Barbarians eventually overcame the Romans in the 5th century, after the latter had been under attack for a very long period.
+    The interesting question is why the barbarians experienced
+    <span class="inline-qnum" id="qb-31">31</span>
+<select class="q-select answer-select" data-q="q31"><option value="">—</option><option value="strategies">strategies</option><option value="number">number</option><option value="weaknesses">weaknesses</option><option value="risks">risks</option><option value="uncertainty">uncertainty</option><option value="resistance">resistance</option><option value="success">success</option><option value="resources">resources</option><option value="cause">cause</option><option value="failure">failure</option></select>
+    on this occasion.
+  </p>
+<p>
+    One hypothesis is that they had gained in strength. For example, they may have increased in
+    <span class="inline-qnum" id="qb-32">32</span>
+<select class="q-select answer-select" data-q="q32"><option value="">—</option><option value="strategies">strategies</option><option value="number">number</option><option value="weaknesses">weaknesses</option><option value="risks">risks</option><option value="uncertainty">uncertainty</option><option value="resistance">resistance</option><option value="success">success</option><option value="resources">resources</option><option value="cause">cause</option><option value="failure">failure</option></select>,
+    have built up greater
+    <span class="inline-qnum" id="qb-33">33</span>
+<select class="q-select answer-select" data-q="q33"><option value="">—</option><option value="strategies">strategies</option><option value="number">number</option><option value="weaknesses">weaknesses</option><option value="risks">risks</option><option value="uncertainty">uncertainty</option><option value="resistance">resistance</option><option value="success">success</option><option value="resources">resources</option><option value="cause">cause</option><option value="failure">failure</option></select>
+    or benefited from a change in climate.
+  </p>
+<p>
+    Another hypothesis is that the Romans had developed
+    <span class="inline-qnum" id="qb-34">34</span>
+<select class="q-select answer-select" data-q="q34"><option value="">—</option><option value="strategies">strategies</option><option value="number">number</option><option value="weaknesses">weaknesses</option><option value="risks">risks</option><option value="uncertainty">uncertainty</option><option value="resistance">resistance</option><option value="success">success</option><option value="resources">resources</option><option value="cause">cause</option><option value="failure">failure</option></select>,
+    so they were more vulnerable to attack.
+    This would then be the fundamental
+    <span class="inline-qnum" id="qb-35">35</span>
+<select class="q-select answer-select" data-q="q35"><option value="">—</option><option value="strategies">strategies</option><option value="number">number</option><option value="weaknesses">weaknesses</option><option value="risks">risks</option><option value="uncertainty">uncertainty</option><option value="resistance">resistance</option><option value="success">success</option><option value="resources">resources</option><option value="cause">cause</option><option value="failure">failure</option></select>
+    of the fall of the Roman Empire.
+  </p>
+<p>
+    Whatever the reason, the same question about the fall of the Roman Empire applies to the disappearance of several other historical societies.
+  </p>
+</div>
+<h3 style="margin-top:26px">Questions 36–40</h3>
+<div class="instr">Do the following statements agree with the claims of the writer in Reading Passage 3?<br/><br/>
+    Choose <b>YES</b> if the statement agrees with the claims of the writer, <b>NO</b> if the statement contradicts the claims of the writer, or <b>NOT GIVEN</b> if it is impossible to say what the writer thinks about this.</div>
+<div class="match-row qblock" id="qb-36">
+<div class="qnum">36</div>
+<div class="person">Some societies were more reliant on imports than others.</div>
+<select aria-label="Question 36" class="q-select answer-select" data-q="q36">
+<option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+</select>
+</div>
+<div class="match-row qblock" id="qb-37">
+<div class="qnum">37</div>
+<div class="person">The fortunes of partners in a trading relationship are linked.</div>
+<select aria-label="Question 37" class="q-select answer-select" data-q="q37">
+<option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+</select>
+</div>
+<div class="match-row qblock" id="qb-38">
+<div class="qnum">38</div>
+<div class="person">When they experience difficulties, most societies react in a similar way.</div>
+<select aria-label="Question 38" class="q-select answer-select" data-q="q38">
+<option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+</select>
+</div>
+<div class="match-row qblock" id="qb-39">
+<div class="qnum">39</div>
+<div class="person">Highland New Guinea failed to respond appropriately to its deforestation problem.</div>
+<select aria-label="Question 39" class="q-select answer-select" data-q="q39">
+<option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+</select>
+</div>
+<div class="match-row qblock" id="qb-40">
+<div class="qnum">40</div>
+<div class="person">Modern societies have developed better strategies for dealing with problems.</div>
+<select aria-label="Question 40" class="q-select answer-select" data-q="q40">
+<option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+</select>
+</div>
+</div>
+</div>
+<div class="bot"><div class="bot-left" id="dotsBar"></div><div class="navbtns"><button class="nav" id="btnPrev" onclick="navQ(-1)">←</button><button class="nav" id="btnNext" onclick="navQ(1)">→</button></div></div>
+<div class="ctx-menu" id="ctxMenu">
+<div class="ctx-item" id="ctxHL" onclick="doHighlight()">🖊  Highlight</div>
+<div class="ctx-sep" id="ctxSep1"></div>
+<div class="ctx-item" id="ctxNote" onclick="openNoteDialog()">📝  Note</div>
+<div class="ctx-sep" id="ctxSep2" style="display:none"></div>
+<div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑  Clear</div>
+</div>
+<div class="note-dialog" id="noteDialog"><div class="note-box"><h4>📝 Add Note</h4><textarea id="noteText" placeholder="Type your note here…"></textarea><div class="note-btns"><button class="note-cancel" onclick="closeNote()">Cancel</button><button class="note-save" onclick="saveNote()">Save Note</button></div></div></div>
+<div class="overlay" id="overlay"><div class="revbox"><h2>📋 Test Results</h2><div class="scorecard" id="scoreCard"></div><div id="revItems"></div><button class="close-btn" onclick="closeReview()">✕ Close</button></div></div>
+<script>
+const CORRECT={
+  "q27": "B",
+  "q28": "C",
+  "q29": "D",
+  "q30": "D",
+  "q31": "success",
+  "q32": "number",
+  "q33": "resources",
+  "q34": "weaknesses",
+  "q35": "cause",
+  "q36": "NOT GIVEN",
+  "q37": "YES",
+  "q38": "NO",
+  "q39": "NO",
+  "q40": "NOT GIVEN"
+};
+const ACCEPT={};
+const EXPLAIN={
+  "q27": "The writer says four factors may or may not be significant, but a society’s response to its problems is always crucial.",
+  "q28": "The passage lists several natural causes of climate change, including solar changes, volcanic eruptions, the Earth’s axis and the distribution of land and ocean.",
+  "q29": "The phrase means ecological or other collapses can look like military defeats even when military conquest is only the immediate cause.",
+  "q30": "The fifth paragraph gives the historical background of Rome and explains the circumstances leading up to its collapse.",
+  "q31": "The summary asks why the barbarians experienced success on this occasion.",
+  "q32": "The passage asks whether the barbarians became more numerous, so 'number' completes the summary.",
+  "q33": "The barbarians may have built up greater resources, such as better weapons or more horses.",
+  "q34": "The alternative explanation is that Rome had developed internal weaknesses and became vulnerable.",
+  "q35": "Those weaknesses would then be the fundamental cause of the fall of the Roman Empire.",
+  "q36": "The passage says most societies depend to some extent on friendly neighbours, but it does not compare how reliant different societies are.",
+  "q37": "If a trade partner becomes weakened and cannot provide essential imports or cultural ties, the society depending on it may also become weakened.",
+  "q38": "The writer explicitly says different societies respond differently to similar problems.",
+  "q39": "The passage says Highland New Guinea developed successful forest management and continued to prosper.",
+  "q40": "The passage discusses differences in responses to problems but does not say modern societies have developed better strategies."
+};
+const EVIDENCE={
+  "q27": "Paragraph 1",
+  "q28": "Paragraph 3",
+  "q29": "Paragraph 4",
+  "q30": "Paragraph 5",
+  "q31": "Paragraph 6",
+  "q32": "Paragraph 6",
+  "q33": "Paragraph 6",
+  "q34": "Paragraph 6",
+  "q35": "Paragraph 6",
+  "q36": "Paragraph 7",
+  "q37": "Paragraph 7",
+  "q38": "Paragraph 8",
+  "q39": "Paragraph 8",
+  "q40": "Paragraph 8"
+};
+const Q_IDS=["q27", "q28", "q29", "q30", "q31", "q32", "q33", "q34", "q35", "q36", "q37", "q38", "q39", "q40"];
+const Q_LABELS=["27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40"];
+const QTEXT={
+  "q27": "When considering the historical causes of societal collapse, the writer says that",
+  "q28": "When discussing climate change, the writer",
+  "q29": "What is the meaning of ‘masquerade as’ in the fourth paragraph?",
+  "q30": "What is the writer’s purpose in the fifth paragraph?",
+  "q31": "why the barbarians experienced _____ on this occasion",
+  "q32": "they may have increased in _____",
+  "q33": "have built up greater _____",
+  "q34": "the Romans had developed _____",
+  "q35": "the fundamental _____ of the fall of the Roman Empire",
+  "q36": "Some societies were more reliant on imports than others.",
+  "q37": "The fortunes of partners in a trading relationship are linked.",
+  "q38": "When they experience difficulties, most societies react in a similar way.",
+  "q39": "Highland New Guinea failed to respond appropriately to its deforestation problem.",
+  "q40": "Modern societies have developed better strategies for dealing with problems."
+};
+const answers={};
+let currentQ=0;
+
+function normalizeAnswer(v){return String(v||'').trim().toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ');}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function answersMatch(id,user){
+const u=normalizeAnswer(user); if(!u)return false;
+const list=ACCEPT[id]||[CORRECT[id]];
+return list.some(x=>normalizeAnswer(x)===u);
+}
+function setCurrent(id){const i=Q_IDS.indexOf(id);if(i>=0){currentQ=i;renderDots();}}
+function isAnswered(id){return normalizeAnswer(answers[id])!=='';}
+
+document.querySelectorAll('.answer-input').forEach(el=>{
+el.addEventListener('input',()=>{answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+document.querySelectorAll('.answer-select').forEach(el=>{
+el.addEventListener('change',()=>{answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+document.querySelectorAll('.mcq-option input').forEach(el=>{
+el.addEventListener('change',()=>{
+document.querySelectorAll(`input[name="${el.name}"]`).forEach(x=>x.closest('.mcq-option').classList.toggle('selected',x.checked));
+answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();
+});
+el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+
+document.querySelectorAll('.multi-card[data-qs]').forEach(card=>{
+ const qs=card.dataset.qs.split(',');
+ const opts=[...card.querySelectorAll('.multi-option')];
+ opts.forEach(opt=>opt.addEventListener('click',()=>{
+   const selected=opts.filter(x=>x.classList.contains('selected'));
+   if(opt.classList.contains('selected')) opt.classList.remove('selected');
+   else if(selected.length<qs.length) opt.classList.add('selected');
+   const vals=opts.filter(x=>x.classList.contains('selected')).map(x=>x.dataset.val).sort();
+   qs.forEach((q,i)=>answers[q]=vals[i]||'');
+   setCurrent(qs[0]); renderDots();
+ }));
+});
+
+function renderDots(){
+let d='<span class="plabel">Passage 3</span>';
+Q_IDS.forEach((id,i)=>{d+=`<div class="dot ${isAnswered(id)?'ans':''} ${i===currentQ?'cur':''}" onclick="jumpToQ(${i})">${Q_LABELS[i]}</div>`;});
+document.getElementById('dotsBar').innerHTML=d;
+document.getElementById('btnPrev').disabled=currentQ===0;
+document.getElementById('btnNext').disabled=currentQ===Q_IDS.length-1;
+}
+function jumpToQ(i){
+currentQ=Math.max(0,Math.min(Q_IDS.length-1,i));
+const n=Q_LABELS[currentQ], el=document.getElementById('qb-'+n);
+if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+const inp=document.querySelector(`[data-q="q${n}"]`); if(inp)inp.focus();
+renderDots();
+}
+function navQ(dir){jumpToQ(currentQ+dir);}
+
+const ctxMenu=document.getElementById('ctxMenu');let savedRange=null,clickedHL=null;
+function show(id){document.getElementById(id).style.display='';} function hide(id){document.getElementById(id).style.display='none';}
+function showMenu(e){ctxMenu.style.left=e.pageX+'px';ctxMenu.style.top=e.pageY+'px';ctxMenu.classList.add('show');}
+function onMU(e){
+if(['INPUT','TEXTAREA','SELECT','BUTTON','LABEL'].includes(e.target.tagName))return;
+const sel=window.getSelection(),txt=sel?sel.toString().trim():'',hlT=e.target.closest('.hl-yellow,.hl-note');
+if(txt.length>0){savedRange=sel.getRangeAt(0).cloneRange();clickedHL=null;show('ctxHL');show('ctxSep1');show('ctxNote');hide('ctxSep2');hide('ctxClear');showMenu(e);e.stopPropagation();}
+else if(hlT){clickedHL=hlT;savedRange=null;hide('ctxHL');hide('ctxSep1');hide('ctxNote');show('ctxSep2');show('ctxClear');showMenu(e);e.stopPropagation();}
+}
+document.getElementById('passagePane').addEventListener('mouseup',onMU);
+document.getElementById('qPane').addEventListener('mouseup',onMU);
+document.addEventListener('mousedown',e=>{if(!ctxMenu.contains(e.target))ctxMenu.classList.remove('show');});
+function wrapRange(cls,note){if(!savedRange)return;try{const sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;savedRange.surroundContents(sp);}catch(err){const f=savedRange.extractContents(),sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;sp.appendChild(f);savedRange.insertNode(sp);}window.getSelection().removeAllRanges();savedRange=null;}
+function doHighlight(){ctxMenu.classList.remove('show');wrapRange('hl-yellow',null);}
+function openNoteDialog(){ctxMenu.classList.remove('show');document.getElementById('noteText').value='';document.getElementById('noteDialog').classList.add('show');}
+function closeNote(){document.getElementById('noteDialog').classList.remove('show');savedRange=null;}
+function saveNote(){const v=document.getElementById('noteText').value.trim();if(!v||!savedRange){closeNote();return;}wrapRange('hl-note',v);closeNote();}
+function doClear(){ctxMenu.classList.remove('show');if(!clickedHL)return;const p=clickedHL.parentNode;while(clickedHL.firstChild)p.insertBefore(clickedHL.firstChild,clickedHL);p.removeChild(clickedHL);clickedHL=null;}
+
+(function(){
+const handle=document.getElementById('dragHandle');let dragging=false,startX=0,startW=0;
+handle.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startW=document.getElementById('passagePane').offsetWidth;handle.classList.add('active');document.body.style.cursor='col-resize';document.body.style.userSelect='none';e.preventDefault();});
+document.addEventListener('mousemove',e=>{if(!dragging)return;const total=document.getElementById('splitWrap').offsetWidth-handle.offsetWidth;let w=Math.max(240,Math.min(total-280,startW+(e.clientX-startX)));const p=document.getElementById('passagePane');p.style.width=w+'px';p.style.minWidth=w+'px';});
+document.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;handle.classList.remove('active');document.body.style.cursor='';document.body.style.userSelect='';});
+})();
+
+function startTest(){startTimer();}
+let secs=1200,timerStarted=false,timerStopped=false,timerInterval=null;
+function renderTimer(){const mins=Math.floor(secs/60),seconds=secs%60;document.getElementById('timerTxt').textContent=String(mins).padStart(2,'0')+':'+String(seconds).padStart(2,'0');}
+function startTimer(){if(timerStarted||timerStopped)return;timerStarted=true;renderTimer();timerInterval=setInterval(()=>{if(secs<=0){stopTimer();openReview();return;}secs--;renderTimer();},1000);}
+function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}timerStarted=false;timerStopped=true;}
+
+function openReview(){
+stopTimer();
+let score=0, items='';
+Q_IDS.forEach(id=>{
+const user=answers[id]||'', ok=answersMatch(id,user);
+if(ok)score++;
+items+=`<div class="ritem"><div class="rlabel">Question ${id.slice(1)}</div><div style="margin-bottom:5px">${escapeHTML(QTEXT[id])}</div><div>Your answer: <b>${escapeHTML(user||'—')}</b> &nbsp; ${ok?'<span class="ok-lbl">✓ Correct</span>':'<span class="bad-lbl">✗ Incorrect</span> &nbsp; Correct: <b>'+escapeHTML(CORRECT[id])+'</b>'}</div><div class="explain-box"><b>Explanation:</b> ${escapeHTML(EXPLAIN[id]||'')}<div class="evidence"><b>Evidence:</b> ${escapeHTML(EVIDENCE[id]||'')}</div></div></div>`;
+});
+document.getElementById('scoreCard').innerHTML=`<div class="band">${score} / ${Q_IDS.length}</div><div><b>Correct answers:</b> ${score} &nbsp; | &nbsp; <b>Time left:</b> ${document.getElementById('timerTxt').textContent}</div>`;
+document.getElementById('revItems').innerHTML=items;
+document.getElementById('overlay').classList.add('on');
+}
+function closeReview(){document.getElementById('overlay').classList.remove('on');}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeReview();});
+renderTimer();
+renderDots();
+</script>
+<section class="za-review" hidden="" id="zaReview"><div class="za-intro"><small>IELTS READING REVIEW</small><h3>The fortunes of human societies</h3><p>14 savol tahlili · 50 ta matndan olingan so‘z va ibora · O‘zbekcha izoh</p><p id="zaElapsed"></p></div><div class="za-tabs" role="tablist"><button aria-selected="true" class="za-tab" data-za-tab="analysis" type="button">Answer analysis · 14</button><button aria-selected="false" class="za-tab" data-za-tab="words" type="button">Vocabulary · 50</button><button aria-selected="false" class="za-tab" data-za-tab="results" type="button">Test results</button></div><section data-za-panel="analysis"><p class="za-caption">Savol va javob variantidagi kalit mazmunni matndagi aniq ifoda bilan solishtiring. NOT GIVEN uchun ko‘rsatilgan jumla faqat izlash yo‘nalishi.</p><article class="za-card" data-question="q27"><h4>Question 27 · Xatboshi 1</h4><span class="za-answer">Source answer: B</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">When considering the historical causes of societal collapse, the writer says that</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>one factor always matters</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>a society’s responses to its problems</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 1</span>However, the fifth – <mark>a society’s responses to its problems</mark> – is always crucial.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Besh omildan jamiyatning muammoga reaksiyasi har doim hal qiluvchi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 1</summary><div class="za-full">In an effort to understand the reasons why some past societies collapsed completely, while others survived, and to draw tentative conclusions regarding the present, I have arrived at a five-point framework of important factors. In any particular case four of those factors – environmental damage, climate change, hostile neighbors, and friendly trade partners – may or may not prove significant. However, the fifth – <mark>a society’s responses to its problems</mark> – is always crucial.</div></details></article><article class="za-card" data-question="q28"><h4>Question 28 · Section A</h4><span class="za-answer">Source answer: C</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">When discussing climate change, the writer</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>natural causes of climate change</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>climates may also change because of changes in natural forces</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section A</span>In fact, <mark>climates may also change because of changes in natural forces</mark>, such as the amount of heat put out by the sun, volcanic eruptions that inject dust into the atmosphere, the orientation of the Earth’s axis with respect to its orbit, and the distribution of land and ocean over the face of the Earth.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Quyosh, vulqon va Yer o‘qi kabi tabiiy sabablar sanaladi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section A</summary><div class="za-full">A next consideration in my five-point framework is climate change, a term that today we tend to associate with global warming caused by humans. In fact, <mark>climates may also change because of changes in natural forces</mark>, such as the amount of heat put out by the sun, volcanic eruptions that inject dust into the atmosphere, the orientation of the Earth’s axis with respect to its orbit, and the distribution of land and ocean over the face of the Earth. Frequently discussed cases of natural climate change include the advance and retreat of continental ice sheets during the Ice Ages beginning over two million years ago, the so-called Little Ice Age from about A.D. 1400 to 1800, and the global cooling following the enormous volcanic eruption of Indonesia’s Mount Tambora in 1815.</div></details></article><article class="za-card" data-question="q29"><h4>Question 29 · Section A</h4><span class="za-answer">Source answer: D</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">What is the meaning of ‘masquerade as’ in the fourth paragraph?</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>masquerade as</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>military defeats</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Section A</span>Hence collapses for ecological or other reasons often masquerade as <mark>military defeats</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Ekologik sababli qulash harbiy mag‘lubiyatdek ko‘rinishi mumkin; tashqi ko‘rinish asl sabab emas.</p></div><details><summary>To‘liq xatboshini ko‘rish · Section A</summary><div class="za-full">A third consideration is hostile neighbors. All but a few historical societies have been geographically close enough to other societies to have had at least some contact with them. Relations with neighboring societies may be intermittently or chronically hostile. A society may be able to hold off its enemies as long as it is strong, only to succumb when it becomes weakened for any reason. The immediate cause of the collapse will then be military conquest, but the ultimate cause will have been the factor that caused the weakening. Hence collapses for ecological or other reasons often masquerade as <mark>military defeats</mark>.</div></details></article><article class="za-card" data-question="q30"><h4>Question 30 · Xatboshi 5</h4><span class="za-answer">Source answer: D</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">What is the writer’s purpose in the fifth paragraph?</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>writer’s purpose</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>the fall of the Western Roman Empire</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 5</span>The most familiar debate in this respect involves <mark>the fall of the Western Roman Empire</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Rim misoli bosqinlar va zaiflashuv haqidagi tarixiy bahsga kirish vazifasini bajaradi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 5</summary><div class="za-full">The most familiar debate in this respect involves <mark>the fall of the Western Roman Empire</mark>. Rome became increasingly beset by barbarian invasions, with the conventional date for the Empire’s fall being taken somewhat arbitrarily as A.D. 476, the year in which the last emperor of the West was deposed. However, even before the rise of the Roman Empire, there had been ‘barbarian’ tribes who periodically attacked the civilizations of Mediterranean Europe, as well as those of China and India. For over a thousand years, Rome had successfully held off the barbarians, but eventually, it was the barbarians rather than Romans who won the battles.</div></details></article><article class="za-card" data-question="q31"><h4>Question 31 · Xatboshi 5</h4><span class="za-answer">Source answer: success</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">why the barbarians experienced _____ on this occasion</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>experienced success</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>the barbarians rather than Romans who won the battles</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 5</span>For over a thousand years, Rome had successfully held off the barbarians, but eventually, it was <mark>the barbarians rather than Romans who won the battles</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Varvarlar g‘alaba qozongan; success — muvaffaqiyat.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 5</summary><div class="za-full">The most familiar debate in this respect involves the fall of the Western Roman Empire. Rome became increasingly beset by barbarian invasions, with the conventional date for the Empire’s fall being taken somewhat arbitrarily as A.D. 476, the year in which the last emperor of the West was deposed. However, even before the rise of the Roman Empire, there had been ‘barbarian’ tribes who periodically attacked the civilizations of Mediterranean Europe, as well as those of China and India. For over a thousand years, Rome had successfully held off the barbarians, but eventually, it was <mark>the barbarians rather than Romans who won the battles</mark>.</div></details></article><article class="za-card" data-question="q32"><h4>Question 32 · Xatboshi 6</h4><span class="za-answer">Source answer: number</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">they may have increased in _____</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>increased in number</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>became more numerous</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 6</span>Was it because of changes in the barbarians themselves, such that they <mark>became more numerous</mark> or better organized, or acquired better weapons or more horses, or profited from climate change in the Central Asian steppes?</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Numerous — ko‘p sonli; increased in number — soni ortgan.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 6</summary><div class="za-full">What was the fundamental reason for that shift in fortune? Was it because of changes in the barbarians themselves, such that they <mark>became more numerous</mark> or better organized, or acquired better weapons or more horses, or profited from climate change in the Central Asian steppes? Or was it instead that the barbarians were always waiting on the Roman Empire’s frontiers, and that they couldn’t prevail until Rome became weakened by internal problems? In that case we would blame Rome’s fall on its own problems, with the barbarians just providing the decisive blow. Essentially the same question has been debated for the fall of the Khmer Empire centered on Angkor Wat in relation to invasions by Thai neighbors, for the decline in the Harappan Indus Valley civilization in relation to Aryan invasions, and for the fall of Mycenaean Greece and other Bronze Age Mediterranean societies.</div></details></article><article class="za-card" data-question="q33"><h4>Question 33 · Xatboshi 6</h4><span class="za-answer">Source answer: resources</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">have built up greater _____</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>greater resources</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>acquired better weapons or more horses</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 6</span>Was it because of changes in the barbarians themselves, such that they became more numerous or better organized, or <mark>acquired better weapons or more horses</mark>, or profited from climate change in the Central Asian steppes?</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Qurol va otlar resurslarga misol.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 6</summary><div class="za-full">What was the fundamental reason for that shift in fortune? Was it because of changes in the barbarians themselves, such that they became more numerous or better organized, or <mark>acquired better weapons or more horses</mark>, or profited from climate change in the Central Asian steppes? Or was it instead that the barbarians were always waiting on the Roman Empire’s frontiers, and that they couldn’t prevail until Rome became weakened by internal problems? In that case we would blame Rome’s fall on its own problems, with the barbarians just providing the decisive blow. Essentially the same question has been debated for the fall of the Khmer Empire centered on Angkor Wat in relation to invasions by Thai neighbors, for the decline in the Harappan Indus Valley civilization in relation to Aryan invasions, and for the fall of Mycenaean Greece and other Bronze Age Mediterranean societies.</div></details></article><article class="za-card" data-question="q34"><h4>Question 34 · Xatboshi 6</h4><span class="za-answer">Source answer: weaknesses</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">the Romans had developed _____</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>developed weaknesses</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>became weakened by internal problems</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 6</span>Or was it instead that the barbarians were always waiting on the Roman Empire’s frontiers, and that they couldn’t prevail until Rome <mark>became weakened by internal problems</mark>?</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Internal problems — ichki muammolar, weaknesses — zaifliklar.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 6</summary><div class="za-full">What was the fundamental reason for that shift in fortune? Was it because of changes in the barbarians themselves, such that they became more numerous or better organized, or acquired better weapons or more horses, or profited from climate change in the Central Asian steppes? Or was it instead that the barbarians were always waiting on the Roman Empire’s frontiers, and that they couldn’t prevail until Rome <mark>became weakened by internal problems</mark>? In that case we would blame Rome’s fall on its own problems, with the barbarians just providing the decisive blow. Essentially the same question has been debated for the fall of the Khmer Empire centered on Angkor Wat in relation to invasions by Thai neighbors, for the decline in the Harappan Indus Valley civilization in relation to Aryan invasions, and for the fall of Mycenaean Greece and other Bronze Age Mediterranean societies.</div></details></article><article class="za-card" data-question="q35"><h4>Question 35 · Xatboshi 6</h4><span class="za-answer">Source answer: cause</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">the fundamental _____ of the fall of the Roman Empire</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>fundamental cause</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>the fundamental reason for that shift in fortune</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 6</span>What was <mark>the fundamental reason for that shift in fortune</mark>?</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Reason = cause; asl sabab Rimning ichki muammolari bo‘lishi mumkin.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 6</summary><div class="za-full">What was <mark>the fundamental reason for that shift in fortune</mark>? Was it because of changes in the barbarians themselves, such that they became more numerous or better organized, or acquired better weapons or more horses, or profited from climate change in the Central Asian steppes? Or was it instead that the barbarians were always waiting on the Roman Empire’s frontiers, and that they couldn’t prevail until Rome became weakened by internal problems? In that case we would blame Rome’s fall on its own problems, with the barbarians just providing the decisive blow. Essentially the same question has been debated for the fall of the Khmer Empire centered on Angkor Wat in relation to invasions by Thai neighbors, for the decline in the Harappan Indus Valley civilization in relation to Aryan invasions, and for the fall of Mycenaean Greece and other Bronze Age Mediterranean societies.</div></details></article><article class="za-card" data-question="q36"><h4>Question 36 · Xatboshi 7</h4><span class="za-answer">Source answer: NOT GIVEN</span> <span class="za-type">NOT GIVEN · dalil yetarli emas</span><p class="za-source-q">Some societies were more reliant on imports than others.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>more reliant on imports than others</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>Most societies depend to some extent on friendly neighbors</strong></div></div><div class="za-evidence"><span class="za-label">Izlash yo‘nalishi (javobni tasdiqlamaydi) · Xatboshi 7</span><mark>Most societies depend to some extent on friendly neighbors</mark>, either for imports of essential trade goods, like U.S. imports of oil, and Japanese imports of wood and seafood, or else for cultural ties that lend cohesion to the society, such as Australia’s cultural identity being largely imported from Britain in the 18th century.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Ko‘p jamiyatlar qisman bog‘liq, lekin qaysi biri ko‘proq ekani taqqoslanmagan.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 7</summary><div class="za-full">The fourth factor is the converse of the third set: decreased support from friendly neighbors, as opposed to increased attacks by hostile neighbors. All but a few historical societies have had friendly trade partners as well as neighboring enemies. Often, the partner and the enemy are one and the same neighbor, whose behavior shifts back and forth between friendly and hostile. <mark>Most societies depend to some extent on friendly neighbors</mark>, either for imports of essential trade goods, like U.S. imports of oil, and Japanese imports of wood and seafood, or else for cultural ties that lend cohesion to the society, such as Australia’s cultural identity being largely imported from Britain in the 18th century. Hence the risk arises that, if your trade partner becomes weakened for any reason and can no longer supply the essential import or the cultural tie, your own society may become weakened as a result.</div></details></article><article class="za-card" data-question="q37"><h4>Question 37 · Xatboshi 7</h4><span class="za-answer">Source answer: YES</span> <span class="za-type">Mazmun mosligi</span><p class="za-source-q">The fortunes of partners in a trading relationship are linked.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>fortunes are linked</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>your own society may become weakened as a result</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 7</span>Hence the risk arises that, if your trade partner becomes weakened for any reason and can no longer supply the essential import or the cultural tie, <mark>your own society may become weakened as a result</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Savdo hamkori zaiflashsa, unga bog‘liq jamiyat ham zaiflashishi mumkin.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 7</summary><div class="za-full">The fourth factor is the converse of the third set: decreased support from friendly neighbors, as opposed to increased attacks by hostile neighbors. All but a few historical societies have had friendly trade partners as well as neighboring enemies. Often, the partner and the enemy are one and the same neighbor, whose behavior shifts back and forth between friendly and hostile. Most societies depend to some extent on friendly neighbors, either for imports of essential trade goods, like U.S. imports of oil, and Japanese imports of wood and seafood, or else for cultural ties that lend cohesion to the society, such as Australia’s cultural identity being largely imported from Britain in the 18th century. Hence the risk arises that, if your trade partner becomes weakened for any reason and can no longer supply the essential import or the cultural tie, <mark>your own society may become weakened as a result</mark>.</div></details></article><article class="za-card" data-question="q38"><h4>Question 38 · Xatboshi 8</h4><span class="za-answer">Source answer: NO</span> <span class="za-type">Qarama-qarshi mazmun</span><p class="za-source-q">When they experience difficulties, most societies react in a similar way.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>react in a similar way</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>Different societies respond differently to similar problems</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 8</span><mark>Different societies respond differently to similar problems</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Matn turli reaksiyalarni aytadi, NO.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 8</summary><div class="za-full">The last factor in my five-point framework involves the question of the society’s responses to its problems, whatever those problems are. <mark>Different societies respond differently to similar problems</mark>. For instance, problems of deforestation arose for many past societies, among which Highland New Guinea, Japan, and Tonga developed successful forest management and continued to prosper, while Easter Island and Norse Greenland failed to develop successful forest management, and collapsed as a result. How can we understand such differing outcomes? A society’s responses depend on its political, economic, and social institutions and on its cultural values, and these affect whether the society solves, or even tries to solve, its problems.</div></details></article><article class="za-card" data-question="q39"><h4>Question 39 · Xatboshi 8</h4><span class="za-answer">Source answer: NO</span> <span class="za-type">Qarama-qarshi mazmun</span><p class="za-source-q">Highland New Guinea failed to respond appropriately to its deforestation problem.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>failed to respond appropriately</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>Highland New Guinea, Japan, and Tonga developed successful forest management</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 8</span>For instance, problems of deforestation arose for many past societies, among which <mark>Highland New Guinea, Japan, and Tonga developed successful forest management</mark> and continued to prosper, while Easter Island and Norse Greenland failed to develop successful forest management, and collapsed as a result.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Ular o‘rmonni muvaffaqiyatli boshqargan, NO.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 8</summary><div class="za-full">The last factor in my five-point framework involves the question of the society’s responses to its problems, whatever those problems are. Different societies respond differently to similar problems. For instance, problems of deforestation arose for many past societies, among which <mark>Highland New Guinea, Japan, and Tonga developed successful forest management</mark> and continued to prosper, while Easter Island and Norse Greenland failed to develop successful forest management, and collapsed as a result. How can we understand such differing outcomes? A society’s responses depend on its political, economic, and social institutions and on its cultural values, and these affect whether the society solves, or even tries to solve, its problems.</div></details></article><article class="za-card" data-question="q40"><h4>Question 40 · Xatboshi 8</h4><span class="za-answer">Source answer: NOT GIVEN</span> <span class="za-type">NOT GIVEN · dalil yetarli emas</span><p class="za-source-q">Modern societies have developed better strategies for dealing with problems.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>modern societies better strategies</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>Different societies respond differently to similar problems</strong></div></div><div class="za-evidence"><span class="za-label">Izlash yo‘nalishi (javobni tasdiqlamaydi) · Xatboshi 8</span><mark>Different societies respond differently to similar problems</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Tarixiy farqlar berilgan, zamonaviy jamiyatlar yaxshiroq strategiya ishlab chiqqani aytilmagan.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 8</summary><div class="za-full">The last factor in my five-point framework involves the question of the society’s responses to its problems, whatever those problems are. <mark>Different societies respond differently to similar problems</mark>. For instance, problems of deforestation arose for many past societies, among which Highland New Guinea, Japan, and Tonga developed successful forest management and continued to prosper, while Easter Island and Norse Greenland failed to develop successful forest management, and collapsed as a result. How can we understand such differing outcomes? A society’s responses depend on its political, economic, and social institutions and on its cultural values, and these affect whether the society solves, or even tries to solve, its problems.</div></details></article></section><section data-za-panel="words" hidden=""><div class="za-tools"><input aria-label="Lug‘at qidirish" id="zaVocabSearch" placeholder="Search English / Uzbek" type="search"/><button class="za-control" id="zaRevealAll" type="button">Show all UZ</button><button class="za-control" id="zaHideAll" type="button">Hide all</button></div><div class="za-vgrid"><div class="za-word" data-search="collapsed qulagan"><strong><span class="za-no">01</span> collapsed</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">qulagan <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="survived saqlanib qolgan"><strong><span class="za-no">02</span> survived</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">saqlanib qolgan <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="tentative conclusions dastlabki xulosalar"><strong><span class="za-no">03</span> tentative conclusions</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">dastlabki xulosalar <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="framework tizim"><strong><span class="za-no">04</span> framework</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">tizim <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="environmental damage ekologik zarar"><strong><span class="za-no">05</span> environmental damage</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ekologik zarar <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="hostile neighbors dushman qo'shnilar"><strong><span class="za-no">06</span> hostile neighbors</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">dushman qo‘shnilar <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="trade partners savdo hamkorlari"><strong><span class="za-no">07</span> trade partners</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">savdo hamkorlari <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="crucial hal qiluvchi"><strong><span class="za-no">08</span> crucial</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">hal qiluvchi <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="inadvertently bilmasdan"><strong><span class="za-no">09</span> inadvertently</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">bilmasdan <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="inflict yetkazmoq"><strong><span class="za-no">10</span> inflict</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yetkazmoq <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="destiny taqdir"><strong><span class="za-no">11</span> destiny</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">taqdir <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="extent ko'lam"><strong><span class="za-no">12</span> extent</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ko‘lam <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="reversibility qayta tiklash imkoniyati"><strong><span class="za-no">13</span> reversibility</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">qayta tiklash imkoniyati <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="seedlings niholchalar"><strong><span class="za-no">14</span> seedlings</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">niholchalar <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="germinate unib chiqmoq"><strong><span class="za-no">15</span> germinate</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">unib chiqmoq <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="saplings yosh daraxtlar"><strong><span class="za-no">16</span> saplings</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yosh daraxtlar <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="carelessness e'tiborsizlik"><strong><span class="za-no">17</span> carelessness</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">e’tiborsizlik <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="fragility mo'rtlik"><strong><span class="za-no">18</span> fragility</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">mo‘rtlik <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="global warming global isish"><strong><span class="za-no">19</span> global warming</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">global isish <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="volcanic eruptions vulqon otilishlari"><strong><span class="za-no">20</span> volcanic eruptions</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">vulqon otilishlari <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="atmosphere atmosfera"><strong><span class="za-no">21</span> atmosphere</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">atmosfera <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="orientation yo'nalish"><strong><span class="za-no">22</span> orientation</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yo‘nalish <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="orbit orbita"><strong><span class="za-no">23</span> orbit</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">orbita <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="distribution taqsimlanish"><strong><span class="za-no">24</span> distribution</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">taqsimlanish <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="ice sheets muz qatlamlari"><strong><span class="za-no">25</span> ice sheets</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">muz qatlamlari <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="retreat chekinish"><strong><span class="za-no">26</span> retreat</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">chekinish <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="intermittently vaqti-vaqti bilan"><strong><span class="za-no">27</span> intermittently</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">vaqti-vaqti bilan <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="chronically doimiy tarzda"><strong><span class="za-no">28</span> chronically</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">doimiy tarzda <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="hold off qarshilik ko'rsatmoq"><strong><span class="za-no">29</span> hold off</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">qarshilik ko‘rsatmoq <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="succumb yengilmoq"><strong><span class="za-no">30</span> succumb</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yengilmoq <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="military conquest harbiy bosib olish"><strong><span class="za-no">31</span> military conquest</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">harbiy bosib olish <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="ultimate cause asl sabab"><strong><span class="za-no">32</span> ultimate cause</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">asl sabab <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="masquerade as dek ko'rinmoq"><strong><span class="za-no">33</span> masquerade as</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">dek ko‘rinmoq <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="beset qurshab olingan"><strong><span class="za-no">34</span> beset</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">qurshab olingan <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="barbarian invasions varvarlar bosqinlari"><strong><span class="za-no">35</span> barbarian invasions</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">varvarlar bosqinlari <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="arbitrarily ixtiyoriy tarzda"><strong><span class="za-no">36</span> arbitrarily</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ixtiyoriy tarzda <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="deposed taxtdan ag'darilgan"><strong><span class="za-no">37</span> deposed</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">taxtdan ag‘darilgan <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="periodically davriy"><strong><span class="za-no">38</span> periodically</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">davriy <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="shift in fortune taqdirning o'zgarishi"><strong><span class="za-no">39</span> shift in fortune</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">taqdirning o‘zgarishi <span class="za-caption">· Xatboshi 6</span></div></div><div class="za-word" data-search="frontiers chegaralar"><strong><span class="za-no">40</span> frontiers</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">chegaralar <span class="za-caption">· Xatboshi 6</span></div></div><div class="za-word" data-search="prevail g'alaba qozonmoq"><strong><span class="za-no">41</span> prevail</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">g‘alaba qozonmoq <span class="za-caption">· Xatboshi 6</span></div></div><div class="za-word" data-search="decisive blow hal qiluvchi zarba"><strong><span class="za-no">42</span> decisive blow</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">hal qiluvchi zarba <span class="za-caption">· Xatboshi 6</span></div></div><div class="za-word" data-search="decline tanazzul"><strong><span class="za-no">43</span> decline</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">tanazzul <span class="za-caption">· Xatboshi 6</span></div></div><div class="za-word" data-search="converse teskari holat"><strong><span class="za-no">44</span> converse</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">teskari holat <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="essential trade goods zarur savdo tovarlari"><strong><span class="za-no">45</span> essential trade goods</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">zarur savdo tovarlari <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="cultural ties madaniy aloqalar"><strong><span class="za-no">46</span> cultural ties</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">madaniy aloqalar <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="cohesion jipslik"><strong><span class="za-no">47</span> cohesion</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">jipslik <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="deforestation o'rmonsizlanish"><strong><span class="za-no">48</span> deforestation</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">o‘rmonsizlanish <span class="za-caption">· Xatboshi 8</span></div></div><div class="za-word" data-search="prosper rivojlanmoq"><strong><span class="za-no">49</span> prosper</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">rivojlanmoq <span class="za-caption">· Xatboshi 8</span></div></div><div class="za-word" data-search="institutions ijtimoiy institutlar"><strong><span class="za-no">50</span> institutions</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ijtimoiy institutlar <span class="za-caption">· Xatboshi 8</span></div></div></div></section><section data-za-panel="results" hidden=""><p class="za-caption">Sizning javoblaringiz va manbadagi javob kaliti.</p></section></section><script>
+(function(){
+const overlay=document.getElementById('overlay'), score=document.getElementById('scoreCard'), originalItems=document.getElementById('revItems'), panel=document.getElementById('zaReview'), header=document.querySelector('.topbar-right'), finishBtn=document.querySelector('[onclick="openReview()"]'), btn=document.createElement('button');
+btn.type='button';btn.id='zaExplanationBtn';btn.disabled=true;btn.textContent='🔒 Explanation';btn.title='Finish / Yakunlash tugmasidan keyin ochiladi';header.insertBefore(btn,finishBtn);finishBtn.textContent='Finish / Yakunlash';
+score.after(panel);panel.hidden=true;
+let finished=false,clock=null,deadline=0,started=false;
+const originalReview=openReview;
+const timer=document.getElementById('timerTxt');
+const format=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+let left=1200;timer.textContent=format(left);
+startTimer=function(){if(started||finished)return;started=true;deadline=Date.now()+1200000;clock=setInterval(()=>{left=Math.max(0,Math.ceil((deadline-Date.now())/1000));timer.textContent=format(left);if(left<=180)timer.closest('.timer')?.classList.add('warn');if(left===0)openReview();},250);};
+function tab(name){panel.querySelectorAll('[data-za-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.zaTab===name)));panel.querySelectorAll('[data-za-panel]').forEach(el=>el.hidden=el.dataset.zaPanel!==name);originalItems.hidden=name!=='results';}
+panel.querySelectorAll('[data-za-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.zaTab)));
+function translate(b,show){const el=b.closest('.za-word').querySelector('.za-uz');el.hidden=!show;b.setAttribute('aria-expanded',String(show));b.textContent=show?'Hide':'UZ';}
+panel.querySelectorAll('.za-translate').forEach(b=>b.addEventListener('click',()=>translate(b,b.getAttribute('aria-expanded')!=='true')));
+panel.querySelector('#zaRevealAll').addEventListener('click',()=>panel.querySelectorAll('.za-translate').forEach(b=>translate(b,true)));
+panel.querySelector('#zaHideAll').addEventListener('click',()=>panel.querySelectorAll('.za-translate').forEach(b=>translate(b,false)));
+panel.querySelector('#zaVocabSearch').addEventListener('input',e=>{let t=e.target.value.toLowerCase().trim();panel.querySelectorAll('.za-word').forEach(x=>x.hidden=!x.dataset.search.includes(t));});
+const freeze=()=>{document.querySelectorAll('#qPane input,#qPane select,#qPane textarea,#qPane button').forEach(el=>el.disabled=true);document.querySelectorAll('#qPane [draggable]').forEach(el=>el.draggable=false);document.querySelectorAll('#qPane [contenteditable]').forEach(el=>el.contentEditable='false');document.body.classList.add('za-finished');};
+const q=document.getElementById('qPane');['click','change','input','drop','dragstart','keydown'].forEach(ev=>q.addEventListener(ev,e=>{if(finished&&e.target.closest('input,select,textarea,button,[onclick],[draggable],[contenteditable],.drop-zone,.multi-option,.choice,.option')){e.preventDefault();e.stopImmediatePropagation();}},true));
+const show=()=>{overlay.classList.add('on');panel.hidden=false;tab('analysis');const box=overlay.querySelector('.revbox');if(box)box.scrollTop=0;};
+openReview=function(){if(finished){show();return;}if(!started)return;clearInterval(clock);left=Math.max(0,Math.ceil((deadline-Date.now())/1000));timer.textContent=format(left);originalReview();const correct=originalItems.querySelectorAll('.ok-lbl').length;score.innerHTML='<div style="font-weight:800;font-size:13px;color:#526578">PASSAGE RESULT · NATIJA</div><div class="band">'+correct+' / '+Q_IDS.length+'</div><div style="font-size:13px;color:#526578">'+Math.round(correct/Q_IDS.length*100)+'% · Bu bitta passage natijasi, to‘liq IELTS band emas.</div>';finished=true;timer.textContent=format(left);freeze();btn.disabled=false;btn.textContent='Explanation';btn.title='Review vocabulary and evidence';finishBtn.textContent='View results';panel.querySelector('#zaElapsed').textContent='Time used: '+format(1200-left)+' · Remaining: '+format(left);show();};
+btn.addEventListener('click',()=>{if(finished)show();});
+})();
+</script><script>startTest();</script><script src="/pack.js" data-at=".topbar" data-back="/#ielts/reading" data-key="rp3-12" data-read="#overlay.on #scoreCard"></script>
+</body>
+</html>

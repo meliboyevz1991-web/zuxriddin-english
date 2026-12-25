@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Speaking Platform (20 Topics • B1–B2)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #eef2f6; margin: 0; padding: 20px; color: #1e293b; }
+  .container { max-width: 900px; margin: auto; background: #ffffff; padding: 28px; border-radius: 16px; box-shadow: 0 6px 22px rgba(0,0,0,0.08); }
+  h2 { text-align: center; color: #0f172a; margin-top: 0; margin-bottom: 18px; }
+  .row { display: flex; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  select, input { flex: 1; min-width: 240px; padding: 12px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 15px; outline: none; transition: 0.2s; background: #fff; }
+  select:focus, input:focus { border-color: #2563eb; }
+
+  .part-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab-btn { flex: 1; min-width: 150px; padding: 11px 14px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 10px; font-weight: 700; cursor: pointer; transition: 0.2s; font-size: 14px; }
+  .tab-btn.active-p1 { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+  .tab-btn.active-p2 { background: #ffedd5; border-color: #ea580c; color: #7c2d12; }
+  .tab-btn.active-p3 { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+  .vocab-panel { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .vocab-title { font-weight: 700; color: #1e40af; font-size: 15px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .v-item { background: #ffffff; padding: 7px 11px; border-radius: 7px; font-size: 13.5px; border-left: 3px solid #3b82f6; }
+  .chunks-box { background: #dbeafe; padding: 10px 12px; border-radius: 8px; font-size: 13.5px; color: #1e3a8a; line-height: 1.5; }
+
+  .card { background: #f8fafc; border-left: 5px solid #2563eb; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+  .q-block { background: #ffffff; border: 1px solid #cbd5e1; padding: 15px; border-radius: 10px; margin-bottom: 12px; }
+  .q-en { font-size: 16.5px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0; line-height: 1.45; }
+  .q-uz { font-size: 14px; color: #475569; font-style: italic; margin: 0; }
+  
+  .cue-card { background: #fff7ed; border: 1.5px dashed #fb923c; padding: 16px; border-radius: 10px; }
+  .cue-card ul { margin: 8px 0 0 20px; padding: 0; color: #7c2d12; font-size: 15px; }
+  .cue-card li { margin-bottom: 5px; }
+
+  .model-box { display: none; background: #f0fdf4; border: 1.5px solid #86efac; padding: 16px; border-radius: 10px; margin-top: 14px; font-size: 15px; }
+  .model-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+  .model-title { font-weight: 700; color: #166534; font-size: 15px; }
+  .ans-item { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed #bbf7d0; }
+  .ans-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  .controls { text-align: center; background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; }
+  button { padding: 11px 18px; font-size: 14.5px; border: none; border-radius: 9px; cursor: pointer; font-weight: 600; transition: 0.2s; margin: 4px; }
+  .btn-hint { background: #0284c7; color: white; font-size: 14px; padding: 10px 16px; margin: 0; }
+  .btn-hint:hover { background: #0369a1; }
+  .btn-listen { background: #059669; color: white; font-size: 13px; padding: 7px 14px; margin: 0; }
+  .btn-listen:hover { background: #047857; }
+  .btn-rec { background: #ef4444; color: white; }
+  .btn-rec:hover:not(:disabled) { background: #dc2626; }
+  .btn-rec:disabled { background: #fca5a5; cursor: not-allowed; }
+  .btn-stop { background: #334155; color: white; }
+  .btn-stop:hover:not(:disabled) { background: #1e293b; }
+  .btn-stop:disabled { background: #94a3b8; cursor: not-allowed; }
+  .btn-send { background: #16a34a; color: white; width: 100%; font-size: 16px; margin-top: 15px; padding: 14px; }
+  .btn-send:hover:not(:disabled) { background: #15803d; }
+  .btn-send:disabled { background: #86efac; cursor: not-allowed; }
+  
+  .timer { font-size: 30px; font-weight: 800; color: #dc2626; font-variant-numeric: tabular-nums; }
+  .target-info { font-size: 13.5px; color: #475569; font-weight: 600; margin-bottom: 10px; }
+  audio { width: 100%; margin-top: 15px; }
+  .status { text-align: center; margin-top: 12px; font-weight: 600; font-size: 15px; }
+
+.container{max-width:none;width:100%;min-height:calc(100vh - 40px)}.academy-brand{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;background:#17345b;color:#fff;padding:15px 18px;border-radius:10px;margin-bottom:22px}.academy-brand a{color:#d9f4ff;text-decoration:none;font-weight:600}.q-box,.model-box,.vocab,.frame-box,.chunks{line-height:1.65}@media(max-width:600px){body{padding:8px}.container{padding:14px;min-height:calc(100vh - 16px)}select,input{min-width:0;max-width:100%;width:100%}.q-top{flex-wrap:wrap}}
+
+/* V90 speaking colorful card layout */
+.sp-showcase{margin:4px 0 18px;background:linear-gradient(180deg,#ffffff,#fbfdff);border:1px solid #dde7f4;border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.sp-showcase-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.sp-mini{font-size:14px;font-weight:800;color:#7c3aed;margin-bottom:4px}
+.sp-showcase-title{margin:0;color:#172554;font-size:clamp(24px,3vw,34px);line-height:1.15}
+.sp-count{background:#ecfdf5;color:#047857;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:800;white-space:nowrap}
+.sp-unit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.sp-unit-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px 20px 18px;background:var(--bg,#f8fafc);border:2px solid var(--bd,#dbe4f2);border-radius:22px;text-decoration:none;color:#1e293b;box-shadow:0 10px 24px rgba(15,23,42,.04);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.sp-unit-card:hover,.sp-unit-card:focus-visible{transform:translateY(-2px);box-shadow:0 15px 28px rgba(15,23,42,.08);border-color:var(--accent,#3b82f6);outline:none}
+.sp-unit-card.active{border-color:var(--accent,#3b82f6);box-shadow:0 0 0 4px color-mix(in srgb, var(--accent,#3b82f6) 12%, white),0 16px 30px rgba(15,23,42,.10)}
+.sp-unit-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;background:rgba(255,255,255,.7);border:1px solid rgba(148,163,184,.24)}
+.sp-unit-kicker{font-size:12px;letter-spacing:1.2px;font-weight:800;color:#64748b;text-transform:uppercase}
+.sp-unit-card h4{margin:0;color:#0f172a;font-size:20px;line-height:1.2}
+.sp-unit-card p{margin:0;color:#53657f;font-size:14.5px;line-height:1.55}
+.sp-unit-open{margin-top:auto;font-weight:800;color:var(--accent,#2563eb);font-size:15px}
+.sp-select-wrap{align-items:flex-start;flex-direction:column;margin-bottom:16px}
+.sp-select-label{font-size:14px;font-weight:800;color:#334155;margin:0 0 8px 4px}
+.sp-unit-hidden{display:none!important}
+.card{border-left-width:0!important;border:1px solid #dfe7f2;box-shadow:0 8px 20px rgba(15,23,42,.04)}
+.controls{box-shadow:0 8px 20px rgba(15,23,42,.04)}
+@media(max-width:700px){.sp-showcase{padding:16px}.sp-unit-grid{grid-template-columns:1fr}.sp-unit-card{padding:18px}}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+<header class="academy-brand"><strong>English Academy | Zuxriddin</strong><a href="https://t.me/englishzuxriddin" target="_blank" rel="noopener noreferrer">🔗 @englishzuxriddin</a> </header>
+  <h2>🎙 IELTS Speaking Platform (20 Topics • B1–B2)</h2>
+  <section class="sp-showcase">
+    <div class="sp-showcase-top">
+      <div>
+        <div class="sp-mini">🎤 Rang-barang katta darslar</div>
+        <h3 class="sp-showcase-title">🎤 IELTS Speaking · Topics</h3>
+      </div>
+      <div class="sp-count" id="spUnitCountBadge">IELTS Speaking</div>
+    </div>
+    <div id="unitCards" class="sp-unit-grid"></div>
+  </section>
+
+  <div class="row sp-select-wrap sp-unit-hidden">
+    <select id="topicSelect" onchange="loadTopic()"></select>
+  </div>
+
+  <!-- IELTS Part 1 / Part 2 / Part 3 tanlash -->
+  <div class="part-tabs">
+    <button class="tab-btn active-p1" id="tab1" onclick="selectPart(1)">🟢 Part 1: Interview (3 savol)</button>
+    <button class="tab-btn" id="tab2" onclick="selectPart(2)">🟠 Part 2: Cue Card (1–2 daq)</button>
+    <button class="tab-btn" id="tab3" onclick="selectPart(3)">🔴 Part 3: Discussion (2 savol)</button>
+  </div>
+
+  <!-- Vocabulary & Chunks bo'limi -->
+  <div class="vocab-panel">
+    <div class="vocab-title">📚 Vocabulary & Useful Chunks (Muhim so‘zlar va tayyor iboralar)</div>
+    <div class="vocab-grid" id="vocabGrid"></div>
+    <div class="chunks-box" id="chunksBox"></div>
+  </div>
+
+  <!-- Savollar va Yashirin Namuna javob -->
+  <div class="card">
+    <div id="questionsContainer"></div>
+
+    <div style="margin-top: 14px;">
+      <button class="btn-hint" id="toggleModelBtn" onclick="toggleModel()">💡 Namuna javobni ko‘rish</button>
+    </div>
+
+    <div class="model-box" id="modelBox">
+      <div class="model-header">
+        <span class="model-title">💡 Tabiiy IELTS Namuna javobi (B1–B2):</span>
+        <button class="btn-listen" onclick="speakModel()">🔊 Talaffuzni tinglash</button>
+      </div>
+      <div id="modelContent"></div>
+    </div>
+  </div>
+
+  <!-- Taymer va Ovoz yozish -->
+  <div class="controls">
+    <div class="timer" id="timerDisplay">00:00</div>
+    <div class="target-info" id="targetInfo">🎯 Part 1: Har bir savolga 20–30 soniya tabiiy javob bering</div>
+    <button class="btn-rec" id="startBtn" onclick="startRecording()">🔴 Ovoz yozishni boshlash</button>
+    <button class="btn-stop" id="stopBtn" onclick="stopRecording()" disabled>⏹ To‘xtatish</button>
+    <audio id="audioPlayback" controls style="display:none;"></audio>
+    <div id="spActions" style="margin:14px auto 0;max-width:520px">
+      <button hidden style="display:none!important" class="btn-send" id="spTelegram" type="button" onclick="spSendTelegram()" disabled>📤 Telegramga yuborish</button>
+      
+      <button id="sendBtn" type="button" onclick="saveSpeakingAudio()" hidden disabled style="background:transparent;color:#2563eb;font-size:13px;padding:6px 10px">⬇ Audioni saqlash</button>
+    </div>
+    <div class="status" id="statusMsg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<script>
+
+
+const ieltsTopics = [
+  {
+    title: "1. Hometown & Neighborhood (Tug‘ilib o‘sgan shahar va mahalla)",
+    vocab: [
+      ["lively atmosphere", "jonli va gavjum muhit"],
+      ["green spaces", "yashil bog‘ va xiyobonlar"],
+      ["well-connected", "transporti yaxshi yo‘lga qo‘yilgan"],
+      ["hospitable locals", "mehmondo‘st mahalliy aholi"],
+      ["peaceful neighborhood", "tinch va osoyishta mahalla"],
+      ["rapidly developing", "tez rivojlanayotgan"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>I was born and raised in... / What I love most about my hometown is... / Compared to a few years ago, it has become...</i>",
+    p1: [
+      { q: "Where is your hometown, and what is it like?", uz: "Tug‘ilib o‘sgan shahringiz qayerda va u qanday joy?", a: "I was born and raised in Samarkand, which is a historic yet lively city in Uzbekistan. It’s famous for its ancient blue domes, wide avenues, and very hospitable locals." },
+      { q: "What do you like most about your neighborhood?", uz: "Mahallangizning nimasi sizga eng ko‘p yoqadi?", a: "What I love most about my neighborhood is how peaceful and green it is. Everyone knows each other, and there is a nice park just five minutes away on foot." },
+      { q: "Has your hometown changed much since you were a child?", uz: "Bolaligingizdan beri shahringiz ko‘p o‘zgardimi?", a: "Yes, quite a lot! Compared to a few years ago, many modern apartment buildings, cozy cafés, and smooth roads have been built, making daily life much more convenient." }
+    ],
+    p2: {
+      prompt: "Describe an interesting place in your hometown that you would recommend to a visitor.",
+      uz: "Mehmonga tavsiya qiladigan shahringizdagi qiziqarli joyni tasvirlab bering.",
+      cues: ["Where this place is located", "What visitors can see and do there", "Who usually goes there", "Why you think it is worth visiting"],
+      a: "If a friend visited my hometown, I would definitely take them to our central park and the old historic square nearby. It is located right in the heart of the city, so it’s very well-connected by bus. In the afternoon, visitors can admire the traditional architecture, take photos by the musical fountains, and try local street food like hot samsa. Both families with young children and teenagers love hanging out there in the evening. I think it’s worth visiting because you can feel both our rich history and modern city life in one place."
+    },
+    p3: [
+      { q: "Why do many young people prefer living in big cities rather than small towns?", uz: "Nima uchun ko‘plab yoshlar kichik shaharchalardan ko‘ra katta shaharlarda yashashni afzal ko‘rishadi?", a: "To be honest, big cities offer far better universities, modern job opportunities, and more entertainment. Young people naturally want to grow and build a successful career, which is often easier in a capital city." },
+      { q: "What are the biggest challenges that modern cities face today?", uz: "Bugungi kunda zamonaviy shaharlar duch kelayotgan eng katta muammolar nimalar?", a: "I think heavy traffic jams and air pollution are the two main problems. As more people buy cars, roads get overcrowded, so cities really need to invest in cleaner public transport like electric buses and metro lines." }
+    ]
+  },
+  {
+    title: "2. Daily Routine & Study Habits (Kundalik tartib va o‘qish odatlari)",
+    vocab: [
+      ["early bird / night owl", "erta turuvchi / kech uxlovchi inson"],
+      ["stick to a schedule", "kun tartibiga qat’iy amal qilmoq"],
+      ["stay focused", "diqqatni jamlab turmoq"],
+      ["take short breaks", "qisqa tanaffuslar qilmoq"],
+      ["manage time effectively", "vaqtni samarali boshqarmoq"],
+      ["burn out", "haddan tashqari charchab qolmoq"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>On a typical weekday, I tend to... / One habit that really helps me is... / If I don't plan my day, I end up...</i>",
+    p1: [
+      { q: "Are you more productive in the morning or in the evening?", uz: "Ertalab unumliroq ishlaysizmi yoki kechqurunmi?", a: "I’m definitely more of an early bird. My brain feels fresh in the morning, so I prefer doing difficult subjects like math or English grammar before noon." },
+      { q: "What is your favorite part of the day?", uz: "Kunning eng sevimli qismi qaysi?", a: "My favorite part of the day is around seven in the evening, when I’ve finished my homework and can relax, have dinner with my family, and chat about our day." },
+      { q: "Do you like to plan your day in advance?", uz: "Kuningizni oldindan rejalashtirishni yoqtirasizmi?", a: "Yes, I usually write a short to-do list in my notebook every night. If I don't plan my day, I easily get distracted by my phone and waste time." }
+    ],
+    p2: {
+      prompt: "Describe a daily habit that helps you study or work better.",
+      uz: "Yaxshiroq o‘qishingizga yoki ishlashingizga yordam beradigan kundalik odatingizni tasvirlang.",
+      cues: ["What the habit is", "When and how you started it", "How often you do it", "Why it is so effective for you"],
+      a: "One habit that really helps me stay focused is the 'Pomodoro technique', where I study for 25 minutes without touching my phone and then take a 5-minute break. I started doing this about six months ago when I noticed I was spending too much time on social media while doing homework. Now I use it almost every afternoon. During the short break, I stretch or drink water. It’s super effective because my mind doesn't burn out, and I finish my school tasks twice as fast."
+    },
+    p3: [
+      { q: "Do you think school students today have too much homework?", uz: "Sizningcha, bugungi kunda maktab o‘quvchilarida uy vazifasi haddan tashqari ko‘pmi?", a: "In my opinion, sometimes it can be overwhelming, especially when preparing for important exams. A reasonable amount of homework is great for practice, but students also need time for sports and rest." },
+      { q: "How can teenagers avoid wasting time on their smartphones while studying?", uz: "O‘smirlar dars qilayotganda smartfonda vaqt o‘tkazishdan qanday saqlanishlari mumkin?", a: "The simplest solution is turning on 'Do Not Disturb' mode or leaving the phone in another room. When notifications don't pop up every minute, it’s much easier to concentrate." }
+    ]
+  },
+  {
+    title: "3. Technology & Smartphones (Texnologiya va smartfonlar)",
+    vocab: [
+      ["rely heavily on", "qattiq tayanmoq / bog‘lanib qolmoq"],
+      ["cutting-edge devices", "eng zamonaviy qurilmalar"],
+      ["instant access", "bir zumda kirish imkoniyati"],
+      ["screen time", "ekran qarshisida o‘tkazilgan vaqt"],
+      ["user-friendly", "foydalanish uchun qulay"],
+      ["distraction", "chalg‘ituvchi narsa"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>Like most teenagers, I can't imagine... / It comes in handy when... / On the flip side, too much screen time can...</i>",
+    p1: [
+      { q: "How often do you use your smartphone during the day?", uz: "Kun davomida smartfoningizdan qanchalik tez-tez foydalanasiz?", a: "Like most teenagers, I check my phone quite frequently—mainly to read messages from classmates, use English dictionary apps, and listen to podcasts on my way to school." },
+      { q: "What is your favorite app on your phone?", uz: "Telefoningizdagi eng sevimli ilovangiz qaysi?", a: "My favorite app is definitely Telegram because we have all our school study groups there, and I can also send voice recordings to practice my English speaking." },
+      { q: "Could you live without your phone for a whole week?", uz: "Bir hafta davomida telefonsiz yashay olarmidingiz?", a: "Honestly, it would be a bit challenging at first since I use it for studying and staying in touch with my parents, but if I were at a summer camp with friends, I think I’d enjoy the break!" }
+    ],
+    p2: {
+      prompt: "Describe a piece of technology (not a phone) that you find very useful.",
+      uz: "O‘zingizga juda foydali tuyuladigan biror texnika vositasini (telefondan tashqari) tasvirlang.",
+      cues: ["What the device is", "How long you have had it", "What you use it for", "Why it is important in your daily life"],
+      a: "A piece of technology I find extremely useful is my laptop. My parents bought it for me a couple of years ago to help with my studies. It’s lightweight, fast, and has a very user-friendly keyboard. I use it almost every day to create PowerPoint presentations, watch science tutorials, and take online English mock tests. Unlike a tiny phone screen, a laptop makes reading long articles and typing essays much easier and healthier for my eyes."
+    },
+    p3: [
+      { q: "What are the negative effects of too much screen time on young people?", uz: "Ekran qarshisida haddan tashqari ko‘p vaqt o‘tkazishning yoshlarga qanday salbiy ta’siri bor?", a: "Too much screen time often leads to poor eyesight, lack of sleep, and less physical exercise. Also, some teenagers spend so much time online that they forget how to communicate face-to-face." },
+      { q: "Do you think artificial intelligence will change how students learn in the future?", uz: "Kelajakda sun’iy intellekt o‘quvchilarning bilim olish usulini o‘zgartiradi deb o‘ylaysizmi?", a: "Definitely yes. AI tools can already explain complex grammar or math problems step by step, acting like a personal tutor. However, students still need to think critically and not let AI do all their homework." }
+    ]
+  },
+  {
+    title: "4. Social Media & Communication (Ijtimoiy tarmoqlar va muloqot)",
+    vocab: [
+      ["stay in touch", "aloqada bo‘lib turmoq"],
+      ["spread misinformation", "yolg‘on ma’lumot tarqatmoq"],
+      ["online privacy", "onlayn maxfiylik"],
+      ["educational content", "ta’limiy kontent"],
+      ["peer pressure", "tengdoshlar bosimi"],
+      ["scroll endlessly", "to‘xtovsiz lenta varaqlamoq"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>Social media is a double-edged sword... / It allows us to connect with... / At the same time, we have to be careful about...</i>",
+    p1: [
+      { q: "Which social media platforms are most popular in your country?", uz: "Mamlakatingizda qaysi ijtimoiy tarmoqlar eng mashhur?", a: "In Uzbekistan, Telegram and Instagram are by far the most popular platforms. Almost every student and teacher uses Telegram for sharing news, files, and study materials." },
+      { q: "Do you prefer texting or making voice/video calls?", uz: "Matnli xabar yozishni afzal ko‘rasizmi yoki ovozli/video qo‘ng‘iroqlarnimi?", a: "For quick questions, texting is more convenient because people can reply whenever they’re free. However, when talking to close friends or relatives, I prefer voice messages or video calls." },
+      { q: "Do you follow any educational pages online?", uz: "Internetda biror ta’limiy sahifalarni kuzatib borasizmi?", a: "Yes, I follow several English teachers and science channels. Watching short 1-minute tips about idioms and pronunciation is a fun way to learn something new every day." }
+    ],
+    p2: {
+      prompt: "Describe an interesting video or post you saw on social media recently.",
+      uz: "Yaqinda ijtimoiy tarmoqlarda ko‘rgan qiziqarli video yoki postingizni tasvirlang.",
+      cues: ["What the video/post was about", "Where you saw it", "Why it caught your attention", "What you learned from it"],
+      a: "Last week, I watched a fascinating short documentary on YouTube about a young Uzbek programmer who created a mobile app to help blind people navigate city streets using voice commands. It caught my attention immediately because it showed how teenagers can use coding to solve real-world problems. Watching that video really inspired me to take my ICT and English lessons more seriously."
+    },
+    p3: [
+      { q: "Why do you think social media can be addictive for teenagers?", uz: "Nima uchun ijtimoiy tarmoqlar o‘smirlar uchun qaramlik keltirib chiqarishi mumkin deb o‘ylaysiz?", a: "Apps are designed with endless short videos that give instant entertainment. When you start watching one clip, it’s very easy to scroll endlessly for an hour without even noticing how fast time passes." },
+      { q: "How can young people protect their privacy online?", uz: "Yoshlar internetda o‘z maxfiyliklarini qanday himoya qilishlari mumkin?", a: "First, they should keep their accounts private and use strong passwords. Second, they should never post personal details like their home address, school schedule, or ID documents." }
+    ]
+  },
+  {
+    title: "5. Books & Reading (Kitoblar va mutolaa)",
+    vocab: [
+      ["broaden one's horizons", "dunyoqarashni kengaytirmoq"],
+      ["page-turner", "qo‘ldan qo‘yib bo‘lmaydigan qiziq kitob"],
+      ["vivid imagination", "yorqin tasavvur"],
+      ["fiction and non-fiction", "badiiy va ilmiy-ommabop adabiyot"],
+      ["immerse oneself in", "butunlay sho‘ng‘ib ketmoq"],
+      ["boost vocabulary", "so‘z boyligini oshirmoq"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>I'm a big fan of... / Once I started reading it, I couldn't put it down... / Reading is one of the best ways to...</i>",
+    p1: [
+      { q: "Do you enjoy reading books in your free time?", uz: "Bo‘sh vaqtingizda kitob o‘qishni yoqtirasizmi?", a: "Yes, I really enjoy reading, especially in the evening before bed. It helps me relax after a busy day at school and improves my concentration." },
+      { q: "What kind of books do you like best?", uz: "Qanday turdagi kitoblarni eng ko‘p yoqtirasiz?", a: "I’m a big fan of mystery novels and biographies of successful people. Mysteries keep me guessing until the last page, while biographies motivate me to work harder." },
+      { q: "Do you prefer paper books or e-books?", uz: "Qog‘oz kitoblarni afzal ko‘rasizmi yoki elektron kitoblarnimi?", a: "I definitely prefer paper books because I love turning real pages, highlighting favorite quotes, and not staring at a bright screen." }
+    ],
+    p2: {
+      prompt: "Describe a book that you enjoyed reading and would recommend to others.",
+      uz: "O‘qishdan zavqlangan va boshqalarga ham tavsiya qiladigan kitobingizni tasvirlang.",
+      cues: ["What the book is and who wrote it", "What the story is about", "When you read it", "Why you recommend it"],
+      a: "A book I really enjoyed is 'The Alchemist' by Paulo Coelho. I read it during my summer holidays last year. The story follows a young shepherd named Santiago who travels from Spain to the Egyptian pyramids in search of a hidden treasure. Along the way, he meets wise people and learns that the real treasure is following your dreams and learning from every experience. It was a real page-turner, and I recommend it to every teenager."
+    },
+    p3: [
+      { q: "Do young people read less today than in the past?", uz: "Bugungi kunda yoshlar o‘tmishdagiga qaraganda kamroq kitob o‘qishyaptimi?", a: "Unfortunately, yes. Because of smartphones, video games, and short videos, many teenagers find it harder to sit quietly and read a 300-page novel. However, audiobooks and e-books are helping bring some readers back." },
+      { q: "How can schools encourage students to read more?", uz: "Maktablar o‘quvchilarni ko‘proq kitob o‘qishga qanday undashlari mumkin?", a: "Schools can create modern, cozy libraries with interesting books that teenagers actually want to read, rather than only old textbooks, and organize friendly book discussion clubs." }
+    ]
+  },
+  {
+    title: "6. Sports & Healthy Lifestyle (Sport va sog‘lom turmush tarzi)",
+    vocab: [
+      ["keep fit / stay in shape", "jismoniy holatni yaxshi saqlamoq"],
+      ["sedentary lifestyle", "kamharakat turmush tarzi"],
+      ["balanced diet", "muvozanatli ovqatlanish"],
+      ["relieve stress", "stressni kamaytirmoq"],
+      ["team spirit", "jamoaviy ruh"],
+      ["prevent diseases", "kasalliklarning oldini olmoq"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>To stay healthy, I try to... / Not only does it keep you fit, but it also... / In today's fast-paced world, health is...</i>",
+    p1: [
+      { q: "What do you do to stay fit and healthy?", uz: "Sog‘lom va tetik bo‘lish uchun nimalar qilasiz?", a: "To stay in shape, I play volleyball twice a week, walk to school instead of taking a bus, and try to drink plenty of water instead of sugary sodas." },
+      { q: "Which sport is the most popular in Uzbekistan?", uz: "O‘zbekistonda qaysi sport turi eng mashhur?", a: "Football and boxing are definitely the most popular sports here. Whenever our national football team or Olympic boxers compete, almost the whole country watches and cheers for them!" },
+      { q: "Do you prefer playing sports or watching them on TV?", uz: "Sport o‘ynashni afzal ko‘rasizmi yoki televizorda tomosha qilishnimi?", a: "I prefer playing sports myself because being active with friends gives me real energy and helps relieve stress after lessons." }
+    ],
+    p2: {
+      prompt: "Describe a sport or physical activity that you enjoy doing.",
+      uz: "O‘zingiz shug‘ullanishni yoqtiradigan sport turi yoki jismoniy mashg‘ulotni tasvirlang.",
+      cues: ["What the sport/activity is", "Where and when you do it", "Who you do it with", "How it benefits your health and mood"],
+      a: "A physical activity I really enjoy is morning jogging in our local park. I started doing it with my older brother about a year ago, and now we go three times a week before school. We usually run for twenty-five minutes while listening to upbeat music. Not only does it keep me fit and strengthen my heart, but it also wakes up my brain so I feel alert and cheerful during morning classes."
+    },
+    p3: [
+      { q: "Why do many teenagers have a sedentary lifestyle nowadays?", uz: "Nima uchun hozirgi kunda ko‘plab o‘smirlar kamharakat turmush tarziga ega?", a: "Mainly because they spend hours sitting at school desks, doing homework, and then relaxing with phones or video games instead of going outside to play active games." },
+      { q: "Should governments invest more in free public sports facilities?", uz: "Hukumatlar bepul jamoat sport maydonchalariga ko‘proq sarmoya kiritishi kerakmi?", a: "Yes, absolutely. When neighborhoods have free football pitches, running tracks, and outdoor gyms, both teenagers and adults are much more motivated to exercise regularly." }
+    ]
+  },
+  {
+    title: "7. Food & Cooking (Taomlar va pazandachilik)",
+    vocab: [
+      ["home-cooked meals", "uyda pishirilgan ovqatlar"],
+      ["mouth-watering", "ishtahani ochadigan / juda mazali"],
+      ["nutritious ingredients", "to‘yimli va foydali masalliqlar"],
+      ["cut down on junk food", "zararli ovqatlarni kamaytirmoq"],
+      ["culinary tradition", "pazandachilik an’anasi"],
+      ["eat out", "kafe/restoranda ovqatlanmoq"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>Nothing beats the taste of... / When it comes to food, I'm a big fan of... / Even though fast food is convenient, it's...</i>",
+    p1: [
+      { q: "What is your favorite traditional dish?", uz: "Eng sevimli milliy taomingiz qaysi?", a: "Nothing beats the taste of homemade Uzbek plov! When it’s cooked with tender meat, sweet yellow carrots, and fragrant spices, it’s simply mouth-watering." },
+      { q: "Can you cook? What dishes do you know how to make?", uz: "Ovqat pishira olasizmi? Qanday taomlarni tayyorlashni bilasiz?", a: "I know the basics. I can make omelets, pasta with chicken, fresh vegetable salads, and simple soups when my parents are busy at work." },
+      { q: "How often do you eat fast food?", uz: "Qanchalik tez-tez fast-fud yeysiz?", a: "I try to cut down on junk food, so I only eat burgers or pizza once or twice a month when hanging out with my friends at a mall." }
+    ],
+    p2: {
+      prompt: "Describe a memorable meal you had with your family or friends.",
+      uz: "Oilangiz yoki do‘stlaringiz bilan yegan esda qolarli taomingizni tasvirlang.",
+      cues: ["When and where the meal took place", "Who was there with you", "What food you ate", "Why this meal was special"],
+      a: "One of my most memorable meals was last Navruz when our whole extended family gathered in my grandparents' garden. My uncles cooked traditional plov in a huge cauldron over an open fire, while my mom and aunts prepared sumalak, samsa, and fresh salads. We sat together at a long table under blooming apricot trees, laughing and sharing stories. That meal was special because the food was delicious and everyone was together."
+    },
+    p3: [
+      { q: "Why is home-cooked food generally healthier than restaurant food?", uz: "Nima uchun uyda pishirilgan ovqat odatda restoran ovqatidan foydaliroq?", a: "Because at home you control the ingredients—you use fresh vegetables, clean oil, and less salt or sugar, whereas restaurants often add extra oil and sauces to make food taste stronger." },
+      { q: "Do you think cooking should be taught as a life skill at school?", uz: "Sizningcha, pazandachilik maktabda hayotiy ko‘nikma sifatida o‘rgatilishi kerakmi?", a: "Yes, I think basic cooking and nutrition classes would be super helpful. Every young person should know how to prepare healthy meals before living independently at university." }
+    ]
+  },
+  {
+    title: "8. Travelling & Tourism (Sayohat va turizm)",
+    vocab: [
+      ["breathtaking scenery", "hayratlanarli tabiat manzarasi"],
+      ["cultural heritage", "madaniy meros"],
+      ["off the beaten track", "odam kam boradigan o‘zgacha joylar"],
+      ["local cuisine", "mahalliy oshxona / taomlar"],
+      ["broaden one's mind", "fikrlash doirasini kengaytirmoq"],
+      ["book in advance", "oldindan band qilmoq"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>Travelling allows you to experience... / One place that left a lasting impression on me was... / If I had the chance to travel anywhere, I'd choose...</i>",
+    p1: [
+      { q: "Do you like travelling? Who do you usually travel with?", uz: "Sayohat qilishni yoqtirasizmi? Odatda kim bilan sayohat qilasiz?", a: "Yes, I love exploring new places! Since I’m still a school student, I usually travel with my parents and siblings during school holidays." },
+      { q: "What kind of places do you enjoy visiting most?", uz: "Qanday joylarga borishni eng ko‘p yoqtirasiz?", a: "I enjoy visiting historical cities with ancient monuments as well as mountain resorts where you can hike and breathe fresh air." },
+      { q: "Do you prefer travelling by train or by car?", uz: "Poyezdda sayohat qilishni afzal ko‘rasizmi yoki mashinadami?", a: "I prefer travelling by high-speed train like Afrosiyob because it’s fast, comfortable, and you can look out the window or read a book smoothly." }
+    ],
+    p2: {
+      prompt: "Describe a trip you took that you really enjoyed.",
+      uz: "O‘zingizga juda yoqqan biror sayohatingizni tasvirlang.",
+      cues: ["Where you went and when", "How you travelled there", "What you saw and did", "Why you enjoyed it so much"],
+      a: "Last autumn, I went on a three-day trip to Bukhara with my family. We took the morning train and stayed in a cozy boutique hotel in the old city. During the trip, we explored the Ark Fortress, Kalyan Minaret, and ancient trading domes. We also tried local cuisine and bought handmade souvenirs. Walking through the narrow historical streets felt like travelling in a time machine, and it made me proud of our cultural heritage."
+    },
+    p3: [
+      { q: "How does tourism benefit a country's economy?", uz: "Turizm mamlakat iqtisodiyotiga qanday foyda keltiradi?", a: "Tourists spend money on hotels, restaurants, transport, and local crafts, which creates thousands of jobs and brings income to develop cities and preserve historical monuments." },
+      { q: "Can mass tourism cause any problems for famous cities?", uz: "Ommaviy turizm mashhur shaharlar uchun biror muammolar keltirib chiqarishi mumkinmi?", a: "Yes, too many tourists can cause overcrowding, littering, and higher prices for local residents, so cities need smart rules to protect historical sites." }
+    ]
+  },
+  {
+    title: "9. Environment & Nature (Atrof-muhit va tabiatni asrash)",
+    vocab: [
+      ["eco-friendly habits", "ekologik toza odatlar"],
+      ["renewable energy", "qayta tiklanuvchi energiya"],
+      ["plastic waste", "plastik chiqindilar"],
+      ["deforestation", "o‘rmonlarning kesilishi"],
+      ["raise awareness", "xabardorlikni oshirmoq"],
+      ["protect biodiversity", "biologik xilma-xillikni asramoq"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>We only have one planet, so... / Even small daily actions can make a difference... / Instead of throwing away..., we should...</i>",
+    p1: [
+      { q: "Are there many parks and trees where you live?", uz: "Siz yashaydigan joyda bog‘lar va daraxtlar ko‘pmi?", a: "Yes, thankfully our town has several green parks and tree-lined streets, which provide cool shade during hot summer afternoons." },
+      { q: "What do you do at home to help protect the environment?", uz: "Atrof-muhitni asrashga yordam berish uchun uyda nimalar qilasiz?", a: "At home, we always turn off lights when leaving a room, save water while brushing our teeth, and use reusable cloth bags when shopping." },
+      { q: "What is the biggest environmental problem in your region?", uz: "Hududingizdagi eng katta ekologik muammo nima?", a: "I think water shortage in summer and dust from dry land are major issues, which is why planting more trees and saving water are so important here." }
+    ],
+    p2: {
+      prompt: "Describe an environmental problem and explain how people can help solve it.",
+      uz: "Biror ekologik muammoni tasvirlang va odamlar uni hal qilishga qanday yordam berishlari mumkinligini tushuntiring.",
+      cues: ["What the problem is", "What causes this problem", "How it affects nature and people", "What practical steps can solve it"],
+      a: "One serious environmental problem everywhere is plastic pollution. Every day, people buy millions of plastic bottles and bags, use them for ten minutes, and throw them away. Since plastic doesn't break down naturally, it pollutes rivers, soil, and harms wildlife. To solve this, shops should reduce free plastic bags, cities should put more recycling bins on streets, and students can carry reusable metal water bottles."
+    },
+    p3: [
+      { q: "Why is it important to teach children about protecting nature at school?", uz: "Maktabda bolalarga tabiatni asrashni o‘rgatish nima uchun muhim?", a: "Because habits formed in childhood last a lifetime. When children understand why trees, clean water, and animals matter, they grow into responsible adults who care for the planet." },
+      { q: "Do you think solar and wind energy will replace oil and gas in the future?", uz: "Kelajakda quyosh va shamol energiyasi neft va gazning o‘rnini egallaydi deb o‘ylaysizmi?", a: "Yes, gradually. Solar panels are becoming cheaper and cleaner, and sunny countries like Uzbekistan have huge potential to produce clean solar electricity." }
+    ]
+  },
+  {
+    title: "10. Future Career & Jobs (Kelajakdagi kasb va ish)",
+    vocab: [
+      ["high demand", "yuqori talabga ega"],
+      ["job satisfaction", "ishdan qoniqish hissi"],
+      ["work-life balance", "ish va shaxsiy hayot muvozanati"],
+      ["acquire new skills", "yangi ko‘nikmalarni egallamoq"],
+      ["follow one's passion", "o‘z qiziqishi ortidan bormoq"],
+      ["competitive salary", "raqobatbardosh maosh"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>Ever since I was a child, I've been interested in... / When choosing a career, I believe... / In the long run, doing what you love is...</i>",
+    p1: [
+      { q: "What job would you like to do in the future?", uz: "Kelajakda qaysi kasb egasi bo‘lishni xohlaysiz?", a: "I would love to become a software developer or IT project manager because I enjoy solving logical problems and creating useful digital tools." },
+      { q: "Do your parents give you advice about choosing a career?", uz: "Ota-onangiz kasb tanlash borasida sizga maslahat berishadimi?", a: "Yes, we talk about it often. They always encourage me to learn foreign languages and computer skills so I will have plenty of good career choices." },
+      { q: "Would you prefer working in a big company or starting your own business?", uz: "Katta kompaniyada ishlashni afzal ko‘rasizmi yoki o‘z biznesingizni boshlashnimi?", a: "At first, I’d like to work in a big international company to gain experience, and later in life, I might start my own tech company." }
+    ],
+    p2: {
+      prompt: "Describe a job or profession that you think is very important in society.",
+      uz: "Jamiyatda juda muhim deb hisoblaydigan biror kasb yoki mutaxassislikni tasvirlang.",
+      cues: ["What the profession is", "What duties people in this job do", "What skills or education are needed", "Why this job is essential for society"],
+      a: "I believe teaching is one of the most important professions in any society. Teachers don't just explain subjects like math or English; they also inspire students, build their confidence, and help shape the next generation of doctors, engineers, and leaders. To be a great teacher, a person needs deep knowledge, endless patience, and strong communication skills. Without good teachers, no other profession could exist."
+    },
+    p3: [
+      { q: "Which is more important when choosing a job: a high salary or job satisfaction?", uz: "Ish tanlashda qaysi biri muhimroq: yuqori maoshmi yoki ishdan qoniqish hissi?", a: "Both matter, of course, because everyone needs money to support their family. However, if you hate your job, you’ll feel stressed every day, so finding work that matches your interests is crucial for long-term happiness." },
+      { q: "How will the job market change over the next 20 years?", uz: "Kelgusi 20 yil ichida mehnat bozori qanday o‘zgaradi?", a: "Many repetitive manual jobs will be automated by robots and AI, while jobs in IT, green energy, healthcare, and creative fields will be in very high demand." }
+    ]
+  },
+  {
+    title: "11. Friendship & Relationships (Do‘stlik va munosabatlar)",
+    vocab: [
+      ["have a lot in common", "umumiy jihatlari ko‘p bo‘lmoq"],
+      ["through thick and thin", "yaxshi-yomon kunlarda ham birga"],
+      ["trustworthy and loyal", "ishonchli va sodiq"],
+      ["sense of humor", "hazil-mutoyiba hissi"],
+      ["drift apart", "vaqt o‘tishi bilan uzoqlashmoq"],
+      ["cheer someone up", "kayfiyatini ko‘tarmoq"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>A true friend is someone who... / Even though we have different personalities, we... / What strengthens our friendship is...</i>",
+    p1: [
+      { q: "Do you have a large group of friends or a few close friends?", uz: "Do‘stlaringiz ko‘pmi yoki bir nechta yaqin do‘stlaringiz bormi?", a: "I get along well with all my classmates, but I have two or three really close friends whom I trust completely and share everything with." },
+      { q: "How did you meet your best friend?", uz: "Eng yaqin do‘stingiz bilan qanday tanishgansiz?", a: "We met in the fifth grade when the teacher sat us at the same desk. We quickly realized we had a lot in common, especially our love for football and comic books." },
+      { q: "What do you usually do when you hang out with your friends?", uz: "Do‘stlaringiz bilan ko‘rishganingizda odatda nimalar qilasiz?", a: "We usually walk in the park, play table tennis, discuss school life, or help each other prepare for upcoming English and math tests." }
+    ],
+    p2: {
+      prompt: "Describe a close friend who has had a positive influence on you.",
+      uz: "Sizga ijobiy ta’sir ko‘rsatgan yaqin do‘stingizni tasvirlang.",
+      cues: ["Who the friend is", "How long you have known each other", "What qualities you admire in them", "How they have influenced you"],
+      a: "My best friend Sardor has had a huge positive influence on me. We have known each other since primary school. What I admire most about him is his discipline and optimism—he never complains when tasks are hard and always encourages others. Because of his example, I started reading more books and stopped giving up easily when learning English grammar."
+    },
+    p3: [
+      { q: "What qualities are most important in a true friendship?", uz: "Haqiqiy do‘stlikda qaysi fazilatlar eng muhim?", a: "Honesty, loyalty, and mutual respect are the foundation of friendship. A true friend listens without judging and supports you through thick and thin." },
+      { q: "Why do childhood friends sometimes lose contact as they grow older?", uz: "Nima uchun bolalikdagi do‘stlar ulg‘aygan sari ba’zan aloqani uzib qo‘yishadi?", a: "As people grow up, they go to different universities, move to new cities, or get busy with work and family, so if they don't make time to call, they naturally drift apart." }
+    ]
+  },
+  {
+    title: "12. Music & Art (Musiqa va san’at)",
+    vocab: [
+      ["catchy melody", "tez esda qoladigan ohang"],
+      ["express emotions", "his-tuyg‘ularni ifodalamoq"],
+      ["live performance", "jonli ijro"],
+      ["creativity and imagination", "ijodkorlik va tasavvur"],
+      ["traditional folk music", "an’anaviy xalq musiqasi"],
+      ["lift one's mood", "kayfiyatni ko‘tarmoq"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>Music plays a big role in my life because... / Whenever I feel stressed, listening to... / Art allows people to...</i>",
+    p1: [
+      { q: "What kind of music do you like listening to?", uz: "Qanday turdagi musiqani tinglashni yoqtirasiz?", a: "I enjoy listening to pop, acoustic music, and calm instrumental tracks, depending on my mood and what I’m doing." },
+      { q: "Can you play any musical instrument?", uz: "Biror musiqa asbobini chala olasizmi?", a: "Not yet, though I’ve always wanted to learn how to play the piano or the national dutar because they sound so soulful." },
+      { q: "Do you like drawing or visiting art galleries?", uz: "Rasm chizishni yoki san’at galereyalariga borishni yoqtirasizmi?", a: "Yes, I enjoy sketching in my notebook during free time, and visiting art museums is fascinating because every painting tells a story." }
+    ],
+    p2: {
+      prompt: "Describe a song or piece of music that you really like.",
+      uz: "O‘zingizga juda yoqadigan biror qo‘shiq yoki musiqa asarini tasvirlang.",
+      cues: ["What the song/music is and who performs it", "When you first heard it", "What it sounds like", "Why you like it so much"],
+      a: "A song I really love is 'Believer' by Imagine Dragons. I first heard it two years ago in a sports motivational video. It has a powerful drum beat, an energetic rhythm, and inspiring lyrics about turning difficult challenges into strength. Whenever I feel tired before an exam or sports match, listening to this song immediately lifts my mood and gives me confidence."
+    },
+    p3: [
+      { q: "Why are art and music lessons important for school students?", uz: "Maktab o‘quvchilari uchun san’at va musiqa darslari nima uchun muhim?", a: "They give students a creative break from academic subjects like math and physics, reduce stress, and help discover artistic talents early in life." },
+      { q: "How has technology changed the way people listen to music?", uz: "Texnologiya odamlarning musiqa tinglash usulini qanday o‘zgartirdi?", a: "Instead of buying CDs or waiting for a song on the radio, people can now stream millions of songs instantly on their phones anywhere in the world." }
+    ]
+  },
+  {
+    title: "13. Shopping & Money (Xarid qilish va pul)",
+    vocab: [
+      ["value for money", "puliga arziydigan sifat"],
+      ["impulse buying", "o‘ylamasdan shoshilinch xarid qilish"],
+      ["bargain hunting", "arzonroq narx qidirish"],
+      ["compare prices", "narxlarni solishtirmoq"],
+      ["save up for", "biror narsa uchun pul yig‘moq"],
+      ["window shopping", "sotib olmasdan do‘kon aylanish"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>Before buying anything expensive, I always... / I try to be a smart shopper by... / While online shopping is convenient, ...</i>",
+    p1: [
+      { q: "Do you enjoy going shopping? Why or why not?", uz: "Xarid qilishga borishni yoqtirasizmi? Nima uchun ha yoki yo‘q?", a: "I enjoy shopping when I’m looking for books, sports gear, or gifts for friends, though walking around crowded clothes shops for hours can be tiring." },
+      { q: "Do you prefer shopping online or in physical stores?", uz: "Onlayn xarid qilishni afzal ko‘rasizmi yoki oddiy do‘konlardami?", a: "For books and electronics, online shopping is great because you can read reviews and compare prices. For clothes and shoes, physical stores are better so you can try them on." },
+      { q: "Are you good at saving money?", uz: "Pul tejashga ustamisiz?", a: "Yes, quite good! Whenever I get pocket money or birthday cash, I put half of it in my savings box for bigger goals." }
+    ],
+    p2: {
+      prompt: "Describe a smart purchase you made recently.",
+      uz: "Yaqinda qilgan oqilona (foydali) xaridingizni tasvirlang.",
+      cues: ["What you bought", "Where and how you bought it", "How much it cost (cheap or expensive)", "Why you think it was a good decision"],
+      a: "A smart purchase I made recently was buying a pair of wireless noise-cancelling headphones during a seasonal discount. I checked prices on three different websites before ordering them online, which saved me almost 25 percent. They weren't super cheap, but they offer great value for money because I use them every day to listen to English audiobooks without outside noise."
+    },
+    p3: [
+      { q: "Why do some people buy things they don't actually need?", uz: "Nima uchun ba’zi odamlar o‘zlariga aslida kerak bo‘lmagan narsalarni sotib olishadi?", a: "Clever advertising, '50% OFF' signs, and trying to copy trends on social media often push people into impulse buying." },
+      { q: "Should teenagers learn about managing money at school?", uz: "O‘smirlar maktabda pulni boshqarishni (moliyaviy savodxonlikni) o‘rganishlari kerakmi?", a: "Yes, definitely. Understanding budgeting, saving, and avoiding unnecessary spending is a practical skill that everyone needs in adult life." }
+    ]
+  },
+  {
+    title: "14. Clothes & Fashion (Kiyimlar va moda)",
+    vocab: [
+      ["casual vs. formal wear", "kundalik va rasmiy kiyimlar"],
+      ["comfortable and practical", "qulay va amaliy"],
+      ["follow fashion trends", "moda trendlariga ergashmoq"],
+      ["express one's personality", "o‘z shaxsiyatini ifodalamoq"],
+      ["national attire", "milliy liboslar"],
+      ["dress code", "kiyinish qoidasi"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>When it comes to clothes, comfort comes first... / On special occasions, people tend to wear... / I don't blindly follow trends because...</i>",
+    p1: [
+      { q: "What kind of clothes do you usually wear in your free time?", uz: "Bo‘sh vaqtingizda odatda qanday kiyimlar kiyasiz?", a: "In my free time, I prefer casual and comfortable clothes like cotton T-shirts, hoodies, jeans, and sneakers so I can move freely." },
+      { q: "Do you care a lot about fashion trends?", uz: "Moda trendlariga ko‘p e’tibor berasizmi?", a: "Not really. I like looking neat and stylish, but I choose clothes that suit me and feel comfortable rather than buying something just because it’s trendy." },
+      { q: "What colors do you like wearing most?", uz: "Qaysi rangdagi kiyimlarni kiyishni eng ko‘p yoqtirasiz?", a: "I mostly wear dark blue, white, grey, and black because those colors are classic and easy to match with anything." }
+    ],
+    p2: {
+      prompt: "Describe an item of clothing that you like wearing on special occasions.",
+      uz: "Maxsus tadbirlarda kiyishni yoqtiradigan biror kiyimingizni tasvirlang.",
+      cues: ["What the item of clothing is", "What it looks like (color, material)", "When you wear it", "Why you like wearing it"],
+      a: "An item of clothing I really like is a dark blue blazer that my parents bought me for school events and family weddings. It is made of soft, breathable fabric and fits me really well. When I wear it with a crisp white shirt, I feel much more confident and grown-up. It’s comfortable enough to wear for hours while still looking smart and formal."
+    },
+    p3: [
+      { q: "What are the advantages of wearing a school uniform?", uz: "Maktab formasini kiyishning qanday afzalliklari bor?", a: "School uniforms create a sense of equality among students so nobody feels judged by expensive brands, and they save time every morning because you don't have to decide what to wear." },
+      { q: "Why do people still wear traditional clothes on holidays?", uz: "Nima uchun odamlar bayramlarda hali ham milliy liboslarni kiyishadi?", a: "Wearing traditional clothes like colorful atlas dresses or embroidered doppi connects people to their cultural roots and makes national holidays feel truly special." }
+    ]
+  },
+  {
+    title: "15. Weather & Seasons (Ob-havo va fasllar)",
+    vocab: [
+      ["mild and pleasant", "mo‘tadil va yoqimli"],
+      ["scorching hot", "jazirama issiq"],
+      ["freezing cold", "qahraton sovuq"],
+      ["weather forecast", "ob-havo ma’lumoti"],
+      ["blooming nature", "gullayotgan tabiat"],
+      ["changeable weather", "o‘zgaruvchan ob-havo"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>Each season has its own charm, but... / Whenever the weather is nice, I love... / In my country, summers can be...</i>",
+    p1: [
+      { q: "What is your favorite season of the year? Why?", uz: "Yilning eng sevimli fasli qaysi? Nima uchun?", a: "My favorite season is spring because the weather is mild and pleasant, trees are covered in blossoms, and we celebrate Navruz." },
+      { q: "What is the weather usually like in your hometown in summer?", uz: "Yozda shahringizda ob-havo odatda qanday bo‘ladi?", a: "Summers in Uzbekistan are usually dry and scorching hot, especially in July, so people prefer going to the mountains or staying indoors during the afternoon." },
+      { q: "Does the weather affect your mood?", uz: "Ob-havo kayfiyatingizga ta’sir qiladimi?", a: "Yes, a bit. Sunny, clear mornings always make me feel energetic, whereas grey, rainy days make me want to stay under a blanket with a hot cup of tea." }
+    ],
+    p2: {
+      prompt: "Describe a day when you experienced extreme or unusual weather.",
+      uz: "Keskin yoki g‘ayrioddiy ob-havoni boshdan kechirgan bir kuningizni tasvirlang.",
+      cues: ["When and where it happened", "What the weather was like", "What you were doing at that time", "How people reacted to it"],
+      a: "Last winter, we experienced an unexpected heavy snowstorm in our city. When I woke up in the morning, everything outside was covered in thirty centimeters of white snow, and it was freezing cold. Schools delayed morning classes, and neighbors came outside together to clear the paths. After helping my dad shovel snow, my friends and I built a huge snowman and had an unforgettable snowball fight."
+    },
+    p3: [
+      { q: "How does weather influence people's daily activities and sports?", uz: "Ob-havo odamlarning kundalik faoliyati va sport turlariga qanday ta’sir qiladi?", a: "In warm countries, outdoor sports like football and cycling are popular all year, while snowy countries focus more on winter sports like skiing and ice hockey." },
+      { q: "Why is checking the weather forecast important for farmers and travellers?", uz: "Fermerlar va sayyohlar uchun ob-havo ma’lumotini tekshirish nima uchun muhim?", a: "Farmers need forecasts to know when to plant or protect crops from frost, while travellers use them to pack proper clothes and avoid dangerous storms." }
+    ]
+  },
+  {
+    title: "16. Movies & Entertainment (Kinolar va ko‘ngilochar mashg‘ulotlar)",
+    vocab: [
+      ["gripping storyline", "o‘ziga tortadigan syujet"],
+      ["talented cast", "iste’dodli aktyorlar jamoasi"],
+      ["thought-provoking", "chuqur o‘ylashga majbur qiladigan"],
+      ["box-office hit", "juda mashhur bo‘lgan film"],
+      ["big screen", "katta ekran (kinoteatr)"],
+      ["entertaining and educational", "ham qiziqarli, ham ma’rifiy"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>One movie that stood out to me is... / What makes a film memorable is... / Although comedies are fun, I also appreciate...</i>",
+    p1: [
+      { q: "How often do you watch movies or TV series?", uz: "Qanchalik tez-tez filmlar yoki seriallar tomosha qilasiz?", a: "I usually watch one movie at the weekend with my family as a way to unwind after a busy week of studying." },
+      { q: "What type of movies do you dislike?", uz: "Qaysi janrdagi filmlarni yoqtirmaysiz?", a: "I really dislike horror movies because I don't enjoy feeling scared or having bad dreams—I much prefer inspiring comedies or sci-fi adventures." },
+      { q: "Do you like watching documentaries?", uz: "Hujjatli filmlar tomosha qilishni yoqtirasizmi?", a: "Yes, especially nature and space documentaries because they show amazing real-world facts with incredible camera work." }
+    ],
+    p2: {
+      prompt: "Describe a movie you watched recently that taught you an important lesson.",
+      uz: "Yaqinda tomosha qilgan va sizga muhim saboq bergan filmingizni tasvirlang.",
+      cues: ["What the title of the movie is", "What the story is about", "Who the main characters are", "What lesson you learned from it"],
+      a: "Recently, I watched 'The Pursuit of Happyness', starring Will Smith. It is based on a true story about a hardworking father who faces financial struggles and even becomes homeless with his young son, yet never gives up on his dream of getting a good job. What moved me most was his patience and love for his son. The movie taught me that hard work and determination can overcome even the toughest obstacles."
+    },
+    p3: [
+      { q: "Why do people still go to cinemas when they can watch movies at home?", uz: "Uyda film tomosha qilish mumkin bo‘lsa ham, nima uchun odamlar hali ham kinoteatrlarga borishadi?", a: "Going to the cinema is a social experience—watching a movie on a giant screen with popcorn and feeling the audience's reaction together is much more exciting than watching alone." },
+      { q: "Can movies help people understand other cultures?", uz: "Filmlar odamlarga boshqa madaniyatlarni tushunishga yordam bera oladimi?", a: "Yes, foreign films show how people in other countries live, celebrate holidays, and solve problems, which builds empathy and cultural understanding." }
+    ]
+  },
+  {
+    title: "17. Learning Foreign Languages (Xorijiy tillarni o‘rganish)",
+    vocab: [
+      ["language barrier", "til to‘sig‘i"],
+      ["practice consistently", "muntazam ravishda mashq qilmoq"],
+      ["gain confidence", "ishonch orttirmoq"],
+      ["mother tongue / native language", "ona tili"],
+      ["immerse yourself in", "til muhitiga sho‘ng‘imoq"],
+      ["open doors to", "yangi imkoniyatlar eshigini ochmoq"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>Learning a foreign language opens doors to... / The biggest challenge for many learners is... / Don't be afraid of making mistakes because...</i>",
+    p1: [
+      { q: "Why are you learning English?", uz: "Nima uchun ingliz tilini o‘rganyapsiz?", a: "I’m learning English because it’s the global language of science, technology, and higher education, and it will help me enter a top university." },
+      { q: "What do you find most enjoyable about learning English?", uz: "Ingliz tilini o‘rganishda sizga eng yoqadigan jihat nima?", a: "I love the feeling when I watch an English video or speak with someone and realize I can understand and express my ideas without translating every word." },
+      { q: "How do you remember new English vocabulary?", uz: "Yangi inglizcha so‘zlarni qanday eslab qolasiz?", a: "Instead of memorizing isolated words, I write down useful phrases in context and try to use them in my own sentences the same day." }
+    ],
+    p2: {
+      prompt: "Describe an effective method you use to improve your English speaking skills.",
+      uz: "Ingliz tilida gapirish ko‘nikmangizni oshirish uchun qo‘llaydigan samarali usulingizni tasvirlang.",
+      cues: ["What the method is", "How often you practice it", "What tools or websites you use", "How much it has helped you"],
+      a: "One of the best methods I use to improve my speaking is recording my own voice for one minute every day on our speaking platform. I pick an IELTS topic, look at useful chunks, and speak without stopping. Then I listen to my recording to notice any grammar or pronunciation mistakes. Practicing consistently like this has helped me speak much more smoothly and confidently."
+    },
+    p3: [
+      { q: "What is the best age to start learning a foreign language?", uz: "Xorijiy tilni o‘rganishni boshlash uchun eng yaxshi yosh qaysi?", a: "Starting in early childhood is great because kids pick up natural pronunciation easily, but teenagers and adults can also learn very fast because they understand grammar rules logically." },
+      { q: "Why is speaking often the hardest skill for language learners?", uz: "Nima uchun til o‘rganuvchilar uchun gapirish ko‘pincha eng qiyin ko‘nikma hisoblanadi?", a: "Because speaking happens in real time—you don't have minutes to think like in writing, and many students feel shy about making mistakes in front of others." }
+    ]
+  },
+  {
+    title: "18. Celebrations & Traditions (Bayramlar va an’analar)",
+    vocab: [
+      ["pass down from generation to generation", "avloddan-avlodga o‘tmoq"],
+      ["festive atmosphere", "bayramona muhit"],
+      ["family reunion", "oila a’zolarining bir joyga yig‘ilishi"],
+      ["preserve traditions", "an’analarni asrab-avaylamoq"],
+      ["hospitality", "mehmondo‘stlik"],
+      ["national identity", "milliy o‘zlik"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>One of our most cherished traditions is... / The whole neighborhood comes together to... / Traditions remind us of...</i>",
+    p1: [
+      { q: "What is your favorite public holiday in Uzbekistan?", uz: "O‘zbekistondagi eng sevimli umumxalq bayramingiz qaysi?", a: "My favorite holiday is definitely Navruz, the spring new year, because the weather is warm, nature wakes up, and everyone celebrates together." },
+      { q: "How do people in your family celebrate birthdays?", uz: "Oilangizda tug‘ilgan kunlar qanday nishonlanadi?", a: "We usually have a warm family dinner at home with a homemade cake, share good wishes, and give thoughtful presents." },
+      { q: "Do you enjoy attending weddings or big family celebrations?", uz: "To‘ylarga yoki katta oilaviy tantanalarga borishni yoqtirasizmi?", a: "Yes, Uzbek weddings are very lively and colorful, with traditional music, dancing, and a great chance to meet cousins we haven't seen for months." }
+    ],
+    p2: {
+      prompt: "Describe a traditional festival or celebration in your country.",
+      uz: "Mamlakatingizdagi an’anaviy bayram yoki tantanani tasvirlab bering.",
+      cues: ["What the celebration is and when it happens", "How people prepare for it", "What special foods and activities are involved", "Why it is important to people"],
+      a: "Navruz is the most beloved traditional festival in Uzbekistan, celebrated every year on March 21st. Before the holiday, people clean their houses and plant trees, which is called 'hashar'. During the celebration, families cook sumalak overnight while singing traditional songs, and in parks people watch folk dances, wrestling, and kite flying. It is deeply important because it symbolizes renewal, peace, and unity."
+    },
+    p3: [
+      { q: "Why is it important to preserve traditional customs in a modern world?", uz: "Zamonaviy dunyoda an’anaviy urf-odatlarni asrab-avaylash nima uchun muhim?", a: "Traditions connect us to our ancestors and give every nation its unique identity. Without them, all countries around the world would start looking exactly the same." },
+      { q: "Have celebrations changed compared to how your grandparents celebrated them?", uz: "Bobo-buvilaringiz nishonlagan davrga nisbatan bayramlar o‘zgardimi?", a: "The core values of hospitality and family unity remain the same, though today people take more photos, use modern music, and sometimes celebrate in restaurants instead of only at home." }
+    ]
+  },
+  {
+    title: "19. City vs. Countryside (Shahar va qishloq hayoti)",
+    vocab: [
+      ["hustle and bustle", "shahar shovqin-suroni va shoshilinch hayoti"],
+      ["tranquil and peaceful", "osoyishta va tinch"],
+      ["public amenities", "jamoat qulayliklari"],
+      ["sense of community", "hamjihatlik va qo‘shnichilik hissi"],
+      ["cost of living", "yashash xarajatlari"],
+      ["unspoiled nature", "buzilmagan toza tabiat"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>Both lifestyles have their own pros and cons... / If you want peace and fresh air, ... / On the other hand, city life offers...</i>",
+    p1: [
+      { q: "Have you ever spent time in a village or the countryside?", uz: "Hech qachon qishloqda yoki tabiat qo‘ynida vaqt o‘tkazganmisiz?", a: "Yes, every summer I spend a couple of weeks at my grandparents' village, where we eat fresh fruit straight from the garden and enjoy starry nights." },
+      { q: "What do you like about the hustle and bustle of city life?", uz: "Shahar hayotining jo‘shqinligi va shovqinida sizga nima yoqadi?", a: "I like that everything is close by—bookshops, sports clubs, modern libraries, and fast internet—so there’s always something interesting to do." },
+      { q: "Where would you like to live when you retire in the future?", uz: "Kelajakda nafaqaga chiqqaningizda qayerda yashashni xohlardingiz?", a: "When I’m older, I’d love to live in a quiet house in the countryside with a big garden, far away from city traffic." }
+    ],
+    p2: {
+      prompt: "Describe a village or countryside area you have visited and liked.",
+      uz: "O‘zingiz borgan va yoqtirib qolgan biror qishloq yoki tabiat hududini tasvirlang.",
+      cues: ["Where the place is located", "What the scenery looks like", "What you did while you were there", "Why you liked it"],
+      a: "Last summer, I visited a mountain village called Nanay in the Namangan region. It is surrounded by high green hills, crystal-clear mountain streams, and huge walnut trees. While we were there, we walked along river trails, drank fresh spring water, and ate delicious tandir bread made by local villagers. I loved it because the air was so pure and life felt completely stress-free."
+    },
+    p3: [
+      { q: "What are the main disadvantages of living in a remote village?", uz: "Chekka qishloqda yashashning asosiy kamchiliklari nimalar?", a: "Remote villages often have fewer specialized hospitals, fewer universities, and limited public transport, which makes it harder for young people to find modern jobs." },
+      { q: "How can governments improve life in rural areas?", uz: "Hukumatlar qishloq joylarda hayotni qanday yaxshilashlari mumkin?", a: "By building better roads, providing high-speed internet, supporting local farmers, and opening modern schools and medical centers in villages." }
+    ]
+  },
+  {
+    title: "20. Helping Others & Volunteering (Boshqalarga yordam va volontyorlik)",
+    vocab: [
+      ["lend a helping hand", "yordam qo‘lini cho‘zmoq"],
+      ["make a positive impact", "ijobiy ta’sir ko‘rsatmoq"],
+      ["community service", "jamiyatga xizmat qilish"],
+      ["empathy and kindness", "hamdardlik va mehribonlik"],
+      ["elderly neighbors", "keksa qo‘shnilar"],
+      ["sense of fulfillment", "ma’naviy qoniqish hissi"]
+    ],
+    chunks: "<b>Foydali iboralar (Chunks):</b> <i>Even a small act of kindness can... / Helping others not only benefits them, but also... / I strongly believe that teenagers should...</i>",
+    p1: [
+      { q: "Do you like helping other people? How do you usually help?", uz: "Boshqa odamlarga yordam berishni yoqtirasizmi? Odatda qanday yordam berasiz?", a: "Yes, very much. At school I help classmates understand difficult English topics, and in my neighborhood I often help elderly neighbors carry heavy grocery bags." },
+      { q: "Have you ever taken part in a school charity or clean-up event?", uz: "Hech qachon maktab xayriya tadbirida yoki hasharida qatnashganmisiz?", a: "Yes, every spring our school organizes 'hashar' where students and teachers clean the schoolyard, paint benches, and plant flowers together." },
+      { q: "Why is it important to be polite and helpful to strangers?", uz: "Notanish odamlarga xushmuomala va yordamga tayyor bo‘lish nima uchun muhim?", a: "Because kindness makes the whole community safer and friendlier—when you help a tourist find directions or give up your seat on a bus, it brightens their day." }
+    ],
+    p2: {
+      prompt: "Describe a time when you helped someone (a friend, family member, or stranger).",
+      uz: "Kimdirga (do‘stingiz, oila a’zongiz yoki notanish insonga) yordam bergan bir holatingizni tasvirlang.",
+      cues: ["Who needed help and why", "How you helped them", "How the person reacted", "How you felt afterward"],
+      a: "A few months ago, an elderly woman in our apartment building needed help setting up her new smartphone so she could video-call her grandchildren who live abroad. I spent an hour with her, installed the app, increased the text size so she could read easily, and wrote down simple instructions on paper. When she saw her grandchildren on the screen, she smiled with tears of joy. Helping her gave me a wonderful sense of fulfillment."
+    },
+    p3: [
+      { q: "Why should teenagers be encouraged to do volunteer work?", uz: "Nima uchun o‘smirlarni ko‘ngilli (volontyorlik) ishlarini qilishga undash kerak?", a: "Volunteering teaches teenagers empathy, teamwork, and leadership skills, and helps them realize that they can make a positive impact on their community even at a young age." },
+      { q: "Do you think people today are less helpful than in the past?", uz: "Sizningcha, bugungi odamlar o‘tmishdagiga qaraganda kamroq yordam berishyaptimi?", a: "People are definitely busier today, which sometimes makes them rush past others. However, whenever there is a real need or charity campaign, people still unite quickly to lend a helping hand." }
+    ]
+  }
+];
+
+let currentTopicIdx = 0;
+let currentPart = 1;
+let mediaRecorder;
+let audioChunks = [];
+let audioBlob = null;
+let timerInterval;
+let seconds = 0;
+
+// Mavzular ro'yxatini yuklash
+const topicSelect = document.getElementById("topicSelect");
+ieltsTopics.forEach((t, idx) => {
+  const opt = document.createElement("option");
+  opt.value = idx;
+  opt.innerText = t.title;
+  topicSelect.appendChild(opt);
+});
+
+const speakingData = ieltsTopics;
+const spPalette = [["#f5fbff", "#8ecae6", "#0ea5e9"], ["#fff8fb", "#f2b6cc", "#db2777"], ["#fffaf2", "#f8c892", "#ea580c"], ["#faf7ff", "#d2b6ff", "#8b5cf6"], ["#f8fff5", "#b9df9f", "#16a34a"], ["#fff8ef", "#f0cc88", "#ca8a04"], ["#fff6fb", "#f6b0cc", "#e11d48"], ["#f6fdfd", "#9bd5d5", "#0f766e"]];
+const spIcons = ["🌦️", "🏕️", "🎪", "🍽️", "🎵", "🧮", "🌱", "🚀", "🎉", "📚", "🎤", "🧩", "🎨", "⚽", "🌍", "🎬", "💬", "🏆", "🧠", "✈️"];
+function spSummary(item){const txt=(item.part1&&item.part1[0]&&item.part1[0].en)||'IELTS Speaking topic'; return txt.length>92?txt.slice(0,89)+'…':txt;}
+function renderUnitCards(){const wrap=document.getElementById('unitCards'); if(!wrap) return; wrap.innerHTML=''; const badge=document.getElementById('spUnitCountBadge'); if(badge) badge.textContent=`${speakingData.length} topics`; speakingData.forEach((item,idx)=>{const [bg,bd,accent]=spPalette[idx%spPalette.length]; const a=document.createElement('a'); a.href='#'; a.className='sp-unit-card'; a.dataset.index=String(idx); a.style.setProperty('--bg',bg); a.style.setProperty('--bd',bd); a.style.setProperty('--accent',accent); a.innerHTML=`<span class="sp-unit-icon">${spIcons[idx%spIcons.length]}</span><div class="sp-unit-kicker">TOPIC ${idx+1}</div><h4>${item.title}</h4><p>${spSummary(item)}</p><div class="sp-unit-open">Open lesson ↗</div>`; a.addEventListener('click',e=>{e.preventDefault(); topicSelect.value=String(idx); loadTopic(); document.querySelector('.sp-showcase')?.scrollIntoView({behavior:'smooth',block:'start'});}); wrap.appendChild(a);}); spHighlightCards();}
+function spHighlightCards(){document.querySelectorAll('.sp-unit-card').forEach(card=>card.classList.toggle('active', card.dataset.index===String(topicSelect.value)));}
+
+
+function loadTopic() {
+  currentTopicIdx = Number(topicSelect.value);
+  const topic = ieltsTopics[currentTopicIdx];
+
+  // Vocabulary va Chunks yangilash
+  const vocabGrid = document.getElementById("vocabGrid");
+  vocabGrid.innerHTML = "";
+  topic.vocab.forEach(pair => {
+    const div = document.createElement("div");
+    div.className = "v-item";
+    div.innerHTML = `<b>${pair[0]}</b> — ${pair[1]}`;
+    vocabGrid.appendChild(div);
+  });
+  document.getElementById("chunksBox").innerHTML = topic.chunks;
+
+  spHighlightCards();
+  renderPart();
+}
+
+function selectPart(partNum) {
+  currentPart = partNum;
+  document.getElementById("tab1").className = partNum === 1 ? "tab-btn active-p1" : "tab-btn";
+  document.getElementById("tab2").className = partNum === 2 ? "tab-btn active-p2" : "tab-btn";
+  document.getElementById("tab3").className = partNum === 3 ? "tab-btn active-p3" : "tab-btn";
+  renderPart();
+}
+
+function renderPart() {
+  const topic = ieltsTopics[currentTopicIdx];
+  const qContainer = document.getElementById("questionsContainer");
+  const modelContent = document.getElementById("modelContent");
+  const targetInfo = document.getElementById("targetInfo");
+
+  qContainer.innerHTML = "";
+  modelContent.innerHTML = "";
+
+  // Namuna javobni yashirish
+  document.getElementById("modelBox").style.display = "none";
+  document.getElementById("toggleModelBtn").innerText = "💡 Namuna javobni ko‘rish";
+  window.speechSynthesis.cancel();
+
+  if (currentPart === 1) {
+    targetInfo.innerText = "🎯 Part 1 (Interview): Har bir savolga 20–30 soniya tabiiy javob bering";
+    topic.p1.forEach((item, i) => {
+      qContainer.innerHTML += `
+        <div class="q-block">
+          <p class="q-en">❓ ${i + 1}. ${item.q}</p>
+          <p class="q-uz">🇺🇿 ${item.uz}</p>
+        </div>`;
+      modelContent.innerHTML += `
+        <div class="ans-item">
+          <div style="color:#14532d; font-weight:600;">${i + 1}) ${item.a}</div>
+        </div>`;
+    });
+  } else if (currentPart === 2) {
+    targetInfo.innerText = "🎯 Part 2 (Cue Card): 1–2 daqiqa (60–120 soniya) to‘xtamasdan monolog qiling";
+    let cuesHtml = topic.p2.cues.map(c => `<li>${c}</li>`).join("");
+    qContainer.innerHTML = `
+      <div class="cue-card">
+        <p class="q-en" style="color:#9a3412;">📋 ${topic.p2.prompt}</p>
+        <p class="q-uz" style="margin-bottom:8px;">🇺🇿 ${topic.p2.uz}</p>
+        <b>You should say:</b>
+        <ul>${cuesHtml}</ul>
+      </div>`;
+    modelContent.innerHTML = `<div style="color:#14532d; line-height:1.6;">${topic.p2.a}</div>`;
+  } else {
+    targetInfo.innerText = "🎯 Part 3 (Discussion): Har bir savolga 40–60 soniya chuqur va asosli javob bering";
+    topic.p3.forEach((item, i) => {
+      qContainer.innerHTML += `
+        <div class="q-block">
+          <p class="q-en">❓ ${i + 1}. ${item.q}</p>
+          <p class="q-uz">🇺🇿 ${item.uz}</p>
+        </div>`;
+      modelContent.innerHTML += `
+        <div class="ans-item">
+          <div style="color:#14532d; font-weight:600;">${i + 1}) ${item.a}</div>
+        </div>`;
+    });
+  }
+}
+
+function toggleModel() {
+  const box = document.getElementById("modelBox");
+  const btn = document.getElementById("toggleModelBtn");
+  if (box.style.display === "none" || box.style.display === "") {
+    box.style.display = "block";
+    btn.innerText = "🙈 Namuna javobni yashirish";
+  } else {
+    box.style.display = "none";
+    btn.innerText = "💡 Namuna javobni ko‘rish";
+  }
+}
+
+function speakModel() {
+  window.speechSynthesis.cancel();
+  const topic = ieltsTopics[currentTopicIdx];
+  let fullText = "";
+  if (currentPart === 1) {
+    fullText = topic.p1.map(x => x.a).join(" ... ");
+  } else if (currentPart === 2) {
+    fullText = topic.p2.a;
+  } else {
+    fullText = topic.p3.map(x => x.a).join(" ... ");
+  }
+  const utterance = new SpeechSynthesisUtterance(fullText);
+  utterance.lang = "en-US";
+  utterance.rate = 0.95;
+  window.speechSynthesis.speak(utterance);
+}
+
+renderUnitCards();
+loadTopic();
+
+const FILE_PREFIX = "IELTS_Speaking";
+
+let spSending=false, spSentBlob=null;
+let activeStream = null, recordingUrl = null, recordingContext = '', recordingExtension = 'webm';
+const $sp = id => document.getElementById(id);
+function spStatus(message) { $sp('statusMsg').textContent = message; }
+function spContext() {
+  const sel = id => {const e=$sp(id); return e && e.selectedIndex>=0 ? e.options[e.selectedIndex].text : '';};
+  return [sel('unitSelect') || sel('topicSelect'),sel('questionSelect') || (typeof currentPart !== 'undefined' ? 'Part '+currentPart : '')].filter(Boolean).join(' — ');
+}
+function spRelease() { if(activeStream){activeStream.getTracks().forEach(t=>t.stop());activeStream=null;} }
+function spShowAudio(blob, ext) {
+  if(!blob || !blob.size){spStatus('Ovoz fayli bo‘sh. Qayta urinib ko‘ring.');return;}
+  audioBlob=blob; recordingExtension=ext;
+  if(recordingUrl) URL.revokeObjectURL(recordingUrl);
+  recordingUrl=URL.createObjectURL(blob);
+  const player=$sp('audioPlayback');player.src=recordingUrl;player.style.display='block';
+  $sp('sendBtn').disabled=false;$sp('sendBtn').hidden=true;$sp('spTelegram').disabled=spSending;
+  spStatus('✅ Ovoz tayyor. Tinglang.');
+}
+async function startRecording() {
+  if(!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    spStatus('Mikrofon mavjud emas. Speaking sahifasini mos brauzerda oching.');return;
+  }
+  $sp('startBtn').disabled=true;
+  try {
+    activeStream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:{ideal:1}}});
+    const types=['audio/ogg;codecs=opus','audio/webm;codecs=opus','audio/mp4'];
+    const mime=types.find(t=>MediaRecorder.isTypeSupported(t));
+    try{mediaRecorder=new MediaRecorder(activeStream,{...(mime?{mimeType:mime}:{}),audioBitsPerSecond:64000});}catch(_){mediaRecorder=new MediaRecorder(activeStream,mime?{mimeType:mime}:undefined);}
+    audioChunks=[]; audioBlob=null; recordingContext=spContext();
+    $sp('sendBtn').disabled=true;$sp('sendBtn').hidden=true;$sp('spTelegram').disabled=true;
+    $sp('audioPlayback').pause(); $sp('audioPlayback').removeAttribute('src'); $sp('audioPlayback').style.display='none';
+    if(recordingUrl){URL.revokeObjectURL(recordingUrl);recordingUrl=null;}
+    mediaRecorder.ondataavailable=e=>{if(e.data.size)audioChunks.push(e.data);};
+    mediaRecorder.onstop=()=>{
+      clearInterval(timerInterval);spRelease();$sp('startBtn').disabled=false;$sp('stopBtn').disabled=true;
+      const type=mediaRecorder.mimeType || audioChunks[0]?.type || 'audio/webm';
+      spShowAudio(new Blob(audioChunks,{type}),type.includes('ogg')?'ogg':type.includes('mp4')?'m4a':'webm');
+    };
+    mediaRecorder.onerror=()=>{clearInterval(timerInterval);spRelease();$sp('startBtn').disabled=false;$sp('stopBtn').disabled=true;spStatus('Ovoz yozishda xatolik. Qayta urinib ko‘ring.');};
+    mediaRecorder.start(); $sp('stopBtn').disabled=false;
+    seconds=0;$sp('timerDisplay').textContent='00:00';spStatus('🔴 Ovoz yozilmoqda... Gapiring!');
+    timerInterval=setInterval(()=>{seconds++;$sp('timerDisplay').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');},1000);
+  } catch(e) {
+    spRelease();$sp('startBtn').disabled=false;$sp('stopBtn').disabled=true;
+    spStatus('Mikrofon ochilmadi. Brauzerda mikrofon ruxsatini yoqing.');
+  }
+}
+function stopRecording() {if(mediaRecorder && mediaRecorder.state==='recording'){ $sp('stopBtn').disabled=true;mediaRecorder.stop();clearInterval(timerInterval); }}
+function saveSpeakingAudio() {
+  if(!audioBlob)return;
+  const safe=v=>v.replace(/[^\p{L}\p{N}_-]+/gu,'_').slice(0,65);
+  const title=safe(recordingContext || 'Speaking');
+  const a=document.createElement('a');a.href=recordingUrl;a.download=FILE_PREFIX+'_'+title+'.'+recordingExtension;
+  document.body.appendChild(a);a.click();a.remove();
+  spStatus('Ovozni saqlash so‘rovi yuborildi.');
+}
+window.addEventListener('pagehide',()=>{clearInterval(timerInterval);spRelease();if(recordingUrl)URL.revokeObjectURL(recordingUrl);});
+
+async function spSendTelegram(){
+ const btn=$sp('spTelegram'),status=$sp('statusMsg');
+ if(!audioBlob||btn.disabled||spSending||spSentBlob===audioBlob)return;
+ if(audioBlob.size>2500000){status.textContent='Audio 2,5 MB dan katta. Qisqaroq yozing yoki saqlang.';$sp('sendBtn').hidden=false;return;}
+ spSending=true;btn.disabled=true;status.textContent='Yuborilmoqda…';const blob=audioBlob, context=recordingContext;
+ try{
+ const audio=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=reject;r.readAsDataURL(blob);});
+ const res=await fetch('/api/speaking-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({grade:10,audio,context,consent:true})});
+ const result=await res.json();
+ if(res.ok&&result.ok){spSentBlob=blob;if(audioBlob===blob){$sp('sendBtn').hidden=true;status.textContent='✅ Ovoz o‘qituvchiga yuborildi!';}}
+ else if(audioBlob===blob){status.textContent=result.message||'Yuborish amalga oshmadi.';$sp('sendBtn').hidden=false;}
+ }catch{if(audioBlob===blob){status.textContent='Serverga ulanib bo‘lmadi. Qayta urinib ko‘ring.';$sp('sendBtn').hidden=false;}}
+ finally{spSending=false;btn.disabled=!audioBlob||spSentBlob===audioBlob||mediaRecorder?.state==='recording';}
+}
+</script>
+
+<script src="/pack.js" data-at=".academy-brand" data-back="/#ielts/speaking"></script>
+</body>
+</html>

@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloze Test & Grammar (1–35) - ✈️ @meliboyevzblog</title>
+    <style>
+        body::before {
+            content: "zmeliboyev";
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-35deg);
+            font-size: 8rem;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.04); 
+            z-index: 0; 
+            pointer-events: none; 
+            white-space: nowrap;
+            letter-spacing: 5px;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ENG YUQORI O'NG BURCHAKDAGI DOIMIY BELGI */
+        .top-right-badge {
+            position: fixed;
+            top: 8px;
+            right: 16px;
+            background: linear-gradient(135deg, #0088cc, #0b5ed7);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.92em;
+            text-decoration: none;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+            z-index: 9999;
+            border: 1.5px solid rgba(255,255,255,0.7);
+            transition: 0.2s;
+        }
+        .top-right-badge:hover {
+            transform: scale(1.04);
+            background: #0077b5;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* START SCREEN (PAROLSIZ) */
+        #start-screen {
+            flex: 1;
+            padding: 40px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #eaf2f8;
+            overflow-y: auto;
+        }
+
+        .start-card {
+            background: #ffffff;
+            padding: 50px 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 780px;
+            width: 100%;
+        }
+
+        .title-box h1 {
+            color: #0b5ed7;
+            font-size: 2.1em;
+            margin: 0 0 10px 0;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.15em;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .info-cards {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .info-card {
+            background: #f8f9fa;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-weight: bold;
+            color: #0b5ed7;
+            border: 1px solid #dee2e6;
+        }
+
+        .student-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 14px;
+            font-size: 1.1em;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .student-input:focus { outline: none; border-color: #0b5ed7; }
+
+        .btn-start {
+            background-color: #2ecc71;
+            color: white;
+            padding: 14px 45px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-start:hover { background-color: #27ae60; }
+
+        /* TEST SCREEN - 100% FULL SCREEN */
+        #test-screen {
+            display: none;
+            flex-direction: column;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .test-header {
+            background-color: #0b5ed7;
+            color: white;
+            padding: 10px 190px 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .part-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.94em;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn:hover { background: rgba(255,255,255,0.35); }
+        .tab-btn.active { background: #ffffff; color: #0b5ed7; }
+
+        .timer {
+            background-color: #e74c3c;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+
+        .part-slide {
+            display: none;
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .part-slide.active {
+            display: flex;
+        }
+
+        .split-layout {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .left-pane, .right-pane {
+            flex: 1;
+            padding: 25px 30px;
+            overflow-y: auto;
+            height: 100%;
+        }
+
+        .left-pane {
+            background-color: #ffffff;
+            border-right: 3px solid #dee2e6;
+            line-height: 1.9;
+            font-size: 1.07em;
+        }
+
+        .right-pane {
+            background-color: #f4f7f9;
+        }
+
+        .passage-title {
+            margin-top: 0;
+            color: #0b5ed7;
+            border-bottom: 2px solid #eef2f5;
+            padding-bottom: 10px;
+            font-size: 1.38em;
+        }
+
+        .gap-num {
+            display: inline-block;
+            background: #eef5ff;
+            color: #0b5ed7;
+            font-weight: bold;
+            border: 1.5px dashed #0b5ed7;
+            border-radius: 6px;
+            padding: 0 9px;
+            margin: 0 3px;
+        }
+
+        .rule-box {
+            background: #f8f9fa;
+            border-left: 4px solid #0b5ed7;
+            padding: 13px 16px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+            font-size: 0.96em;
+            line-height: 1.6;
+        }
+        .rule-box b { color: #0b5ed7; }
+
+        .q-card {
+            background: white;
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e9ecef;
+        }
+
+        .q-title {
+            font-weight: 600;
+            margin: 0 0 12px 0;
+            color: #2c3e50;
+            font-size: 1.03em;
+            line-height: 1.5;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.97em;
+            background: #fdfdfd;
+        }
+        .option-label:hover {
+            border-color: #0b5ed7;
+            background: #f0f6ff;
+        }
+        .option-label input[type="radio"] {
+            transform: scale(1.2);
+            accent-color: #0b5ed7;
+            cursor: pointer;
+        }
+
+        .correct-field { background-color: #d4edda !important; border-color: #28a745 !important; color: #155724 !important; font-weight: bold; }
+        .incorrect-field { background-color: #f8d7da !important; border-color: #dc3545 !important; color: #721c24 !important; }
+
+        .explanation-box {
+            display: none;
+            background-color: #e8f4f8;
+            border-left: 4px solid #0b5ed7;
+            padding: 10px 14px;
+            margin-top: 12px;
+            border-radius: 4px;
+            font-size: 0.93em;
+            line-height: 1.45;
+            color: #2c3e50;
+        }
+
+        /* VOCABULARY TABLE STYLES */
+        .vocab-search {
+            width: 100%;
+            padding: 11px 15px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 1em;
+            margin-bottom: 15px;
+        }
+        .vocab-search:focus { outline: none; border-color: #0b5ed7; }
+
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95em;
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .vocab-table th {
+            background: #0b5ed7;
+            color: #fff;
+            padding: 11px 12px;
+            text-align: left;
+        }
+        .vocab-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: top;
+        }
+        .vocab-table tr:nth-child(even) { background: #f8fbff; }
+        .vocab-table tr:hover { background: #eef5ff; }
+
+        .syn-card {
+            background: #ffffff;
+            border-left: 4px solid #2ecc71;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+            line-height: 1.55;
+        }
+        .syn-card b { color: #0b5ed7; }
+
+        .test-footer {
+            padding: 12px 30px;
+            background-color: #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #bdc3c7;
+            flex-shrink: 0;
+        }
+
+        .btn-nav {
+            padding: 10px 24px;
+            font-size: 1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            transition: 0.2s;
+        }
+        .btn-prev { background-color: #7f8c8d; }
+        .btn-next { background-color: #0b5ed7; }
+        .btn-submit { background-color: #e74c3c; }
+
+        /* RESULT SCREEN */
+        #result-screen {
+            display: none;
+            flex: 1;
+            padding: 50px 20px;
+            text-align: center;
+            background-color: #eaf2f8;
+            overflow-y: auto;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .result-card {
+            background: #ffffff;
+            padding: 45px 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            max-width: 650px;
+            width: 100%;
+            margin: auto;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 8px solid #0b5ed7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 20px auto;
+        }
+        .score-circle span { font-size: 0.35em; color: #7f8c8d; }
+
+        .btn-telegram {
+            display: inline-block;
+            margin: 15px 8px;
+            padding: 13px 28px;
+            background-color: #0088cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn-review {
+            display: inline-block;
+            margin: 15px 8px;
+            padding: 13px 28px;
+            background-color: #34495e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        @media (max-width: 850px) {
+            .split-layout { flex-direction: column; }
+            .left-pane { border-right: none; border-bottom: 3px solid #dee2e6; height: 44%; flex: none; padding: 15px; }
+            .right-pane { height: 56%; flex: none; padding: 15px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .test-header { padding-right: 20px; padding-top: 42px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- O'NG YUQORI BURCHAKDAGI DOIMIY BELGI -->
+<a href="https://t.me/meliboyevzblog" target="_blank" class="top-right-badge">✈️ @meliboyevzblog</a>
+
+<div class="container">
+    <!-- START SCREEN (PAROLSIZ) -->
+    <div id="start-screen">
+        <div class="start-card">
+            <div class="title-box">
+                <h1>📖 Cloze Test & Grammar (1–35)</h1>
+                <p class="subtitle">Manba: ✈️ @meliboyevzblog | Tuzuvchi: Meliboyev Zuxriddin</p>
+            </div>
+
+            <div class="info-cards">
+                <div class="info-card">📄 Bo'limlar: 2 qism (1–25 & 26–35)</div>
+                <div class="info-card">❓ Jami savollar: 35 ta</div>
+                <div class="info-card">📚 Lug'at: 45 ta so'z + Qoidalar</div>
+                <div class="info-card">⏱ Vaqt: 35 daqiqa</div>
+            </div>
+
+            <input type="text" id="studentName" class="student-input" placeholder="Familiya va Ismingizni kiriting..." autocomplete="off">
+            <br>
+            <button class="btn-start" onclick="startTest()">🚀 Testni Boshlash</button>
+        </div>
+    </div>
+
+    <!-- TEST SCREEN -->
+    <div id="test-screen">
+        <div class="test-header">
+            <div class="part-tabs">
+                <button type="button" class="tab-btn active" onclick="goToPart(0)">1-qism: Crossing the Atlantic (1–25)</button>
+                <button type="button" class="tab-btn" onclick="goToPart(1)">2-qism: Dialogue & Vocab (26–35)</button>
+                <button type="button" class="tab-btn" onclick="goToPart(2)">📚 Vocabulary & Grammar Clues (45)</button>
+            </div>
+            <span class="timer" id="timer-display">35:00</span>
+        </div>
+
+        <div id="slides-wrapper" style="flex:1; display:flex; width:100%; overflow:hidden;">
+            
+            <!-- SLIDE 0: PART 1 (1-25) -->
+            <div class="part-slide active" id="part-0">
+                <div class="split-layout">
+                    <div class="left-pane">
+                        <h2 class="passage-title">Part 1 — Crossing the Atlantic (Cloze Test 1–25)</h2>
+                        <div class="rule-box" style="background:#eef5ff; border-left-color:#f39c12;">
+                            <b>Matnni diqqat bilan o'qing va bo'sh o'rinlar (1–25) uchun eng to'g'ri javobni o'ng tomondan belgilang:</b>
+                        </div>
+                        <p style="text-align: justify;">
+                            One crossing of the Atlantic is very much like <span class="gap-num">__1__</span>; and people who cross it frequently do not <span class="gap-num">__2__</span> for the <span class="gap-num">__3__</span> of its interest. Most of us are quite happy when we feel <span class="gap-num">__4__</span> to go to bed and pleased when the journey <span class="gap-num">__5__</span>. On the first night this time I felt especially lazy and went to bed <span class="gap-num">__6__</span> earlier than usual. When I <span class="gap-num">__7__</span> my cabin, I was surprised <span class="gap-num">__8__</span> that I <span class="gap-num">__9__</span> a companion during my trip. I had expected <span class="gap-num">__10__</span> but there was a suitcase <span class="gap-num">__11__</span> mine in the opposite corner. I wondered who <span class="gap-num">__12__</span>. Soon afterward he came in. He was the sort of man you might meet <span class="gap-num">__13__</span>, except that he was wearing <span class="gap-num">__14__</span> good clothes that I made up my mind that we would not <span class="gap-num">__15__</span>, <span class="gap-num">__16__</span>, and did not say <span class="gap-num">__17__</span>.
+                        </p>
+                        <p style="text-align: justify;">
+                            I suppose I slept for several hours because when I woke up it was the middle of the night. I felt cold but covered <span class="gap-num">__18__</span> <span class="gap-num">__19__</span> and tried to <span class="gap-num">__20__</span>. Then I realized that a draught was coming from somewhere. I got up <span class="gap-num">__21__</span> the door but found it already locked from the inside. The cold air was coming from the window opposite. I crossed the room and <span class="gap-num">__22__</span> the moon shone through it on to the other bed. <span class="gap-num">__23__</span> there. It took me a minute or two to <span class="gap-num">__24__</span> the door myself. I realized that my companion <span class="gap-num">__25__</span> through the window into the sea.
+                        </p>
+                    </div>
+
+                    <div class="right-pane">
+                        <h3 style="margin-top:0; color:#0b5ed7;">Questions 1–25</h3>
+                        <div id="q1-25-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 1: PART 2 (26-35) -->
+            <div class="part-slide" id="part-1">
+                <div class="split-layout">
+                    <div class="left-pane">
+                        <h2 class="passage-title">Part 2 — Restaurant Dialogue & Vocabulary (26–35)</h2>
+                        <div class="rule-box" style="background:#eef5ff; border-left-color:#f39c12;">
+                            <b>Quyidagi suhbat (26–33) hamda leksik savollarni (34–35) o'qing va to'g'ri variantni tanlang:</b>
+                        </div>
+                        <div class="rule-box">
+                            <p style="margin: 0 0 12px 0;">
+                                “<span class="gap-num">__26__</span> I ask the waiter for the bill, darling, when you <span class="gap-num">__27__</span> your coffee?”
+                            </p>
+                            <p style="margin: 0 0 12px 0;">
+                                “Yes, I think you <span class="gap-num">__28__</span>. I <span class="gap-num">__29__</span> this film for such a long time that I <span class="gap-num">__30__</span> any of it.”
+                            </p>
+                            <p style="margin: 0 0 12px 0;">
+                                “Waiter! The bill, please. Oh dear, I haven’t got my wallet. I <span class="gap-num">__31__</span> it in my other jacket. I wish I <span class="gap-num">__32__</span> it before we came out.”
+                            </p>
+                            <p style="margin: 0;">
+                                “Good heaven! Now I suppose they’ll make us <span class="gap-num">__33__</span>.”
+                            </p>
+                        </div>
+
+                        <div class="rule-box">
+                            <b>📌 Standalone Vocabulary Questions (34–35):</b><br><br>
+                            <b>34.</b> He <span class="gap-num">______</span> out of the window for a moment and then went on working.<br><br>
+                            <b>35.</b> It’s the <span class="gap-num">______</span> in this country to go out and pick flowers on the first day of spring.
+                        </div>
+                    </div>
+
+                    <div class="right-pane">
+                        <h3 style="margin-top:0; color:#0b5ed7;">Questions 26–35</h3>
+                        <div id="q26-35-container"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SLIDE 2: VOCABULARY & GRAMMAR CLUES -->
+            <div class="part-slide" id="part-2">
+                <div class="split-layout">
+                    <div class="left-pane">
+                        <h2 class="passage-title">📚 Topic Vocabulary & Idioms (45 ta muhim so'z va ibora)</h2>
+                        <input type="text" id="vocabSearch" class="vocab-search" placeholder="🔍 So'z yoki tarjimani qidiring..." onkeyup="filterVocab()">
+                        <table class="vocab-table" id="vocabTable">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Word / Phrase</th>
+                                    <th>O'zbekcha tarjimasi va izohi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vocabBody"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="right-pane">
+                        <h2 class="passage-title">🔗 Matn va Savollardagi Qoidalar hamda O'xshashliklar</h2>
+                        <p style="margin-top:0; color:#555;">Ushbu testda tekshirilgan eng muhim grammatik qoliplar va ma'nodosh so'zlar farqi:</p>
+                        <div id="synonymsList"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="test-footer">
+            <button type="button" class="btn-nav btn-prev" id="btn-prev" onclick="changePart(-1)" style="visibility:hidden;">&#8592; Oldingi bo'lim</button>
+            <span style="font-weight:bold; color:#0b5ed7;">Tuzuvchi: Meliboyev Zuxriddin</span>
+            <div style="display:flex; gap:10px;">
+                <button type="button" class="btn-nav btn-next" id="btn-next" onclick="changePart(1)">Keyingi bo'lim &#8594;</button>
+                <button type="button" class="btn-nav btn-submit" id="btn-submit" onclick="finishTest()">Yakunlash 🏁</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result-screen">
+        <div class="result-card">
+            <h2>🎉 Test Yakunlandi!</h2>
+            <div class="score-circle">
+                <div id="score-val">0</div>
+                <span>35 tadan</span>
+            </div>
+            <p style="font-size: 1.2em;">👤 O'quvchi: <b id="res-student"></b></p>
+            <p style="font-size: 1.2em;">📊 Natija: <b id="res-percent" style="color:#0b5ed7;">0%</b></p>
+            
+            <a href="#" id="tg-link" target="_blank" class="btn-telegram">Natijani Telegram orqali yuborish ✈️</a>
+            <button type="button" class="btn-review" onclick="reviewAnswers()">🔍 Javoblar, Tahlil va Lug'atni ko'rish</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const q1to25 = [
+        { id: 1, text: "1. One crossing of the Atlantic is very much like ______ ...", opts: [["A","A) other"],["B","B) the other"],["C","C) another"],["D","D) one other"]], ans: "C", exp: "<b>To'g'ri javob: C (another)</b> — Noaniq birlikdagi 'boshqa bir (har qanday) kechib o'tish' ma'nosida <b>another</b> ishlatiladi (<i>One ... is very much like another</i>)." },
+        { id: 2, text: "2. ... and people who cross it frequently do not ______ ...", opts: [["A","A) make the travel"],["B","B) make the voyage"],["C","C) do the travel"],["D","D) do the voyage"]], ans: "B", exp: "<b>To'g'ri javob: B (make the voyage)</b> — Dengiz/okean orqali sayohat qilish <i>voyage</i> deyiladi va u <b>make a voyage</b> birikmasi bilan keladi." },
+        { id: 3, text: "3. ... for the ______ of its interest.", opts: [["A","A) reason"],["B","B) motive"],["C","C) cause"],["D","D) sake"]], ans: "D", exp: "<b>To'g'ri javob: D (sake)</b> — <b>for the sake of something</b> (biror narsa uchun / qizig'i uchun) — barqaror ibora." },
+        { id: 4, text: "4. Most of us are quite happy when we feel ______ to go to bed...", opts: [["A","A) tired enough"],["B","B) enough tired"],["C","C) ourselves tired enough"],["D","D) our selves enough tired"]], ans: "A", exp: "<b>To'g'ri javob: A (tired enough)</b> — <i>feel</i> fe'li o'zidan keyin <i>ourselves</i> olmaydi va <b>Adjective + enough (tired enough)</b> tartibida keladi." },
+        { id: 5, text: "5. ... and pleased when the journey ______.", opts: [["A","A) is achieved"],["B","B) finish"],["C","C) is over"],["D","D) is in the end"]], ans: "C", exp: "<b>To'g'ri javob: C (is over)</b> — <b>be over</b> (tugamoq, nihoyasiga yetmoq). <i>finish</i> birlikdagi <i>the journey</i> bilan <i>finishes</i> bo'lishi kerak edi." },
+        { id: 6, text: "6. On the first night this time I felt especially lazy and went to bed ______ earlier than usual.", opts: [["A","A) quite"],["B","B) rather"],["C","C) fairly"],["D","D) somehow"]], ans: "B", exp: "<b>To'g'ri javob: B (rather)</b> — Qiyosiy darajadagi sifat/ravish (<i>earlier than usual</i>) oldidan faqat <b>rather</b> kuchaytiruvchisi ishlatila oladi (<i>quite</i> va <i>fairly</i> oddiy daraja bilan keladi)." },
+        { id: 7, text: "7. When I ______ my cabin...", opts: [["A","A) arrived in"],["B","B) reached to"],["C","C) arrived to"],["D","D) reached at"]], ans: "A", exp: "<b>To'g'ri javob: A (arrived in)</b> — <i>reach</i> fe'li predlogsiz (<i>reached my cabin</i>) ishlatiladi, <i>arrive</i> esa <i>to</i> bilan kelmaydi. Yopiq xona/kayutaga kirib kelish ma'nosida <b>arrived in</b> to'g'ri." },
+        { id: 8, text: "8. ... I was surprised ______ ...", opts: [["A","A) for seeing"],["B","B) that I saw"],["C","C) at seeing"],["D","D) to see"]], ans: "D", exp: "<b>To'g'ri javob: D (to see)</b> — His-tuyg'u sifatlaridan keyin (<i>surprised, glad, happy</i>) <b>to + V1 (surprised to see)</b> ishlatiladi." },
+        { id: 9, text: "9. ... that I ______ a companion during my trip.", opts: [["A","A) am to have"],["B","B) should have had"],["C","C) would have"],["D","D) ought to have"]], ans: "C", exp: "<b>To'g'ri javob: C (would have)</b> — O'tgan zamonga nisbatan kelajak (Future in the Past): sayohatim davomida hamrohim bo'lishini (<b>would have</b>) ko'rib hayron qoldim." },
+        { id: 10, text: "10. I had expected ______ ...", opts: [["A","A) being lonely"],["B","B) to be lonely"],["C","C) being alone"],["D","D) to be alone"]], ans: "D", exp: "<b>To'g'ri javob: D (to be alone)</b> — <i>expect + to V1</i> oladi; <b>alone</b> — yolg'iz o'zi (jismonan bir o'zi), <i>lonely</i> esa g'amgin/zerikkan ma'nosini beradi." },
+        { id: 11, text: "11. ... but there was a suitcase ______ mine in the opposite corner.", opts: [["A","A) like"],["B","B) as"],["C","C) similar than"],["D","D) the same that"]], ans: "A", exp: "<b>To'g'ri javob: A (like)</b> — Ot/olmosh oldidan '...ga o'xshash' ma'nosida <b>like (like mine)</b> predlogi keladi (<i>similar to, the same as</i> bo'lishi kerak edi)." },
+        { id: 12, text: "12. I wondered who ______.", opts: [["A","A) could he be and how he would be"],["B","B) he could be and what he would be like"],["C","C) could he be and what would he be like"],["D","D) he could be and he would be"]], ans: "B", exp: "<b>To'g'ri javob: B (he could be and what he would be like)</b> — Vositali so'roq gapda (<i>I wondered...</i>) darak gap tartibi (Ega + Kesim) saqlanadi va 'qanday inson ekan' ma'nosi <b>what ... be like</b> bilan beriladi." },
+        { id: 13, text: "13. He was the sort of man you might meet ______...", opts: [["A","A) in each place"],["B","B) for all parts"],["C","C) somewhere"],["D","D) anywhere"]], ans: "D", exp: "<b>To'g'ri javob: D (anywhere)</b> — 'Istalgan joyda / har qayerda uchratish mumkin bo'lgan odam' ma'nosida <b>anywhere</b> qo'llanadi." },
+        { id: 14, text: "14. ... except that he was wearing ______ good clothes that...", opts: [["A","A) a so"],["B","B) so"],["C","C) such a"],["D","D) such"]], ans: "D", exp: "<b>To'g'ri javob: D (such)</b> — <i>clothes</i> ko'plikdagi ot bo'lgani uchun artiklsiz <b>such + adj + plural noun + that (such good clothes that)</b> ishlatiladi." },
+        { id: 15, text: "15. ... I made up my mind that we would not ______...", opts: [["A","A) treat together well"],["B","B) pass together well"],["C","C) get on well together"],["D","D) go by well together"]], ans: "C", exp: "<b>To'g'ri javob: C (get on well together)</b> — <b>get on well (with somebody / together)</b> — yaxshi chiqishib ketmoq, til topishmoq." },
+        { id: 16, text: "16. ... ______, and did not say...", opts: [["A","A) whoever he was"],["B","B) whoever was he"],["C","C) however he was"],["D","D) however was he"]], ans: "A", exp: "<b>To'g'ri javob: A (whoever he was)</b> — 'U kim bo'lishidan qat'i nazar' ma'nosida darak tartibli <b>whoever he was</b> ishlatiladi." },
+        { id: 17, text: "17. ... and did not say ______.", opts: [["A","A) him a single word"],["B","B) him not one word"],["C","C) a single word to him"],["D","D) not one word to"]], ans: "C", exp: "<b>To'g'ri javob: C (a single word to him)</b> — <i>say something TO somebody</i> qoidasiga ko'ra va oldinda <i>did not</i> (inkor) turgani uchun <b>a single word to him</b> bo'ladi." },
+        { id: 18, text: "18. I felt cold but covered ______ ...", opts: [["A","A) up me"],["B","B) up myself"],["C","C) up to myself"],["D","D) myself up"]], ans: "D", exp: "<b>To'g'ri javob: D (myself up)</b> — O'z ustini o'rab yopmoq: <b>cover oneself up (covered myself up)</b>." },
+        { id: 19, text: "19. ... ______ and tried to...", opts: [["A","A) so well as I could"],["B","B) as well as I could"],["C","C) so well that I might"],["D","D) as well that I might"]], ans: "B", exp: "<b>To'g'ri javob: B (as well as I could)</b> — Tasdiq gapda 'qo'limdan kelganicha yaxshilab' ma'nosida <b>as well as I could</b> ishlatiladi." },
+        { id: 20, text: "20. ... and tried to ______.", opts: [["A","A) go back to sleep"],["B","B) go back to sleeping"],["C","C) put myself to sleep again"],["D","D) put myself for sleeping again"]], ans: "A", exp: "<b>To'g'ri javob: A (go back to sleep)</b> — Qaytadan uxlab qolmoq: <b>go back to sleep</b> (barqaror birikma)." },
+        { id: 21, text: "21. I got up ______ the door...", opts: [["A","A) to shut"],["B","B) for shutting"],["C","C) in order that I shut"],["D","D) so as for shutting"]], ans: "A", exp: "<b>To'g'ri javob: A (to shut)</b> — Maqsadni ifodalash uchun <b>to + V1 (to shut the door)</b> ishlatiladi." },
+        { id: 22, text: "22. I crossed the room and ______ the moon shone through it on to the other bed.", opts: [["A","A) while doing like that"],["B","B) as I did like that"],["C","C) as I did so"],["D","D) at doing so"]], ans: "C", exp: "<b>To'g'ri javob: C (as I did so)</b> — 'Shunday qilayotganimda (xonani kesib o'tayotganimda)' ma'nosida <b>as I did so</b> qo'llanadi." },
+        { id: 23, text: "23. ______ there.", opts: [["A","A) It was no one"],["B","B) There was no one"],["C","C) It any one"],["D","D) There was any one"]], ans: "B", exp: "<b>To'g'ri javob: B (There was no one)</b> — U yerda hech kim yo'q edi: <b>There was no one there</b>." },
+        { id: 24, text: "24. It took me a minute or two to ______ the door myself.", opts: [["A","A) remind to lock"],["B","B) remember to lock"],["C","C) remind locking"],["D","D) remember locking"]], ans: "D", exp: "<b>To'g'ri javob: D (remember locking)</b> — O'tmishda bajarilgan ishni eslash (eshikni o'zim qulflaganimni eslash) uchun <b>remember + V-ing (remember locking)</b> ishlatiladi." },
+        { id: 25, text: "25. I realized that my companion ______ through the window into the sea.", opts: [["A","A) had to jump"],["B","B) was to have jumped"],["C","C) must have jumped"],["D","D) could be jumped"]], ans: "C", exp: "<b>To'g'ri javob: C (must have jumped)</b> — O'tmishdagi voqea haqida kuchli mantiqiy xulosa (eshik ichkaridan qulflangan va deraza ochiq bo'lsa, demak u derazadan dengizga sakragan bo'lishi kerak): <b>must have + V3</b>." }
+    ];
+
+    const q26to35 = [
+        { id: 26, text: "26. “______ I ask the waiter for the bill, darling...", opts: [["A","A) Shall"],["B","B) Will"],["C","C) Am I going"],["D","D) Ought"]], ans: "A", exp: "<b>To'g'ri javob: A (Shall)</b> — 1-shaxs birlikda (<i>I</i>) taklif bildirish uchun <b>Shall I ...?</b> ishlatiladi." },
+        { id: 27, text: "27. ... when you ______ your coffee?”", opts: [["A","A) will finish"],["B","B) shall finish"],["C","C) will have finish"],["D","D) have finished"]], ans: "D", exp: "<b>To'g'ri javob: D (have finished)</b> — <i>when</i> payt ergash gapida kelasi zamon o'rniga tugallangan harakat uchun <b>Present Perfect (have finished)</b> qo'llanadi." },
+        { id: 28, text: "28. “Yes, I think you ______.", opts: [["A","A) had rather"],["B","B) would rather"],["C","C) had better"],["D","D) would better"]], ans: "C", exp: "<b>To'g'ri javob: C (had better)</b> — 'Shunday qilganing ma'qul' ma'nosida <b>you had better</b> (qisqartma shakli) ishlatiladi (<i>would rather</i> ikkinchi shaxs bilan <i>I'd rather you did</i> bo'ladi)." },
+        { id: 29, text: "29. I ______ this film for such a long time...", opts: [["A","A) am looking forward to seeing"],["B","B) am looking forward to see"],["C","C) have been looking forward to seeing"],["D","D) have been looking forward to see"]], ans: "C", exp: "<b>To'g'ri javob: C (have been looking forward to seeing)</b> — <i>for such a long time</i> ko'rsatkichi <b>Present Perfect Continuous</b>ni, <i>look forward to</i> iborasi esa <b>Gerund (V-ing)</b>ni talab qiladi." },
+        { id: 30, text: "30. ... that I ______ any of it.”", opts: [["A","A) wouldn’t like that we miss"],["B","B) wouldn’t like to miss"],["C","C) wouldn’t miss"],["D","D) wouldn’t like that we missed"]], ans: "B", exp: "<b>To'g'ri javob: B (wouldn’t like to miss)</b> — <b>would like + to V1</b>: uning biror qismini ham o'tkazib yuborishni xohlamasdim (<i>wouldn't like to miss</i>)." },
+        { id: 31, text: "31. “Oh dear, I haven’t got my wallet. I ______ it in my other jacket.", opts: [["A","A) must have left"],["B","B) had to leave"],["C","C) should have left"],["D","D) ought have left"]], ans: "A", exp: "<b>To'g'ri javob: A (must have left)</b> — O'tmish haqida ishonchli taxmin: hamyonim yo'q, demak uni boshqa kurtkamda qoldiribman (<b>must have left</b>)." },
+        { id: 32, text: "32. I wish I ______ it before we came out.”", opts: [["A","A) would check"],["B","B) have checked"],["C","C) would have checked"],["D","D) had checked"]], ans: "D", exp: "<b>To'g'ri javob: D (had checked)</b> — O'tmishdagi ish-harakatdan (<i>before we came out</i>) afsuslanish <b>I wish + Past Perfect (had checked)</b> bilan ifodalanadi." },
+        { id: 33, text: "33. “Good heaven! Now I suppose they’ll make us ______.”", opts: [["A","A) to wash up"],["B","B) wash up"],["C","C) washing up"],["D","D) the washing up"]], ans: "B", exp: "<b>To'g'ri javob: B (wash up)</b> — Active nisbatda <b>make somebody + V1 (bare infinitive)</b> ishlatiladi: <i>make us wash up</i> (bizga idish-tovoqlarni yuvdirishadi)." },
+        { id: 34, text: "34. He ______ out of the window for a moment and then went on working.", opts: [["A","A) glanced"],["B","B) viewed"],["C","C) glimpsed"],["D","D) regarded"]], ans: "A", exp: "<b>To'g'ri javob: A (glanced)</b> — <b>glance out of / at</b> (bir lahza ko'z tashlamoq / qaramoq). <i>glimpse</i> o'timli fe'l bo'lib, o'zidan keyin bevosita to'ldiruvchi oladi." },
+        { id: 35, text: "35. It’s the ______ in this country to go out and pick flowers on the first day of spring.", opts: [["A","A) use"],["B","B) custom"],["C","C) habit"],["D","D) normal"]], ans: "B", exp: "<b>To'g'ri javob: B (custom)</b> — Butun bir mamlakat yoki jamiyatga xos urf-odat <b>custom</b> deyiladi (<i>habit</i> — bir shaxsning odati)." }
+    ];
+
+    const vocabList = [
+        ["1", "crossing of the Atlantic", "Atlantika okeanini kesib o'tish (kechib o'tish)"],
+        ["2", "make a voyage", "dengiz / okean safariga chiqmoq"],
+        ["3", "for the sake of", "... uchun, ... hurmati, ... maqsadida"],
+        ["4", "be over", "tugamoq, yakunlanmoq"],
+        ["5", "rather earlier than usual", "odatdagidan ancha ertaroq"],
+        ["6", "cabin (n)", "kayuta (kemadagi yotoqxona)"],
+        ["7", "companion (n)", "hamroh, yo'ldosh"],
+        ["8", "alone vs lonely", "alone — yolg'iz bir o'zi; lonely — yolg'izlikdan g'amgin"],
+        ["9", "opposite corner", "qarama-qarshi burchak"],
+        ["10", "what somebody is like", "kimningdir qanday inson ekanligi (xarakteri)"],
+        ["11", "make up one's mind", "qaror qilmoq, bir to'xtamga kelmoq"],
+        ["12", "get on well together", "bir-biri bilan yaxshi chiqishmoq / til topishmoq"],
+        ["13", "whoever he was", "u kim bo'lishidan qat'i nazar"],
+        ["14", "not say a single word to sb", "kimgadir bir og'iz ham so'z aytmaslik"],
+        ["15", "cover oneself up", "ustini (ko'rpa bilan) o'rab yopmoq"],
+        ["16", "as well as I could", "qo'limdan kelganicha yaxshilab"],
+        ["17", "go back to sleep", "qaytadan uxlab qolmoq"],
+        ["18", "draught (n) [draft]", "yelvizak (oyna yoki eshik tirqishidan kirgan sovuq havo oqimi)"],
+        ["19", "locked from the inside", "ichkaridan qulflangan"],
+        ["20", "as I did so", "shunday qilganimda / shunday qilayotganimda"],
+        ["21", "remember + V-ing", "o'tmishda bajargan ishini eslamoq (remember locking)"],
+        ["22", "remember + to V1", "bajarilishi kerak bo'lgan ishni esda tutmoq (unutmaslik)"],
+        ["23", "must have + V3", "o'tmishda sodir bo'lganiga qat'iy ishonch (...-gan bo'lishi kerak)"],
+        ["24", "ask for the bill", "hisobni (chekni) so'ramoq"],
+        ["25", "had better + V1", "... qilgani ma'qul (maslahat)"],
+        ["26", "look forward to + V-ing", "intiqlik bilan kutmoq"],
+        ["27", "wallet (n)", "hamyon (erkaklar hamyoni)"],
+        ["28", "wish + Past Perfect (had V3)", "o'tmishdagi ish uchun afsuslanish (koshki ... qilgan bo'lsam edi)"],
+        ["29", "Good heavens!", "Yo tavba! / Xudoyim-ey! (hayratlanish undovi)"],
+        ["30", "make somebody + V1", "kimnidir biror ish qilishga majburlamoq"],
+        ["31", "wash up (phr v)", "ovqatdan so'ng idish-tovoqlarni yuvmoq"],
+        ["32", "glance (at / out of)", "bir lahza nazar tashlamoq, ko'z qiri bilan qaramoq"],
+        ["33", "glimpse (v / n)", "ko'zi tushib qolmoq (beixtiyor bir zum ko'rmoq)"],
+        ["34", "go on + V-ing", "qilayotgan ishini davom ettirmoq (went on working)"],
+        ["35", "custom (n)", "urf-odat, an'ana (jamiyatga xos)"],
+        ["36", "habit (n)", "odat (shaxsning o'ziga xos takroriy harakati)"],
+        ["37", "voyage vs journey", "voyage — dengiz/fazoviy safar; journey — quruqlikdagi uzoq yo'l"],
+        ["38", "tired enough to V1", "... qilish uchun yetarlicha charchagan"],
+        ["39", "surprised to see", "ko'rib hayron qolmoq"],
+        ["40", "suitcase (n)", "chemodan, safar jomadoni"],
+        ["41", "sort of man", "shunday toifadagi odam"],
+        ["42", "such + adj + plural noun + that", "shunday ...-ki (such good clothes that)"],
+        ["43", "in the middle of the night", "kechasi yarim tunda"],
+        ["44", "shine (shone, shone)", "nur sochmoq, charaqlamoq"],
+        ["45", "should have + V3", "o'tmishda qilish kerak edi (lekin qilinmadi — tanbeh/afsus)"]
+    ];
+
+    const synonymPairs = [
+        {
+            q: "1. Remember + to V1 VS Remember + V-ing (24-savol)",
+            m: "• <b>remember + to V1:</b> Oldinda qilinishi kerak bo'lgan vazifani esda tutmoq (<i>Remember to lock the door when you leave</i>).<br>• <b>remember + V-ing:</b> O'tmishda bajarib bo'lingan harakatni xotirada tiklamoq (<i>It took me a minute to <b>remember locking</b> the door myself</i> — eshikni o'zim qulflaganimni eslashim uchun 1-2 daqiqa ketdi)."
+        },
+        {
+            q: "2. Modal Verbs of Deduction in the Past: must have V3 (25 va 31-savollar)",
+            m: "• <b>25-savol:</b> Eshik ichkaridan qulflangan, xonada hech kim yo'q va deraza ochiq -> <i>my companion <b>must have jumped</b> through the window</i> (aniq derazadan sakragan bo'lishi kerak).<br>• <b>31-savol:</b> Cho'ntagida hamyoni yo'q -> <i>I <b>must have left</b> it in my other jacket</i> (uni boshqa kurtkamda qoldiribman)."
+        },
+        {
+            q: "3. Look forward to + V-ing & Present Perfect Continuous (29-savol)",
+            m: "• <i>for such a long time</i> iborasi uzoq vaqtdan beri davom etib kelayotgan jarayonni (<b>have been looking forward</b>) ko'rsatadi.<br>• <i>look forward to</i> iborasidagi <b>to</b> predlog bo'lgani uchun undan keyin fe'l <b>-ing (seeing)</b> shaklida keladi."
+        },
+        {
+            q: "4. Causative 'Make': Make + Object + Bare Infinitive (33-savol)",
+            m: "• Aniq nisbatda (Active voice) <b>make, let</b> fe'llaridan keyin <i>to</i> yuklamasisiz fe'l (<b>V1</b>) ishlatiladi: <i>they’ll make us <b>wash up</b></i>.<br>• Majhul nisbatda esa (Passive voice) <i>to</i> qaytariladi: <i>We were made <b>to wash up</b></i>."
+        },
+        {
+            q: "5. Leksik farqlar: Custom vs Habit (35-savol) & Glance vs Glimpse (34-savol)",
+            m: "• <b>Custom:</b> Butun bir xalq yoki mamlakatga xos an'ana (<i>It's the <b>custom</b> in this country...</i>).<br>• <b>Habit:</b> Alohida bir insonning odati (<i>biting nails is a bad habit</i>).<br>• <b>Glance:</b> Ataylab qisqa vaqt nazar tashlamoq va predlog bilan keladi (<i><b>glanced</b> out of the window</i>)."
+        }
+    ];
+
+    let currentPart = 0;
+    let studentName = "";
+    let timeRemaining = 35 * 60;
+    let timerInterval;
+    const totalQuestions = 35;
+
+    function buildUI() {
+        document.getElementById('q1-25-container').innerHTML = q1to25.map(q => `
+            <div class="q-card">
+                <p class="q-title">${q.text}</p>
+                <div class="options-grid">
+                    ${q.opts.map(opt => `
+                        <label class="option-label" id="lbl-q${q.id}-${opt[0]}">
+                            <input type="radio" name="q${q.id}" value="${opt[0]}">
+                            <span>${opt[1]}</span>
+                        </label>
+                    `).join('')}
+                </div>
+                <div class="explanation-box" id="exp-q${q.id}">${q.exp}</div>
+            </div>
+        `).join('');
+
+        document.getElementById('q26-35-container').innerHTML = q26to35.map(q => `
+            <div class="q-card">
+                <p class="q-title">${q.text}</p>
+                <div class="options-grid">
+                    ${q.opts.map(opt => `
+                        <label class="option-label" id="lbl-q${q.id}-${opt[0]}">
+                            <input type="radio" name="q${q.id}" value="${opt[0]}">
+                            <span>${opt[1]}</span>
+                        </label>
+                    `).join('')}
+                </div>
+                <div class="explanation-box" id="exp-q${q.id}">${q.exp}</div>
+            </div>
+        `).join('');
+
+        document.getElementById('vocabBody').innerHTML = vocabList.map(item => `
+            <tr>
+                <td><b>${item[0]}</b></td>
+                <td style="color:#0b5ed7; font-weight:bold;">${item[1]}</td>
+                <td>${item[2]}</td>
+            </tr>
+        `).join('');
+
+        document.getElementById('synonymsList').innerHTML = synonymPairs.map(pair => `
+            <div class="syn-card">
+                <div style="margin-bottom:6px;"><b>📌 ${pair.q}</b></div>
+                <div>${pair.m}</div>
+            </div>
+        `).join('');
+    }
+
+    buildUI();
+
+    function filterVocab() {
+        const filter = document.getElementById('vocabSearch').value.toLowerCase();
+        const rows = document.querySelectorAll('#vocabBody tr');
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
+            row.style.display = text.includes(filter) ? '' : 'none';
+        });
+    }
+
+    function startTest() {
+        studentName = document.getElementById('studentName').value.trim() || "O'quvchi";
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('test-screen').style.display = 'flex';
+        startTimer();
+    }
+
+    function startTimer() {
+        const display = document.getElementById('timer-display');
+        timerInterval = setInterval(() => {
+            timeRemaining--;
+            let m = Math.floor(timeRemaining / 60);
+            let s = timeRemaining % 60;
+            display.innerText = (m < 10 ? '0' + m : m) + ":" + (s < 10 ? '0' + s : s);
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                finishTest(true);
+            }
+        }, 1000);
+    }
+
+    function goToPart(index) {
+        currentPart = index;
+        document.querySelectorAll('.part-slide').forEach((el, i) => {
+            el.classList.toggle('active', i === index);
+        });
+        document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+            btn.classList.toggle('active', i === index);
+        });
+        document.getElementById('btn-prev').style.visibility = (currentPart === 0) ? 'hidden' : 'visible';
+        document.getElementById('btn-next').style.display = (currentPart === 2) ? 'none' : 'inline-block';
+    }
+
+    function changePart(step) {
+        let next = currentPart + step;
+        if (next >= 0 && next <= 2) goToPart(next);
+    }
+
+    function finishTest(isAuto = false) {
+        if (!isAuto && !confirm("Testni yakunlashni xohlaysizmi?")) return;
+        clearInterval(timerInterval);
+
+        let score = 0;
+        const allQ = [...q1to25, ...q26to35];
+
+        allQ.forEach(q => {
+            let selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+            let userVal = selected ? selected.value : "";
+
+            let correctLbl = document.getElementById(`lbl-q${q.id}-${q.ans}`);
+            if (correctLbl) correctLbl.classList.add('correct-field');
+
+            if (userVal === q.ans) {
+                score++;
+            } else if (userVal !== "") {
+                let wrongLbl = document.getElementById(`lbl-q${q.id}-${userVal}`);
+                if (wrongLbl) wrongLbl.classList.add('incorrect-field');
+            }
+
+            document.querySelectorAll(`input[name="q${q.id}"]`).forEach(inp => inp.disabled = true);
+            document.getElementById(`exp-q${q.id}`).style.display = 'block';
+        });
+
+        let percent = Math.round((score / totalQuestions) * 100);
+        document.getElementById('test-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'flex';
+
+        document.getElementById('score-val').innerText = score;
+        document.getElementById('res-student').innerText = studentName;
+        document.getElementById('res-percent').innerText = `${percent}%`;
+
+        let dateString = new Date().toLocaleDateString('uz-UZ') + " " + new Date().toLocaleTimeString('uz-UZ').slice(0,5);
+        let textMsg = `📖 CLOZE TEST & GRAMMAR (1-35) NATIJASI\nManba: ✈️ @meliboyevzblog\n\n👤 O'quvchi: ${studentName}\n✅ To'g'ri: ${score} / ${totalQuestions} (${percent}%)\n🕒 Sana: ${dateString}`;
+        document.getElementById('tg-link').href = `https://t.me/share/url?url=${encodeURIComponent(textMsg)}`;
+    }
+
+    function reviewAnswers() {
+        document.getElementById('result-screen').style.display = 'none';
+        document.getElementById('test-screen').style.display = 'flex';
+        document.getElementById('btn-submit').style.display = 'none';
+        document.getElementById('timer-display').innerText = "Tahlil rejimi";
+        goToPart(0);
+    }
+
+    // PAROLSIZ AVTO-TO'LDIRISH (Sarlavha ikki marta bosilganda)
+    function teacherAutoFill() {
+        document.getElementById('studentName').value = "O'qituvchi Rejimi";
+        startTest();
+        clearInterval(timerInterval);
+        [...q1to25, ...q26to35].forEach(q => {
+            let radio = document.querySelector(`input[name="q${q.id}"][value="${q.ans}"]`);
+            if (radio) radio.checked = true;
+        });
+    }
+</script>
+
+<script src="/pack.js" data-back="/#olympiad/prep" data-key="op-7" data-read="#score-val" data-total="35"></script>
+</body>
+</html>

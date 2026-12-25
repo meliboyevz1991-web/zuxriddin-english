@@ -659,3 +659,14 @@ html[data-theme=dark] .slogan strong{color:#5fe0a0}html[data-theme=dark] .slogan
 .help-ask{display:grid;gap:10px;margin-bottom:16px}.help-ask details{padding:0 20px;border-radius:18px;background:var(--panel);border:2px solid var(--stroke)}.help-ask summary{cursor:pointer;padding:14px 0;font-weight:650}.help-ask p{margin:0 0 16px;line-height:1.55;max-width:75ch}
 @media(max-width:1100px){.help-skills,.help-day ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.help>li{padding:84px 18px 18px}.help>li:before{left:18px}.help h2{font-size:20px}.help-skills{grid-template-columns:minmax(0,1fr)}}
+
+/* Olimpiada, SAT va test to'plamlari */
+.n-olympiad{--n:#a15c00}.n-sat{--n:#0e7490}
+.h-olympiad{--h1:#c9780a;--h2:#8a4300;--h3:#4f2300}.h-sat{--h1:#1488a8;--h2:#0b5570;--h3:#062f42}
+#main.k-olympiad{--k1:#8a4300;--k2:#e08a12}#main.k-sat{--k1:#0b5570;--k2:#1fa3c4}
+#main.k-olympiad .page-head{background:linear-gradient(110deg,var(--k1) 62%,var(--k2) 135%)}
+.pack-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.pack-grid .lesson-row{padding:11px 13px;min-width:0}.pack-grid .grow{min-width:0}.pack-grid .lesson-num .ico{width:20px;height:20px}
+.pack-boxes{display:grid;gap:10px;margin-top:14px}.pack-box{border-radius:20px;background:var(--panel);border:2px solid var(--stroke);padding:0 16px}.pack-box+.section-title{margin-top:26px}
+.pack-box summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 2px;list-style:none}.pack-box summary::-webkit-details-marker{display:none}.pack-box summary b{font:700 19px/1.25 var(--fun)}.pack-box summary b:before{content:'▸';display:inline-block;margin-right:9px;color:var(--primary);transition:transform .2s}.pack-box[open] summary b:before{transform:rotate(90deg)}.pack-box summary span{color:var(--sub);font-size:14px;text-align:right}.pack-box .pack-grid{padding-bottom:16px}
+.section-title+.note{margin:0 0 12px}
+.ml-tiles.pair.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}

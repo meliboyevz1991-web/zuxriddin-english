@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Antonio Stradivari – violin maker supreme</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:Arial,sans-serif;font-size:14px;color:#222;background:#fff;overflow:hidden}
+body{display:flex;flex-direction:column}
+#idScreen{position:fixed;inset:0;background:#f0f0ec;display:flex;align-items:center;justify-content:center;z-index:9000}
+.id-card{background:#fff;border-radius:6px;padding:40px 44px;box-shadow:0 8px 40px rgba(0,0,0,.18);width:380px;max-width:92vw;text-align:center}
+.logo-big{background:#c8102e;color:#fff;font-weight:900;font-size:28px;padding:6px 14px;letter-spacing:3px;display:inline-block;margin-bottom:22px}
+.id-card h2{font-size:17px;font-weight:700;margin-bottom:6px}
+.id-card p{font-size:13px;color:#666;margin-bottom:22px}
+.id-card input{width:100%;border:1.5px solid #ccc;border-radius:3px;padding:10px 14px;font-size:15px;outline:none;margin-bottom:6px;text-align:center;letter-spacing:1px}
+.id-card input:focus{border-color:#c8102e}
+.id-err{color:#c8102e;font-size:12px;min-height:16px;margin-bottom:10px}
+.id-card button{width:100%;background:#c8102e;color:#fff;border:none;padding:12px;font-size:15px;font-weight:700;cursor:pointer;border-radius:3px}
+.id-card button:hover{background:#a80e26}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:50px;border-bottom:2px solid #ddd;background:#fff;flex-shrink:0}
+.topbar-left{display:flex;align-items:center}
+.topbar-logo{background:#c8102e;color:#fff;font-weight:900;font-size:19px;padding:4px 9px;letter-spacing:2px}
+.tid{font-size:13px;color:#444;margin-left:12px;font-weight:600}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.timer{display:flex;align-items:center;gap:7px;border:1px solid #ccc;border-radius:3px;padding:5px 14px;font-size:15px;font-weight:700;color:#222;background:#f7f7f7}
+.timer svg{width:17px;height:17px}
+.submit-btn{background:#c8102e;color:#fff;border:none;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;border-radius:2px}
+.submit-btn:hover{background:#a80e26}
+.part-hdr{background:#f5f5f5;padding:10px 18px;border-bottom:1px solid #ccc;flex-shrink:0}
+.part-hdr strong{display:block;font-size:14px}
+.part-hdr span{font-size:13px;color:#555}
+.split{display:flex;flex:1;overflow:hidden}
+.left{width:52%;min-width:280px;overflow-y:auto;padding:26px 32px;line-height:1.78;font-size:14px;flex-shrink:0}
+.left h2{font-size:20px;font-weight:700;margin-bottom:6px;line-height:1.4;text-align:center}
+.subtitle{text-align:center;font-style:italic;margin-bottom:20px;color:#444}
+.left p{margin-bottom:12px;text-align:justify}
+.paragraph-block{margin:0 0 20px;scroll-margin-top:18px}
+.para-letter{font-size:20px;font-weight:700;margin-right:6px}
+.handle{width:9px;flex-shrink:0;background:#e0e0e0;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;display:flex;align-items:center;justify-content:center}
+.handle::after{content:'⋮';font-size:18px;color:#bbb;pointer-events:none}
+.handle:hover,.handle.active{background:#c8102e}
+.handle:hover::after,.handle.active::after{color:#fff}
+.right{flex:1;min-width:300px;overflow-y:auto;padding:22px 26px}
+.right h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.instr{font-size:13px;color:#333;line-height:1.55;margin-bottom:18px;padding:10px 14px;background:#fafaf8;border-left:3px solid #c8102e}
+.qblock{margin-bottom:14px;scroll-margin-top:20px}
+.match-row{display:grid;grid-template-columns:48px minmax(0,1fr) 96px;align-items:stretch;border:1px solid #c7c7c7;border-radius:4px;overflow:hidden;margin-bottom:9px;background:#fff}
+.match-row .qnum{min-height:58px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-right:1px solid #b9c2cc;font-weight:800}
+.match-row .person{padding:10px 12px;font-weight:600;line-height:1.45;display:flex;align-items:center}
+.q-select{font-size:14px;border:1.5px solid #ccc;border-radius:3px;padding:6px 8px;outline:none;cursor:pointer;background:#fff;align-self:center;margin:8px}
+.q-select:focus{border-color:#c8102e}
+.summary-box{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:2.15;margin-bottom:22px}
+.summary-box h4{font-size:15px;font-weight:800;text-align:center;margin-bottom:12px}
+.word-input{width:150px;border:1.5px solid #ccc;border-radius:3px;padding:4px 8px;outline:none;font-size:14px;text-align:center;background:#fff;margin:0 6px;vertical-align:middle}
+.word-input:focus{border-color:#c8102e}
+.inline-qnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid #888;border-radius:2px;font-size:12px;font-weight:700;vertical-align:middle;margin:0 4px}
+.multi-card{border:1px solid #c7c7c7;border-radius:4px;background:#fff;margin-bottom:22px;overflow:hidden;scroll-margin-top:20px}
+.multi-title{padding:12px 14px;background:#fafafa;border-bottom:1px solid #e1e1e1;font-weight:700;line-height:1.45}
+.multi-options{padding:8px 10px 10px}
+.multi-option{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:0;margin:7px 0;padding:9px 11px;border:1px solid #c7c7c7;border-radius:3px;background:#fff;cursor:pointer;transition:.12s;font-size:13px;line-height:1.45;user-select:none}
+.multi-option:hover{border-color:#888;background:#f7f7f7}
+.multi-option .letter{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border:1.5px solid #999;border-radius:2px;background:#fff;font-weight:800}
+.multi-option.selected{border-color:#c8102e;background:#fff4f4;box-shadow:0 0 0 1px rgba(200,16,46,.08)}
+.multi-option.selected .letter{border-color:#c8102e;color:#c8102e}
+.multi-note{font-size:11px;color:#666;padding:0 14px 12px}
+.bot{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-top:1px solid #ccc;background:#fff;flex-shrink:0}
+.bot-left{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.plabel{font-size:13px;font-weight:700;color:#333;margin-right:6px}
+.dot{width:28px;height:28px;border:1.5px solid #aaa;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;cursor:pointer;border-radius:2px;color:#555;background:#fff;transition:all .15s}
+.dot:hover{background:#f0f0f0;border-color:#888}
+.dot.ans{background:#555;color:#fff;border-color:#555}
+.dot.cur{border:2.5px solid #c8102e!important;color:#c8102e!important;background:#fff!important}
+.navbtns{display:flex;gap:8px}
+.nav{width:44px;height:38px;background:#555;color:#fff;border:none;font-size:20px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.nav:hover{background:#333} .nav:disabled{background:#ccc;cursor:not-allowed}
+.hl-yellow{background:#fff176;border-radius:2px}
+.hl-note{background:#b3e5fc;border-radius:2px;position:relative}
+.hl-note::after{content:attr(data-note);display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:#333;color:#fff;font-size:12px;line-height:1.45;padding:6px 10px;border-radius:4px;white-space:pre-wrap;max-width:240px;z-index:600;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.hl-note:hover::after{display:block}
+.ctx-menu{position:fixed;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:8999;min-width:140px;overflow:hidden;display:none}
+.ctx-menu.show{display:block}
+.ctx-item{padding:10px 16px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:9px;user-select:none}
+.ctx-item:hover{background:#f5f5f5} .ctx-sep{height:1px;background:#eee}
+.note-dialog{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9500;display:none;align-items:center;justify-content:center}
+.note-dialog.show{display:flex}
+.note-box{background:#fff;border-radius:4px;padding:22px 24px;width:340px;max-width:92vw;box-shadow:0 8px 32px rgba(0,0,0,.22)}
+.note-box h4{font-size:14px;font-weight:700;margin-bottom:10px}
+.note-box textarea{width:100%;height:90px;border:1px solid #ccc;border-radius:3px;padding:8px;font-size:13px;font-family:Arial,sans-serif;resize:none;outline:none}
+.note-btns{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.note-btns button{padding:7px 18px;border:none;border-radius:2px;font-size:13px;cursor:pointer;font-weight:600}
+.note-save{background:#c8102e;color:#fff} .note-cancel{background:#eee;color:#333}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:7000;align-items:center;justify-content:center}
+.overlay.on{display:flex}
+.revbox{background:#fff;border-radius:4px;padding:28px 32px;max-width:760px;width:93%;max-height:86vh;overflow-y:auto}
+.revbox h2{font-size:18px;font-weight:700;color:#c8102e;margin-bottom:18px}
+.scorecard{background:#f9f9f6;border:1px solid #ccc;padding:16px 20px;border-radius:3px;margin-bottom:20px}
+.band{font-size:44px;font-weight:900;color:#c8102e}
+.ritem{margin-bottom:12px;padding:10px 14px;border:1px solid #e0e0e0;border-radius:3px;font-size:13px}
+.ritem .rlabel{font-size:11px;font-weight:700;text-transform:uppercase;color:#999;margin-bottom:4px}
+.ok-lbl{color:#28a745;font-weight:700} .bad-lbl{color:#c8102e;font-weight:700}
+.explain-box{margin-top:9px;padding:10px 12px;background:#f7f9fb;border-left:3px solid #1d3557;border-radius:2px;line-height:1.55;color:#333}
+.explain-box b{color:#1d3557} .evidence{margin-top:6px;color:#555;font-style:italic}
+.close-btn{background:#c8102e;color:#fff;border:none;padding:10px 28px;font-size:14px;cursor:pointer;border-radius:2px;margin-top:16px;font-weight:700}
+@media(max-width:760px){
+.topbar{padding:0 8px} .tid{display:none} .topbar-right{gap:6px} .timer{padding:5px 8px} .submit-btn{padding:8px 10px}
+.split{display:block;overflow-y:auto} .left,.right{width:100%!important;min-width:0!important;overflow:visible;padding:18px} .handle{display:none}
+.bot{padding:7px 8px} .dot{width:24px;height:24px;font-size:9px} .match-row{grid-template-columns:42px minmax(0,1fr) 88px}
+}
+
+
+/* Passage 3 additions, matched to the original IELTS style */
+.mcq-card{border:1px solid #c7c7c7;border-radius:4px;background:#fff;margin-bottom:18px;overflow:hidden;scroll-margin-top:20px}
+.mcq-title{padding:11px 14px;background:#fafafa;border-bottom:1px solid #e1e1e1;font-weight:700;line-height:1.45}
+.mcq-options{padding:8px 10px 10px}
+.mcq-option{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;margin:7px 0;padding:9px 11px;border:1px solid #c7c7c7;border-radius:3px;background:#fff;cursor:pointer;transition:.12s;font-size:13px;line-height:1.45;user-select:none}
+.mcq-option:hover{border-color:#888;background:#f7f7f7}
+.mcq-option input{position:absolute;opacity:0;pointer-events:none}
+.mcq-option .letter{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border:1.5px solid #999;border-radius:2px;background:#fff;font-weight:800}
+.mcq-option.selected{border-color:#c8102e;background:#fff4f4;box-shadow:0 0 0 1px rgba(200,16,46,.08)}
+.mcq-option.selected .letter{border-color:#c8102e;color:#c8102e}
+.section-title{font-size:15px;font-weight:800;margin:26px 0 8px}
+.info-row{display:grid;grid-template-columns:48px minmax(0,1fr) 96px;align-items:stretch;border:1px solid #c7c7c7;border-radius:4px;overflow:hidden;margin-bottom:9px;background:#fff;scroll-margin-top:20px}
+.info-row .qnum{min-height:58px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-right:1px solid #b9c2cc;font-weight:800}
+.info-row .person{padding:10px 12px;line-height:1.45;display:flex;align-items:center}
+.note-section{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:2.05;margin-bottom:22px}
+.note-line{margin:9px 0;scroll-margin-top:20px}
+.note-line .word-input{width:150px}
+@media(max-width:720px){.info-row{grid-template-columns:42px minmax(0,1fr) 88px}.q-select{margin:6px;padding:5px}.mcq-option{grid-template-columns:32px minmax(0,1fr)}}
+
+/* Taste-buds passage additions */
+.word-bank{border:1px solid #c7c7c7;background:#fafafa;border-radius:4px;margin:0 0 18px;overflow:hidden}
+.word-bank-title{font-weight:800;text-align:center;padding:10px 12px;border-bottom:1px solid #ddd;background:#f5f5f5}
+.word-bank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.word-bank-item{padding:8px 12px;border-right:1px solid #e2e2e2;border-bottom:1px solid #e2e2e2;font-size:13px}
+.summary-line{margin:8px 0;line-height:2.15;scroll-margin-top:20px}
+.summary-line .q-select{display:inline-block;min-width:70px;margin:0 5px;padding:4px 7px;vertical-align:middle}
+@media(max-width:760px){.word-bank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.inline-answer{display:inline-flex;align-items:center;white-space:nowrap;vertical-align:middle;max-width:100%}
+.inline-answer .word-input{width:145px;max-width:calc(100vw - 85px)}
+
+/* Shadow Puppet questions: matching user-supplied layout, original theme unchanged */
+.tf-question{padding:10px 4px 14px;border-bottom:1px solid #ececec;scroll-margin-top:15px}
+.tf-stem{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;font-weight:500;line-height:1.6}
+.tf-stem>.inline-qnum{flex:0 0 auto;margin-top:1px}
+.tf-choices{display:flex;flex-direction:column;gap:4px;margin:6px 0 0 34px}
+.tf-choice{display:flex;align-items:center;gap:9px;max-width:220px;padding:7px 9px;border:1px solid transparent;border-radius:3px;cursor:pointer;font-size:13px}
+.tf-choice:hover{background:#f7f7f7;border-color:#dedede}
+.tf-choice.selected{background:#fff1f3;border-color:#db7b8a}
+.tf-choice input{accent-color:#c8102e;width:16px;height:16px;cursor:pointer;margin:0}
+.flow-title{font-size:14px;font-weight:800;margin:12px 0 14px}
+.shadow-flow{max-width:560px;margin:0 auto 18px;display:flex;flex-direction:column;align-items:stretch}
+.flow-box{border:1px solid #c9c9c9;border-radius:2px;padding:16px 10px;text-align:center;background:#fff;line-height:2.1;font-size:13px}
+.flow-arrow{height:32px;line-height:32px;text-align:center;font-size:28px;color:#555}
+.flow-inline{gap:4px;white-space:nowrap;vertical-align:middle}
+.flow-inline .word-input{width:105px;max-width:30vw;padding:4px 5px}
+.shadow-notes{line-height:2.1}
+.shadow-notes p{margin:8px 0}
+.shadow-notes .word-input{width:125px;max-width:35vw}
+@media(max-width:760px){.shadow-flow{max-width:100%}.flow-box{padding:13px 7px}.tf-choices{margin-left:24px}.shadow-notes .word-input{width:105px}}
+
+/* New note list only. Original IELTS layout and behaviour are preserved. */
+.stradivari-notes{line-height:1.95}
+.stradivari-notes h4{margin-bottom:6px}
+.stradivari-notes .notes-subtitle{font-size:13.5px;font-weight:800;margin:14px 0 6px}
+.stradivari-notes ul{padding-left:24px;margin:0 0 12px}
+.stradivari-notes li{padding:3px 0;font-size:13.5px;line-height:2}
+.stradivari-notes .word-input{width:126px;max-width:35vw;font-size:13.5px}
+@media(max-width:720px){.stradivari-notes ul{padding-left:18px}.stradivari-notes .word-input{width:105px}}
+
+.topbar{height:auto;min-height:64px;padding:9px 18px;gap:10px;flex-wrap:wrap}.ea-brand{line-height:1.35;color:#163b59;font-size:16px;font-weight:800}.ea-brand a{display:block;color:#176b9c;font-size:12px;font-weight:600;text-decoration:none}.topbar-right{flex-wrap:wrap}.ea-btn{border:1px solid #b5c9d7;background:#f2f8fc;color:#163b59;padding:8px 12px;border-radius:4px;font-weight:700;cursor:pointer}.ea-tip{color:#546575;font-size:12px;margin-left:8px}.ea-modal{position:fixed;inset:0;display:none;z-index:9800;background:#172c4499;align-items:center;justify-content:center;padding:12px}.ea-modal.on{display:flex}.ea-panel{width:min(760px,100%);max-height:90vh;overflow:auto;background:white;border-radius:10px;padding:20px}.ea-head{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:-20px;background:white;padding:12px 0;border-bottom:1px solid #dbe4ec}.ea-head h2{font-size:20px;color:#163b59}.ea-panel h3{margin:18px 0 8px;color:#163b59}.ea-vocab{padding:10px 0;border-bottom:1px solid #e4e9ee;display:grid;grid-template-columns:1fr auto;gap:5px 12px;line-height:1.5}.ea-vocab strong{color:#163b59}.ea-uz{grid-column:1/-1;background:#eff6f9;padding:7px 10px;border-radius:4px;color:#17495c}.ea-uz[hidden]{display:none}.ea-vocab button{align-self:start;grid-column:2;grid-row:1/3}.ea-caption{margin:10px 0;color:#596774;line-height:1.5}.ea-time-low{color:#c8102e!important}.ea-mobile{display:none}.hl-yellow{background:#fff176!important}.ea-brand{white-space:normal}.multi-option{user-select:text!important}#ctxMenu{max-width:95vw}.ea-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:760px){.topbar{padding:7px 10px;gap:6px}.ea-brand{font-size:14px}.topbar-right{width:100%;justify-content:space-between}.ea-btn,.submit-btn{padding:7px 9px;font-size:12px}.ea-tip{display:none}.ea-mobile{display:inline}.ea-panel{padding:14px}.ea-head{top:-14px}.part-hdr{padding:7px 10px}.revbox{padding:18px}.word-input{max-width:42vw}.bot-left{gap:3px}}
+</style>
+<style>
+/* V56 · review studio */
+.ea-modal{z-index:10000!important;padding:10px!important;background:#0b1e36bd!important}.ea-panel{width:min(1480px,100%)!important;max-height:96vh!important;padding:0!important;border-radius:18px!important;background:#f3f6f9!important;color:#172d43!important;box-shadow:0 24px 80px #08192c60}.ea-head{top:0!important;padding:17px 24px!important;background:#112b44!important;color:white!important;z-index:5;flex-wrap:wrap;border:none!important}.ea-head h2{color:white!important;font-size:clamp(18px,2vw,26px)!important;margin:0!important}.ea-head .ea-btn{background:#ffffff18;color:#fff;border-color:#ffffff55}.v56-body{padding:18px 24px 24px}.v56-score{font-weight:750;color:#116a67;margin:0 0 10px;line-height:1.5}.v56-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.v56-tabs button{padding:11px 15px;border:1px solid #b9ccdb;border-radius:9px;background:#fff;font-weight:750;color:#1a405b;cursor:pointer}.v56-tabs button[aria-selected=true]{background:#087b77;color:white;border-color:#087b77}.v56-ex-card{background:white;border:1px solid #d5e1ea;border-radius:14px;padding:18px;margin-bottom:13px;line-height:1.6}.v56-ex-card h3{margin:0 0 8px!important;font-size:16px;color:#122e46!important}.v56-answer{display:inline-block;background:#e6f5ed;color:#156747;padding:6px 10px;font-weight:800;border-radius:7px;margin:4px 0 12px}.v56-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 12px}.v56-pair>div{padding:12px;border-radius:9px;background:#edf3fb;min-width:0;overflow-wrap:anywhere}.v56-pair>div+div{background:#e8f6f2}.v56-kicker{display:block;text-transform:uppercase;font-size:10px;font-weight:850;color:#536a7e;letter-spacing:.07em;margin-bottom:5px}.v56-evidence{margin:10px 0;padding:13px 15px;border-left:3px solid #087b77;background:#f1f7f7;line-height:1.65}.v56-evidence mark,.v56-paragraph mark{background:#ffeb9c;color:#152a3a;font-weight:700}.v56-ex-card p{margin:8px 0}.v56-ex-card details{margin-top:9px;color:#466075}.v56-ex-card summary{cursor:pointer;font-weight:750}.v56-paragraph{padding:10px 0;color:#263d4a}.v56-words{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.v56-words .ea-vocab{padding:13px!important;background:white;border:1px solid #d5e1ea;border-radius:10px;min-height:87px;align-content:start;overflow-wrap:anywhere}.v56-words .ea-vocab strong{font-size:15px}.v56-words .ea-vocab button{font-size:12px;padding:5px 8px}.v56-wordno{font-size:11px;color:#64798c;margin-right:7px}.v56-filter{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.v56-filter input{flex:1;min-width:160px;padding:10px;border:1px solid #b9ccdb;border-radius:8px;font:inherit}.v56-words [hidden],.v56-body [hidden]{display:none!important}.v56-locked:disabled{opacity:.55;cursor:not-allowed}.v56-done{font-size:12px;font-weight:700;color:#087b77}.v56-link{display:inline-block;padding:10px 15px;border-radius:8px;background:#087b77;color:white;border:0;font-weight:800;cursor:pointer;margin:8px 0}.v56-help{color:#53697d;font-size:13px;line-height:1.6}.v56-para-number{font-size:11px;letter-spacing:.04em;color:#526a7f;display:inline-block;margin-right:5px}.v56-pair b{font-size:15px}.v56-body button:focus-visible{outline:3px solid #e8ba63;outline-offset:2px}@media(max-width:900px){.v56-words{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.v56-body{padding:12px}.ea-head{padding:12px!important}.v56-words,.v56-pair{grid-template-columns:1fr}.v56-ex-card{padding:12px}.v56-tabs button{font-size:13px}.ea-panel{border-radius:10px!important}}
+</style></head>
+<body>
+<div class="topbar">
+<div class="topbar-left"><div class="ea-brand">English Academy | Zuxriddin<a href="https://t.me/englishzuxriddin" rel="noopener" target="_blank">🔗 @englishzuxriddin</a></div></div>
+<div class="topbar-right"><button class="ea-btn" id="eaHighlight" onclick="eaHighlight()" title="Select text, then click Highlight">🖊 Highlight</button><button class="ea-btn" onclick="openVocabulary()">Explanation</button>
+<div class="timer" id="timerBox"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span id="timerTxt">20:00</span></div>
+<button class="submit-btn" onclick="openReview()">Finish / Yakunlash</button>
+</div>
+</div>
+<div class="part-hdr"><strong>Reading Passage 1</strong><span>You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 below.</span><span class="ea-tip">Select text to highlight or add a note.</span></div>
+<div class="split" id="splitWrap">
+<div class="left" id="passagePane">
+<h2>Antonio Stradivari – violin maker supreme</h2>
+<div class="paragraph-block" id="paragraph-1"><p><span aria-label="Paragraph 1" class="v56-para-number">¶1</span>From the 1670s onwards, the violin maker Antonio Stradivari (1644-1737) successfully applied his inspired vision and enormous attention to detail to the artistic and commercial challenges of running an international high-art workshop from his base of operations in Cremona, Italy. The challenges of responding to the demands of the musical elite in Europe at the time would have been substantial, with all of the associated problems of transportation, communication, currency exchange, acquiring materials and sustaining a productive workshop at a high technical level.</p></div>
+<div class="paragraph-block" id="paragraph-2"><p><span aria-label="Paragraph 2" class="v56-para-number">¶2</span>But Stradivari was clearly capable of meeting these demands and his violins became the dominant force in string-instrument building in Europe from 1700 to his death in 1737. Somewhat lower production levels from the Stradivari workshop after 1727 left a gap in Cremona that was filled in the main by the Italian violin maker Bartolomeo Giuseppe Guarneri (1698-1744). Nonetheless, in most years, both in terms of quantity and the quality of material and finished product, the output from the Stradivari workshop exceeded that of all the other instrument makers in Cremona combined.</p></div>
+<div class="paragraph-block" id="paragraph-3"><p><span aria-label="Paragraph 3" class="v56-para-number">¶3</span>Production from the Stradivari workshop began to accelerate toward a historical high point after 1700. Between 1709 and 1717 or so, the workshop mainly produced instruments based on Stradivari's most celebrated models. Exceptional levels of craftsmanship were combined with an extraordinary consistency of production. The year 1715, when the Lipinski model of Stradivari was built, is considered by many to be the height of classical stringed instrument making. Between 1714 and 1716, the workshop was producing an astonishing 16 instruments or more annually, using the finest materials available anywhere and designed along the boldest patterns ever conceived of for stringed instruments. The instruments represented a fusion of a bold idea with unprecedented focus on materials and finishes.</p></div>
+<div class="paragraph-block" id="paragraph-4"><p><span aria-label="Paragraph 4" class="v56-para-number">¶4</span>The origins of the Stradivari approach to production are not always readily apparent: that Stradivari would have encountered the earlier violin forms of the Amati and Rugeri families in Cremona is to be expected, and the influence of traditional Cremonese methods is in evidence even in his earliest works. That Stradivari may have encountered other instruments, and how they may have influenced future designs, is largely a matter of speculation.</p></div>
+<div class="paragraph-block" id="paragraph-5"><p><span aria-label="Paragraph 5" class="v56-para-number">¶5</span>Whether by direct influence or his own inventiveness, in the 1690s Stradivari experimented with improvements to the forms with which he began his career. In particular, he began experimenting with a longer form than that of contemporary makers in Cremona. This may have been informed by the larger instruments produced by instrument makers from the Brescian region of Italy, such as Giovanni Paolo Maggini (c.1580-c.1630), which were already considered antiques in Stradivari's day. Functionally, Stradivari's so-called Long Pattern instruments from this period recall some of the deeper sound produced by the Brescian models.</p></div>
+<div class="paragraph-block" id="paragraph-6"><p><span aria-label="Paragraph 6" class="v56-para-number">¶6</span>No historical record indicating Stradivari's awareness of older forms has come to light, so we can only guess at what may have directly influenced the development of his designs. Whatever the influences were, he discarded the Long Pattern model in 1699, but a decade later returned to forms of larger dimensions.</p></div>
+<div class="paragraph-block" id="paragraph-7"><p>The larger violins that began to appear around 1709 are of similar length to the Long Pattern instruments but were generally broader throughout, creating an unprecedented amount of airspace within the violin. The arching on the fronts and backs of these violins produced some of the greatest violins ever created.</p></div>
+<div class="paragraph-block" id="paragraph-8"><p><span aria-label="Paragraph 8" class="v56-para-number">¶8</span>Stradivari was substantially ahead of his time with his creations. The large performance venues that are the norm today were unheard of in the 1700s, and the power and brilliance of his mature instruments explain the presence of the solo violin in a modern, 3,000-seat concert hall. One can only wonder what course music performance might have taken had his violins never been invented. In the decades and centuries after they were built, as concerts took place in increasingly large public venues, Stradivari's violins, like the Lipinski and its close cousins, the Hochstein and the Cremonese, helped make music available to a broader class of citizens beyond just the aristocracy.</p></div>
+<div class="paragraph-block" id="paragraph-9"><p><span aria-label="Paragraph 9" class="v56-para-number">¶9</span>Stradivari instruments have proven demonstrably superior to all attempts at replication: although it has been some 300 years since their creation, Stradivari instruments remain in use in modern concert halls as the choice of contemporary artists, to the benefit of audiences. For this reason, Stradivari instruments are unique among art objects and there is no craftsman more worthy of the unchallenged reputation that Antonio Stradivari enjoys.</p></div>
+</div>
+<div class="handle" id="dragHandle"></div>
+<div class="right" id="qPane">
+<h3>Questions 1–7</h3>
+<div class="instr">Do the following statements agree with the information given in Reading Passage 1?<br/>Choose <b>TRUE</b> if the statement agrees with the information, <b>FALSE</b> if the statement contradicts it, or <b>NOT GIVEN</b> if there is no information on this.</div>
+<div class="tf-question qblock" id="qb-1"><div class="tf-stem"><span class="inline-qnum">1</span><span>Stradivari was a good businessman as well as a craftsman.</span></div><div class="tf-choices"><label class="tf-choice"><input class="tf-radio" data-q="q1" name="q1" type="radio" value="TRUE"/><span>TRUE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q1" name="q1" type="radio" value="FALSE"/><span>FALSE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q1" name="q1" type="radio" value="NOT GIVEN"/><span>NOT GIVEN</span></label></div></div>
+<div class="tf-question qblock" id="qb-2"><div class="tf-stem"><span class="inline-qnum">2</span><span>The majority of the musical elite wanted the same model of violin.</span></div><div class="tf-choices"><label class="tf-choice"><input class="tf-radio" data-q="q2" name="q2" type="radio" value="TRUE"/><span>TRUE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q2" name="q2" type="radio" value="FALSE"/><span>FALSE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q2" name="q2" type="radio" value="NOT GIVEN"/><span>NOT GIVEN</span></label></div></div>
+<div class="tf-question qblock" id="qb-3"><div class="tf-stem"><span class="inline-qnum">3</span><span>Stradivari produced fewer violins between 1727 and his death in 1737.</span></div><div class="tf-choices"><label class="tf-choice"><input class="tf-radio" data-q="q3" name="q3" type="radio" value="TRUE"/><span>TRUE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q3" name="q3" type="radio" value="FALSE"/><span>FALSE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q3" name="q3" type="radio" value="NOT GIVEN"/><span>NOT GIVEN</span></label></div></div>
+<div class="tf-question qblock" id="qb-4"><div class="tf-stem"><span class="inline-qnum">4</span><span>Bartolomeo Giuseppe Guarneri attempted to use Stradivari's ideas.</span></div><div class="tf-choices"><label class="tf-choice"><input class="tf-radio" data-q="q4" name="q4" type="radio" value="TRUE"/><span>TRUE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q4" name="q4" type="radio" value="FALSE"/><span>FALSE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q4" name="q4" type="radio" value="NOT GIVEN"/><span>NOT GIVEN</span></label></div></div>
+<div class="tf-question qblock" id="qb-5"><div class="tf-stem"><span class="inline-qnum">5</span><span>Other violin companies in Cremona consistently produced violins in greater quantity than the Stradivari workshop.</span></div><div class="tf-choices"><label class="tf-choice"><input class="tf-radio" data-q="q5" name="q5" type="radio" value="TRUE"/><span>TRUE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q5" name="q5" type="radio" value="FALSE"/><span>FALSE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q5" name="q5" type="radio" value="NOT GIVEN"/><span>NOT GIVEN</span></label></div></div>
+<div class="tf-question qblock" id="qb-6"><div class="tf-stem"><span class="inline-qnum">6</span><span>Between 1709 and 1717, the Stradivari workshop focused on a few very famous designs.</span></div><div class="tf-choices"><label class="tf-choice"><input class="tf-radio" data-q="q6" name="q6" type="radio" value="TRUE"/><span>TRUE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q6" name="q6" type="radio" value="FALSE"/><span>FALSE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q6" name="q6" type="radio" value="NOT GIVEN"/><span>NOT GIVEN</span></label></div></div>
+<div class="tf-question qblock" id="qb-7"><div class="tf-stem"><span class="inline-qnum">7</span><span>It's likely that Stradivari came across the violins made by the Amati and Rugeri families.</span></div><div class="tf-choices"><label class="tf-choice"><input class="tf-radio" data-q="q7" name="q7" type="radio" value="TRUE"/><span>TRUE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q7" name="q7" type="radio" value="FALSE"/><span>FALSE</span></label><label class="tf-choice"><input class="tf-radio" data-q="q7" name="q7" type="radio" value="NOT GIVEN"/><span>NOT GIVEN</span></label></div></div>
+<h3 style="margin-top:26px">Questions 8–13</h3>
+<div class="instr">Complete the notes below.<br/>Write <b>ONE WORD AND/OR A NUMBER</b> from the passage for each answer.</div>
+<div class="summary-box stradivari-notes">
+<h4>Italian violin makers</h4>
+<p class="notes-subtitle">Influences and experiments</p>
+<ul>
+<li>certain influences in the 1690s led to Stradivari making <span class="inline-qnum" id="qb-8">8</span><input aria-label="Question 8" autocomplete="off" class="word-input answer-input" data-q="q8" type="text"/> designs to his initial violins.</li>
+<li>large violins from Brescia were thought to be <span class="inline-qnum" id="qb-9">9</span><input aria-label="Question 9" autocomplete="off" class="word-input answer-input" data-q="q9" type="text"/></li>
+<li>the sound produced by the Brescian violins was <span class="inline-qnum" id="qb-10">10</span><input aria-label="Question 10" autocomplete="off" class="word-input answer-input" data-q="q10" type="text"/> than that of other violins</li>
+<li>Stradivari stopped making Long Pattern instruments sometime during <span class="inline-qnum" id="qb-11">11</span><input aria-label="Question 11" autocomplete="off" class="word-input answer-input" data-q="q11" type="text"/></li>
+<li>the large violins produced after 1709 had more airspace than ever before</li>
+</ul>
+<p class="notes-subtitle">Ahead of his time</p>
+<ul>
+<li>Stradivari made <span class="inline-qnum" id="qb-12">12</span><input aria-label="Question 12" autocomplete="off" class="word-input answer-input" data-q="q12" type="text"/> violin performances in large concert halls possible</li>
+<li>Stradivari’s work means that audiences today are not limited to the aristocracy.</li>
+<li>no other craftsman has managed to equal the <span class="inline-qnum" id="qb-13">13</span><input aria-label="Question 13" autocomplete="off" class="word-input answer-input" data-q="q13" type="text"/> that Stradivari has gained.</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="bot"><div class="bot-left" id="dotsBar"></div><div class="navbtns"><button class="nav" id="btnPrev" onclick="navQ(-1)">←</button><button class="nav" id="btnNext" onclick="navQ(1)">→</button></div></div>
+<div class="ctx-menu" id="ctxMenu">
+<div class="ctx-item" id="ctxHL" onclick="doHighlight()">🖊  Highlight</div>
+<div class="ctx-sep" id="ctxSep1"></div>
+<div class="ctx-item" id="ctxNote" onclick="openNoteDialog()">📝  Note</div>
+<div class="ctx-sep" id="ctxSep2" style="display:none"></div>
+<div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑  Clear</div>
+</div>
+<div class="note-dialog" id="noteDialog"><div class="note-box"><h4>📝 Add Note</h4><textarea id="noteText" placeholder="Type your note here…"></textarea><div class="note-btns"><button class="note-cancel" onclick="closeNote()">Cancel</button><button class="note-save" onclick="saveNote()">Save Note</button></div></div></div>
+<div class="overlay" id="overlay"><div class="revbox"><h2>📋 Test Results</h2><div class="scorecard" id="scoreCard"></div><div id="revItems"></div><button class="close-btn" onclick="closeReview()">✕ Close</button></div></div>
+<div aria-label="Vocabulary explanation" class="ea-modal" id="eaVocab" role="dialog"><div class="ea-panel"><div class="ea-head"><div><span class="v56-kicker" style="color:#b9d6e4">ZUXRIDDIN ACADEMY · GRADE 10 · IELTS REVIEW</span><h2>Explanation &amp; Vocabulary</h2></div><button class="ea-btn" onclick="closeVocabulary()">✕ Close / Results</button></div><div class="v56-body"><p class="v56-score" id="v56Score"></p><p class="ea-caption">Antonio Stradivari – violin maker supreme · 50 ta matndan olingan so‘z va ibora · 13 ta savol tahlili</p><div class="v56-tabs" role="tablist"><button aria-selected="true" data-v56-tab="analysis" role="tab" type="button">Answer analysis (13)</button><button aria-selected="false" data-v56-tab="words" role="tab" type="button">Vocabulary (50)</button></div><section id="v56Analysis"><p class="v56-help">Har bir savolda kalit ibora, matndagi muqobil yoki qarama-qarshi ifoda, dalil va uni topish usuli berilgan. NOT GIVEN da yaqin mavzudagi jumla javobning isboti sifatida emas, qidiruv yo‘nalishi sifatida ko‘rsatiladi.</p><article class="v56-ex-card" data-question="q1"><h3>Question 1 · Stradivari was a good businessman as well as a craftsman.</h3><span class="v56-answer">Correct answer: TRUE</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>good businessman and craftsman</b></div><div><span class="v56-kicker">Equivalent wording — tasdiqlovchi dalil</span><b>artistic and commercial challenges</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 1</span>From the 1670s onwards, the violin maker Antonio Stradivari (1644-1737) successfully applied his inspired vision and enormous attention to detail to the <mark>artistic and commercial challenges</mark> of running an international high-art workshop from his base of operations in Cremona, Italy.</div><p><b>Izoh / Explanation:</b> The passage describes both the artistic and commercial challenges which Stradivari successfully met.</p><p><b>Qanday topamiz?</b> Savoldagi kalit fikrni matndagi boshqa shaklda aytilgan mazmun bilan bog‘lang. Belgilangan ibora ayni fikrni tasdiqlaydi.</p><details><summary>To‘liq xatboshi 1 · Full paragraph</summary><div class="v56-paragraph">From the 1670s onwards, the violin maker Antonio Stradivari (1644-1737) successfully applied his inspired vision and enormous attention to detail to the <mark>artistic and commercial challenges</mark> of running an international high-art workshop from his base of operations in Cremona, Italy. The challenges of responding to the demands of the musical elite in Europe at the time would have been substantial, with all of the associated problems of transportation, communication, currency exchange, acquiring materials and sustaining a productive workshop at a high technical level.</div></details></article><article class="v56-ex-card" data-question="q2"><h3>Question 2 · The majority of the musical elite wanted the same model of violin.</h3><span class="v56-answer">Correct answer: NOT GIVEN</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>majority wanted same model</b></div><div><span class="v56-kicker">Related wording — dalil yetarli emas</span><b>demands of the musical elite</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 1</span>The challenges of responding to the <mark>demands of the musical elite</mark> in Europe at the time would have been substantial, with all of the associated problems of transportation, communication, currency exchange, acquiring materials and sustaining a productive workshop at a high technical level.</div><p><b>Izoh / Explanation:</b> The passage does not say that the majority of the musical elite preferred the same model of violin.</p><p><b>Qanday topamiz?</b> Avval savoldagi kalit fikrga tegishli xatboshini toping. Belgilangan ibora mavzuga yaqin, lekin savoldagi qo‘shimcha da’voni tasdiqlamaydi ham, rad etmaydi ham. Matnda dalil bo‘lmasa, taxmin qilmang.</p><details><summary>To‘liq xatboshi 1 · Full paragraph</summary><div class="v56-paragraph">From the 1670s onwards, the violin maker Antonio Stradivari (1644-1737) successfully applied his inspired vision and enormous attention to detail to the artistic and commercial challenges of running an international high-art workshop from his base of operations in Cremona, Italy. The challenges of responding to the <mark>demands of the musical elite</mark> in Europe at the time would have been substantial, with all of the associated problems of transportation, communication, currency exchange, acquiring materials and sustaining a productive workshop at a high technical level.</div></details></article><article class="v56-ex-card" data-question="q3"><h3>Question 3 · Stradivari produced fewer violins between 1727 and his death in 1737.</h3><span class="v56-answer">Correct answer: TRUE</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>produced fewer</b></div><div><span class="v56-kicker">Equivalent wording — tasdiqlovchi dalil</span><b>lower production levels</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 2</span>Somewhat <mark>lower production levels</mark> from the Stradivari workshop after 1727 left a gap in Cremona that was filled in the main by the Italian violin maker Bartolomeo Giuseppe Guarneri (1698-1744).</div><p><b>Izoh / Explanation:</b> The passage states that production levels were lower after 1727.</p><p><b>Qanday topamiz?</b> Savoldagi kalit fikrni matndagi boshqa shaklda aytilgan mazmun bilan bog‘lang. Belgilangan ibora ayni fikrni tasdiqlaydi.</p><details><summary>To‘liq xatboshi 2 · Full paragraph</summary><div class="v56-paragraph">But Stradivari was clearly capable of meeting these demands and his violins became the dominant force in string-instrument building in Europe from 1700 to his death in 1737. Somewhat <mark>lower production levels</mark> from the Stradivari workshop after 1727 left a gap in Cremona that was filled in the main by the Italian violin maker Bartolomeo Giuseppe Guarneri (1698-1744). Nonetheless, in most years, both in terms of quantity and the quality of material and finished product, the output from the Stradivari workshop exceeded that of all the other instrument makers in Cremona combined.</div></details></article><article class="v56-ex-card" data-question="q4"><h3>Question 4 · Bartolomeo Giuseppe Guarneri attempted to use Stradivari's ideas.</h3><span class="v56-answer">Correct answer: NOT GIVEN</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>attempted to use ideas</b></div><div><span class="v56-kicker">Related wording — dalil yetarli emas</span><b>filled in the main by</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 2</span>Somewhat lower production levels from the Stradivari workshop after 1727 left a gap in Cremona that was <mark>filled in the main by</mark> the Italian violin maker Bartolomeo Giuseppe Guarneri (1698-1744).</div><p><b>Izoh / Explanation:</b> The passage does not say whether Guarneri attempted to copy Stradivari’s ideas.</p><p><b>Qanday topamiz?</b> Avval savoldagi kalit fikrga tegishli xatboshini toping. Belgilangan ibora mavzuga yaqin, lekin savoldagi qo‘shimcha da’voni tasdiqlamaydi ham, rad etmaydi ham. Matnda dalil bo‘lmasa, taxmin qilmang.</p><details><summary>To‘liq xatboshi 2 · Full paragraph</summary><div class="v56-paragraph">But Stradivari was clearly capable of meeting these demands and his violins became the dominant force in string-instrument building in Europe from 1700 to his death in 1737. Somewhat lower production levels from the Stradivari workshop after 1727 left a gap in Cremona that was <mark>filled in the main by</mark> the Italian violin maker Bartolomeo Giuseppe Guarneri (1698-1744). Nonetheless, in most years, both in terms of quantity and the quality of material and finished product, the output from the Stradivari workshop exceeded that of all the other instrument makers in Cremona combined.</div></details></article><article class="v56-ex-card" data-question="q5"><h3>Question 5 · Other violin companies in Cremona consistently produced violins in greater quantity than the Stradivari workshop.</h3><span class="v56-answer">Correct answer: FALSE</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>greater quantity</b></div><div><span class="v56-kicker">Contrasting wording — qarama-qarshi dalil</span><b>exceeded that of all the other instrument makers</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 2</span>Nonetheless, in most years, both in terms of quantity and the quality of material and finished product, the output from the Stradivari workshop <mark>exceeded that of all the other instrument makers</mark> in Cremona combined.</div><p><b>Izoh / Explanation:</b> Stradivari’s workshop exceeded the output of all the other instrument makers in Cremona combined in most years.</p><p><b>Qanday topamiz?</b> Savoldagi da’vo bilan matndagi belgilangan fikrni solishtiring. Qarama-qarshi ma’no, vaqt, miqdor yoki sababni aniqlang; shunchaki so‘zlar o‘xshash bo‘lishi yetarli emas.</p><details><summary>To‘liq xatboshi 2 · Full paragraph</summary><div class="v56-paragraph">But Stradivari was clearly capable of meeting these demands and his violins became the dominant force in string-instrument building in Europe from 1700 to his death in 1737. Somewhat lower production levels from the Stradivari workshop after 1727 left a gap in Cremona that was filled in the main by the Italian violin maker Bartolomeo Giuseppe Guarneri (1698-1744). Nonetheless, in most years, both in terms of quantity and the quality of material and finished product, the output from the Stradivari workshop <mark>exceeded that of all the other instrument makers</mark> in Cremona combined.</div></details></article><article class="v56-ex-card" data-question="q6"><h3>Question 6 · Between 1709 and 1717, the Stradivari workshop focused on a few very famous designs.</h3><span class="v56-answer">Correct answer: NOT GIVEN</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>a few very famous designs</b></div><div><span class="v56-kicker">Related wording — dalil yetarli emas</span><b>most celebrated models</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 3</span>Between 1709 and 1717 or so, the workshop mainly produced instruments based on Stradivari's <mark>most celebrated models</mark>.</div><p><b>Izoh / Explanation:</b> The workshop produced instruments based on his most celebrated models, but the number of different designs is not stated.</p><p><b>Qanday topamiz?</b> Avval savoldagi kalit fikrga tegishli xatboshini toping. Belgilangan ibora mavzuga yaqin, lekin savoldagi qo‘shimcha da’voni tasdiqlamaydi ham, rad etmaydi ham. Matnda dalil bo‘lmasa, taxmin qilmang.</p><details><summary>To‘liq xatboshi 3 · Full paragraph</summary><div class="v56-paragraph">Production from the Stradivari workshop began to accelerate toward a historical high point after 1700. Between 1709 and 1717 or so, the workshop mainly produced instruments based on Stradivari's <mark>most celebrated models</mark>. Exceptional levels of craftsmanship were combined with an extraordinary consistency of production. The year 1715, when the Lipinski model of Stradivari was built, is considered by many to be the height of classical stringed instrument making. Between 1714 and 1716, the workshop was producing an astonishing 16 instruments or more annually, using the finest materials available anywhere and designed along the boldest patterns ever conceived of for stringed instruments. The instruments represented a fusion of a bold idea with unprecedented focus on materials and finishes.</div></details></article><article class="v56-ex-card" data-question="q7"><h3>Question 7 · It's likely that Stradivari came across the violins made by the Amati and Rugeri families.</h3><span class="v56-answer">Correct answer: TRUE</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>likely came across</b></div><div><span class="v56-kicker">Equivalent wording — tasdiqlovchi dalil</span><b>would have encountered</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 4</span>The origins of the Stradivari approach to production are not always readily apparent: that Stradivari <mark>would have encountered</mark> the earlier violin forms of the Amati and Rugeri families in Cremona is to be expected, and the influence of traditional Cremonese methods is in evidence even in his earliest works.</div><p><b>Izoh / Explanation:</b> Stradivari would have encountered the violin forms of the Amati and Rugeri families in Cremona.</p><p><b>Qanday topamiz?</b> Savoldagi kalit fikrni matndagi boshqa shaklda aytilgan mazmun bilan bog‘lang. Belgilangan ibora ayni fikrni tasdiqlaydi.</p><details><summary>To‘liq xatboshi 4 · Full paragraph</summary><div class="v56-paragraph">The origins of the Stradivari approach to production are not always readily apparent: that Stradivari <mark>would have encountered</mark> the earlier violin forms of the Amati and Rugeri families in Cremona is to be expected, and the influence of traditional Cremonese methods is in evidence even in his earliest works. That Stradivari may have encountered other instruments, and how they may have influenced future designs, is largely a matter of speculation.</div></details></article><article class="v56-ex-card" data-question="q8"><h3>Question 8 · certain influences in the 1690s led to Stradivari making _____ designs to his initial violins.</h3><span class="v56-answer">Correct answer: longer</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>initial violins / making designs</b></div><div><span class="v56-kicker">Equivalent wording / answer locator</span><b>a longer form</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 5</span>In particular, he began experimenting with <mark>a longer form</mark> than that of contemporary makers in Cremona.</div><p><b>Izoh / Explanation:</b> The passage refers to a longer form of instrument.</p><p><b>Qanday topamiz?</b> Savoldagi kalit ibora orqali kerakli xatboshini toping. Belgilangan jumla va bo‘sh joyning grammatik shaklini solishtiring. Javobni matndan savolda berilgan so‘z chegarasiga rioya qilib ko‘chiring.</p><details><summary>To‘liq xatboshi 5 · Full paragraph</summary><div class="v56-paragraph">Whether by direct influence or his own inventiveness, in the 1690s Stradivari experimented with improvements to the forms with which he began his career. In particular, he began experimenting with <mark>a longer form</mark> than that of contemporary makers in Cremona. This may have been informed by the larger instruments produced by instrument makers from the Brescian region of Italy, such as Giovanni Paolo Maggini (c.1580-c.1630), which were already considered antiques in Stradivari's day. Functionally, Stradivari's so-called Long Pattern instruments from this period recall some of the deeper sound produced by the Brescian models.</div></details></article><article class="v56-ex-card" data-question="q9"><h3>Question 9 · large violins from Brescia were thought to be _____.</h3><span class="v56-answer">Correct answer: antiques</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>thought to be</b></div><div><span class="v56-kicker">Equivalent wording / answer locator</span><b>considered antiques</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 5</span>This may have been informed by the larger instruments produced by instrument makers from the Brescian region of Italy, such as Giovanni Paolo Maggini (c.1580-c.1630), which were already <mark>considered antiques</mark> in Stradivari's day.</div><p><b>Izoh / Explanation:</b> The older instruments from Brescia were considered antiques in Stradivari’s day.</p><p><b>Qanday topamiz?</b> Savoldagi kalit ibora orqali kerakli xatboshini toping. Belgilangan jumla va bo‘sh joyning grammatik shaklini solishtiring. Javobni matndan savolda berilgan so‘z chegarasiga rioya qilib ko‘chiring.</p><details><summary>To‘liq xatboshi 5 · Full paragraph</summary><div class="v56-paragraph">Whether by direct influence or his own inventiveness, in the 1690s Stradivari experimented with improvements to the forms with which he began his career. In particular, he began experimenting with a longer form than that of contemporary makers in Cremona. This may have been informed by the larger instruments produced by instrument makers from the Brescian region of Italy, such as Giovanni Paolo Maggini (c.1580-c.1630), which were already <mark>considered antiques</mark> in Stradivari's day. Functionally, Stradivari's so-called Long Pattern instruments from this period recall some of the deeper sound produced by the Brescian models.</div></details></article><article class="v56-ex-card" data-question="q10"><h3>Question 10 · the sound produced by Brescian violins was _____ than that of other violins.</h3><span class="v56-answer">Correct answer: deeper</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>sound produced</b></div><div><span class="v56-kicker">Equivalent wording / answer locator</span><b>deeper sound</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 5</span>Functionally, Stradivari's so-called Long Pattern instruments from this period recall some of the <mark>deeper sound</mark> produced by the Brescian models.</div><p><b>Izoh / Explanation:</b> The Long Pattern instruments recalled the deeper sound of the Brescian models.</p><p><b>Qanday topamiz?</b> Savoldagi kalit ibora orqali kerakli xatboshini toping. Belgilangan jumla va bo‘sh joyning grammatik shaklini solishtiring. Javobni matndan savolda berilgan so‘z chegarasiga rioya qilib ko‘chiring.</p><details><summary>To‘liq xatboshi 5 · Full paragraph</summary><div class="v56-paragraph">Whether by direct influence or his own inventiveness, in the 1690s Stradivari experimented with improvements to the forms with which he began his career. In particular, he began experimenting with a longer form than that of contemporary makers in Cremona. This may have been informed by the larger instruments produced by instrument makers from the Brescian region of Italy, such as Giovanni Paolo Maggini (c.1580-c.1630), which were already considered antiques in Stradivari's day. Functionally, Stradivari's so-called Long Pattern instruments from this period recall some of the <mark>deeper sound</mark> produced by the Brescian models.</div></details></article><article class="v56-ex-card" data-question="q11"><h3>Question 11 · Stradivari stopped making Long Pattern instruments sometime during _____.</h3><span class="v56-answer">Correct answer: 1699</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>stopped making</b></div><div><span class="v56-kicker">Equivalent wording / answer locator</span><b>discarded the Long Pattern model in 1699</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 6</span>Whatever the influences were, he <mark>discarded the Long Pattern model in 1699</mark>, but a decade later returned to forms of larger dimensions.</div><p><b>Izoh / Explanation:</b> Stradivari discarded the Long Pattern model in 1699.</p><p><b>Qanday topamiz?</b> Savoldagi kalit ibora orqali kerakli xatboshini toping. Belgilangan jumla va bo‘sh joyning grammatik shaklini solishtiring. Javobni matndan savolda berilgan so‘z chegarasiga rioya qilib ko‘chiring.</p><details><summary>To‘liq xatboshi 6 · Full paragraph</summary><div class="v56-paragraph">No historical record indicating Stradivari's awareness of older forms has come to light, so we can only guess at what may have directly influenced the development of his designs. Whatever the influences were, he <mark>discarded the Long Pattern model in 1699</mark>, but a decade later returned to forms of larger dimensions.</div></details></article><article class="v56-ex-card" data-question="q12"><h3>Question 12 · Stradivari made _____ violin performances in large concert halls possible.</h3><span class="v56-answer">Correct answer: solo</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>performances in large halls</b></div><div><span class="v56-kicker">Equivalent wording / answer locator</span><b>presence of the solo violin</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 8</span>The large performance venues that are the norm today were unheard of in the 1700s, and the power and brilliance of his mature instruments explain the <mark>presence of the solo violin</mark> in a modern, 3,000-seat concert hall.</div><p><b>Izoh / Explanation:</b> His mature instruments made solo violin performances possible in very large concert halls.</p><p><b>Qanday topamiz?</b> Savoldagi kalit ibora orqali kerakli xatboshini toping. Belgilangan jumla va bo‘sh joyning grammatik shaklini solishtiring. Javobni matndan savolda berilgan so‘z chegarasiga rioya qilib ko‘chiring.</p><details><summary>To‘liq xatboshi 8 · Full paragraph</summary><div class="v56-paragraph">Stradivari was substantially ahead of his time with his creations. The large performance venues that are the norm today were unheard of in the 1700s, and the power and brilliance of his mature instruments explain the <mark>presence of the solo violin</mark> in a modern, 3,000-seat concert hall. One can only wonder what course music performance might have taken had his violins never been invented. In the decades and centuries after they were built, as concerts took place in increasingly large public venues, Stradivari's violins, like the Lipinski and its close cousins, the Hochstein and the Cremonese, helped make music available to a broader class of citizens beyond just the aristocracy.</div></details></article><article class="v56-ex-card" data-question="q13"><h3>Question 13 · no other craftsman has managed to equal the _____ that Stradivari has gained.</h3><span class="v56-answer">Correct answer: reputation</span><div class="v56-pair"><div><span class="v56-kicker">Question keywords · Savoldagi kalit ibora</span><b>no other craftsman has equalled</b></div><div><span class="v56-kicker">Equivalent wording / answer locator</span><b>unchallenged reputation</b></div></div><div class="v56-evidence"><span class="v56-kicker">Passage evidence · Xatboshi 9</span>For this reason, Stradivari instruments are unique among art objects and there is no craftsman more worthy of the <mark>unchallenged reputation</mark> that Antonio Stradivari enjoys.</div><p><b>Izoh / Explanation:</b> The final paragraph highlights the unchallenged reputation of Antonio Stradivari.</p><p><b>Qanday topamiz?</b> Savoldagi kalit ibora orqali kerakli xatboshini toping. Belgilangan jumla va bo‘sh joyning grammatik shaklini solishtiring. Javobni matndan savolda berilgan so‘z chegarasiga rioya qilib ko‘chiring.</p><details><summary>To‘liq xatboshi 9 · Full paragraph</summary><div class="v56-paragraph">Stradivari instruments have proven demonstrably superior to all attempts at replication: although it has been some 300 years since their creation, Stradivari instruments remain in use in modern concert halls as the choice of contemporary artists, to the benefit of audiences. For this reason, Stradivari instruments are unique among art objects and there is no craftsman more worthy of the <mark>unchallenged reputation</mark> that Antonio Stradivari enjoys.</div></details></article></section><section hidden="" id="v56Words"><div class="v56-filter"><input aria-label="Search vocabulary" id="v56Search" placeholder="Search words / So‘z qidirish" type="search"/><button class="ea-btn" onclick="toggleAllUz()" type="button">UZ · Show / hide all</button></div><div class="v56-words"><div class="ea-vocab" data-search="attention to detail tafsilotlarga e’tibor"><strong><span class="v56-wordno">01</span>attention to detail</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">tafsilotlarga e’tibor</div></div><div class="ea-vocab" data-search="commercial challenges tijoriy qiyinchiliklar"><strong><span class="v56-wordno">02</span>commercial challenges</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">tijoriy qiyinchiliklar</div></div><div class="ea-vocab" data-search="base of operations faoliyat markazi"><strong><span class="v56-wordno">03</span>base of operations</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">faoliyat markazi</div></div><div class="ea-vocab" data-search="demands talablar"><strong><span class="v56-wordno">04</span>demands</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">talablar</div></div><div class="ea-vocab" data-search="musical elite musiqa sohasining nufuzli vakillari"><strong><span class="v56-wordno">05</span>musical elite</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">musiqa sohasining nufuzli vakillari</div></div><div class="ea-vocab" data-search="transportation tashish"><strong><span class="v56-wordno">06</span>transportation</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">tashish</div></div><div class="ea-vocab" data-search="communication aloqa"><strong><span class="v56-wordno">07</span>communication</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">aloqa</div></div><div class="ea-vocab" data-search="currency exchange valyuta ayirboshlash"><strong><span class="v56-wordno">08</span>currency exchange</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">valyuta ayirboshlash</div></div><div class="ea-vocab" data-search="acquiring qo‘lga kiritish"><strong><span class="v56-wordno">09</span>acquiring</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">qo‘lga kiritish</div></div><div class="ea-vocab" data-search="sustaining davom ettirish"><strong><span class="v56-wordno">10</span>sustaining</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">davom ettirish</div></div><div class="ea-vocab" data-search="productive unumli"><strong><span class="v56-wordno">11</span>productive</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">unumli</div></div><div class="ea-vocab" data-search="capable qodir"><strong><span class="v56-wordno">12</span>capable</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">qodir</div></div><div class="ea-vocab" data-search="dominant force yetakchi kuch"><strong><span class="v56-wordno">13</span>dominant force</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">yetakchi kuch</div></div><div class="ea-vocab" data-search="production levels ishlab chiqarish darajalari"><strong><span class="v56-wordno">14</span>production levels</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">ishlab chiqarish darajalari</div></div><div class="ea-vocab" data-search="nonetheless shunga qaramay"><strong><span class="v56-wordno">15</span>Nonetheless</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">shunga qaramay</div></div><div class="ea-vocab" data-search="in terms of jihatidan"><strong><span class="v56-wordno">16</span>in terms of</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">jihatidan</div></div><div class="ea-vocab" data-search="finished product tayyor mahsulot"><strong><span class="v56-wordno">17</span>finished product</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">tayyor mahsulot</div></div><div class="ea-vocab" data-search="exceeded oshib ketgan"><strong><span class="v56-wordno">18</span>exceeded</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">oshib ketgan</div></div><div class="ea-vocab" data-search="accelerate tezlashmoq"><strong><span class="v56-wordno">19</span>accelerate</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">tezlashmoq</div></div><div class="ea-vocab" data-search="historical high point tarixiy cho‘qqi"><strong><span class="v56-wordno">20</span>historical high point</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">tarixiy cho‘qqi</div></div><div class="ea-vocab" data-search="celebrated mashhur"><strong><span class="v56-wordno">21</span>celebrated</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">mashhur</div></div><div class="ea-vocab" data-search="craftsmanship hunarmandlik mahorati"><strong><span class="v56-wordno">22</span>craftsmanship</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">hunarmandlik mahorati</div></div><div class="ea-vocab" data-search="consistency barqarorlik"><strong><span class="v56-wordno">23</span>consistency</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">barqarorlik</div></div><div class="ea-vocab" data-search="astonishing hayratlanarli"><strong><span class="v56-wordno">24</span>astonishing</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">hayratlanarli</div></div><div class="ea-vocab" data-search="conceived tasavvur qilingan"><strong><span class="v56-wordno">25</span>conceived</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">tasavvur qilingan</div></div><div class="ea-vocab" data-search="unprecedented misli ko‘rilmagan"><strong><span class="v56-wordno">26</span>unprecedented</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">misli ko‘rilmagan</div></div><div class="ea-vocab" data-search="finishes yakuniy pardoz"><strong><span class="v56-wordno">27</span>finishes</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">yakuniy pardoz</div></div><div class="ea-vocab" data-search="readily apparent oson anglashiladigan"><strong><span class="v56-wordno">28</span>readily apparent</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">oson anglashiladigan</div></div><div class="ea-vocab" data-search="encountered duch kelgan"><strong><span class="v56-wordno">29</span>encountered</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">duch kelgan</div></div><div class="ea-vocab" data-search="in evidence namoyon"><strong><span class="v56-wordno">30</span>in evidence</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">namoyon</div></div><div class="ea-vocab" data-search="speculation taxmin"><strong><span class="v56-wordno">31</span>speculation</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">taxmin</div></div><div class="ea-vocab" data-search="inventiveness ixtirochilik"><strong><span class="v56-wordno">32</span>inventiveness</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">ixtirochilik</div></div><div class="ea-vocab" data-search="contemporary zamondosh"><strong><span class="v56-wordno">33</span>contemporary</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">zamondosh</div></div><div class="ea-vocab" data-search="antiques qadimiy buyumlar"><strong><span class="v56-wordno">34</span>antiques</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">qadimiy buyumlar</div></div><div class="ea-vocab" data-search="historical record tarixiy yozuv"><strong><span class="v56-wordno">35</span>historical record</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">tarixiy yozuv</div></div><div class="ea-vocab" data-search="awareness xabardorlik"><strong><span class="v56-wordno">36</span>awareness</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">xabardorlik</div></div><div class="ea-vocab" data-search="come to light ma’lum bo‘lmoq"><strong><span class="v56-wordno">37</span>come to light</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">ma’lum bo‘lmoq</div></div><div class="ea-vocab" data-search="discarded voz kechgan"><strong><span class="v56-wordno">38</span>discarded</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">voz kechgan</div></div><div class="ea-vocab" data-search="dimensions o‘lchamlar"><strong><span class="v56-wordno">39</span>dimensions</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">o‘lchamlar</div></div><div class="ea-vocab" data-search="broader kengroq"><strong><span class="v56-wordno">40</span>broader</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">kengroq</div></div><div class="ea-vocab" data-search="airspace havo bo‘shlig‘i"><strong><span class="v56-wordno">41</span>airspace</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">havo bo‘shlig‘i</div></div><div class="ea-vocab" data-search="arching yoysimon shakl"><strong><span class="v56-wordno">42</span>arching</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">yoysimon shakl</div></div><div class="ea-vocab" data-search="ahead of his time o‘z davridan ilgarilab ketgan"><strong><span class="v56-wordno">43</span>ahead of his time</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">o‘z davridan ilgarilab ketgan</div></div><div class="ea-vocab" data-search="unheard of eshitilmagan"><strong><span class="v56-wordno">44</span>unheard of</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">eshitilmagan</div></div><div class="ea-vocab" data-search="brilliance yorqinlik"><strong><span class="v56-wordno">45</span>brilliance</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">yorqinlik</div></div><div class="ea-vocab" data-search="mature yetuk"><strong><span class="v56-wordno">46</span>mature</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">yetuk</div></div><div class="ea-vocab" data-search="aristocracy zodagonlar"><strong><span class="v56-wordno">47</span>aristocracy</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">zodagonlar</div></div><div class="ea-vocab" data-search="demonstrably dalil bilan"><strong><span class="v56-wordno">48</span>demonstrably</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">dalil bilan</div></div><div class="ea-vocab" data-search="replication nusxalash"><strong><span class="v56-wordno">49</span>replication</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">nusxalash</div></div><div class="ea-vocab" data-search="unchallenged reputation bahssiz obro‘"><strong><span class="v56-wordno">50</span>unchallenged reputation</strong><button aria-expanded="false" class="ea-btn" onclick="toggleUz(this)">UZ</button><div class="ea-uz" hidden="">bahssiz obro‘</div></div></div></section></div></div></div><script>
+const CORRECT={
+  "q1": "TRUE",
+  "q2": "NOT GIVEN",
+  "q3": "TRUE",
+  "q4": "NOT GIVEN",
+  "q5": "FALSE",
+  "q6": "NOT GIVEN",
+  "q7": "TRUE",
+  "q8": "longer",
+  "q9": "antiques",
+  "q10": "deeper",
+  "q11": "1699",
+  "q12": "solo",
+  "q13": "reputation"
+};
+const ACCEPT={
+  "q9": [
+    "antiques",
+    "antique"
+  ]
+};
+const EXPLAIN={
+  "q1": "The passage describes both the artistic and commercial challenges which Stradivari successfully met.",
+  "q2": "The passage does not say that the majority of the musical elite preferred the same model of violin.",
+  "q3": "The passage states that production levels were lower after 1727.",
+  "q4": "The passage does not say whether Guarneri attempted to copy Stradivari’s ideas.",
+  "q5": "Stradivari’s workshop exceeded the output of all the other instrument makers in Cremona combined in most years.",
+  "q6": "The workshop produced instruments based on his most celebrated models, but the number of different designs is not stated.",
+  "q7": "Stradivari would have encountered the violin forms of the Amati and Rugeri families in Cremona.",
+  "q8": "The passage refers to a longer form of instrument.",
+  "q9": "The older instruments from Brescia were considered antiques in Stradivari’s day.",
+  "q10": "The Long Pattern instruments recalled the deeper sound of the Brescian models.",
+  "q11": "Stradivari discarded the Long Pattern model in 1699.",
+  "q12": "His mature instruments made solo violin performances possible in very large concert halls.",
+  "q13": "The final paragraph highlights the unchallenged reputation of Antonio Stradivari."
+};
+const EVIDENCE={
+  "q1": "Paragraph 1",
+  "q2": "Paragraph 1",
+  "q3": "Paragraph 2",
+  "q4": "Paragraph 2",
+  "q5": "Paragraph 2",
+  "q6": "Paragraph 3",
+  "q7": "Paragraph 4",
+  "q8": "Paragraph 5",
+  "q9": "Paragraph 5",
+  "q10": "Paragraph 5",
+  "q11": "Paragraph 6",
+  "q12": "Paragraph 8",
+  "q13": "Paragraph 9"
+};
+const Q_IDS=[
+  "q1",
+  "q2",
+  "q3",
+  "q4",
+  "q5",
+  "q6",
+  "q7",
+  "q8",
+  "q9",
+  "q10",
+  "q11",
+  "q12",
+  "q13"
+];
+const Q_LABELS=[
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "10",
+  "11",
+  "12",
+  "13"
+];
+const QTEXT={
+  "q1": "Stradivari was a good businessman as well as a craftsman.",
+  "q2": "The majority of the musical elite wanted the same model of violin.",
+  "q3": "Stradivari produced fewer violins between 1727 and his death in 1737.",
+  "q4": "Bartolomeo Giuseppe Guarneri attempted to use Stradivari's ideas.",
+  "q5": "Other violin companies in Cremona consistently produced violins in greater quantity than the Stradivari workshop.",
+  "q6": "Between 1709 and 1717, the Stradivari workshop focused on a few very famous designs.",
+  "q7": "It's likely that Stradivari came across the violins made by the Amati and Rugeri families.",
+  "q8": "certain influences in the 1690s led to Stradivari making _____ designs to his initial violins.",
+  "q9": "large violins from Brescia were thought to be _____.",
+  "q10": "the sound produced by Brescian violins was _____ than that of other violins.",
+  "q11": "Stradivari stopped making Long Pattern instruments sometime during _____.",
+  "q12": "Stradivari made _____ violin performances in large concert halls possible.",
+  "q13": "no other craftsman has managed to equal the _____ that Stradivari has gained."
+};
+const answers={};
+let currentQ=0;
+
+function normalizeAnswer(v){return String(v||'').trim().toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ');}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function answersMatch(id,user){
+const u=normalizeAnswer(user); if(!u)return false;
+const list=ACCEPT[id]||[CORRECT[id]];
+return list.some(x=>normalizeAnswer(x)===u);
+}
+function setCurrent(id){const i=Q_IDS.indexOf(id);if(i>=0){currentQ=i;renderDots();}}
+function isAnswered(id){return normalizeAnswer(answers[id])!=='';}
+
+document.querySelectorAll('.answer-input').forEach(el=>{
+el.addEventListener('input',()=>{answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+document.querySelectorAll('.tf-radio').forEach(el=>{
+  el.addEventListener('change',()=>{
+    if(!el.checked)return;
+    document.querySelectorAll('input[name="'+el.name+'"]').forEach(x=>x.closest('.tf-choice').classList.toggle('selected',x.checked));
+    answers[el.dataset.q]=el.value;
+    setCurrent(el.dataset.q);
+    renderDots();
+  });
+  el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+document.querySelectorAll('.answer-select').forEach(el=>{
+el.addEventListener('change',()=>{answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+document.querySelectorAll('.mcq-option input').forEach(el=>{
+el.addEventListener('change',()=>{
+document.querySelectorAll(`input[name="${el.name}"]`).forEach(x=>x.closest('.mcq-option').classList.toggle('selected',x.checked));
+answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();
+});
+el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+
+document.querySelectorAll('.multi-card[data-qs]').forEach(card=>{
+ const qs=card.dataset.qs.split(',');
+ const opts=[...card.querySelectorAll('.multi-option')];
+ opts.forEach(opt=>opt.addEventListener('click',()=>{
+   const selected=opts.filter(x=>x.classList.contains('selected'));
+   if(opt.classList.contains('selected')) opt.classList.remove('selected');
+   else if(selected.length<qs.length) opt.classList.add('selected');
+   const vals=opts.filter(x=>x.classList.contains('selected')).map(x=>x.dataset.val).sort();
+   qs.forEach((q,i)=>answers[q]=vals[i]||'');
+   setCurrent(qs[0]); renderDots();
+ }));
+});
+
+function renderDots(){
+let d='<span class="plabel">Passage 1</span>';
+Q_IDS.forEach((id,i)=>{d+=`<div class="dot ${isAnswered(id)?'ans':''} ${i===currentQ?'cur':''}" onclick="jumpToQ(${i})">${Q_LABELS[i]}</div>`;});
+document.getElementById('dotsBar').innerHTML=d;
+document.getElementById('btnPrev').disabled=currentQ===0;
+document.getElementById('btnNext').disabled=currentQ===Q_IDS.length-1;
+}
+function jumpToQ(i){
+currentQ=Math.max(0,Math.min(Q_IDS.length-1,i));
+const n=Q_LABELS[currentQ], el=document.getElementById('qb-'+n);
+if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+const inp=document.querySelector(`[data-q="q${n}"]`); if(inp)inp.focus();
+renderDots();
+}
+function navQ(dir){jumpToQ(currentQ+dir);}
+
+const ctxMenu=document.getElementById('ctxMenu');let savedRange=null,clickedHL=null;
+function show(id){document.getElementById(id).style.display='';} function hide(id){document.getElementById(id).style.display='none';}
+function showMenu(e){ctxMenu.style.left=e.pageX+'px';ctxMenu.style.top=e.pageY+'px';ctxMenu.classList.add('show');}
+function onMU(e){
+if(['INPUT','TEXTAREA','SELECT','BUTTON','LABEL'].includes(e.target.tagName))return;
+const sel=window.getSelection(),txt=sel?sel.toString().trim():'',hlT=e.target.closest('.hl-yellow,.hl-note');
+if(txt.length>0){savedRange=sel.getRangeAt(0).cloneRange();clickedHL=null;show('ctxHL');show('ctxSep1');show('ctxNote');hide('ctxSep2');hide('ctxClear');showMenu(e);e.stopPropagation();}
+else if(hlT){clickedHL=hlT;savedRange=null;hide('ctxHL');hide('ctxSep1');hide('ctxNote');show('ctxSep2');show('ctxClear');showMenu(e);e.stopPropagation();}
+}
+document.getElementById('passagePane').addEventListener('mouseup',onMU);
+document.getElementById('qPane').addEventListener('mouseup',onMU);
+document.addEventListener('mousedown',e=>{if(!ctxMenu.contains(e.target))ctxMenu.classList.remove('show');});
+function wrapRange(cls,note){if(!savedRange)return;try{const sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;savedRange.surroundContents(sp);}catch(err){const f=savedRange.extractContents(),sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;sp.appendChild(f);savedRange.insertNode(sp);}window.getSelection().removeAllRanges();savedRange=null;}
+function doHighlight(){ctxMenu.classList.remove('show');wrapRange('hl-yellow',null);}
+function openNoteDialog(){ctxMenu.classList.remove('show');document.getElementById('noteText').value='';document.getElementById('noteDialog').classList.add('show');}
+function closeNote(){document.getElementById('noteDialog').classList.remove('show');savedRange=null;}
+function saveNote(){const v=document.getElementById('noteText').value.trim();if(!v||!savedRange){closeNote();return;}wrapRange('hl-note',v);closeNote();}
+function doClear(){ctxMenu.classList.remove('show');if(!clickedHL)return;const p=clickedHL.parentNode;while(clickedHL.firstChild)p.insertBefore(clickedHL.firstChild,clickedHL);p.removeChild(clickedHL);clickedHL=null;}
+
+(function(){
+const handle=document.getElementById('dragHandle');let dragging=false,startX=0,startW=0;
+handle.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startW=document.getElementById('passagePane').offsetWidth;handle.classList.add('active');document.body.style.cursor='col-resize';document.body.style.userSelect='none';e.preventDefault();});
+document.addEventListener('mousemove',e=>{if(!dragging)return;const total=document.getElementById('splitWrap').offsetWidth-handle.offsetWidth;let w=Math.max(240,Math.min(total-280,startW+(e.clientX-startX)));const p=document.getElementById('passagePane');p.style.width=w+'px';p.style.minWidth=w+'px';});
+document.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;handle.classList.remove('active');document.body.style.cursor='';document.body.style.userSelect='';});
+})();
+
+function startTest(){
+const val=document.getElementById('idInput').value.trim();
+if(!val){document.getElementById('idErr').textContent='Please enter your ID';return;}
+document.getElementById('idErr').textContent='';
+document.getElementById('tidDisplay').textContent='Test taker ID: '+val;
+document.getElementById('idScreen').style.display='none';
+startTimer();
+}
+let secs=1200,timerStarted=false,timerStopped=false,timerInterval=null,deadline=0;
+function renderTimer(){const mins=Math.floor(secs/60),seconds=secs%60;document.getElementById('timerTxt').textContent=String(mins).padStart(2,'0')+':'+String(seconds).padStart(2,'0');document.getElementById('timerBox').classList.toggle('ea-time-low',secs<=60);}
+function tickTimer(){secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));renderTimer();if(secs===0){stopTimer();openReview();}}
+function startTimer(){if(timerStarted||timerStopped)return;timerStarted=true;deadline=Date.now()+secs*1000;renderTimer();timerInterval=setInterval(tickTimer,250);}
+function stopTimer(){if(timerStarted){secs=Math.max(0,Math.ceil((deadline-Date.now())/1000));renderTimer();}if(timerInterval){clearInterval(timerInterval);timerInterval=null;}timerStarted=false;timerStopped=true;}
+
+
+function openReview(){
+stopTimer();
+let score=0, items='';
+Q_IDS.forEach(id=>{
+const user=answers[id]||'', ok=answersMatch(id,user);
+if(ok)score++;
+items+=`<div class="ritem"><div class="rlabel">Question ${id.slice(1)}</div><div style="margin-bottom:5px">${escapeHTML(QTEXT[id])}</div><div>Your answer: <b>${escapeHTML(user||'—')}</b> &nbsp; ${ok?'<span class="ok-lbl">✓ Correct</span>':'<span class="bad-lbl">✗ Incorrect</span> &nbsp; Correct: <b>'+escapeHTML(CORRECT[id])+'</b>'}</div><div class="explain-box"><b>Explanation:</b> ${escapeHTML(EXPLAIN[id]||'')}<div class="evidence"><b>Evidence:</b> ${escapeHTML(EVIDENCE[id]||'')}</div></div></div>`;
+});
+document.getElementById('scoreCard').innerHTML=`<div class="band">${score} / ${Q_IDS.length}</div><div><b>Correct answers:</b> ${score} &nbsp; | &nbsp; <b>Time used:</b> ${document.getElementById('timerTxt').textContent}</div>`;
+document.getElementById('revItems').innerHTML=items;
+document.getElementById('overlay').classList.add('on');
+}
+function closeReview(){document.getElementById('overlay').classList.remove('on');}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeReview();});
+renderTimer();
+renderDots();
+
+
+// Offline study tools
+const vocabModal=document.getElementById('eaVocab');
+function openVocabulary(){vocabModal.classList.add('on');}
+function closeVocabulary(){vocabModal.classList.remove('on');}
+function toggleUz(btn){const el=btn.closest('.ea-vocab').querySelector('.ea-uz');el.hidden=!el.hidden;btn.setAttribute('aria-expanded',String(!el.hidden));}
+function toggleAllUz(){const rows=[...vocabModal.querySelectorAll('.ea-uz')];const show=rows.some(x=>x.hidden);rows.forEach(x=>{x.hidden=!show;x.closest('.ea-vocab').querySelector('button').setAttribute('aria-expanded',String(show));});}
+vocabModal.addEventListener('click',e=>{if(e.target===vocabModal)closeVocabulary();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeVocabulary();closeReview();ctxMenu.classList.remove('show');}});
+// Highlight individual text nodes, preserving question inputs and markup.
+wrapRange=function(cls,note){if(!savedRange)return;const r=savedRange;const root=r.commonAncestorContainer;const base=root.nodeType===3?root.parentNode:root;const walker=document.createTreeWalker(base,NodeFilter.SHOW_TEXT);let nodes=[],node;while(node=walker.nextNode()){if(r.intersectsNode(node)&&node.parentElement&&!node.parentElement.closest('button,select,input,textarea,script,style'))nodes.push(node);}nodes.reverse().forEach(n=>{let a=n===r.startContainer?r.startOffset:0,b=n===r.endContainer?r.endOffset:n.length;if(b<=a)return;const t=document.createRange();t.setStart(n,a);t.setEnd(n,b);const sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;t.surroundContents(sp);});window.getSelection().removeAllRanges();savedRange=null;};
+function positionMenu(x,y){ctxMenu.classList.add('show');ctxMenu.style.left=Math.max(4,Math.min(x,innerWidth-ctxMenu.offsetWidth-4))+'px';ctxMenu.style.top=Math.max(4,Math.min(y,innerHeight-ctxMenu.offsetHeight-4))+'px';}
+showMenu=function(e){positionMenu(e.clientX,e.clientY);};
+ctxMenu.addEventListener('mousedown',e=>e.preventDefault());
+let selectTimer;
+document.addEventListener('selectionchange',()=>{clearTimeout(selectTimer);selectTimer=setTimeout(()=>{const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.toString().trim())return;const r=sel.getRangeAt(0);const p=r.commonAncestorContainer.nodeType===3?r.commonAncestorContainer.parentElement:r.commonAncestorContainer;if(!p.closest('#passagePane,#qPane')||p.closest('select,input,button,textarea'))return;savedRange=r.cloneRange();clickedHL=null;show('ctxHL');show('ctxSep1');show('ctxNote');hide('ctxSep2');hide('ctxClear');const box=r.getBoundingClientRect();positionMenu(box.left,box.bottom+7);},250);});
+function eaHighlight(){const sel=window.getSelection();if(sel&&sel.rangeCount&&!sel.isCollapsed){const r=sel.getRangeAt(0);const p=r.commonAncestorContainer.nodeType===3?r.commonAncestorContainer.parentElement:r.commonAncestorContainer;if(p.closest('#passagePane,#qPane'))savedRange=r.cloneRange();}if(savedRange)doHighlight();}
+document.getElementById('eaHighlight').addEventListener('mousedown',e=>e.preventDefault());
+const oldOpenReview=openReview;openReview=function(){closeVocabulary();oldOpenReview();};
+renderTimer();startTimer();
+</script>
+<script>
+// V56: explanations become available only when the original test is finalized.
+(function(){
+ const btn=document.querySelector('button[onclick="openVocabulary()"]');
+ let finished=false; const review=openReview;
+ btn.disabled=true;btn.classList.add('v56-locked');btn.textContent='🔒 Explanation';btn.title='Finish / Yakunlash tugmasidan keyin ochiladi';
+ const selectTab=(name)=>{document.querySelectorAll('[data-v56-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v56Tab===name)));document.getElementById('v56Analysis').hidden=name!=='analysis';document.getElementById('v56Words').hidden=name!=='words';};
+ document.querySelectorAll('[data-v56-tab]').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.v56Tab)));
+ openVocabulary=function(){if(!finished)return;vocabModal.classList.add('on');};
+ document.getElementById('v56Search').addEventListener('input',e=>{const term=e.target.value.toLowerCase().trim();document.querySelectorAll('.v56-words .ea-vocab').forEach(row=>{row.hidden=!row.dataset.search.includes(term)});});
+ const panel=vocabModal.querySelector('.ea-panel');
+ const resultLink=document.createElement('button');resultLink.className='v56-link';resultLink.textContent='Open vocabulary & answer analysis';resultLink.addEventListener('click',()=>{selectTab('analysis');openVocabulary()});document.getElementById('scoreCard').after(resultLink);
+ const freeze=()=>{document.querySelectorAll('#qPane input,#qPane select,#qPane textarea').forEach(el=>el.disabled=true);};
+ document.getElementById('qPane').addEventListener('click',e=>{if(finished&&e.target.closest('.multi-option,[data-option]')){e.preventDefault();e.stopImmediatePropagation();}},true);
+ openReview=function(){if(!finished){review();finished=true;freeze();btn.disabled=false;btn.textContent='Explanation';btn.title='Review vocabulary and answers';document.getElementById('v56Score').textContent=document.getElementById('scoreCard').innerText.replace(/\n+/g,' · ');selectTab('analysis');openVocabulary();panel.scrollTop=0;}else{document.getElementById('overlay').classList.add('on');openVocabulary();}};
+})();
+</script><script src="/pack.js" data-at=".topbar-left" data-back="/#ielts/reading" data-key="rp1-4" data-read="#overlay.on #scoreCard"></script>
+</body>
+</html>

@@ -71,12 +71,14 @@ const PATHS = {
   file: '<path d="M6 3h9l4 4v14H6zM15 3v4h4"/>',
   moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
   sun: '<path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+  olympiad: '<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H3.500c0 3 1.300 4.500 4 4.500M17 6h3.500c0 3-1.300 4.500-4 4.500M12 14v4M8 20h8M9.500 20c0-1.300.8-2 2.500-2s2.500.7 2.500 2"/>',
+  sat: '<path d="M5 3h14v18H5zM8 7h8v3H8zM8 14h2M14 14h2M8 17.500h2M14 17.500h2"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
 };
 const icon = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${PATHS[n] || PATHS.file}</svg>`;
 
 /* ---------- Umumiy bloklar ---------- */
-const NAV = [['home', 'Bosh sahifa'], ['general', 'General English'], ['ielts', 'IELTS'], ['multilevel', 'Multilevel'], ['listening', 'Listening Library'], ['textbooks', 'Smart Textbook'], ['tests', 'Interactive Tests'], ['progress', 'Natijalarim'], ['help', 'Qo‘llanma']];
+const NAV = [['home', 'Bosh sahifa'], ['general', 'General English'], ['ielts', 'IELTS'], ['multilevel', 'Multilevel'], ['olympiad', 'Olympiad & Competition'], ['sat', 'SAT Preparation'], ['listening', 'Listening Library'], ['textbooks', 'Smart Textbook'], ['tests', 'Interactive Tests'], ['progress', 'Natijalarim'], ['help', 'Qo‘llanma']];
 const route = () => { try { return decodeURIComponent(location.hash.slice(1) || 'home').split('/'); } catch { return ['home']; } };
 const isDone = l => progress[l.id]?.score >= 80;
 const doneLessons = () => LESSONS.filter(isDone).length;
@@ -94,6 +96,8 @@ const list = ls => `<div class="lesson-list">${ls.map((l, i) => `<a class="lesso
 
 /* ---------- General English: ko'nikmalar va videodarslar ---------- */
 const ART = {
+  olympiad: '<path d="M70 14h64v34a32 32 0 0 1-64 0z" fill="#ffd23f"/><path d="M70 22H48c0 22 8 32 26 33M134 22h22c0 22-8 32-26 33" fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/><path d="M102 78v14" stroke="#fff" stroke-width="10"/><rect x="74" y="92" width="56" height="16" rx="7" fill="#fff"/><g class="bob"><path d="m102 22 6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1z" fill="#fff"/></g>',
+  sat: '<rect x="30" y="16" width="96" height="92" rx="12" fill="#fff"/><g fill="none" stroke-width="6"><circle cx="50" cy="40" r="8" stroke="#0e7490"/><circle cx="50" cy="64" r="8" stroke="#0e7490" fill="#0e7490"/><circle cx="50" cy="88" r="8" stroke="#0e7490"/><path d="M70 40h40M70 64h32M70 88h40" stroke="#cfe5ee" stroke-linecap="round"/></g><g class="bob"><rect x="108" y="30" width="80" height="50" rx="14" fill="#ffd23f"/><text x="148" y="66" font-size="28" font-weight="700" text-anchor="middle" fill="#1f1550">SAT</text></g>',
   ielts: '<rect x="34" y="10" width="112" height="100" rx="12" fill="#fff"/><g stroke-width="9" stroke-linecap="round"><path d="M52 34h76M52 52h76M52 70h76M52 88h76" stroke="#dbe6fb"/><path d="M52 34h62" stroke="#17b3a5"/><path d="M52 52h70" stroke="#2f7df0"/><path d="M52 70h44" stroke="#2fb866"/><path d="M52 88h54" stroke="#f0772b"/></g><g class="bob"><circle cx="152" cy="78" r="29" fill="#ffd23f"/><text x="152" y="87" font-size="25" font-weight="700" text-anchor="middle" fill="#1f1550">7.5</text></g>',
   textbooks: '<rect x="36" y="84" width="118" height="24" rx="6" fill="#fff"/><path d="M36 96h100" stroke="#cfe9d9" stroke-width="5"/><rect x="48" y="58" width="104" height="24" rx="6" fill="#ff7ab8"/><path d="M64 70h44" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="40" y="32" width="100" height="24" rx="6" fill="#5ce1e6"/><path d="M56 44h52" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g class="bob"><path d="m112 2 44 14-44 14-44-14z" fill="#ffd23f"/><path d="M156 16v20" stroke="#ffd23f" stroke-width="4" stroke-linecap="round"/><circle cx="156" cy="40" r="5" fill="#ffd23f"/></g>',
   tests: '<rect x="48" y="14" width="88" height="98" rx="12" fill="#fff"/><rect x="72" y="6" width="40" height="18" rx="7" fill="#1f1550"/><g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="m60 42 6 6 11-12M60 66l6 6 11-12M60 90l6 6 11-12" stroke="#0a8f4f"/><path d="M88 43h34M88 67h34M88 91h24" stroke="#f3c9d1"/></g><g class="bob"><circle cx="150" cy="78" r="26" fill="#ffd23f"/><path d="M150 64v15l10 7" fill="none" stroke="#1f1550" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>',
@@ -106,6 +110,17 @@ const ART = {
   writing: '<rect x="28" y="22" width="104" height="82" rx="12" fill="#fff"/><path d="M44 46h52M44 64q8-9 16 0t16 0 16 0 16 0M44 84h34" stroke="#0a8f4f" stroke-width="6" fill="none" stroke-linecap="round"/><g class="bob"><path d="m112 78 44-58 20 15-44 58-24 9z" fill="#ffd23f"/><path d="m156 20 9-12a6 6 0 0 1 8-1l12 9a6 6 0 0 1 1 8l-10 11z" fill="#ff7ab8"/><path d="m108 102 4-24 20 15z" fill="#1f1550"/></g>'
 };
 const art = key => `<svg class="art" viewBox="0 0 204 118" aria-hidden="true">${ART[key]}</svg>`;
+// Alohida sahifadagi test to'plamlari: ro'yxat packs.js da
+const PACKS = window.ZA_PACKS || {}, PACK_VIDEOS = window.ZA_PACK_VIDEOS || {}, DEST = window.ZA_DESTINATION || [];
+const didOf = id => Object.keys(tests).filter(k => k.startsWith(id + '-')).length;
+const packRow = ([href, title, sub, key, no]) => {
+  const ok = key in tests, out = /^https?:/.test(href);
+  return `<a class="lesson-row" href="${esc(href)}"${out || /\.pdf$/.test(href) ? ' target="_blank" rel="noopener noreferrer"' : ''}><span class="lesson-num${ok ? ' done' : ''}">${ok ? icon('check') : no}</span><span class="grow"><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span><span class="row-go">${ok ? tests[key] + '%' : out ? '↗' : 'Ochish'}</span></a>`;
+};
+const packGrid = rows => `<div class="lesson-list pack-grid">${rows.map(packRow).join('')}</div>`;
+const pack = (id, sub = '') => packGrid(PACKS[id].t.map((t, i) => [`${PACKS[id].u}${i + 1}.html`, t, PACKS[id].p?.[i] || sub, `${id}-${i + 1}`, i + 1]));
+const packBox = (title, sub, html, open = false) => `<details class="pack-box"${open ? ' open' : ''}><summary><b>${title}</b><span>${sub}</span></summary>${html}</details>`;
+const packVideos = k => PACK_VIDEOS[k] ? packBox('Qo‘shimcha YouTube darslari', `${PACK_VIDEOS[k].length} ta video`, packGrid(PACK_VIDEOS[k].map(([v, t, c], i) => ['https://www.youtube.com/watch?v=' + v, t, c, '', i + 1]))) : '';
 // Bo'lim banneri va kartochkasi: hamma sahifada bir xil uslub.
 const hero = (key, title, sub, extra = '', pic = art(key)) => `<section class="ml-hero h-${key}"><div class="ml-copy"><h1>${esc(title)}</h1><p>${esc(sub)}</p>${extra}</div>${pic}</section>`;
 const tile = ({href, k, pic, title, uz = '', p = '', left = '', right = '', pct = null}) => {
@@ -1192,6 +1207,8 @@ function homePage() {
   <h2 class="section-title">Imtihon va qo‘shimcha materiallar</h2>${tiles([
     {href: '#ielts', k: 'k-reading', pic: art('ielts'), title: 'IELTS', p: 'Olti ko‘nikma bo‘yicha imtihonga tayyorgarlik.'},
     {href: '#multilevel', k: 'k-grammar', pic: CERT, title: 'Multilevel', p: 'Milliy sertifikatga to‘rt ko‘nikma bo‘yicha tayyorlanish.'},
+    {href: '#olympiad', k: 'k-speaking', pic: art('olympiad'), title: 'Olympiad & Competition', p: 'Tuman va viloyat testlari, xalqaro tanlovlar.'},
+    {href: '#sat', k: 'k-vocabulary', pic: art('sat'), title: 'SAT Preparation', p: 'Reading, Grammar, Vocabulary, savollar banki va mock test.'},
     {href: '#listening', k: 'k-listening', pic: art('listening'), title: 'Listening Library', p: 'Beginner, KET, PET, FCE va CAE testlari.'},
     {href: '#textbooks', k: 'k-writing', pic: art('textbooks'), title: 'Smart Textbook', p: `${BOOKS.length} ta interaktiv maktab darsligi.`},
     {href: '#tests', k: 'k-red', pic: art('tests'), title: 'Interactive Tests', p: '31 ta test to‘plami, taymer va javoblar tahlili.'}], 'three')}`;
@@ -1221,10 +1238,72 @@ function examPage(k) {
   return banner(k, IELTS[k][0], `<a class="action sun" href="#${k === 'reading' ? 'reading' : 'video'}/${next.id}">${icon('play')} ${xs.some(done) ? 'Davom ettirish' : 'Boshlash'}</a>`).replace(/^<a.*?<\/a>/, '<a class="backlink" href="#ielts">← IELTS</a>')
     + (IELTS_MASTERS[k] ? block('Mavzular to‘plami', `<div class="${IELTS_MASTERS[k].length > 1 ? 'masters' : ''}">${IELTS_MASTERS[k].map(m => masterCard(k, m)).join('')}</div>`) : '')
     + (k === 'reading' ? block('Passage testlari', tiles([1, 2].map(n => { const did = Object.keys(tests).filter(t => t.startsWith(`ir${n}-`)).length; return {href: `/ielts-passage-${n}/`, k: n === 1 ? 'k-listening' : 'k-grammar', pic: `<b class="cover">P${n}</b>`, title: `Reading Passage ${n}`, p: 'Har biri 20 daqiqa: matn, savollar, o‘zbekcha izoh va lug‘at.', left: '24 ta test', right: did ? `${did} bajarildi` : '', pct: percent(did, 24)}; }), 'pair')) : '')
+    + (k === 'reading' ? '<div class="pack-boxes">' + [['rp1', 'Passage 1'], ['rp2', 'Passage 2'], ['rp3', 'Passage 3']].map(([id, t]) => packBox(`${t} · yangi matnlar`, `${PACKS[id].t.length} ta test${didOf(id) ? ` · ${didOf(id)} bajarildi` : ''}`, pack(id, '20 daqiqa · matn va savollar yonma-yon'))).join('') + '</div>' + block("Reading qo‘llanmasi", tiles([{href: "/ielts-tests/reading-maximiser.html", k: "k-reading", pic: cover("RM"), title: "Reading Maximiser", p: "O‘qish strategiyalari, 100 ta mashq va namuna matnlar — o‘zbekcha izoh bilan."}], "pair")) : "")
+    + (k === 'listening' ? block('To‘liq Listening testlari', '<p class="note">Har birida 4 qism, 40 ga yaqin savol va audio bor. Quloqchin taqing, audio bir marta eshitiladi deb ishlang.</p>' + pack('il', 'Audio · 4 qism · javoblar tahlili')) : '')
+    + (['listening', 'reading'].includes(k) ? block('Ikki ko‘nikma birga', packGrid([['/ielts-tests/full-1.html', 'Listening + Reading Full Test', '80 savol · audio 38 daqiqa, Reading 60 daqiqa', 'if-1', icon('tests')]])) : '')
     + (k === 'reading' ? block('Strategiya va mashqlar', `<div class="lesson-list">${xs.map((r, i) => readRow(r, i + 1)).join('')}</div>`) : block('Videodarslar', `<div class="video-grid">${xs.map((v, i) => videoCard(v, i + 1)).join('')}</div>`))
+    + packVideos(k)
+    + (k === 'speaking' ? block('Mavzular bo‘yicha gapirish', tiles([{href: '/ielts-tests/speaking-topics.html', k: 'k-speaking', pic: cover('20'), title: 'IELTS Speaking Topics', p: '20 ta mavzu: Part 1, 2, 3 savollari, tayyor iboralar, namuna javob va ovoz yozish.'}], 'pair')) : '')
+    + (k === 'writing' ? block('To‘liq Writing testlari', '<p class="note">Task 1 va Task 2 birga, 60 daqiqa. Matningizni o‘zingizda saqlab oling, keyin reja va namuna bilan solishtiring.</p>' + pack('iw', 'Task 1 + Task 2 · 60 daqiqa · namuna javob')) : '')
+    + (k === 'writing' ? block('Yozishni o‘rgatadigan qo‘llanmalar', tiles([
+      {href: '/ielts-tests/writing-task-1.html', k: 'k-listening', pic: cover('T1'), title: 'Task 1 Masterclass', p: 'Grafik, jadval, xarita va jarayon: tuzilish, lug‘at, namunalar.'},
+      {href: '/ielts-tests/writing-task-2.html', k: 'k-vocabulary', pic: cover('T2'), title: 'Task 2 Masterclass', p: 'Insho turlari, lug‘at, grammatika va namunaviy insholar.'},
+      {href: '/ielts-tests/writing-masterclass.html', k: 'k-reading', pic: cover('IW'), title: 'Writing Masterclass', p: 'Bosqichma-bosqich darslar va yozish mashqlari.'},
+      {href: '/ielts-tests/writing-workbook.html', k: 'k-speaking', pic: cover('WB'), title: 'Writing Skills Workbook', p: 'Interaktiv ish daftari: mashqlar, yozuvlar va javoblar.'}], 'pair two')) : '')
     + (k === 'writing' ? block('Insho qo‘llanmalari', `<div class="lesson-list">${ieltsGuides().map(guideRow).join('')}</div>`) : '')
     + (first.length && k !== 'reading' ? block('Qisqa kirish darsi', list(first)) : '')
     + (k === 'writing' ? block('Qo‘shimcha', tiles([{href: '/books/ielts-writing-task2.pdf', k: 'k-writing', pic: cover('PDF'), title: 'Writing Task 2', p: 'Insho yozish qo‘llanmasi.'}])) : '');
+}
+
+/* ---------- Olimpiada va SAT ---------- */
+const OLYMP_VIDEO = {9: 'g1a_TsEisIE', 10: 'pjlHjANzJdA', 11: 'yvPkQnuGhGQ'};
+const YEARS = {t: [2026, 2025, 2024, 2023, 2022, 2021], v: [2025, 2024, 2023, 2022]};
+// Xalqaro tanlovlar: nomi, nima haqida, rasmiy sayt
+const CONTESTS = [
+  ['HIPPO English Olympiad', 'Ingliz tili ko‘nikmalari bo‘yicha xalqaro olimpiada', 'https://hippo-thecontest.org/'],
+  ['Spelling Bee International', 'So‘zlarni to‘g‘ri yozish va lug‘at', 'https://spellingbeeinternational.com/'],
+  ['English Olympiad (ELO)', 'Xalqaro ingliz tili tanlovi', 'https://www.englisholympiad.net/'],
+  ['KGL English Olympiad', 'CEFR darajalari asosidagi tanlov', 'https://www.kglcontest.org/'],
+  ['TeenEagle', 'Ingliz tili va tanqidiy fikrlash', 'https://teeneagle.org/english-online'],
+  ['World Scholar’s Cup', 'Debat, yozish va jamoaviy bellashuv', 'https://scholarscup.org/'],
+  ['Jane Austen English Olympiad', 'Umumiy ingliz tili bilimi', 'https://janeaustenolympiad.com/'],
+  ['ESOLIO', 'Ingliz tili ona tili bo‘lmaganlar uchun', 'https://esolio.org/'],
+  ['IELO', 'Xalqaro ingliz tili olimpiadasi', 'https://ienglo.com/'],
+  ['Scripps Spelling Bee', 'Spelling uchun tayyor mashqlar', 'https://www.spellingbee.com/']
+];
+function olympiadPage(a) {
+  const did = g => didOf('ol' + g);
+  if (['9', '10', '11'].includes(a)) {
+    const row = (kind, name, meta) => YEARS[kind].map((y, i) => [`/olympiad/${a}-${name}-${y}.html`, `${y}-yil`, meta, `ol${a}-${kind}${y}`, String(y).slice(2)]);
+    return head(`${a}-sinf olimpiadasi`, 'Yilni tanlang, vaqt belgilab ishlang, oxirida har bir javob izohini o‘qing.', '#olympiad')
+      + '<h2 class="section-title">Tuman bosqichi</h2>' + packGrid(row('t', 'tuman', '30 savol · o‘zbekcha izoh'))
+      + '<h2 class="section-title">Viloyat bosqichi</h2>' + packGrid(row('v', 'viloyat', 'Reading, Grammar & Vocabulary'))
+      + '<h2 class="section-title">Viloyat 2026</h2>' + packGrid([[`/olympiad/${a}-viloyat-2026.pdf`, 'Test va javoblari', 'PDF kitobcha', '', icon('file')], ['https://www.youtube.com/watch?v=' + OLYMP_VIDEO[a], 'Video yechim', 'Fan olimpiadalari markazi, YouTube', '', icon('play')]])
+      + '<p class="note">Javob kalitlari mustaqil tahlil asosida tuzilgan, rasmiy kalit emas.</p>';
+  }
+  if (a === 'prep') return head('Olimpiadaga tayyorgarlik', 'Avval mavzularni takrorlang, keyin aralash testlarni ishlang.', '#olympiad')
+    + '<h2 class="section-title">Aralash olimpiada testlari</h2>' + pack('op')
+    + '<h2 class="section-title">Destination: mavzular va testlar</h2>' + packGrid(DEST.map(([id, t, n], i) => { const d = didOf('od-' + id); return [`/olympiad/destination-${id}.html`, t, `${n} ta bo‘lim · qoida, mashq va testlar${d ? ` · ${d} bajarildi` : ''}`, '', t.split(' ')[1]]; }));
+  if (a === 'world') return head('Xalqaro tanlovlar', 'Qatnashishdan oldin yosh, to‘lov va O‘zbekistondan ishtirok shartlarini rasmiy saytdan tekshiring.', '#olympiad')
+    + packGrid(CONTESTS.map(([t, p, u], i) => [u, t, p, '', i + 1]));
+  return hero('olympiad', 'Olympiad & Competition', 'Tuman va viloyat bosqichlari testlari, tayyorgarlik mashqlari va xalqaro tanlovlar.')
+    + tiles([9, 10, 11].map((g, i) => ({href: '#olympiad/' + g, k: ['k-reading', 'k-vocabulary', 'k-speaking'][i], pic: cover(g), title: `${g}-sinf`, p: 'Tuman 2021–2026 va Viloyat 2022–2026.', left: '10 ta test, PDF va video', right: did(g) ? `${did(g)} bajarildi` : '', pct: percent(did(g), 10)})), 'three')
+    + '<h2 class="section-title">Tayyorgarlik</h2>' + tiles([
+      {href: '#olympiad/prep', k: 'k-grammar', pic: art('grammar'), title: 'Mashq testlari', p: 'Aralash olimpiada testlari va Destination mavzulari.', left: `${PACKS.op.t.length + DEST.length} ta to‘plam`},
+      {href: '#olympiad/world', k: 'k-writing', pic: art('olympiad'), title: 'Xalqaro tanlovlar', p: 'HIPPO, Spelling Bee, TeenEagle va boshqalar.', left: `${CONTESTS.length} ta tanlov`}], 'pair');
+}
+const SAT = [
+  ['/sat/reading.html', 'k-reading', 'reading', 'SAT Reading', '10 bob: ikki tilda dars va har birida 30 ta test.', 'sr', 10, 'bob'],
+  ['/sat/grammar.html', 'k-grammar', 'grammar', 'SAT Grammar', '12 bob: qoida, misol, o‘zbekcha izoh va 30 talik testlar.', 'sg', 12, 'bob'],
+  ['/sat/vocabulary.html', 'k-vocabulary', 'vocabulary', 'SAT Power Vocab', 'So‘zlar o‘zbekcha ma’nosi bilan, kartochkalar va 300 ta savol.', 'sv', 10, 'bob'],
+  ['/sat/question-bank.html', 'k-listening', 'tests', 'SAT Question Bank', '938 ta Reading & Writing savoli: mavzu va qiyinlik bo‘yicha.', 'sb', 10, 'mavzu']
+];
+function satPage() {
+  const mock = tests['sm-1'];
+  return hero('sat', 'SAT Preparation', 'Digital SAT Reading & Writing: avval darslar, keyin savollar banki, oxirida mock test.')
+    + tiles(SAT.map(([href, k, pic, title, p, id, n, w]) => ({href, k, pic: art(pic), title, p, left: `${n} ta ${w}`, right: didOf(id) ? `${didOf(id)} bajarildi` : '', pct: percent(didOf(id), n)})), 'pair two')
+    + '<h2 class="section-title">Imtihon sinovi</h2>' + tiles([{href: '/sat/mock-1.html', k: 'k-red', pic: cover('800'), title: 'SAT Mock Test 1', p: 'Ikki modul, 54 savol, 64 daqiqa. Oxirida ball va javoblar tahlili.', left: mock === undefined ? 'Reading & Writing' : 'Eng yaxshi natija', right: mock === undefined ? '' : mock + '%', pct: mock ?? 0}], 'pair')
+    + '<p class="note">Bu mustaqil tayyorgarlik materiallari, College Board bilan rasmiy aloqasi yo‘q. Rasmiy bepul testlar: <a href="https://bluebook.collegeboard.org/" target="_blank" rel="noopener noreferrer">Bluebook ↗</a></p>';
 }
 
 function listeningPage(level) {
@@ -1402,6 +1481,8 @@ function render() {
   else if (video) { h = videoPage(video); lastVideo = video.id; save('zea-student-last-video', lastVideo); }
   else if (r === 'multilevel') h = exam ? examPageHtml(r, a, b) : multiPage(a, b);
   else if (r === 'ielts') h = exam ? examPageHtml(r, a, b) : examPage(a);
+  else if (r === 'olympiad') h = olympiadPage(a);
+  else if (r === 'sat') h = satPage();
   else if (r === 'listening') h = listeningPage(a);
   else if (r === 'textbooks') h = hero('textbooks', 'Smart Textbook', 'Interaktiv maktab darsliklari. Ayrim audiolar tashqi saytdan ochiladi.') + tiles(BOOKS.map(([t, u], i) => ({href: u, k: ['k-writing', 'k-listening', 'k-reading', 'k-grammar', 'k-vocabulary', 'k-speaking'][i % 6], pic: cover(t.match(/\d+(–\d+)?$/)?.[0] || (/Audio/.test(t) ? 'MP3' : 'Club')), title: t, p: /^Primary/.test(t) ? 'Boshlang‘ich sinf darsligi.' : /Audio/.test(t) ? 'Darslik audiolari.' : /Club/.test(t) ? 'To‘garak uchun mashqlar.' : `${t.match(/\d+/)[0]}-sinf darsligi va mashqlari.`})), 'three');
   else if (r === 'tests') h = hero('tests', 'Interactive Tests', '31 ta test to‘plami. Daraja va ko‘nikmani tanlab ishlang, javoblar tahlilini oxirida ko‘rasiz.', `<a class="action sun" href="/tests.html">${icon('tests')} Testlarni ochish</a>`) + placementCard();

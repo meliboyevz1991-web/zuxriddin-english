@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="uz"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>English Academy | Zuxriddin — Destination A2 Grammar (All 28 Units &amp; Reviews)</title>
+<style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --primary-grad: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --danger: #ef4444;
+            --danger-bg: #fee2e2;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+        }
+
+        /* ================= KIRISH EKRANI ================= */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #312e81 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .top-left-brand-fixed {
+            position: fixed;
+            top: 18px;
+            left: 24px;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(8px);
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .top-left-brand-fixed .academy-name {
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 0.96rem;
+        }
+
+        .top-left-brand-fixed a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.86rem;
+        }
+
+        .login-card {
+            background: #ffffff;
+            padding: 38px 34px;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 430px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6);
+        }
+
+        .login-card h1 {
+            font-size: 1.65rem;
+            font-weight: 900;
+            margin-bottom: 18px;
+            color: #0f172a;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 16px;
+            outline: none;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .login-input:focus { border-color: var(--primary); }
+
+        .btn-start {
+            width: 100%;
+            background: var(--primary-grad);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* ================= ASOSIY ILOVA ================= */
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .top-header {
+            height: 68px;
+            background: var(--bg-card);
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            gap: 10px;
+        }
+
+        .header-brand-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            line-height: 1.25;
+        }
+
+        .header-brand-left .ac-title {
+            font-size: 1rem;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .header-brand-left a {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .mode-switcher {
+            display: flex;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 6px;
+            border-radius: 12px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            border: none;
+            padding: 9px 16px;
+            border-radius: 9px;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+            background: transparent;
+            color: #475569;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+        }
+
+        .mode-btn.rev-tab.active {
+            background: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%);
+            color: #ffffff;
+        }
+
+        .student-pill {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+        }
+
+        /* Ishchi Maydon */
+        .workspace {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Chap Sidebar: Barcha 28 ta Grammar Unit */
+        .units-sidebar {
+            width: 310px;
+            background: var(--bg-card);
+            border-right: 2px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 13px 16px;
+            font-weight: 800;
+            font-size: 0.82rem;
+            color: #ffffff;
+            background: var(--primary-grad);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .units-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+            list-style: none;
+        }
+
+        .unit-item {
+            padding: 9px 12px;
+            border-radius: 10px;
+            margin-bottom: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.15s;
+        }
+
+        .unit-item:hover { background: #f8fafc; }
+        .unit-item.active { background: var(--primary-light); color: var(--primary-dark); font-weight: 800; }
+
+        .u-badge {
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        /* O'ng Kontent */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 16px 24px;
+            gap: 14px;
+        }
+
+        .unit-top-banner {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-left: 6px solid var(--primary);
+            border-radius: 14px;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .unit-top-banner h3 { font-size: 1.18rem; color: var(--primary-dark); }
+        .unit-top-banner span { font-size: 0.88rem; color: #059669; font-weight: 700; }
+
+        /* ================= 1. RANG-BARANG QOIDALAR (EXPLANATION) ================= */
+        .exp-view {
+            flex: 1;
+            overflow-y: auto;
+            display: block;
+            padding-right: 4px;
+        }
+
+        .bilingual-exp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .exp-lang-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 24px;
+            line-height: 1.72;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .exp-lang-card.en-card { border-top: 5px solid var(--primary); }
+        .exp-lang-card.uz-card { border-top: 5px solid #10b981; }
+
+        .exp-lang-card h4 {
+            color: var(--primary-dark);
+            margin: 12px 0 6px 0;
+            font-size: 1.03rem;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 4px;
+        }
+
+        .exp-lang-card ul { padding-left: 20px; margin-bottom: 10px; }
+        .exp-lang-card li { margin-bottom: 6px; }
+
+        /* ================= 2. KITOBDAGI ICHKI MASHQLAR (A–F) ================= */
+        .subex-view, .review-view {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .sec-pills-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .sec-jump-btn {
+            color: #ffffff;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.84rem;
+            cursor: pointer;
+        }
+
+        .subex-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .word-bank-box {
+            background: #f8fafc;
+            border: 1px dashed #94a3b8;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .wb-chip {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+            padding: 4px 11px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 0.86rem;
+        }
+
+        .subex-item-block {
+            padding: 12px 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .subex-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .subex-input {
+            width: 250px;
+            padding: 8px 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .subex-input:focus { border-color: var(--primary); }
+        .subex-input.ok-inp { border-color: var(--success); background: var(--success-bg); color: #065f46; }
+        .subex-input.bad-inp { border-color: var(--danger); background: var(--danger-bg); color: #991b1b; }
+
+        .mcq-mini-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .mcq-mini-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-size: 0.94rem;
+            font-weight: 700;
+            text-align: left;
+            color: #1e293b;
+            transition: all 0.15s;
+        }
+
+        .mcq-mini-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+        .mcq-mini-btn.selected { border-color: var(--primary); background: var(--primary-light); color: var(--primary-dark); }
+        .mcq-mini-btn.correct-opt { border-color: var(--success) !important; background: var(--success-bg) !important; color: #065f46 !important; }
+        .mcq-mini-btn.wrong-opt { border-color: var(--danger) !important; background: var(--danger-bg) !important; color: #991b1b !important; }
+
+        .item-uz-exp {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: #f0fdf4;
+            border-left: 4px solid var(--success);
+            font-size: 0.89rem;
+            line-height: 1.55;
+            color: #14532d;
+        }
+
+        .item-uz-exp.wrong-uz {
+            background: #fef2f2;
+            border-left-color: var(--danger);
+            color: #7f1d1d;
+        }
+
+        .sec-score-pill {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 9px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-weight: 800;
+            font-size: 0.92rem;
+        }
+
+        .btn-finish-all {
+            display: block;
+            width: 100%;
+            max-width: 520px;
+            margin: 18px auto 28px auto;
+            background: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%);
+            color: #ffffff;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 14px;
+            font-weight: 900;
+            font-size: 1.06rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px -5px rgba(225, 29, 72, 0.45);
+        }
+
+        .wf-passage-box {
+            line-height: 2.3;
+            font-size: 1.04rem;
+            background: #f8fafc;
+            padding: 18px 22px;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 14px;
+            text-align: justify;
+        }
+
+        .wf-inline-inp {
+            width: 155px;
+            padding: 4px 8px;
+            border: 2px solid #94a3b8;
+            border-radius: 7px;
+            font-weight: 800;
+            font-size: 0.94rem;
+            text-align: center;
+            outline: none;
+            background: #ffffff;
+        }
+
+        .wf-inline-inp.ok-inp { border-color: var(--success); background: var(--success-bg); color: #065f46; }
+        .wf-inline-inp.bad-inp { border-color: var(--danger); background: var(--danger-bg); color: #991b1b; }
+
+        /* ================= YAKUNIY NATIJA VA O'ZBEKCHA TAHLIL MODALI ================= */
+        .wow-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(6px);
+            z-index: 9500;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .wow-modal-card {
+            background: #ffffff;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 850px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65);
+        }
+
+        .wow-modal-header {
+            background: linear-gradient(135deg, #2563eb 0%, #e11d48 50%, #f59e0b 100%);
+            color: #ffffff;
+            padding: 20px 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wow-modal-body {
+            padding: 22px 26px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .wow-stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .wow-stat-box {
+            padding: 14px;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .wow-review-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .rev-selector-bar {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .rev-pill-btn {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            padding: 7px 12px;
+            border-radius: 9px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            cursor: pointer;
+            color: #334155;
+        }
+
+        .rev-pill-btn.active {
+            background: linear-gradient(135deg, #e11d48 0%, #f59e0b 100%);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        /* Pastki Footer */
+        .bottom-footer {
+            height: 50px;
+            background: var(--bg-card);
+            border-top: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+        }
+
+        .nav-step-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 7px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.86rem;
+        }
+
+        .nav-step-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+        @media (max-width: 1020px) {
+            html, body { overflow: auto; }
+            .app-container { height: auto; min-height: 100vh; }
+            .workspace { flex-direction: column; }
+            .units-sidebar { width: 100%; max-height: 240px; }
+            .bilingual-exp-grid, .mcq-mini-grid, .wow-stats-row { grid-template-columns: 1fr; }
+        }
+    </style>
+<style id="za-olympiad-layout">
+/* The material is opened inside the academy's existing full-screen-capable viewer. */
+.top-header{height:auto;min-height:68px;padding:9px 16px;gap:10px;flex-wrap:wrap}
+.header-brand-left{flex-shrink:0}.mode-switcher{flex-wrap:wrap;justify-content:center}
+.content-area{min-width:0;min-height:0;padding:12px 16px}.workspace{min-height:0}.units-list{min-height:0}
+.student-pill{white-space:nowrap}.za-fullscreen{border:1px solid var(--border);border-radius:8px;background:var(--bg-card);color:var(--primary-dark);padding:7px 10px;font-size:.82rem;font-weight:750;cursor:pointer;white-space:nowrap}
+.za-toolbar-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.za-fullscreen:focus-visible,.mode-btn:focus-visible,.header-brand-left a:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+@media(max-width:1020px){.app-container{width:100%;min-height:100dvh}.top-header{padding:10px 12px}.mode-switcher{max-width:100%}.content-area{padding:10px 12px;overflow:visible}.workspace{overflow:visible}.units-sidebar{max-height:200px}.exp-view,.ref-view,.explanation-view,.subex-view,.review-view,.test-view{min-width:0;max-width:100%;overflow-x:auto}.unit-top-banner{padding:10px 12px}.unit-top-banner h3{overflow-wrap:anywhere}}
+@media(max-width:600px){.top-header{align-items:center;gap:8px}.header-brand-left{flex:1;min-width:0}.header-brand-left .ac-title{font-size:.86rem}.mode-switcher{order:3;width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));padding:4px;gap:4px}.mode-btn{font-size:.76rem;padding:8px 5px;white-space:normal}.za-toolbar-right .student-pill{display:none}.units-sidebar{max-height:175px}.content-area{padding:8px}.unit-top-banner h3{font-size:1rem}}
+</style></head>
+<body>
+<!-- CHAP YUQORI BURCHAKDAGI DOIMIY BREND -->
+
+<!-- KIRISH EKRANI (FAQAT KIRISH) -->
+
+<!-- YAKUNIY NATIJA VA O'ZBEKCHA IZOHLAR MODALI -->
+<div class="wow-modal-overlay" id="wow-modal">
+<div class="wow-modal-card">
+<div class="wow-modal-header">
+<div>
+<h2 id="wow-modal-title">🏆 Yakuniy Natija va O'zbekcha Tahlil</h2>
+<p id="wow-modal-sub" style="font-size:0.88rem; opacity:0.92; margin-top:3px;"></p>
+</div>
+<button onclick="closeWowModal()" style="background:rgba(255,255,255,0.25); border:none; color:#fff; font-weight:900; padding:8px 14px; border-radius:10px; cursor:pointer;" type="button">✕ Yopish</button>
+</div>
+<div class="wow-modal-body" id="wow-modal-body"></div>
+</div>
+</div>
+<!-- ASOSIY ILOVA -->
+<div class="app-container">
+<header class="top-header">
+<div class="header-brand-left">
+<span class="ac-title">English Academy | Zuxriddin</span>
+<a href="https://t.me/englishzuxriddin" rel="noopener noreferrer" target="_blank">🔗 @englishzuxriddin</a>
+</div>
+<div class="mode-switcher">
+<button class="mode-btn active" id="mbtn-exp" onclick="switchMode('exp')" type="button">📖 1. Qoidalar (EN &amp; UZ)</button>
+<button class="mode-btn" id="mbtn-sub" onclick="switchMode('sub')" type="button">✍️ 2. Kitob Mashqlari</button>
+<button class="mode-btn rev-tab" id="mbtn-rev" onclick="switchMode('rev')" type="button">🏆 3. Kitob Review Mashqlari</button>
+</div>
+<div class="za-toolbar-right"><div class="student-pill" id="student-name-display">A2 Grammar</div><button class="za-fullscreen" id="za-fullscreen" type="button">⛶ Full screen</button></div>
+</header>
+<div class="workspace">
+<!-- Chap Menyu: Barcha 28 ta Destination A2 Grammar Unit -->
+<aside class="units-sidebar">
+<div class="sidebar-header">DESTINATION A2 • GRAMMAR (28 UNITS)</div>
+<ul class="units-list" id="units-list"></ul>
+</aside>
+<!-- O'ng Kontent -->
+<main class="content-area">
+<div class="unit-top-banner">
+<div>
+<h3 id="banner-unit-title">Unit 1: Present simple, there is / there are, it's</h3>
+<span id="banner-unit-uz">Hozirgi oddiy zamon, there is / there are va it's tuzilmalari</span>
+</div>
+<span id="banner-counter" style="background:var(--primary-light); color:var(--primary-dark); padding:5px 12px; border-radius:8px; font-weight:800; font-size:0.82rem;">Unit 1 / 28 • Kitob mashqlari</span>
+</div>
+<!-- 1. QOIDALAR (BILINGUAL EN & UZ) -->
+<div class="exp-view" id="exp-view"></div>
+<!-- 2. KITOBDAGI ICHKI MASHQLAR -->
+<div class="subex-view" id="subex-view"></div>
+<!-- 3. KITOBDAGI REVIEW MASHQLARI -->
+<div class="review-view" id="review-view"></div>
+</main>
+</div>
+<footer class="bottom-footer">
+<button class="nav-step-btn" id="prev-unit-btn" onclick="changeUnit(-1)" type="button">← Oldingi Unit</button>
+<div style="font-weight:800; color:#334155; font-size:0.88rem;">English Academy | Zuxriddin — Destination A2 Grammar (28 Units &amp; Reviews)</div>
+<button class="nav-step-btn" id="next-unit-btn" onclick="changeUnit(1)" type="button">Keyingi Unit →</button>
+</footer>
+</div>
+<script>
+        const a2Units = [{"code": "Unit 1", "title": "Present simple, there is / there are, it's", "uzTitle": "Hozirgi oddiy zamon, there is / there are va it's tuzilmalari", "enExp": "<h4>1. Present Simple — Form & Spelling</h4>\n<ul>\n<li><b>Affirmative:</b> I/you/we/they <b>talk</b> | He/she/it <b>talks</b></li>\n<li><b>Negative:</b> I/you/we/they <b>don't talk</b> | He/she/it <b>doesn't talk</b></li>\n<li><b>Question & Short Answers:</b> <b>Do</b> I/you/we/they talk? (Yes, ... do / No, ... don't) | <b>Does</b> he/she/it talk? (Yes, ... does / No, ... doesn't)</li>\n<li><b>Spelling rules (he/she/it):</b> <i>go &rarr; goes, do &rarr; does, watch &rarr; watches, study &rarr; studies</i> (consonant + y &rarr; -ies).</li>\n</ul>\n<h4>2. Uses & Time Expressions</h4>\n<ul>\n<li><b>Repeated actions / habits:</b> <i>Adam walks to school every morning.</i></li>\n<li><b>Typical situations:</b> <i>Do the twins live in a large house?</i></li>\n<li><b>Feelings, thoughts, states:</b> <i>Sandra doesn't look like her cousin.</i></li>\n<li><b>General truths / facts:</b> <i>Birds teach their children how to fly.</i></li>\n<li><b>Adverbs of frequency:</b> <i>always, regularly, usually, often, sometimes, never</i> &rarr; placed <b>before</b> the main verb (<i>Tessa often visits her grandma</i>), but <b>after</b> <i>to be</i> (<i>We're always glad...</i>).</li>\n<li><b>Time phrases:</b> <i>every day/week/year, on Mondays, in the summer/autumn, at weekends / the weekend / 6pm / two o'clock</i> (at the start or end of a sentence).</li>\n</ul>\n<h4>3. There is / There are & It's</h4>\n<ul>\n<li><b>There is (isn't) / Is there...?</b> (singular/uncountable) &amp; <b>There are (aren't) / Are there...?</b> (plural): used to state that something exists or is located somewhere for the first time. Subsequent sentences use <i>it</i> or <i>they</i> (<i>There is a bicycle in the street. <b>It</b> is my sister's bicycle.</i>).</li>\n<li><b>It's (impersonal 'it'):</b> used for weather (<i>It's so cold in Siberia</i>), time/days (<i>It isn't nine o'clock yet / At last, it's Friday!</i>), distance (<i>Is it far from your home?</i>), and <i>It's + adjective + to-infinitive</i> (<i>It's great to see you again</i>).</li>\n</ul>", "uzExp": "<h4>1. Present Simple — Yasalishi va Imlo qoidalari</h4>\n<ul>\n<li><b>Darak:</b> I/you/we/they <b>talk</b> | He/she/it <b>talks</b></li>\n<li><b>Inkor:</b> I/you/we/they <b>don't talk</b> | He/she/it <b>doesn't talk</b></li>\n<li><b>So'roq va qisqa javob:</b> <b>Do</b> I/you/we/they talk? | <b>Does</b> he/she/it talk?</li>\n<li><b>Watch out! (Imlo):</b> <i>go &rarr; goes, do &rarr; does, watch &rarr; watches, study &rarr; studies</i> (undosh + y &rarr; -ies).</li>\n</ul>\n<h4>2. Qo'llanilishi va Vaqt ko'rsatkichlari</h4>\n<ul>\n<li><b>Takroriy harakatlar / odatlar:</b> <i>Adam har kuni ertalab maktabga piyoda boradi.</i></li>\n<li><b>Odatiy holatlar:</b> <i>Egizaklar katta uyda yashaydimi?</i></li>\n<li><b>His-tuyg'ular, fikrlar va holatlar:</b> <i>Sandra amakivachchasiga o'xshamaydi.</i></li>\n<li><b>Umumiy haqiqatlar:</b> <i>Qushlar bolalariga uchishni o'rgatadi.</i></li>\n<li><b>Ravishlar o'rni:</b> <i>always, regularly, usually, often, sometimes, never</i> — asosiy fe'ldan <b>OLDIN</b>, lekin <i>to be (am/is/are)</i> dan <b>KEYIN</b> qo'yiladi!</li>\n<li><b>Vaqt iboralari:</b> <i>every day, on Mondays, in the summer, at weekends, at 6pm</i> (gap boshida yoki oxirida).</li>\n</ul>\n<h4>3. There is / There are va It's</h4>\n<ul>\n<li><b>There is / There are:</b> Biror joyda narsa yoki shaxs borligini <b>birinchi marta</b> aytganda ishlatiladi. Keyingi gapda esa <b>it</b> (birlik) yoki <b>they</b> (ko'plik) ishlatiladi!</li>\n<li><b>It's:</b> Ob-havo (<i>It's so cold</i>), vaqt va hafta kunlari (<i>It's Friday</i>), masofa (<i>Is it far?</i>) hamda <i>It's + sifat + to V1</i> (<i>It's great to see you again</i>) tuzilmasida qo'llaniladi.</li>\n</ul>", "exercises": {"A": {"type": "mcq", "title": "Exercise A — Choose the correct answer (Book p. 7)", "items": [["1. Susie and Dan ___ have English lessons on Saturday.", ["doesn't", "don't"], 1, "<b>don't</b> — 'Susie and Dan' ko'plik (they) bo'lgani uchun inkorda 'don't' ishlatiladi."], ["2. ___ you get up very early on school days?", ["Do", "Does"], 0, "<b>Do</b> — 'you' olmoshi bilan so'roqda 'Do' keladi."], ["3. Barbara really ___ playing with her new friends.", ["enjoy", "enjoys"], 1, "<b>enjoys</b> — 'Barbara' (she) 3-shaxs birlik bo'lgani uchun fe'lga '-s' qo'shiladi."], ["4. What ___ at weekends?", ["do you", "you do"], 0, "<b>do you</b> — maxsus so'roq gapda so'roq so'zdan keyin 'do' yordamchi fe'li keladi (What do you do?)."], ["5. How many text messages ___ in Russia every day?", ["do teenagers send", "send teenagers"], 0, "<b>do teenagers send</b> — so'roq gap tartibi: How many + noun + do + subject + V1."], ["6. Simon ___ ride his bike to school in the morning.", ["don't", "doesn't"], 1, "<b>doesn't</b> — 'Simon' (he) 3-shaxs birlik bo'lgani uchun 'doesn't' ishlatiladi."], ["7. Our cousins ___ us at the weekend.", ["meet", "meets"], 0, "<b>meet</b> — 'Our cousins' (they) ko'plik bo'lgani uchun fe'lga '-s' qo'shilmaydi."], ["8. Sam ___ go to bed very late on school nights.", ["doesn't", "don't"], 0, "<b>doesn't</b> — 'Sam' (he) birlik bo'lgani uchun 'doesn't' ishlatiladi."]]}, "B": {"type": "mcq", "title": "Exercise B — Choose the correct option A, B, or C (Book p. 7)", "items": [["1. How many times a day ___ online?", ["does Jerry go", "goes Jerry", "Jerry does go"], 0, "<b>does Jerry go</b> — 'How many times a day' dan keyin to'g'ri so'roq tartibi: does + Jerry + go."], ["2. Look! ___ some people ice-skating.", ["They are", "It is", "There are"], 2, "<b>There are</b> — biror joyda odamlar borligini birinchi marta aytish uchun ko'plikda 'There are' ishlatiladi."], ["3. Daniel ___ a late breakfast on Saturday mornings.", ["often has", "has often", "often have"], 0, "<b>often has</b> — 'often' ravishi asosiy fe'l ('has') dan oldin qo'yiladi."], ["4. ___ very late. Go to bed!", ["There's", "It's", "There"], 1, "<b>It's</b> — vaqtni aytishda shaxssiz 'It's' (It's very late) ishlatiladi."], ["5. Who ___ your free time with?", ["do you spend", "do spend you", "spend you"], 0, "<b>do you spend</b> — to'g'ri so'roq tartibi: Who + do + you + spend ... with?"], ["6. Matilda ___ comedies on TV.", ["watches often", "often watch", "often watches"], 2, "<b>often watches</b> — 'often' fe'ldan oldin keladi, 'Matilda' (she) bilan 'watch' &rarr; 'watches'."], ["7. Natasha and Fred ___ home from school very late.", ["doesn't come", "don't come", "not coming"], 1, "<b>don't come</b> — 'Natasha and Fred' (they) ko'plik bo'lgani uchun 'don't come'."], ["8. Does Vladimir like hip hop? No, he ___.", ["don't", "doesn't", "doesn't like"], 1, "<b>doesn't</b> — 'Does Vladimir...?' savoliga qisqa inkor javob: 'No, he doesn't.'"]]}, "C": {"type": "gap", "title": "Exercise C — Put the verb in brackets into the correct form (Book p. 7)", "items": [["1. My friends and I ___ (be) members of the chess club at school.", ["are"], "<b>are</b> — 'My friends and I' = we (ko'plik), shuning uchun 'are'."], ["2. Nikolai ___ (not/play) football on Wednesday.", ["doesn't play", "does not play"], "<b>doesn't play</b> — 'Nikolai' (he) 3-shaxs birlik inkori."], ["3. ___ (your friends/go) to school by bus?", ["Do your friends go"], "<b>Do your friends go</b> — 'your friends' (they) ko'plik bo'lgani uchun 'Do' bilan boshlanadi."], ["4. I ___ (not/have) a lot of free time during the week.", ["don't have", "do not have"], "<b>don't have</b> — 'I' bilan Present Simple inkori 'don't have'."], ["5. How ___ (you/spend) your free time?", ["do you spend"], "<b>do you spend</b> — 'How + do + you + spend'."], ["6. Sabina never ___ (have) lunch at school.", ["has"], "<b>has</b> — 'Sabina' (she) birlik; 'never' o'zi inkor ma'no bergani uchun fe'l darak shaklda ('has') bo'ladi."], ["7. How many children ___ (there/be) in your class?", ["are there"], "<b>are there</b> — 'children' ko'plik bo'lgani uchun so'roqda 'are there'."], ["8. How old ___ (be) your brother?", ["is"], "<b>is</b> — 'your brother' (he) birlik bo'lgani uchun 'is'."]]}, "D": {"type": "gap", "title": "Exercise D — Use the adverb and the correct form of the verb (Book p. 8)", "items": [["1. Gina ___ to the gym on Mondays. (go/regularly)", ["regularly goes"], "<b>regularly goes</b> — ravish asosiy fe'ldan oldin keladi, 'Gina' (she) bilan 'goes'."], ["2. My grandparents ___ us at the weekend. (visit/often)", ["often visit"], "<b>often visit</b> — 'often' fe'ldan oldin, 'grandparents' ko'plik."], ["3. Our teacher ___ late for class. (be/never)", ["is never"], "<b>is never</b> — 'never' ravishi <i>to be (is)</i> fe'lidan KEYIN qo'yiladi!"], ["4. People in my town ___ picnics in the park. (have/sometimes)", ["sometimes have"], "<b>sometimes have</b> — 'sometimes' asosiy fe'l ('have') dan oldin."], ["5. My little brother ___ happy to play with his toys! (be/always)", ["is always"], "<b>is always</b> — 'always' ravishi <i>to be (is)</i> fe'lidan KEYIN qo'yiladi!"], ["6. Wendy ___ a uniform at school. (wear/usually)", ["usually wears"], "<b>usually wears</b> — 'usually' fe'ldan oldin, 'Wendy' (she) bilan 'wears'."]]}, "E": {"type": "gap", "title": "Exercise E — Make questions and short answers (Book p. 8)", "items": [["1. Yuri plays tennis three times a week. -> Question: ___?", ["Does Yuri play tennis three times a week"], "<b>Does Yuri play tennis three times a week?</b> (Short answer: Yes, he does.)"], ["2. Sonia has English lessons twice a week. -> Question: ___?", ["Does Sonia have English lessons twice a week"], "<b>Does Sonia have English lessons twice a week?</b> ('has' so'roqda 'Does ... have' bo'ladi!)"], ["3. There is a new student in our class. -> Question: ___?", ["Is there a new student in our class", "Is there a new student in your class"], "<b>Is there a new student in our/your class?</b> (Yes, there is.)"], ["4. Nina doesn't come home from school at four o'clock. -> Question: ___?", ["Does Nina come home from school at four o'clock"], "<b>Does Nina come home from school at four o'clock?</b> (No, she doesn't.)"], ["5. There are five books in my school bag. -> Question: ___?", ["Are there five books in my school bag", "Are there five books in your school bag"], "<b>Are there five books in my/your school bag?</b> (Yes, there are.)"], ["6. We don't get up early on Sunday. -> Question: ___?", ["Do we get up early on Sunday", "Do you get up early on Sunday"], "<b>Do we/you get up early on Sunday?</b> (No, we don't.)"]]}, "F": {"type": "gap", "title": "Exercise F — Complete Eleni's email with the correct form of the verbs (Book p. 8)", "bank": ["be (x2)", "enjoy", "have (x2)", "live", "look", "love", "not have", "not like", "play", "spend", "swim", "want"], "items": [["1. I ___ in Greece with my brother and my parents.", ["live"], "<b>live</b> — doimiy yashash joyi (Present Simple)."], ["2. My brother is fourteen years old and I ___ twelve.", ["am", "'m"], "<b>am</b> — 'I' bilan 'to be' shakli 'am'."], ["3. I ___ sports!", ["love"], "<b>love</b> — his-tuyg'u fe'li (Present Simple)."], ["4. I ___ in the pool three times a week", ["swim"], "<b>swim</b> — takroriy harakat ('three times a week')."], ["5. and I also ___ basketball and tennis every Tuesday and Friday.", ["play"], "<b>play</b> — har seshanba va juma takrorlanuvchi harakat."], ["6. He ___ sports", ["doesn't like", "does not like"], "<b>doesn't like</b> — 'He' bilan inkor shakli ('but' dan oldin qarama-qarshilik)."], ["7. but he ___ reading books.", ["enjoys"], "<b>enjoys</b> — 'he' 3-shaxs birlik ('enjoys')."], ["8. He ___ to be a writer.", ["wants"], "<b>wants</b> — 'he' 3-shaxs birlik ('wants')."], ["9. I ___ two best friends, Maria and Eva.", ["have"], "<b>have</b> — egalik ('I have')."], ["10. They ___ very friendly and easy-going.", ["are"], "<b>are</b> — 'They' ko'plik ('are')."], ["11. We ___ the same hobbies and interests, but we have a lot of fun together.", ["don't have", "do not have"], "<b>don't have</b> — 'but we have a lot of fun' bo'lgani uchun birinchi qism inkor ('don't have')."], ["12. What ___ you ___ like? (write: do / look)", ["do you look"], "<b>do you look</b> — 'What do you look like?' (Tashqi ko'rinishingiz qanday?)."], ["13. ___ you ___ any brothers or sisters? (write: Do / have)", ["Do you have"], "<b>Do you have</b> — 'Do you have any brothers or sisters?'"], ["14. How ___ you ___ your weekends? (write: do / spend)", ["do you spend"], "<b>do you spend</b> — 'How do you spend your weekends?'"]]}}, "theme": {"main": "#2563eb", "dark": "#1d4ed8", "light": "#eff6ff", "grad": "linear-gradient(135deg, #2563eb 0%, #06b6d4 100%)"}}, {"code": "Unit 2", "title": "Present continuous, stative verbs", "uzTitle": "Hozirgi davomiy zamon va holat fe'llari (Stative verbs)", "enExp": "<h4>1. Present Continuous — Form</h4>\n<ul>\n<li><b>Affirmative:</b> I <b>am ('m) talking</b> | He/she/it <b>is ('s) talking</b> | You/we/they <b>are ('re) talking</b></li>\n<li><b>Negative:</b> I <b>am not ('m not) talking</b> | He/she/it <b>isn't ('s not) talking</b> | You/we/they <b>aren't ('re not) talking</b></li>\n<li><b>Question & Short Answers:</b> <b>Am</b> I talking? | <b>Is</b> he/she/it talking? | <b>Are</b> you/we/they talking?</li>\n</ul>\n<h4>2. Uses & Time Expressions</h4>\n<ul>\n<li><b>Actions happening at the moment of speaking:</b> <i>I'm writing to my pen-friend at the moment.</i></li>\n<li><b>Temporary actions happening around now (limited period):</b> <i>Frank's staying at his aunt's house because his parents are away this week.</i></li>\n<li><b>Actions happening in pictures and photos:</b> <i>In the photo, Diane's wearing a blue dress.</i></li>\n<li><b>Time expressions:</b> <i>at the moment, now, right now, today, this week/month</i>.</li>\n</ul>\n<h4>3. Stative Verbs (Non-Continuous Verbs)</h4>\n<ul>\n<li>Stative verbs describe feelings, thoughts, and states, and are NOT normally used in Present Continuous (<i>I want to speak to Dad now</i> — NOT <i>I'm wanting</i>).</li>\n<li><b>Common stative verbs:</b> <i>belong to, feel, hate, hear, have, know, like, look, love, need, prefer, remember, see, seem, smell, taste, think, understand, want</i>.</li>\n<li><b>Watch out! (Exceptions):</b> <i>have</i> and <i>think</i> can be used in Present Continuous when they describe an action/process: <i>Ken has dark hair</i> (state) vs <i>Jan is having a party</i> (action); <i>I think she's my best friend</i> (opinion) vs <i>I'm thinking about my family</i> (mental process).</li>\n</ul>", "uzExp": "<h4>1. Present Continuous — Yasalishi</h4>\n<ul>\n<li><b>Darak:</b> I <b>am ('m) talking</b> | He/she/it <b>is ('s) talking</b> | You/we/they <b>are ('re) talking</b></li>\n<li><b>Inkor:</b> I <b>am not ('m not) talking</b> | He/she/it <b>isn't talking</b> | You/we/they <b>aren't talking</b></li>\n<li><b>So'roq:</b> <b>Am</b> I talking? | <b>Is</b> he/she/it talking? | <b>Are</b> you/we/they talking?</li>\n</ul>\n<h4>2. Qo'llanilishi va Vaqt ko'rsatkichlari</h4>\n<ul>\n<li><b>Nutq so'zlanayotgan lahzadagi harakatlar:</b> <i>Men hozir do'stimga xat yozyapman.</i></li>\n<li><b>Cheklangan vaqt davomidagi vaqtinchalik harakatlar:</b> <i>Frank bu hafta xolasinikida qolyapti, chunki ota-onasi safarda.</i></li>\n<li><b>Rasm va fotosuratlardagi harakatlarni tasvirlash:</b> <i>Suratda Diana ko'k ko'ylak kiyib turibdi.</i></li>\n<li><b>Vaqt ko'rsatkichlari:</b> <i>at the moment, now, right now, today, this week/month</i>.</li>\n</ul>\n<h4>3. Stative Verbs (Holat fe'llari)</h4>\n<ul>\n<li>His-tuyg'u, fikr va holatni bildiruvchi fe'llar odatda Present Continuous'da <b>ISHLATILMAYDI</b>: <i>belong to, feel, hate, hear, have, know, like, look, love, need, prefer, remember, see, seem, smell, taste, think, understand, want</i>.</li>\n<li><b>Watch out! (Istisnolar):</b> <i>have</i> va <i>think</i> fe'llari harakat/jarayonni bildirganda Continuous'da keladi: <i>Ken has dark hair</i> (egalik = Simple) vs <i>Jan is having a party</i> (bazm o'tkazyapti = Continuous); <i>I think she's my best friend</i> (fikr = Simple) vs <i>I'm thinking about my family</i> (o'ylayapman = Continuous).</li>\n</ul>", "exercises": {"A": {"type": "mcq", "title": "Exercise A — Circle the correct answer (Book p. 10)", "items": [["1. It ___ so I won't go out today.", ["is raining", "rains"], 0, "<b>is raining</b> — hozir yomg'ir yog'ayotgani sababli bugun ko'chaga chiqmayman."], ["2. My brother ___ eating ice cream.", ["is liking", "likes"], 1, "<b>likes</b> — 'like' holat fe'li (stative verb), Continuous'da ishlatilmaydi."], ["3. I ___ tired because I have been riding my bicycle all day.", ["am being", "am"], 1, "<b>am</b> — 'be' holat fe'li ('I am tired')."], ["4. The children ___ with their aunt while their parents are away.", ["stay", "are staying"], 1, "<b>are staying</b> — ota-onasi safarda bo'lgan vaqtinchalik davr (Present Continuous)."], ["5. Quickly! The bus ___!", ["is coming", "comes"], 0, "<b>is coming</b> — ayni shu lahzada avtobus kelyapti ('Quickly!')."], ["6. ___ to school on the bus this morning?", ["Are you going", "Do you go"], 0, "<b>Are you going</b> — 'this morning' (bugun ertalabki reja/harakat)."], ["7. The weather ___ better and soon it will be summer.", ["gets", "is getting"], 1, "<b>is getting</b> — o'zgarib, yaxshilanib borayotgan jarayon."], ["8. Your teacher says you ___ English very well.", ["are speaking", "speak"], 1, "<b>speak</b> — doimiy qobiliyat va bilim (Present Simple)."]]}, "B": {"type": "gap", "title": "Exercise B — Complete the dialogue with the words in the box (Book p. 10)", "bank": ["are getting", "are... doing", "am trying", "is cooking", "is listening", "is... making", "is sleeping", "'s playing"], "items": [["1. What ___ you ___ right now? (write: are / doing)", ["are you doing"], "<b>are you doing</b> — 'right now' bilan Present Continuous so'roq shakli."], ["2. I ___ to do my homework, but it's really noisy in my house.", ["am trying", "'m trying"], "<b>am trying</b> — hozirgi harakat."], ["3. Dad ___ to the radio", ["is listening", "'s listening"], "<b>is listening</b> — 'Dad' (he) bilan 'is listening'."], ["4. and Mum ___ in the kitchen.", ["is cooking", "'s cooking"], "<b>is cooking</b> — 'Mum' (she) bilan 'is cooking'."], ["5. ___ she ___ any noise? (write: Is / making)", ["Is she making"], "<b>Is she making</b> — 'she' bilan so'roq shakli."], ["6. Yes, she ___ some music in her room.", ["'s playing", "is playing"], "<b>'s playing / is playing</b> — xonasida musiqa chalyapti."], ["7. My parents ___ ready to go out tonight", ["are getting"], "<b>are getting</b> — 'My parents' (they) ko'plik."], ["8. and my baby brother ___.", ["is sleeping", "'s sleeping"], "<b>is sleeping</b> — chaqaloq ukasi hozir uxlayapti."]]}, "C": {"type": "mcq", "title": "Exercise C — Circle the correct time expression (Book p. 10)", "items": [["1. ___ he is wearing blue jeans and a black shirt.", ["Today", "Every day"], 0, "<b>Today</b> — Present Continuous ('is wearing') bilan 'Today' ishlatiladi."], ["2. I am having dinner at my grandmother's house ___.", ["often", "this evening"], 1, "<b>this evening</b> — Present Continuous bilan keladi."], ["3. Clark ___ remembers his own telephone number.", ["these days", "never"], 1, "<b>never</b> — 'remembers' (Present Simple) bilan 'never' ishlatiladi."], ["4. Are you reading a good book ___?", ["at the moment", "always"], 0, "<b>at the moment</b> — Present Continuous so'roq gapi bilan ishlatiladi."], ["5. He is ___ late for school.", ["often", "now"], 0, "<b>often</b> — 'He is often late' (doimiy odat = Present Simple)."], ["6. Dave is driving to his uncle's house ___.", ["this afternoon", "sometimes"], 0, "<b>this afternoon</b> — Present Continuous bilan ishlatiladi."], ["7. ___ my relatives are all going to a family wedding.", ["This month", "Usually"], 0, "<b>This month</b> — vaqtinchalik reja/davr."], ["8. ___ I'm writing a message on my mobile phone.", ["Every day", "Right now"], 1, "<b>Right now</b> — ayni shu soniyada ('I'm writing')."]]}, "D": {"type": "gap", "title": "Exercise D — Put the verbs into Present Continuous (Book p. 11)", "items": [["1. I ___ (write) to you to tell you my news.", ["am writing", "'m writing"], "<b>am writing</b> — 'write' oxiridagi '-e' tushib qoladi &rarr; writing."], ["2. Right now, I ___ (study) hard", ["am studying", "'m studying"], "<b>am studying</b> — 'Right now' + Present Continuous."], ["3. and my big sister ___ (help) me with my homework.", ["is helping", "'s helping"], "<b>is helping</b> — 'my big sister' (she) + is helping."], ["4. So I ___ (not play) any games on the computer,", ["am not playing", "'m not playing"], "<b>am not playing</b> — vaqtinchalik inkor harakat."], ["5. and I ___ (not watch) TV until after the exams.", ["am not watching", "'m not watching"], "<b>am not watching</b> — imtihonlargacha televizor ko'rmayapman."], ["6. ___ (you/do) anything special these days?", ["Are you doing"], "<b>Are you doing</b> — 'these days' bilan Present Continuous so'roq."], ["7. My parents ___ (plan) our holidays", ["are planning", "'re planning"], "<b>are planning</b> — 'plan' oxiridagi 'n' ikkilanadi &rarr; planning."], ["8. and they ___ (think) about taking us to your country.", ["are thinking", "'re thinking"], "<b>are thinking</b> — 'think about' = o'ylab ko'rish jarayoni (Continuous)."], ["9. I ___ (look) forward to seeing you!", ["am looking", "'m looking"], "<b>am looking</b> — 'look forward to' + Present Continuous."]]}, "E": {"type": "gap", "title": "Exercise E — Correct the mistake in each sentence (Book p. 11)", "items": [["1. Do you talk to me? Sorry, I didn't hear what you said. -> Correct form: ___ you ___ to me?", ["Are you talking"], "<b>Are you talking</b> — hozirgi lahzada gapiryapsizmi?"], ["2. My cousin is very rich and she is always wearing nice clothes. -> Correct form: she always ___", ["wears"], "<b>wears</b> — doimiy odat (Present Simple)."], ["3. Diane does her homework now so she can't come and play. -> Correct form: Diane ___ her homework", ["is doing", "'s doing"], "<b>is doing</b> — 'now' bilan Present Continuous."], ["4. We thinking of going to a restaurant this evening. -> Correct form: We ___ of going", ["are thinking", "'re thinking"], "<b>are thinking</b> — 'to be' yordamchi fe'li tushib qolgan."], ["5. What do you do right now? -> Correct form: What ___ right now?", ["are you doing"], "<b>are you doing</b> — 'right now' bilan Present Continuous."], ["6. This month, we are paint our bathroom. -> Correct form: we ___ our bathroom.", ["are painting", "'re painting"], "<b>are painting</b> — 'are' dan keyin fe'lga '-ing' qo'shilishi shart."], ["7. Is your brother having brown hair and blue eyes? -> Correct form: ___ your brother ___ brown hair?", ["Does your brother have"], "<b>Does your brother have</b> — tashqi ko'rinish/egalik holati (stative 'have')."], ["8. At the moment, my best friend does feeling a bit unhappy. -> Correct form: my best friend ___ a bit unhappy.", ["is feeling", "'s feeling"], "<b>is feeling</b> — 'At the moment' bilan 'is feeling'."]]}}, "theme": {"main": "#0d9488", "dark": "#0f766e", "light": "#ccfbf1", "grad": "linear-gradient(135deg, #0d9488 0%, #10b981 100%)"}}, {"code": "Unit 4", "title": "Past simple 1 (Regular verbs & spelling rules)", "uzTitle": "O'tgan oddiy zamon 1 (To'g'ri fe'llar va imlo qoidalari)", "theme": {"main": "#7c3aed", "dark": "#5b21b6", "light": "#ede9fe", "grad": "linear-gradient(135deg, #7c3aed 0%, #2563eb 100%)"}, "enExp": "<h4>1. Past Simple: Regular Verbs</h4><ul><li><b>Affirmative:</b> S + V-ed (<i>walked, played</i>).</li><li><b>Negative:</b> S + <b>did not (didn't) + V1</b> (<i>didn't walk</i> — NEVER <i>didn't walked</i>!).</li><li><b>Question:</b> <b>Did + S + V1?</b> (<i>Did they walk? Yes, they did / No, they didn't</i>).</li></ul><h4>2. Uses & Time Expressions</h4><ul><li>Completed actions in the past, consecutive past actions, and repeated past actions.</li><li><b>Time words:</b> <i>yesterday, yesterday morning/evening, last night/week, a year/two months ago, this morning/afternoon, on Monday, at six o'clock, in 2014/January</i>.</li></ul><h4>3. Spelling Rules for -ed</h4><ul><li>Most verbs: + <i>-ed</i> (<i>finish &rarr; finished</i>).</li><li>Ends in <i>-e</i>: + <i>-d</i> (<i>live &rarr; lived</i>); ends in <i>-ie</i>: + <i>-d</i> (<i>die &rarr; died</i>).</li><li>Consonant + <i>-y</i> &rarr; <i>-ied</i> (<i>cry &rarr; cried, marry &rarr; married</i>). Vowel + <i>-y</i> &rarr; <i>-yed</i> (<i>enjoy &rarr; enjoyed</i>).</li><li>One vowel + one consonant &rarr; double consonant + <i>-ed</i> (<i>stop &rarr; stopped, plan &rarr; planned, prefer &rarr; preferred</i>).</li><li>Ends in <i>-l</i> &rarr; double <i>-ll</i> + <i>-ed</i> (<i>travel &rarr; travelled, cancel &rarr; cancelled</i>).</li></ul>", "uzExp": "<h4>1. Past Simple: To'g'ri fe'llar</h4><ul><li><b>Darak:</b> Ega + V-ed (<i>walked</i>).</li><li><b>Inkor:</b> Ega + <b>didn't + V1</b> (<i>We didn't visit</i> — 'didn't' dan keyin '-ed' qo'shilmaydi!).</li><li><b>So'roq:</b> <b>Did + Ega + V1?</b></li></ul><h4>2. Imlo qoidalari (Watch out!)</h4><ul><li>Undosh + <b>-y</b> &rarr; <b>-ied</b> (<i>cry &rarr; cried</i>), unli + <b>-y</b> &rarr; <b>-yed</b> (<i>enjoy &rarr; enjoyed</i>).</li><li>Qisqa unli + bitta undosh &rarr; undosh ikkilanadi (<i>stop &rarr; stopped, plan &rarr; planned, prefer &rarr; preferred</i>).</li><li><b>-l</b> bilan tugasa ikkilanadi (<i>travel &rarr; travelled, cancel &rarr; cancelled</i>).</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 4 (Past simple 1 (Regular verbs & spelling rules))", "items": [["1. My dad ___ (collect) coins and stamps when he was little.", ["collected"], "<b>collected</b> — to'g'ri fe'l + -ed."], ["2. Lucy ___ (not/watch) any TV last night.", ["didn't watch", "did not watch"], "<b>didn't watch</b> — inkor shaklda 'didn't + V1'."], ["3. ___ (Suzy/listen) to your new song?", ["Did Suzy listen"], "<b>Did Suzy listen</b> — so'roq shaklda 'Did + S + V1'."], ["4. They ___ (stop) playing at midnight.", ["stopped"], "<b>stopped</b> — qisqa unli + p &rarr; 'pp' ikkilanadi."], ["5. She ___ (tidy) the room before the guests arrived.", ["tidied"], "<b>tidied</b> — undosh + y &rarr; -ied."], ["6. We ___ (travel) to Rome on a school trip last summer.", ["travelled", "traveled"], "<b>travelled</b> — -l harfi ikkilanadi."]]}}}, {"code": "Unit 5", "title": "Past simple 2 (To be & Irregular verbs)", "uzTitle": "O'tgan oddiy zamon 2 (To be va noto'g'ri fe'llar)", "theme": {"main": "#e11d48", "dark": "#be123c", "light": "#ffe4e6", "grad": "linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)"}, "enExp": "<h4>1. Past Simple of 'to be'</h4><ul><li><b>I/He/She/It was (wasn't)</b> | <b>You/We/They were (weren't)</b>.</li><li><b>Questions:</b> <i>Was he...? Yes, he was / No, he wasn't. Were they...? Yes, they were / No, they weren't.</i></li></ul><h4>2. Common Irregular Verbs</h4><ul><li><b>Vowel change:</b> <i>become-became, begin-began, blow-blew, break-broke, choose-chose, come-came, draw-drew, drink-drank, eat-ate, fall-fell, find-found, get-got, give-gave, grow-grew, know-knew, meet-met, read-read, run-ran, sing-sang, sit-sat, speak-spoke, wake-woke, wear-wore, win-won, write-wrote</i>.</li><li><b>Other changes:</b> <i>bring-brought, build-built, buy-bought, catch-caught, do-did, feel-felt, fight-fought, go-went, have-had, keep-kept, leave-left, lose-lost, make-made, pay-paid, say-said, see-saw, send-sent, spend-spent, stand-stood, take-took, teach-taught, tell-told, think-thought, understand-understood</i>.</li><li><b>No change:</b> <i>beat-beat, cut-cut, hit-hit, let-let, put-put</i>.</li></ul>", "uzExp": "<h4>1. 'To be' fe'lining o'tgan zamon shakli</h4><ul><li><b>I/He/She/It was (wasn't)</b> | <b>You/We/They were (weren't)</b>.</li></ul><h4>2. Noto'g'ri fe'llar (Irregular verbs)</h4><ul><li>Darak gapda 2-shakl (V2) ishlatiladi: <i>went, saw, bought, broke, woke, wore, won, wrote</i>.</li><li>Inkor va so'roqda esa <b>didn't + V1</b> hamda <b>Did + S + V1</b> ishlatiladi (<i>Did you find...? — Yes, I found it</i>).</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 5 (Past simple 2 (To be & Irregular verbs))", "items": [["1. Yesterday I ___ (break) the kitchen window playing football.", ["broke"], "<b>broke</b> — break &rarr; broke."], ["2. The bus ___ (be) late, so we missed the film.", ["was"], "<b>was</b> — 'The bus' (it) birlik &rarr; was."], ["3. Susan ___ (not/wear) her jeans to the party.", ["didn't wear", "did not wear"], "<b>didn't wear</b> — inkorda 'didn't + V1'."], ["4. Last night we ___ (go) to the theatre to see a ballet.", ["went"], "<b>went</b> — go &rarr; went."], ["5. Where ___ (you/find) your mobile?", ["did you find"], "<b>did you find</b> — so'roqda 'did + you + V1'."], ["6. Our grandparents ___ (write) letters instead of emails.", ["wrote"], "<b>wrote</b> — write &rarr; wrote."]]}}}, {"code": "Unit 7", "title": "Past continuous", "uzTitle": "O'tgan davomiy zamon (Past continuous)", "theme": {"main": "#ea580c", "dark": "#c2410c", "light": "#ffedd5", "grad": "linear-gradient(135deg, #ea580c 0%, #f59e0b 100%)"}, "enExp": "<h4>1. Form</h4><ul><li><b>I/he/she/it was (wasn't) + V-ing</b> | <b>You/we/they were (weren't) + V-ing</b>.</li></ul><h4>2. Uses & When / While / As</h4><ul><li><b>Action in progress at a specific past moment:</b> <i>What were you doing at four o'clock? I was having a tennis lesson.</i></li><li><b>Two simultaneous past actions:</b> <i>I was reading a book while you were doing the washing up.</i></li><li><b>Interrupted past action (with Past Simple):</b> <i>Teresa was playing football when she broke her leg. / While the players were training, it began to rain.</i></li><li><b>Watch out!</b> Never use Past Continuous for completed or repeated past actions (use Past Simple: <i>Peter fell off his bicycle three times last month</i>).</li></ul>", "uzExp": "<h4>1. Yasalishi</h4><ul><li><b>I/he/she/it was (wasn't) + V-ing</b> | <b>You/we/they were (weren't) + V-ing</b>.</li></ul><h4>2. Qo'llanilishi (when / while / as)</h4><ul><li>O'tmishdagi aniq bir vaqtda davom etayotgan ish: <i>Soat to'rtda nima qilayotgan edingiz?</i></li><li>Bir vaqtda davom etgan ikkita ish (<b>while / as</b>).</li><li>Davom etayotgan ishning boshqa qisqa harakat (<b>Past Simple</b>) bilan bo'linishi: <i>Teresa futbol o'ynayotganida oyog'ini sindirib oldi.</i></li><li><b>Diqqat:</b> Takrorlangan tugallangan harakatlar uchun Past Continuous emas, Past Simple ishlatiladi!</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 7 (Past continuous)", "items": [["1. Marina ___ (talk) to her friend when the teacher came into the class.", ["was talking"], "<b>was talking</b> — o'qituvchi kirgan paytda davom etayotgan harakat."], ["2. Jerry and Ben ___ (run) around the track while the others were playing.", ["were running"], "<b>were running</b> — 'Jerry and Ben' (they) ko'plik."], ["3. Jill and I ___ (not/pay) attention to the coach.", ["weren't paying", "were not paying"], "<b>weren't paying</b> — 'Jill and I' (we) ko'plik inkori."], ["4. Why ___ (you/wear) your trainers yesterday evening?", ["were you wearing"], "<b>were you wearing</b> — so'roq shakli."], ["5. The team scored the goal while I ___ (not/look) at the TV.", ["wasn't looking", "was not looking"], "<b>wasn't looking</b> — 'I' bilan 'wasn't looking'."], ["6. Peter ___ (fall) off his bicycle three times last month.", ["fell"], "<b>fell</b> — 'three times' (takroriy tugallangan harakat) uchun Past Simple ishlatiladi!"]]}}}, {"code": "Unit 8", "title": "Imperative, infinitive, -ing form", "uzTitle": "Buyruq mayli, infinitiv va -ing (gerund) shakllari", "theme": {"main": "#4f46e5", "dark": "#3730a3", "light": "#eef2ff", "grad": "linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)"}, "enExp": "<h4>1. Imperative</h4><ul><li>Affirmative: <i>Hit the ball to me!</i> | Negative: <i>Don't hit the ball to me!</i></li></ul><h4>2. Verbs + to-infinitive vs Verbs + -ing</h4><ul><li><b>+ to-infinitive:</b> <i>agree, ask, choose, decide, forget, hope, offer, plan, promise, refuse, seem, want</i> (<i>He decided to do judo</i>).</li><li><b>+ -ing form:</b> <i>enjoy, finish, hate, like, love, miss, remember, stop, suggest</i> (<i>I like playing football</i>).</li><li><b>+ -ing OR to-infinitive:</b> <i>begin, continue, start</i> (Note: in continuous tenses, always use <i>to-infinitive</i>: <i>It's starting to rain</i>).</li></ul><h4>3. Sense Verbs: Object + bare infinitive vs -ing</h4><ul><li><i>hear, listen to, notice, see, watch</i> + Object + <b>V1</b> (complete action from start to finish: <i>I saw the man fall off his horse</i>) vs <b>V-ing</b> (action in progress: <i>In this photo, you can see the man falling off his horse</i>).</li></ul>", "uzExp": "<h4>1. Buyruq mayli (Imperative)</h4><ul><li>Darak: <b>V1</b> (<i>Run faster!</i>) | Inkor: <b>Don't + V1</b> (<i>Don't touch!</i>).</li></ul><h4>2. Fe'l + to V1 yoki Fe'l + V-ing</h4><ul><li><b>to V1 oladi:</b> <i>agree, ask, choose, decide, forget, hope, offer, plan, promise, refuse, seem, want</i>.</li><li><b>V-ing oladi:</b> <i>enjoy, finish, hate, like, love, miss, remember, stop, suggest</i>.</li><li><b>Watch out!</b> <i>begin, continue, start</i> fe'llari Continuous zamonida bo'lsa, faqat <b>to V1</b> keladi (<i>It's starting to rain</i>).</li></ul><h4>3. Sezgi fe'llari (see, hear, watch, notice)</h4><ul><li>To'liq harakat = <b>V1</b> (<i>I saw him cross</i>) | Jarayon = <b>V-ing</b> (<i>I saw him crossing</i>).</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 8 (Imperative, infinitive, -ing form)", "items": [["1. The two schools planned ___ (play) the match on a Saturday night.", ["to play"], "<b>to play</b> — 'plan + to V1'."], ["2. One player said she hated ___ (play) in the dark.", ["playing"], "<b>playing</b> — 'hate + V-ing'."], ["3. One coach suggested ___ (arrange) the game on Friday.", ["arranging"], "<b>arranging</b> — 'suggest + V-ing'."], ["4. The other coach refused ___ (do) it.", ["to do"], "<b>to do</b> — 'refuse + to V1'."], ["5. The noise from my neighbour's party is starting ___ (annoy) me.", ["to annoy"], "<b>to annoy</b> — 'is starting' (Continuous) dan keyin faqat 'to V1' keladi!"], ["6. Oh, I forgot ___ (tell) you I won the chess match on Friday.", ["to tell"], "<b>to tell</b> — 'forget + to V1'."]]}}}, {"code": "Unit 10", "title": "Present perfect 1", "uzTitle": "Hozirgi tugallangan zamon 1 (Form, Uses & Time markers)", "theme": {"main": "#16a34a", "dark": "#15803d", "light": "#dcfce7", "grad": "linear-gradient(135deg, #16a34a 0%, #0d9488 100%)"}, "enExp": "<h4>1. Form</h4><ul><li><b>have / has + past participle (V3)</b>.</li></ul><h4>2. Uses & Time Words</h4><ul><li>Unspecified past time (<i>I've finished my school history project</i>).</li><li>Present result of a past action (<i>David has lost his school bag</i>).</li><li>Life experience with <i>ever / never</i> (<i>Have you ever cheated in a test?</i>).</li><li>Actions/states continuing from past to present with <i>for</i> (duration: <i>for six hours / a year</i>) and <i>since</i> (starting point: <i>since 2012 / last week</i>).</li><li>Other key markers: <i>yet</i> (negatives/questions, end of sentence), <i>already</i>, <i>just</i>.</li></ul>", "uzExp": "<h4>1. Yasalishi</h4><ul><li><b>have / has + V3 (past participle)</b>.</li></ul><h4>2. Qo'llanilishi va Vaqt ko'rsatkichlari</h4><ul><li>Aniq vaqti aytilmagan o'tgan harakat va hozirgi natija.</li><li>Hayotiy tajriba: <b>ever</b> (so'roqda), <b>never</b> (inkorda).</li><li><b>for</b> (qancha vaqt davomida: <i>for two years</i>) va <b>since</b> (qachondan beri: <i>since 2012</i>).</li><li><b>just</b> (hozirgina), <b>already</b> (allaqachon), <b>yet</b> (hali — inkor va so'roq gap oxirida).</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 10 (Present perfect 1)", "items": [["1. Emma ___ (take) an English exam today.", ["has taken", "'s taken"], "<b>has taken</b> — take &rarr; took &rarr; taken."], ["2. The twins haven't said sorry to the head teacher ___.", ["yet"], "<b>yet</b> — inkor gap oxirida 'hali' ma'nosida."], ["3. Have you ___ won a race on school sports day?", ["ever"], "<b>ever</b> — tajriba so'roq gapida 'qachondir'."], ["4. I haven't been on a school trip ___ two years.", ["for"], "<b>for</b> — muddat davomiyligi ('two years')."], ["5. Have you eaten anything ___ lunch time?", ["since"], "<b>since</b> — boshlanish nuqtasi ('lunch time')."], ["6. We ___ (never/win) five cups in a year before!", ["have never won", "'ve never won"], "<b>have never won</b> — win &rarr; won &rarr; won."]]}}}, {"code": "Unit 11", "title": "Present perfect 2 (Present perfect vs Past simple)", "uzTitle": "Hozirgi tugallangan zamon 2 (Present perfect va Past simple farqi)", "theme": {"main": "#0891b2", "dark": "#155e75", "light": "#cffafe", "grad": "linear-gradient(135deg, #0891b2 0%, #2563eb 100%)"}, "enExp": "<h4>1. Present Perfect vs Past Simple</h4><ul><li><b>Present Perfect:</b> Focuses on present result (<i>She's taken photos for her project</i> — she has them now) and unspecified time (<i>She's finished her project</i>). Markers: <i>already, ever, for, just, never, since, yet</i>.</li><li><b>Past Simple:</b> Focuses on a completed past action when the time is known or stated (<i>She finished her geography project last night</i>). Markers: <i>yesterday, last week, a few days ago, on Sunday, at eight o'clock, in 2013</i>.</li></ul>", "uzExp": "<h4>1. Present Perfect va Past Simple taqqoslanishi</h4><ul><li><b>Present Perfect:</b> Hozirgi natija muhim bo'lganda va aniq vaqt ko'rsatilmaganda (<i>already, ever, for, just, never, since, yet</i>).</li><li><b>Past Simple:</b> Harakatning o'tmishda qachon sodir bo'lgani aniq aytilganda (<i>yesterday, last week, ... ago, on Sunday, in 2013</i>).</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 11 (Present perfect 2 (Present perfect vs Past simple))", "items": [["1. When ___ (you/learn) to ski?", ["did you learn"], "<b>did you learn</b> — 'When...?' aniq o'tgan vaqtni so'ragani uchun Past Simple."], ["2. We ___ (not/have) an exam last week.", ["didn't have", "did not have"], "<b>didn't have</b> — 'last week' aniq o'tgan vaqt."], ["3. He ___ (be) a teacher here for twenty years.", ["has been", "'s been"], "<b>has been</b> — 'for twenty years' (hozirgacha davom etmoqda)."], ["4. Angela ___ (live) in London since 2003.", ["has lived", "'s lived"], "<b>has lived</b> — 'since 2003'."], ["5. ___ (you/see) the basketball match on TV last night?", ["Did you see"], "<b>Did you see</b> — 'last night' aniq o'tgan vaqt."], ["6. I ___ (never/do) a chemistry experiment before.", ["have never done", "'ve never done"], "<b>have never done</b> — 'before' bilan hayotiy tajriba."]]}}}, {"code": "Unit 13", "title": "will and be going to", "uzTitle": "Kelasi zamon: will va be going to", "theme": {"main": "#9333ea", "dark": "#6b21a8", "light": "#f3e8ff", "grad": "linear-gradient(135deg, #9333ea 0%, #db2777 100%)"}, "enExp": "<h4>1. Will</h4><ul><li><b>Form:</b> S + <b>will ('ll) / won't + V1</b> (same for all persons).</li><li><b>Uses:</b> Future facts/events, predictions based on opinion/belief (<i>I think, I believe</i>), requests/offers, and spontaneous decisions made at the moment of speaking (<i>Okay, I'll ask Mike to help me</i>).</li><li><b>Polite offers/suggestions with I/we:</b> <i>Shall I / Shall we + V1?</i> (<i>Shall I tidy the office?</i>).</li></ul><h4>2. Be going to</h4><ul><li><b>Form:</b> S + <b>am/is/are going to + V1</b>.</li><li><b>Uses:</b> Prior intentions and plans (<i>I am going to go to university when I leave school</i>), and predictions based on visible present evidence (<i>Greta is still sleeping. She's going to be late for work</i>).</li></ul>", "uzExp": "<h4>1. Will</h4><ul><li><b>Qo'llanilishi:</b> Kelajakdagi voqealar, shaxsiy taxminlar (<i>I think, I believe</i>), iltimoslar hamda nutq paytida qabul qilingan kutilmagan qarorlar.</li><li><b>Watch out!</b> <i>I</i> va <i>we</i> bilan taklif/maslahat so'rashda <b>Shall I / Shall we...?</b> ishlatiladi!</li></ul><h4>2. Be going to</h4><ul><li><b>Qo'llanilishi:</b> Oldindan rejalashtirilgan niyatlar hamda hozirgi ko'rinib turgan aniq dalilga asoslangan bashorat (<i>Qora bulutlarga qara — yomg'ir yog'moqchi!</i>).</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 13 (will and be going to)", "items": [["1. Tomorrow we ___ (visit) our grandparents. They invited us last week.", ["are going to visit", "'re going to visit"], "<b>are going to visit</b> — o'tgan hafta kelishib qo'yilgan reja."], ["2. Who do you think ___ (win) the match?", ["will win"], "<b>will win</b> — 'do you think' (taxmin) bilan 'will'."], ["3. Look at how that man is driving! He ___ (have) an accident!", ["is going to have", "'s going to have"], "<b>is going to have</b> — ko'rinib turgan xavfli dalilga asoslangan bashorat."], ["4. ___ I help you carry those bags? They look heavy.", ["Shall"], "<b>Shall</b> — 'I' bilan taklif bildirishda 'Shall I...?' ishlatiladi."], ["5. Sit down, please. I ___ (tell) the boss that you are here.", ["will tell", "'ll tell"], "<b>will tell / 'll tell</b> — nutq paytidagi spontan qaror."], ["6. Robots ___ (never/do) a real teacher's job.", ["will never do"], "<b>will never do</b> — kelajak haqidagi fikr/bashorat."]]}}}, {"code": "Unit 14", "title": "Pronouns and possessive determiners", "uzTitle": "Olmoshlar va egalik aniqlovchilari", "theme": {"main": "#db2777", "dark": "#9d174d", "light": "#fce7f3", "grad": "linear-gradient(135deg, #db2777 0%, #e11d48 100%)"}, "enExp": "<h4>1. Pronoun Table</h4><ul><li><b>Subject pronouns:</b> <i>I, you, he, she, it, we, they</i> (subject of verb).</li><li><b>Object pronouns:</b> <i>me, you, him, her, it, us, them</i> (after verb/preposition).</li><li><b>Possessive determiners (+ Noun):</b> <i>my, your, his, her, its, our, their</i> (<i>Is that his notebook?</i>).</li><li><b>Possessive pronouns (NO noun!):</b> <i>mine, yours, his, hers, ours, theirs</i> (<i>This bag is hers</i> — NEVER <i>hers bag</i>; <i>it</i> has no possessive pronoun).</li><li><b>Reflexive pronouns:</b> <i>myself, yourself, himself, herself, itself, ourselves, yourselves, themselves</i>.</li></ul><h4>2. Watch Out!</h4><ul><li><b>It's</b> = It is vs <b>Its</b> = possessive determiner (<i>The hotel lost its best chef</i>).</li><li><b>by + reflexive pronoun</b> = alone / without help (<i>I prefer studying at home by myself</i>).</li></ul>", "uzExp": "<h4>1. Olmosh turlari</h4><ul><li><b>Kishilik (Subject):</b> <i>I, you, he, she, it, we, they</i>.</li><li><b>Obyekt (Object):</b> <i>me, you, him, her, it, us, them</i>.</li><li><b>Egalik sifatlari (+ Ot):</b> <i>my, your, his, her, its, our, their</i>.</li><li><b>Mutlaq egalik olmoshlari (Otsiz!):</b> <i>mine, yours, his, hers, ours, theirs</i> (<i>It's mine</i>).</li><li><b>O'zlik olmoshlari:</b> <i>myself, yourself, himself, herself, itself, ourselves, yourselves, themselves</i>.</li></ul><h4>2. Muhim eslatmalar (Watch out!)</h4><ul><li><b>It's</b> (= It is) va <b>Its</b> (uning — apostrofsiz!) ni adashtirmang!</li><li><b>by myself / by himself</b> = yolg'iz o'zi, yordamsiz.</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 14 (Pronouns and possessive determiners)", "items": [["1. Throw the ball to ___! (me / my)", ["me"], "<b>me</b> — predlog ('to') dan keyin obyekt olmoshi keladi."], ["2. Is that ___ new house? It's lovely! (they / their)", ["their"], "<b>their</b> — otdan ('new house') oldin egalik aniqlovchisi keladi."], ["3. Our kitten loves chasing ___ tail. (its / it's)", ["its"], "<b>its</b> — egalik ma'nosida apostrofsiz 'its' ishlatiladi."], ["4. Is it Kate's bag? No, it's ___. (my / mine)", ["mine"], "<b>mine</b> — otdan alohida keladigan mutlaq egalik olmoshi."], ["5. He cleaned the office ___ without any help. (himself / hisself)", ["himself"], "<b>himself</b> — to'g'ri o'zlik olmoshi."], ["6. Children, please behave ___ when your aunt comes to visit. (yourselves / yourself)", ["yourselves"], "<b>yourselves</b> — 'Children' ko'plik bo'lgani uchun '-selves' qo'shimchasi olinadi."]]}}}, {"code": "Unit 16", "title": "Present simple and present continuous to talk about the future", "uzTitle": "Kelasi zamon uchun Present simple va Present continuous", "theme": {"main": "#2563eb", "dark": "#1d4ed8", "light": "#eff6ff", "grad": "linear-gradient(135deg, #2563eb 0%, #06b6d4 100%)"}, "enExp": "<h4>1. Present Simple for the Future</h4><ul><li><b>Timetables, programmes, schedules:</b> <i>The department store closes at seven o'clock. The train arrives at midnight. My school starts at 8.30.</i></li><li><b>After time conjunctions (when, while, before, after, as soon as, until):</b> NEVER use <i>will</i> after these words! Use Present Simple instead (<i>Let's buy Jim a present when we're in town on Saturday</i>).</li></ul><h4>2. Present Continuous for the Future</h4><ul><li><b>Fixed future arrangements (often with time/place):</b> <i>Mark is helping his grandmother with her shopping this afternoon. I am visiting the Louvre tomorrow.</i></li></ul>", "uzExp": "<h4>1. Kelajak uchun Present Simple</h4><ul><li><b>Dars, poyezd, samolyot va do'kon jadvallari:</b> <i>The train arrives at midnight.</i></li><li><b>Vaqt bog'lovchilari (when, while, before, after, as soon as, until) dan keyin:</b> Hech qachon <b>will</b> ishlatilmaydi! Faqat <b>Present Simple</b> ishlatiladi (<i>As soon as I am free, I'll help you</i>).</li></ul><h4>2. Kelajak uchun Present Continuous</h4><ul><li>Oldindan kelishib qo'yilgan aniq rejalar: <i>I am visiting the Louvre tomorrow.</i></li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 16 (Present simple and present continuous to talk about the future)", "items": [["1. The shops ___ (close) at 10 pm at weekends.", ["close"], "<b>close</b> — do'konning doimiy ish jadvali (Present Simple)."], ["2. Sam can borrow my MP3 player until he ___ (buy) a new one.", ["buys"], "<b>buys</b> — 'until' bog'lovchisidan keyin Present Simple ('buys')."], ["3. Shall we make some sandwiches before we ___ (leave)?", ["leave"], "<b>leave</b> — 'before' dan keyin Present Simple ('leave')."], ["4. I'll come round to your house as soon as I ___ (be) free.", ["am", "'m"], "<b>am</b> — 'as soon as' dan keyin 'will be' emas, 'am' keladi."], ["5. What ___ (you/do) this evening? Have you got any plans?", ["are you doing"], "<b>are you doing</b> — kechki rejalarni so'rash (Present Continuous)."], ["6. The plane ___ (leave) at 10 pm on Saturday night.", ["leaves"], "<b>leaves</b> — parvoz jadvali (Present Simple)."]]}}}, {"code": "Unit 17", "title": "Modal verbs", "uzTitle": "Modal fe'llar (can, could, must, have to, should, may, might)", "theme": {"main": "#0d9488", "dark": "#0f766e", "light": "#ccfbf1", "grad": "linear-gradient(135deg, #0d9488 0%, #10b981 100%)"}, "enExp": "<h4>1. General Rules</h4><ul><li>Modal verbs (<i>can, could, must, should, may, might</i>) do NOT take <i>-s</i>, are followed by bare infinitive (V1 without <i>to</i>), and have no infinitive form.</li><li><b>have to</b> changes according to tense and person (<i>She has to buy...</i>).</li></ul><h4>2. Ability, Permission, Obligation & Advice</h4><ul><li><b>Ability:</b> <i>can/can't</i> (present), <i>could/couldn't</i> (past).</li><li><b>Permission:</b> <i>can/can't</i> (allowed/not allowed); <i>Can/Could/May I...?</i> (asking permission).</li><li><b>Obligation vs Lack of obligation:</b> <i>must / have to</i> (necessary); <b>mustn't</b> = PROHIBITED (<i>You mustn't smoke in the mall</i>); <b>don't have to</b> = NOT NECESSARY (<i>You don't have to buy a present</i>).</li><li><b>Advice:</b> <i>should / shouldn't</i>.</li></ul><h4>3. Possibility & Probability</h4><ul><li><i>may (not), might (not), could</i> (possibility); <i>should</i> (probability: <i>Mum should come back soon</i>).</li><li><b>Watch out!</b> Do NOT use <i>couldn't</i> for future negative possibility — use <b>might not</b> or <b>may not</b> (<i>Fiona has a cold so she might not come tomorrow</i>).</li></ul>", "uzExp": "<h4>1. Umumiy qoidalar</h4><ul><li>Modal fe'llardan keyin fe'l <b>to</b> siz (V1) keladi va 3-shaxs birlikda <b>-s</b> olmaydi.</li><li><b>have to</b> esa shaxs va zamonga qarab o'zgaradi (<i>has to, had to</i>).</li></ul><h4>2. Mustn't va Don't have to farqi (Watch out!)</h4><ul><li><b>mustn't:</b> Qat'iyan TAQIQLANGAN (<i>You mustn't smoke in the mall</i>).</li><li><b>don't have to:</b> Shart emas, majburiy emas (<i>You don't have to buy a present</i>).</li></ul><h4>3. Ehtimollik (Possibility)</h4><ul><li>Kelajakda biror ish bo'lmasligi ehtimoli uchun <i>couldn't</i> EMAS, <b>might not / may not</b> ishlatiladi!</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 17 (Modal verbs)", "items": [["1. You ___ smoke in the mall. It's not allowed.", ["mustn't", "must not"], "<b>mustn't</b> — taqiqlangan harakat."], ["2. You ___ buy your teacher a present, unless you want to.", ["don't have to", "do not have to"], "<b>don't have to</b> — majburiy emas, xohishga bog'liq."], ["3. Fiona has a cold so she ___ come shopping with us tomorrow.", ["might not", "may not"], "<b>might not / may not</b> — inkor ehtimollik uchun 'couldn't' ishlatilmaydi."], ["4. I ___ write when I was four years old.", ["could"], "<b>could</b> — o'tmishdagi qobiliyat."], ["5. You ___ wait until the sales are on before you buy that expensive suit.", ["should"], "<b>should</b> — maslahat berish."], ["6. Mum ___ come back from the bank soon.", ["should"], "<b>should</b> — yuqori ehtimollik / kutilish."]]}}}, {"code": "Unit 19", "title": "The passive", "uzTitle": "Majhul nisbat (The passive)", "theme": {"main": "#7c3aed", "dark": "#5b21b6", "light": "#ede9fe", "grad": "linear-gradient(135deg, #7c3aed 0%, #2563eb 100%)"}, "enExp": "<h4>1. Form: be + past participle (V3)</h4><ul><li><b>Present Simple Passive:</b> <i>am/is/are + V3</i> (<i>The street is decorated every year</i>).</li><li><b>Past Simple Passive:</b> <i>was/were + V3</i> (<i>The drums were played by two boys</i>).</li><li><b>Future (will) Passive:</b> <i>will be + V3</i> (<i>The costumes will be made by our parents</i>).</li><li><b>Modal Passive:</b> <i>modal + be + V3</i> (<i>Balloons can be bought there / Everyone should be told</i>).</li></ul><h4>2. By vs No Agent</h4><ul><li>Use <b>by + agent</b> only when it is important to know who performs the action (<i>watched by the mayor</i>).</li><li><b>Watch out!</b> Never write <i>by someone / by people</i> when the doer is unknown (<i>The photo was taken last year</i>).</li></ul>", "uzExp": "<h4>1. Yasalishi: be + V3</h4><ul><li><b>Present Simple:</b> <i>am / is / are + V3</i></li><li><b>Past Simple:</b> <i>was / were + V3</i></li><li><b>Will:</b> <i>will be + V3</i></li><li><b>Modallar (can, should, must, might):</b> <i>modal + be + V3</i></li></ul><h4>2. Watch out!</h4><ul><li>Bajaruvchi aniq va muhim bo'lsa <b>by</b> ishlatiladi; noma'lum bo'lsa <i>by someone</i> deb YOZILMAYDI!</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 19 (The passive)", "items": [["1. The houses ___ (decorate) with flowers on 1st May.", ["are decorated"], "<b>are decorated</b> — 'The houses' ko'plik + Present Simple Passive."], ["2. Last year, hot air balloons ___ (send) up in the air.", ["were sent"], "<b>were sent</b> — 'Last year' + ko'plik ('balloons') &rarr; were sent."], ["3. What time ___ (the film/show) tomorrow?", ["will the film be shown"], "<b>will the film be shown</b> — Future Passive so'roq shakli."], ["4. In Thailand, a fork ___ (must/not/use) for putting food into your mouth.", ["mustn't be used", "must not be used"], "<b>mustn't be used</b> — Modal Passive ('mustn't + be + V3')."], ["5. In Japan, tea ___ (offer) with both hands.", ["is offered"], "<b>is offered</b> — 'tea' sanalmaydigan ot (birlik) &rarr; is offered."], ["6. Local customs ___ (study) by scientists three years ago.", ["were studied"], "<b>were studied</b> — 'three years ago' + ko'plik ('customs')."]]}}}, {"code": "Unit 20", "title": "Articles", "uzTitle": "Artikllar (a, an, the va zero article)", "theme": {"main": "#e11d48", "dark": "#be123c", "light": "#ffe4e6", "grad": "linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)"}, "enExp": "<h4>1. Indefinite Articles: a / an</h4><ul><li>Use <b>a</b> before a consonant SOUND (<i>a euro, a uniform, a university</i>) and <b>an</b> before a vowel SOUND (<i>an hour, an honest mistake, an MP3 player</i>).</li><li>Used with singular countable nouns (first mention, jobs: <i>Tina is a teacher</i>).</li></ul><h4>2. Definite Article: the</h4><ul><li>Specific singular, plural, or uncountable nouns; unique things (<i>the Earth, the Moon, the Sun, the sky</i>); rivers, seas, oceans, deserts (<i>the Nile, the Caspian Sea, the Sahara</i>); island groups (<i>the Canary Islands</i>); countries with <i>Republic, Union, Kingdom, States, Emirates</i> (<i>the UK, the USA, the Netherlands</i>); institutions (<i>in the army, the police</i>); whole nationalities (<i>The Japanese eat a lot of fish</i>).</li></ul><h4>3. Zero Article (-)</h4><ul><li>General plurals/uncountables; people's names; cities/towns; streets/squares (<i>Newton Street</i>); continents (<i>Asia, Europe</i>); lakes (<i>Lake Baikal</i>); single mountains/islands (<i>Mount Etna, Cyprus</i>); languages (<i>speak Japanese</i>).</li></ul>", "uzExp": "<h4>1. Noaniq artikl: a / an (Watch out!)</h4><ul><li>Harfga emas, <b>TOVUSHGA</b> qarang: <i>an hour, an honest mistake, an MP3 player</i> (unli tovush), lekin <i>a euro, a uniform, a university</i> (undosh [j] tovushi)!</li></ul><h4>2. Aniq artikl: the</h4><ul><li>Yagona jismlar (<i>the Sun, the sky, the Earth</i>), daryo, dengiz, okean va cho'llar (<i>the Nile, the Sahara</i>), orollar guruhi, nomida <i>Kingdom/States/Republic</i> bor davlatlar (<i>the UK, the USA, the Netherlands</i>) hamda butun millat (<i>The British</i>).</li></ul><h4>3. Artiklsiz (-)</h4><ul><li>Ko'llar (<i>Lake Baikal</i>), yakka tog' va orollar (<i>Mount Etna, Cyprus</i>), shahar, ko'cha, qit'alar va tillar (<i>speak Chinese</i>).</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 20 (Articles)", "items": [["1. Michael will be here in ___ hour.", ["an"], "<b>an</b> — 'hour' so'zida 'h' o'qilmaydi, unli tovush bilan boshlanadi."], ["2. Do you wear ___ uniform at your school?", ["a"], "<b>a</b> — 'uniform' [juː] undosh tovushi bilan boshlanadi."], ["3. I'd love to go to ___ USA on holiday one day.", ["the"], "<b>the</b> — nomida 'States' so'zi bor davlat ('the USA')."], ["4. How well can she speak ___ Chinese? (write - for no article)", ["-"], "<b>- (artiklsiz)</b> — tillar nomidan oldin artikl ishlatilmaydi."], ["5. ___ Lake Baikal is a freshwater lake in Siberia. (write - for no article)", ["-"], "<b>- (artiklsiz)</b> — ko'llar nomidan oldin artikl qo'yilmaydi."], ["6. Is that an aeroplane up in ___ sky?", ["the"], "<b>the</b> — yagona ob'ekt ('the sky')."]]}}}, {"code": "Unit 22", "title": "Countable and uncountable nouns 1", "uzTitle": "Sanaladigan va sanalmaydigan otlar 1", "theme": {"main": "#ea580c", "dark": "#c2410c", "light": "#ffedd5", "grad": "linear-gradient(135deg, #ea580c 0%, #f59e0b 100%)"}, "enExp": "<h4>1. Countable vs Uncountable Nouns</h4><ul><li><b>Countable:</b> singular & plural (<i>a shirt / shirts, an anorak / two anoraks</i>).</li><li><b>Uncountable (ALWAYS singular verb!):</b> <i>art, bread, butter, cheese, electricity, food, fruit, furniture, hair, information, jewellery, love, milk, make-up, money, music, news, perfume, rice, scenery, shampoo, sugar, travel, water, work</i>.</li></ul><h4>2. Dual-Meaning Nouns</h4><ul><li><i>cake, chocolate, light, noise, paper, room, time</i> (e.g. <i>There's lots of room</i> = space vs <i>clean all the rooms</i>).</li></ul><h4>3. Plural-Only Nouns (ALWAYS plural verb!)</h4><ul><li><i>glasses, trousers, scissors, shorts, jeans</i> (<i>These glasses are mine / Whose trousers are these?</i>).</li></ul>", "uzExp": "<h4>1. Sanalmaydigan otlar (Har doim birlik fe'l oladi!)</h4><ul><li><i>information, news, furniture, jewellery, hair, money, work, advice, music, scenery, luggage</i> — bularga <b>-s</b> qo'shilmaydi va <b>a/an</b> ishlatilmaydi!</li></ul><h4>2. Ma'nosiga qarab o'zgaradigan otlar</h4><ul><li><i>room</i> (joy = sanalmaydi vs xona = sanaladi); <i>time</i> (vaqt vs marta); <i>light</i> (yorug'lik vs chiroq); <i>chocolate</i> (shokolad vs shokolad bo'laklari).</li></ul><h4>3. Faqat ko'plikdagi otlar (Har doim ko'plik fe'l!)</h4><ul><li><i>trousers, jeans, shorts, glasses, scissors</i> (<i>The black trousers <b>are</b> too tight</i>).</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 22 (Countable and uncountable nouns 1)", "items": [["1. My favourite designer makes beautiful ___. (jewellery / jewelleries)", ["jewellery"], "<b>jewellery</b> — sanalmaydigan ot, ko'plik shakli yo'q."], ["2. I've got a lot of ___ to do today. (work / works)", ["work"], "<b>work</b> — 'ish' ma'nosida sanalmaydigan ot."], ["3. The black trousers ___ too tight. (is / are)", ["are"], "<b>are</b> — 'trousers' faqat ko'plikda ishlatiladi."], ["4. Her news ___ really good! (was / were)", ["was"], "<b>was</b> — 'news' sanalmaydigan ot (birlik)."], ["5. There's lots of ___ in the house for the new furniture. (room / rooms)", ["room"], "<b>room</b> — 'bo'sh joy' ma'nosida sanalmaydigan ot."], ["6. How many ___ have I told you that dress doesn't suit you? (time / times)", ["times"], "<b>times</b> — 'necha marta' ma'nosida sanaladigan ot."]]}}}, {"code": "Unit 23", "title": "Countable and uncountable nouns 2 (Quantifiers)", "uzTitle": "Miqdor ko'rsatkichlari (a lot of, many, much, a few, a little)", "theme": {"main": "#4f46e5", "dark": "#3730a3", "light": "#eef2ff", "grad": "linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)"}, "enExp": "<h4>1. a lot of / lots of</h4><ul><li>Used with both plural countable and uncountable nouns in affirmative and negative sentences (<i>She's got a lot of bags / lots of jewellery</i>).</li></ul><h4>2. (not) many, (not) much</h4><ul><li><b>many</b> + plural countable nouns; <b>much</b> + uncountable nouns.</li><li><b>Watch out!</b> Mainly used in <b>negative</b> and <b>question</b> sentences. In affirmative sentences, use <b>a lot of / lots of</b> instead (<i>He has got a lot of chocolate</i> — NOT <i>He has got much chocolate</i>).</li></ul><h4>3. a few, a little</h4><ul><li><b>a few</b> + plural countable nouns (<i>a few T-shirts</i>); <b>a little</b> + uncountable nouns (<i>a little shampoo</i>).</li></ul>", "uzExp": "<h4>1. a lot of / lots of</h4><ul><li>Ham sanaladigan ko'plik, ham sanalmaydigan otlar bilan darak va inkorda ishlatiladi.</li></ul><h4>2. many va much (Watch out!)</h4><ul><li><b>many</b> (+ ko'plik) va <b>much</b> (+ sanalmaydigan) odatda <b>inkor va so'roq</b> gaplarda ishlatiladi! Darak gapda ularning o'rniga <b>a lot of / lots of</b> qo'llaniladi.</li></ul><h4>3. a few va a little</h4><ul><li><b>a few</b> = bir nechta (+ sanaladigan ko'plik) | <b>a little</b> = biroz (+ sanalmaydigan).</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 23 (Countable and uncountable nouns 2 (Quantifiers))", "items": [["1. How ___ shirts have you just bought? (much / many)", ["many"], "<b>many</b> — 'shirts' sanaladigan ko'plik ot."], ["2. Kate doesn't have ___ jewellery. (many / much)", ["much"], "<b>much</b> — 'jewellery' sanalmaydigan ot."], ["3. I only have ___ money with me, so I can't pay. (a little / a few)", ["a little"], "<b>a little</b> — 'money' sanalmaydigan ot."], ["4. I'm only packing ___ clothes for the weekend. (a few / a little)", ["a few"], "<b>a few</b> — 'clothes' ko'plik ot."], ["5. He has got ___ chocolate. (much / a lot of)", ["a lot of"], "<b>a lot of</b> — darak gapda 'much' o'rniga 'a lot of' ishlatiladi."], ["6. The furniture in the dining room ___ to be cleaned. (needs / need)", ["needs"], "<b>needs</b> — 'furniture' birlik ot."]]}}}, {"code": "Unit 25", "title": "Comparatives", "uzTitle": "Sifatlarning qiyosiy darajasi (Comparatives)", "theme": {"main": "#16a34a", "dark": "#15803d", "light": "#dcfce7", "grad": "linear-gradient(135deg, #16a34a 0%, #0d9488 100%)"}, "enExp": "<h4>1. Form</h4><ul><li>Short adjectives: + <i>-er</i> (<i>older, wider, bigger, easier</i>).</li><li>Long adjectives: <i>more + adjective</i> (<i>more difficult, more relaxing</i>).</li><li><b>Irregular:</b> <i>good &rarr; better, bad &rarr; worse, far &rarr; farther/further, little &rarr; less, many/much &rarr; more</i>.</li></ul><h4>2. Than & Other Ways of Comparing</h4><ul><li><b>than:</b> <i>Moscow is bigger than Saint Petersburg.</i> (Omitted when clear: <i>That's his younger sister</i>).</li><li><b>as + adjective + as:</b> equality (<i>Your hands are as cold as ice!</i>).</li><li><b>not as / so + adjective + as:</b> inequality (<i>Buildings were not so tall as they are today</i>).</li></ul>", "uzExp": "<h4>1. Yasalishi va Istisnolar</h4><ul><li>Qisqa sifatlar: <b>-er</b> (<i>bigger, easier</i>); uzun sifatlar: <b>more + sifat</b> (<i>more interesting</i>).</li><li><b>Noto'g'ri sifatlar:</b> <i>good &rarr; better, bad &rarr; worse, far &rarr; farther/further, little &rarr; less, much/many &rarr; more</i>.</li></ul><h4>2. Qiyoslash qoliplari</h4><ul><li><b>... -er / more ... than ...</b></li><li><b>as + sifat + as</b> (...dek bir xil) | <b>not as / so + sifat + as</b> (...chalik emas).</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 25 (Comparatives)", "items": [["1. Winters in Greece are ___ (warm) than in Russia.", ["warmer"], "<b>warmer</b> — bir bo'g'inli sifat + -er."], ["2. Living in the country isn't ___ interesting as living in the city. (as / more)", ["as"], "<b>as</b> — 'not as + adj + as' qolipi."], ["3. Nick's car is ___ ours. (better / better than)", ["better than"], "<b>better than</b> — qiyosiy darajadan keyin 'than' kerak."], ["4. The weather today is a lot ___ (bad) than it was a month ago.", ["worse"], "<b>worse</b> — 'bad' sifatining qiyosiy darajasi."], ["5. The Dnieper isn't as ___ (wide) as the Volga, is it?", ["wide"], "<b>wide</b> — 'as ... as' orasida sifat oddiy darajada turadi!"], ["6. This is a ___ (pretty) beach than the one on the other side.", ["prettier"], "<b>prettier</b> — undosh + y &rarr; -ier."]]}}}, {"code": "Unit 26", "title": "Superlatives", "uzTitle": "Sifatlarning orttirma darajasi (Superlatives)", "theme": {"main": "#0891b2", "dark": "#155e75", "light": "#cffafe", "grad": "linear-gradient(135deg, #0891b2 0%, #2563eb 100%)"}, "enExp": "<h4>1. Form & Use</h4><ul><li>Short adjectives: <i>the + -est</i> (<i>the oldest, the widest, the biggest, the easiest</i>).</li><li>Long adjectives: <i>the most + adjective</i> (<i>the most difficult</i>).</li><li><b>Irregular:</b> <i>good &rarr; best, bad &rarr; worst, far &rarr; farthest/furthest, little &rarr; least, much/many &rarr; most</i>.</li><li><b>Watch out!</b> Usually preceded by <b>the</b>, and followed by <b>in</b> (for places/groups: <i>in the world, in the class</i>) or <b>on Earth</b> (<i>coldest place on Earth</i>).</li></ul>", "uzExp": "<h4>1. Yasalishi va Qo'llanilishi</h4><ul><li>Qisqa sifatlar: <b>the + -est</b> (<i>the biggest, the heaviest</i>); uzun sifatlar: <b>the most + sifat</b>.</li><li><b>Noto'g'ri sifatlar:</b> <i>best, worst, farthest/furthest, least, most</i>.</li><li><b>Helpful hints:</b> Orttirma darajadan keyin o'rin-joylar bilan <b>in</b> (<i>in the world, in Europe</i>), Yer sayyorasi bilan <b>on Earth</b> ishlatiladi!</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 26 (Superlatives)", "items": [["1. The Amazon is ___ (long) river in the world.", ["the longest"], "<b>the longest</b> — orttirma daraja 'the' bilan."], ["2. The Sahara is ___ (big) desert in Africa.", ["the biggest"], "<b>the biggest</b> — 'g' ikkilanadi &rarr; the biggest."], ["3. Beijing is becoming one of ___ (important) cities in the world.", ["the most important"], "<b>the most important</b> — ko'p bo'g'inli sifat."], ["4. The day they got married was ___ (happy) day of their lives.", ["the happiest"], "<b>the happiest</b> — undosh + y &rarr; -iest."], ["5. What is ___ (dangerous) place on Earth?", ["the most dangerous"], "<b>the most dangerous</b> — 'on Earth' bilan orttirma daraja."], ["6. They make ___ (bad) ice cream in the world!", ["the worst"], "<b>the worst</b> — 'bad' sifatining orttirma darajasi."]]}}}, {"code": "Unit 28", "title": "Adverbs", "uzTitle": "Ravishlar va ularning darajalari (Adverbs)", "theme": {"main": "#9333ea", "dark": "#6b21a8", "light": "#f3e8ff", "grad": "linear-gradient(135deg, #9333ea 0%, #db2777 100%)"}, "enExp": "<h4>1. Form & Irregular Adverbs</h4><ul><li>Most adverbs: Adjective + <i>-ly</i> (<i>slowly, simply, carefully, happily</i>).</li><li><b>Irregular adverbs:</b> <i>good &rarr; well, hard &rarr; hard, fast &rarr; fast, late &rarr; late, early &rarr; early</i>.</li><li><b>Watch out!</b> <i>friendly</i> is an ADJECTIVE (not an adverb!). Use <i>in a friendly way</i> instead.</li></ul><h4>2. Degrees of Comparison</h4><ul><li>Regular: <i>loudly &rarr; more loudly &rarr; the most loudly</i>.</li><li>Irregular: <i>hard-harder-the hardest, early-earlier-the earliest, well-better-the best, badly-worse-the worst, far-farther/further-the farthest/furthest</i>.</li></ul>", "uzExp": "<h4>1. Yasalishi va Istisnolar</h4><ul><li>Ko'pchilik ravishlar: Sifat + <b>-ly</b> (<i>careful &rarr; carefully, happy &rarr; happily</i>).</li><li><b>Istisnolar:</b> <i>good &rarr; well, hard &rarr; hard, fast &rarr; fast, late &rarr; late, early &rarr; early</i>.</li><li><b>Watch out!</b> <i>friendly</i> — SIFAT! Ravish sifatida <b>in a friendly way</b> ishlatiladi.</li></ul><h4>2. Ravish darajalari</h4><ul><li><i>well &rarr; better &rarr; the best</i>; <i>badly &rarr; worse &rarr; the worst</i>; <i>hard &rarr; harder &rarr; the hardest</i>.</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 28 (Adverbs)", "items": [["1. It rained ___ (heavy) on the first day of the holiday.", ["heavily"], "<b>heavily</b> — heavy &rarr; heavily."], ["2. Please pack your bag ___ (careful).", ["carefully"], "<b>carefully</b> — careful &rarr; carefully."], ["3. They said they ate ___ (good) even at the cheap restaurants.", ["well"], "<b>well</b> — 'good' sifatining ravish shakli 'well'."], ["4. Tim worked ___ (hard) on his language skills.", ["hard"], "<b>hard</b> — 'hard' ravishi o'zgarmaydi ('hardly' = deyarli emas)."], ["5. Andy drove ___ (fast) of all the racing drivers.", ["the fastest", "fastest"], "<b>the fastest</b> — orttirma daraja."], ["6. She answered ___ (intelligent) than anyone else.", ["more intelligently"], "<b>more intelligently</b> — qiyosiy daraja."]]}}}, {"code": "Unit 29", "title": "Prepositions of place, movement and time", "uzTitle": "O'rin, harakat va vaqt predloglari", "theme": {"main": "#db2777", "dark": "#9d174d", "light": "#fce7f3", "grad": "linear-gradient(135deg, #db2777 0%, #e11d48 100%)"}, "enExp": "<h4>1. Prepositions of Place & Movement</h4><ul><li><b>at:</b> <i>at home, at work, at school, at the airport, at the hospital</i> (visitor/worker) vs <b>in hospital</b> (patient).</li><li><b>Watch out!</b> Never say <i>at her home</i> &rarr; say <i>at home</i>. Never say <i>go to home</i> &rarr; say <b>go home / come home</b>!</li><li><b>Movement:</b> <i>by car/bike/train/bus</i> vs <b>on foot</b>; <i>into / out of</i>; <i>to school/work</i>.</li></ul><h4>2. Prepositions of Time</h4><ul><li><b>at:</b> <i>at three o'clock, at night, at the weekend, at Christmas/Easter</i>.</li><li><b>in:</b> <i>in five minutes, in May, in the morning/afternoon/evening, in (the) winter/summer, in 2015, in the holidays</i>.</li><li><b>on:</b> <i>on Monday, on 15th February, on Saturday morning</i>.</li></ul>", "uzExp": "<h4>1. O'rin va Harakat predloglari (Watch out!)</h4><ul><li><b>at home</b> (<i>at her home</i> XATO!), <b>go home / come home</b> (<i>to</i> ishlatilmaydi!).</li><li><b>in hospital</b> (bemor sifatida yotmoq) vs <b>at the hospital</b> (ko'rgani bormoq).</li><li><b>by car / by bus / by train</b>, lekin piyoda = <b>on foot</b>!</li></ul><h4>2. Vaqt predloglari</h4><ul><li><b>at</b> + soat, <i>at night, at the weekend</i>.</li><li><b>in</b> + oy, fasl, yil, <i>in the morning/afternoon/evening</i>.</li><li><b>on</b> + hafta kuni, sana, <i>on Saturday morning</i>.</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 29 (Prepositions of place, movement and time)", "items": [["1. I'll meet you ___ the bus stop.", ["at"], "<b>at</b> — aniq nuqta ('at the bus stop')."], ["2. Are you going ___ bus or train? (by / on)", ["by"], "<b>by</b> — transport turlari bilan 'by' ('by bus')."], ["3. She went all the way from London to Dover ___ foot. (by / on)", ["on"], "<b>on</b> — piyoda = 'on foot'."], ["4. Her birthday is ___ the 25th January.", ["on"], "<b>on</b> — aniq sana bilan 'on'."], ["5. Our plane leaves at three o'clock ___ the morning!", ["in"], "<b>in</b> — 'in the morning'."], ["6. Are you going shopping ___ Saturday morning?", ["on"], "<b>on</b> — hafta kuni qo'shilganda 'on' ('on Saturday morning')."]]}}}, {"code": "Unit 31", "title": "First conditional", "uzTitle": "Birinchi tur shart ergash gaplar (First conditional)", "theme": {"main": "#2563eb", "dark": "#1d4ed8", "light": "#eff6ff", "grad": "linear-gradient(135deg, #2563eb 0%, #06b6d4 100%)"}, "enExp": "<h4>1. Form & Use</h4><ul><li><b>If + Present Simple, will + V1</b> (real or likely condition in present/future).</li><li><b>Unless = if ... not:</b> <i>If you don't go to bed early, you'll be tired = Unless you go to bed early, you'll be tired.</i></li><li><b>Comma rule:</b> Use a comma when the <i>if</i>-clause comes first; no comma when it comes second.</li><li><b>Modals & Imperative in main clause:</b> <i>If you like yoga, you <b>can</b> come... / If you don't feel well, <b>go</b> home!</i></li></ul>", "uzExp": "<h4>1. Tuzilishi va Qo'llanilishi</h4><ul><li><b>If + Present Simple, will / can / might / should + V1</b> (yoki buyruq mayli).</li><li><b>Unless = If ... not</b> (Agar ...masangiz). <i>Unless</i> dan keyin inkor fe'l ishlatilmaydi!</li><li><i>If</i> gap boshida kelsa vergul qo'yiladi, o'rtada kelsa vergul qo'yilmaydi.</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 31 (First conditional)", "items": [["1. You ___ (catch) a cold if you go out with your hair wet.", ["will catch", "'ll catch", "might catch"], "<b>will catch / might catch</b> — asosiy gapda 'will/might + V1'."], ["2. ___ you eat more healthily, you won't feel well. (If / Unless)", ["Unless"], "<b>Unless</b> — 'Agar sog'lom ovqatlanmasangiz' (= If you don't)."], ["3. If Dennis ___ (eat) too much junk food, he will get sick.", ["eats"], "<b>eats</b> — 'if' qismida Present Simple ('eats')."], ["4. Natasha won't be ready for the race unless she ___ (train) every day.", ["trains"], "<b>trains</b> — 'unless' dan keyin darak shakldagi Present Simple."], ["5. If you ___ (have) a cold, you shouldn't swim tomorrow.", ["have"], "<b>have</b> — 'if' qismida Present Simple."], ["6. What ___ (you/do) if you aren't ready for the match?", ["will you do"], "<b>will you do</b> — asosiy gapda so'roq shakli."]]}}}, {"code": "Unit 32", "title": "Second conditional, wish and if only", "uzTitle": "Ikkinchi tur shart ergash gaplar, wish va if only", "theme": {"main": "#0d9488", "dark": "#0f766e", "light": "#ccfbf1", "grad": "linear-gradient(135deg, #0d9488 0%, #10b981 100%)"}, "enExp": "<h4>1. Second Conditional</h4><ul><li><b>If + Past Simple, would / could + V1</b> (unreal condition in the present or unlikely condition in the future: <i>If I had more free time, I'd go swimming every day</i>).</li></ul><h4>2. Wish & If only</h4><ul><li><b>wish / if only + Past Simple:</b> regret about the present (<i>I wish I had an exercise bike</i>). Note: <i>I wish I was / were taller</i> (<i>were</i> is formal).</li><li><b>wish / if only + could + V1:</b> ability/possibility regret (<i>I wish I could buy an exercise bike</i>).</li><li><b>wish / if only + would + V1:</b> annoyance/criticism about someone else's behaviour (<i>I wish my finger would stop hurting / I wish you wouldn't borrow my MP3 player!</i>).</li></ul>", "uzExp": "<h4>1. Second Conditional</h4><ul><li><b>If + Past Simple, would / could + V1</b> (hozirgi noreal yoki kelajakda ehtimoli juda kam vaziyat).</li></ul><h4>2. Wish va If only</h4><ul><li><b>wish / if only + Past Simple:</b> Hozirgi holatdan afsuslanish (<i>I wish I was/were taller</i>).</li><li><b>wish / if only + could + V1:</b> Qobiliyat/imkoniyat yo'qligidan afsuslanish.</li><li><b>wish / if only + would + V1:</b> Boshqa birovning odatidan norozilik bildirish.</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 32 (Second conditional, wish and if only)", "items": [["1. If I was fit, I ___ (not/need) to go to the gym.", ["wouldn't need", "would not need"], "<b>wouldn't need</b> — Second Conditional asosiy qismi ('wouldn't + V1')."], ["2. Wouldn't it be better if you ___ (go) on a diet?", ["went"], "<b>went</b> — 'if' qismida Past Simple ('went')."], ["3. Nigel wishes he ___ (can) ice-skate faster.", ["could"], "<b>could</b> — 'wish + could + V1'."], ["4. Sometimes I wish I ___ (be) taller and faster!", ["were", "was"], "<b>were / was</b> — 'wish' dan keyin noreal holat uchun Past Simple."], ["5. I wish you ___ (not/borrow) my MP3 player without asking me!", ["wouldn't borrow", "would not borrow"], "<b>wouldn't borrow</b> — boshqa odamning harakatidan norozilik ('wish + sb + wouldn't + V1')."], ["6. If it ___ (rain), we wouldn't go for a swim.", ["rained"], "<b>rained</b> — 'if' qismida Past Simple."]]}}}, {"code": "Unit 34", "title": "so and such, either and neither", "uzTitle": "so va such, either va neither bog'lovchilari", "theme": {"main": "#7c3aed", "dark": "#5b21b6", "light": "#ede9fe", "grad": "linear-gradient(135deg, #7c3aed 0%, #2563eb 100%)"}, "enExp": "<h4>1. So ... that vs Such ... that</h4><ul><li><b>so + adjective + that</b> (<i>so expensive that</i>)</li><li><b>so much + uncountable noun + that</b> (<i>so much time that</i>)</li><li><b>so many + plural noun + that</b> (<i>so many DVDs that</i>)</li><li><b>such + a/an + adjective + singular countable noun + that</b> (<i>such a big memory that</i>)</li><li><b>such + adjective + plural / uncountable noun + that</b> (<i>such good marks / such good lemonade that</i>)</li><li><b>such a lot of + plural / uncountable noun + that</b> (<i>such a lot of emails/money that</i>)</li></ul><h4>2. Either ... or & Neither ... nor</h4><ul><li><b>either ... or:</b> choice between two (<i>I'll either buy a tablet or a digital camera</i>).</li><li><b>neither ... nor:</b> both negative statements are true (<i>She has neither a mobile phone nor a laptop</i>).</li></ul>", "uzExp": "<h4>1. So ... that va Such ... that</h4><ul><li><b>so</b> + sifat / <i>much</i> / <i>many</i> + <b>that</b>.</li><li><b>such</b> + (<i>a/an</i>) + sifat + <b>OT</b> + <b>that</b>; hamda <b>such a lot of</b> + ot + <b>that</b>!</li></ul><h4>2. Either ... or va Neither ... nor</h4><ul><li><b>either ... or</b> = yoki ... yoki (tanlov).</li><li><b>neither ... nor</b> = na ... na (ikkisi ham inkor; fe'l darak shaklda bo'ladi!).</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 34 (so and such, either and neither)", "items": [["1. My tablet computer is ___ useful that I can't live without it.", ["so"], "<b>so</b> — ot bo'lmagani uchun 'so + adjective + that'."], ["2. It's ___ a good film that I want to see it again!", ["such"], "<b>such</b> — 'a + adjective + singular noun' ('such a good film')."], ["3. Ivan posts ___ a lot of messages on online forums that he has no time.", ["such"], "<b>such</b> — 'such a lot of' qolipi!"], ["4. Becky has played ___ many online games that she's now an expert.", ["so"], "<b>so</b> — 'so many + plural noun'."], ["5. The shop assistant was neither polite ___ helpful.", ["nor"], "<b>nor</b> — 'neither ... nor' juftligi."], ["6. You should ___ save your project or print it.", ["either"], "<b>either</b> — 'either ... or' juftligi."]]}}}, {"code": "Unit 35", "title": "Question tags", "uzTitle": "Ajratuvchi (tasdiq) so'roq gaplar (Question tags)", "theme": {"main": "#e11d48", "dark": "#be123c", "light": "#ffe4e6", "grad": "linear-gradient(135deg, #e11d48 0%, #f43f5e 100%)"}, "enExp": "<h4>1. Rules for Question Tags</h4><ul><li>Positive statement &rarr; <b>negative tag</b> (<i>He is interested in robotics, isn't he?</i>).</li><li>Negative statement &rarr; <b>positive tag</b> (<i>He isn't interested in robotics, is he?</i>).</li><li>Match the auxiliary verb and tense: <i>to be</i> (<i>wasn't it?</i>), <i>Present Continuous/Perfect</i> (<i>hasn't she?</i>), <i>modals</i> (<i>can't I?, won't he?</i>), <i>Present/Past Simple</i> (<i>doesn't she?, didn't they?</i>).</li><li><b>Watch out!</b> <i>I'm late again, <b>aren't I?</b></i> vs <i>I'm not the only one, <b>am I?</b></i></li></ul>", "uzExp": "<h4>1. Question tags qoidalari</h4><ul><li>Asosiy gap <b>darak</b> bo'lsa &rarr; tag <b>inkor</b> (<i>She likes computers, doesn't she?</i>).</li><li>Asosiy gap <b>inkor</b> bo'lsa &rarr; tag <b>darak</b> (<i>You don't have a tablet, do you?</i>).</li><li><b>Watch out!</b> <i>I'm ...</i> bilan boshlansa, tag <b>aren't I?</b> bo'ladi; <i>I'm not ...</i> bo'lsa, <b>am I?</b> bo'ladi!</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 35 (Question tags)", "items": [["1. Sheila has lost a lot of weight, ___?", ["hasn't she"], "<b>hasn't she</b> — 'has lost' (darak) &rarr; 'hasn't she?'."], ["2. You're not going to send that text message, ___?", ["are you"], "<b>are you</b> — 'You're not' (inkor) &rarr; 'are you?'."], ["3. I'm the only person here doing the IT course, ___?", ["aren't I"], "<b>aren't I</b> — 'I'm' uchun maxsus qoida: 'aren't I?'."], ["4. He dropped his iPod in the swimming pool, ___?", ["didn't he"], "<b>didn't he</b> — Past Simple darak ('dropped') &rarr; 'didn't he?'."], ["5. They haven't got any video games, ___?", ["have they"], "<b>have they</b> — 'haven't got' (inkor) &rarr; 'have they?'."], ["6. That's a new computer, ___?", ["isn't it"], "<b>isn't it</b> — 'That is' &rarr; 'isn't it?'."]]}}}, {"code": "Unit 37", "title": "Relative pronouns and relative clauses", "uzTitle": "Nisbiy olmoshlar va aniqlovchi ergash gaplar", "theme": {"main": "#ea580c", "dark": "#c2410c", "light": "#ffedd5", "grad": "linear-gradient(135deg, #ea580c 0%, #f59e0b 100%)"}, "enExp": "<h4>1. Relative Pronouns</h4><ul><li><b>who:</b> people | <b>which:</b> animals & things | <b>where:</b> places | <b>whose:</b> possession.</li><li><b>Watch out!</b> Never repeat the pronoun inside the relative clause (<i>We met a woman who is a photographer</i> — NOT <i>who she is</i>).</li></ul><h4>2. Defining vs Non-defining Relative Clauses</h4><ul><li><b>Defining (no commas):</b> essential information; <b>that</b> can replace <i>who</i> or <i>which</i>.</li><li><b>Non-defining (with commas):</b> extra information; <b>that</b> CANNOT be used (<i>My cousin Joe, who is a farmer, gives us fresh eggs</i>).</li></ul>", "uzExp": "<h4>1. Nisbiy olmoshlar</h4><ul><li><b>who</b> (odamlar), <b>which</b> (narsa va hayvonlar), <b>where</b> (joylar), <b>whose</b> (kimning — egalik).</li><li><b>Watch out!</b> Ergash gap ichida <i>he/she/it/there</i> qayta yozilmaydi!</li></ul><h4>2. Vergulli (Non-defining) va Vergulsiz (Defining) gaplar</h4><ul><li><b>Vergul bilan ajratilgan (Non-defining) gaplarda</b> hech qachon <b>that</b> ishlatilmaydi!</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 37 (Relative pronouns and relative clauses)", "items": [["1. My uncle Alexei, ___ is a farmer, brings us fresh fruit every summer. (who / that)", ["who"], "<b>who</b> — vergul bilan ajratilgan gapda 'that' ishlatilmaydi!"], ["2. The factories ___ are polluting the river must close down. (who / which)", ["which"], "<b>which</b> — zavodlar (narsalar) uchun 'which'."], ["3. Lake Baikal, in Siberia, is the place ___ the earless seals live.", ["where"], "<b>where</b> — joy ('the place') uchun 'where'."], ["4. My neighbour, ___ son is studying Geology, is an expert.", ["whose"], "<b>whose</b> — egalik ('qo'shnimning o'g'li')."], ["5. People ___ drop litter in the street should pay a fine.", ["who", "that"], "<b>who / that</b> — odamlar uchun aniqlovchi gap."], ["6. The businessman ___ factory polluted the lake was arrested.", ["whose"], "<b>whose</b> — 'tadbirkorning zavodi' (egalik)."]]}}}, {"code": "Unit 38", "title": "Past perfect", "uzTitle": "O'tgan tugallangan zamon (Past perfect)", "theme": {"main": "#4f46e5", "dark": "#3730a3", "light": "#eef2ff", "grad": "linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)"}, "enExp": "<h4>1. Form & Use</h4><ul><li><b>had + past participle (V3)</b> (for all subjects).</li><li>Used for an action or result completed <b>before</b> a specific moment or another action in the past (<i>We'd finished our picnic before the rain started</i>).</li><li><b>Watch out!</b> Compare: <i>The fire started when they went into the forest</i> (happened at the same time) vs <i>The fire had started when they went into the forest</i> (started earlier).</li><li><b>Time words:</b> <i>by (two o'clock), by the time, before, after, when, already, just, because, yet</i>.</li></ul>", "uzExp": "<h4>1. Yasalishi va Qo'llanilishi</h4><ul><li><b>had + V3</b> (barcha shaxslar uchun bir xil).</li><li>O'tmishdagi boshqa bir harakat yoki vaqtdan <b>OLDIN</b> tugab bo'lgan ish-harakat va natijani bildiradi.</li><li><b>Vaqt ko'rsatkichlari:</b> <i>by, by the time, before, after, when, already, just, because, yet</i>.</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 38 (Past perfect)", "items": [["1. When we woke up, we saw it ___ (rain) in the night.", ["had rained", "'d rained"], "<b>had rained</b> — uyg'onishimizdan oldin tunda yog'ib bo'lgan."], ["2. Until that day in 1947, I ___ (never/see) the sea.", ["had never seen", "'d never seen"], "<b>had never seen</b> — 'Until that day' gacha bo'lgan tajriba."], ["3. The room was empty because the prisoner ___ (escape).", ["had escaped", "'d escaped"], "<b>had escaped</b> — xona bo'sh bo'lishidan oldin qochib ketgan."], ["4. By the time I arrived, the party ___ (just/finish).", ["had just finished", "'d just finished"], "<b>had just finished</b> — 'By the time + Past Simple' &rarr; Past Perfect."], ["5. Dinosaurs had become extinct ___ the time the Mesozoic Era ended. (by / when)", ["by"], "<b>by</b> — 'by the time' turg'un iborasi."], ["6. The area was damaged, and the environment hadn't recovered ___. (already / yet)", ["yet"], "<b>yet</b> — inkor gap oxirida 'yet'."]]}}}, {"code": "Unit 40", "title": "Reported speech", "uzTitle": "O'zlashtirma gap (Reported speech)", "theme": {"main": "#16a34a", "dark": "#15803d", "light": "#dcfce7", "grad": "linear-gradient(135deg, #16a34a 0%, #0d9488 100%)"}, "enExp": "<h4>1. Tense Backshift</h4><ul><li><b>Present Simple &rarr; Past Simple</b> (<i>'It is cold' &rarr; She said (that) it was cold</i>).</li><li><b>Present Continuous &rarr; Past Continuous</b> (<i>'We are cleaning...' &rarr; They said they were cleaning...</i>).</li><li><b>Past Simple &rarr; Past Perfect</b> (<i>'The fire burnt...' &rarr; He said the fire had burnt...</i>).</li><li><b>can &rarr; could</b> (<i>'You can change...' &rarr; He said I could change...</i>).</li></ul><h4>2. Pronoun & Time/Place Changes</h4><ul><li><i>I &rarr; he/she, we &rarr; they, you &rarr; I/we, my &rarr; his/her, our &rarr; their, your &rarr; my/our</i>.</li><li><i>today &rarr; that day, tomorrow &rarr; the next day, yesterday &rarr; the day before, now &rarr; then / at that moment, ago &rarr; before</i>.</li></ul>", "uzExp": "<h4>1. Zamonlarning o'zgarishi (Backshift)</h4><ul><li><b>Present Simple &rarr; Past Simple</b></li><li><b>Present Continuous &rarr; Past Continuous</b></li><li><b>Past Simple &rarr; Past Perfect (had + V3)</b></li><li><b>can &rarr; could</b></li></ul><h4>2. Olmosh va Vaqt so'zlarining o'zgarishi</h4><ul><li><i>today &rarr; that day</i> | <i>tomorrow &rarr; the next day</i> | <i>yesterday &rarr; the day before</i> | <i>now &rarr; then / at that moment</i> | <i>ago &rarr; before</i>.</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 40 (Reported speech)", "items": [["1. The reporter said that many people ___ (die) in the famine. (were / had died)", ["had died"], "<b>had died</b> — Past Simple &rarr; Past Perfect."], ["2. 'I want to help refugees,' said Clara. -> Clara said ___ wanted to help refugees.", ["she"], "<b>she</b> — 'I' &rarr; 'she'."], ["3. 'The volunteers left two days ago,' they said. -> They said the volunteers had left two days ___.", ["before"], "<b>before</b> — 'ago' &rarr; 'before'."], ["4. 'We can start the investigation tomorrow,' the officer said. -> The officer said they ___ start it the next day.", ["could"], "<b>could</b> — 'can' &rarr; 'could'."], ["5. 'I'm not donating any more money,' he said. -> He said he ___ donating any more money.", ["wasn't", "was not"], "<b>wasn't</b> — Present Continuous &rarr; Past Continuous."], ["6. 'We took our geography exam yesterday,' they said. -> They said they ___ their geography exam the day before.", ["had taken"], "<b>had taken</b> — Past Simple ('took') &rarr; Past Perfect ('had taken')."]]}}}, {"code": "Unit 41", "title": "Tenses: revision", "uzTitle": "Zamonlarni takrorlash (Present, Past, Future & Passive)", "theme": {"main": "#0891b2", "dark": "#155e75", "light": "#cffafe", "grad": "linear-gradient(135deg, #0891b2 0%, #2563eb 100%)"}, "enExp": "<h4>1. Talking about the Present</h4><ul><li><b>Present Simple:</b> habits & routines (<i>always, never, sometimes, every day</i>).</li><li><b>Present Continuous:</b> actions happening now or around now (<i>now, at the moment, this week</i>).</li></ul><h4>2. Talking about the Past</h4><ul><li><b>Past Simple:</b> finished past actions (<i>last week, yesterday, two weeks ago</i>).</li><li><b>Past Continuous:</b> actions in progress at a past moment (<i>while, when, as</i>).</li><li><b>Past Perfect:</b> actions completed before another past moment (<i>before, after, by the time</i>).</li><li><b>Present Perfect:</b> past actions with present result or unstated time (<i>yet, already, just, ever, since</i>).</li></ul><h4>3. Talking about the Future</h4><ul><li><b>be going to / Present Continuous:</b> plans, intentions, arrangements; <b>be going to</b> for present evidence.</li><li><b>will:</b> predictions, probability, instant decisions.</li><li><b>Present Simple:</b> timetables & after <i>when, while, before, after, as soon as, until</i>.</li></ul>", "uzExp": "<h4>1. Hozirgi zamonlar</h4><ul><li><b>Present Simple:</b> odatlar (<i>always, every day</i>) vs <b>Present Continuous:</b> hozirgi jarayon (<i>now, at the moment, this week</i>).</li></ul><h4>2. O'tgan zamonlar</h4><ul><li><b>Past Simple</b> (tugallangan), <b>Past Continuous</b> (davom etgan), <b>Past Perfect</b> (oldinroq tugagan), <b>Present Perfect</b> (hozirgi natija / tajriba).</li></ul><h4>3. Kelasi zamonlar</h4><ul><li><b>will</b> (taxmin/spontan qaror), <b>be going to</b> (niyat/dalil), <b>Present Continuous</b> (aniq kelishuv), <b>Present Simple</b> (jadval va <i>as soon as, before, when</i> ergash gaplari).</li></ul>", "exercises": {"A": {"type": "gap", "title": "Book Exercises — Unit 41 (Tenses: revision)", "items": [["1. Jerry usually goes to the gym, but this week he ___ (work).", ["is working", "'s working"], "<b>is working</b> — 'this week' vaqtinchalik holat."], ["2. ___ (you/see) that film about global warming yet?", ["Have you seen"], "<b>Have you seen</b> — 'yet' bilan Present Perfect."], ["3. Stan ___ (study) when the lights went out.", ["was studying"], "<b>was studying</b> — chiroq o'chganda davom etayotgan harakat."], ["4. The number of people unemployed ___ (increase) since last year.", ["has increased"], "<b>has increased</b> — 'since last year' bilan Present Perfect."], ["5. The train to Paris ___ (leave) at ten o'clock in the morning.", ["leaves"], "<b>leaves</b> — poyezd jadvali (Present Simple)."], ["6. I'll call you as soon as I ___ (get) the news.", ["get"], "<b>get</b> — 'as soon as' dan keyin Present Simple."]]}}}];
+        const a2Reviews = [{"code": "Review 1 (Units 1–3)", "subtitle": "Present Simple, Present Continuous, There is/are & Stative Verbs", "passage": {"title": "Part 1: Word Formation & Verbs (Book p. 17 — Questions 27–34)", "text": "The painting At the Dressing-Table is by Zinaida Serebriakova. The woman in the picture (1) __________ (HAVE) long, dark hair. In the painting, she (2) __________ (LOOK) in the mirror. She looks happy and she (3) __________ (SMILE). There (4) __________ (BE) some things on the table in front of her. She (5) __________ (WEAR) a beautiful white dress. She (6) __________ (BRUSH) her long, dark hair. There (7) __________ (NOT BE) any other people in the room with her. My sister (8) __________ (LOVE) this painting.", "answers": [["1", "HAVE", "has", "<b>HAVE &rarr; has</b> (Suratda ayolning uzun qora sochi bor — egalik holati, Present Simple)."], ["2", "LOOK", "is looking", "<b>LOOK &rarr; is looking</b> (Suratdagi harakat — Present Continuous)."], ["3", "SMILE", "is smiling", "<b>SMILE &rarr; is smiling</b> (Suratda tabassum qilib turibdi — Present Continuous)."], ["4", "BE", "are", "<b>BE &rarr; are</b> ('some things' ko'plik bo'lgani uchun 'There are')."], ["5", "WEAR", "is wearing", "<b>WEAR &rarr; is wearing</b> (Suratda kiyib turgan kiyim — Present Continuous)."], ["6", "BRUSH", "is brushing", "<b>BRUSH &rarr; is brushing</b> (Suratda sochini taramoqda — Present Continuous)."], ["7", "NOT BE", "aren't", "<b>NOT BE &rarr; aren't / are not</b> ('any other people' ko'plik inkori)."], ["8", "LOVE", "loves", "<b>LOVE &rarr; loves</b> ('love' holat fe'li — Present Simple)."]]}, "mcqs": [["9. Piotr ___ to his best friend today because he's angry with him.", ["doesn't talk", "isn't talk", "isn't talking"], 2, "✅ <b>isn't talking</b> — 'today' (bugungi vaqtinchalik holat) uchun Present Continuous."], ["10. Natasha ___ late for school.", ["often is", "is often", "often is being"], 1, "✅ <b>is often</b> — 'often' ravishi <i>to be (is)</i> dan KEYIN keladi."], ["11. My cousins ___ near our flat.", ["don't live", "doesn't live", "aren't living"], 0, "✅ <b>don't live</b> — 'My cousins' (they) ko'plik + doimiy yashash joyi."], ["12. Nick and his friend ___ playing football after school.", ["are preferring", "prefers", "prefer"], 2, "✅ <b>prefer</b> — 'prefer' holat fe'li (stative verb), Continuous'da ishlatilmaydi."], ["13. Danny ___ blue eyes and light hair.", ["is having", "has", "have"], 1, "✅ <b>has</b> — tashqi ko'rinish/egalik holati ('Danny' = he &rarr; has)."], ["14. ___ some cake for all of us.", ["It is", "Is", "There is"], 2, "✅ <b>There is</b> — 'cake' sanalmaydigan ot borligini bildirish uchun 'There is'."], ["15. Ron ___ horror films.", ["never watches", "watch never", "never watch"], 0, "✅ <b>never watches</b> — 'never' asosiy fe'ldan oldin keladi, 'Ron' (he) bilan 'watches'."], ["16. There are some books on the table. ___ my brother's.", ["There are", "They are", "These are"], 1, "✅ <b>They are</b> — ikkinchi marta tilga olinganda ko'plik uchun 'They are' ishlatiladi."]]}, {"code": "Review 2 (Units 4–6)", "subtitle": "Past Simple (Regular & Irregular Verbs)", "passage": {"title": "Part 1: Past Simple Verb Forms (Book p. 28 — Questions 1–8)", "text": "During yesterday's final match, our team (1) __________ (NOT BEGIN) to play well until the game was nearly over. Daniel (2) __________ (EAT) three sandwiches during the half-time break! In the second half, the player (3) __________ (CATCH) the ball brilliantly, and then she (4) __________ (GO) past us on her new bicycle after the game. Charlie (5) __________ (BRING) his chess pieces so we could play together. Nobody (6) __________ (SPEAK) to the coach after the match, and the athlete (7) __________ (NOT KNOW) if he could run any faster. How much (8) __________ (PAY) Carl for his new running shoes?", "answers": [["1", "NOT BEGIN", "didn't begin", "<b>NOT BEGIN &rarr; didn't begin</b> (inkor shaklda 'didn't + V1')."], ["2", "EAT", "ate", "<b>EAT &rarr; ate</b> (eat &rarr; ate &rarr; eaten)."], ["3", "CATCH", "caught", "<b>CATCH &rarr; caught</b> (catch &rarr; caught &rarr; caught)."], ["4", "GO", "went", "<b>GO &rarr; went</b> (go &rarr; went &rarr; gone)."], ["5", "BRING", "brought", "<b>BRING &rarr; brought</b> (bring &rarr; brought &rarr; brought)."], ["6", "SPEAK", "spoke", "<b>SPEAK &rarr; spoke</b> (speak &rarr; spoke &rarr; spoken)."], ["7", "NOT KNOW", "didn't know", "<b>NOT KNOW &rarr; didn't know</b> (inkor shaklda 'didn't + V1')."], ["8", "PAY", "did Carl pay", "<b>PAY &rarr; did Carl pay</b> (so'roq shakli: How much + did + Carl + pay?)."]]}, "mcqs": [["9. I missed the bus because I ___ up late.", ["waked", "woke"], 1, "✅ <b>woke</b> — wake &rarr; woke &rarr; woken."], ["10. I couldn't remember the answer, but Caroline ___ it.", ["knew", "knowed"], 0, "✅ <b>knew</b> — know &rarr; knew &rarr; known."], ["11. Barney ___ his best trousers to the dance.", ["wore", "weared"], 0, "✅ <b>wore</b> — wear &rarr; wore &rarr; worn."], ["12. The cat nearly ___ out of the tree!", ["felt", "fell"], 1, "✅ <b>fell</b> — fall &rarr; fell ('felt' = feel fe'lining o'tgan zamoni)."], ["13. The wind ___ so hard against the windows I thought they would break.", ["blowed", "blew"], 1, "✅ <b>blew</b> — blow &rarr; blew &rarr; blown."], ["14. The dog ___ all the water in his bowl.", ["drunk", "drank"], 1, "✅ <b>drank</b> — drink &rarr; drank &rarr; drunk."], ["15. My best friend ___ me a book for my birthday.", ["gave", "gaved"], 0, "✅ <b>gave</b> — give &rarr; gave &rarr; given."], ["16. She was in the mall yesterday when she ___ her cousin.", ["meet", "met"], 1, "✅ <b>met</b> — meet &rarr; met &rarr; met."]]}, {"code": "Review 3 (Units 7–9)", "subtitle": "Past Continuous, Imperative, Infinitive & -ing Form", "passage": {"title": "Part 1: Mixed Past & Verb Patterns (Book p. 41 — Questions 37–44)", "text": "'(1) __________ (NOT FORGET) to buy some milk on the way back from the gym,' said my mum. I (2) __________ (GO) to the sports centre and I was in a hurry because I don't like to be late. When I (3) __________ (ARRIVE) there, the captain of the team (4) __________ (THROW) the ball in the basket and some of the other players (5) __________ (RUN) around the court. I (6) __________ (NOT HAVE) much time to put on my training shoes before the training session. Then our coach told us (7) __________ (GET) into two teams and start (8) __________ (PLAY) a friendly match.", "answers": [["1", "NOT FORGET", "Don't forget", "<b>NOT FORGET &rarr; Don't forget</b> (buyruq mayli inkori: Don't + V1)."], ["2", "GO", "was going", "<b>GO &rarr; was going</b> (ketayotgan edim — Past Continuous)."], ["3", "ARRIVE", "arrived", "<b>ARRIVE &rarr; arrived</b> ('When I arrived' — qisqa tugallangan harakat, Past Simple)."], ["4", "THROW", "was throwing", "<b>THROW &rarr; was throwing</b> (men yetib kelganimda davom etayotgan harakat)."], ["5", "RUN", "were running", "<b>RUN &rarr; were running</b> ('some players' ko'plik + Past Continuous)."], ["6", "NOT HAVE", "didn't have", "<b>NOT HAVE &rarr; didn't have</b> (vaqtim yo'q edi — Past Simple)."], ["7", "GET", "to get", "<b>GET &rarr; to get</b> ('tell somebody TO do something')."], ["8", "PLAY", "playing", "<b>PLAY &rarr; playing</b> ('start + V-ing / to V1')."]]}, "mcqs": [["9. Tatiana agreed ___ to the stadium with me.", ["coming", "to come"], 1, "✅ <b>to come</b> — 'agree + to V1'."], ["10. The coach forgot ___ us how many rounds to run!", ["to tell", "tell"], 0, "✅ <b>to tell</b> — 'forget + to V1'."], ["11. When we heard the referee ___ the whistle, we stopped playing.", ["blow", "to blow"], 0, "✅ <b>blow</b> — 'hear + object + bare infinitive (V1)' (to'liq harakat)."], ["12. Rebecca ___ her shots when it started raining.", ["was practising", "practised"], 0, "✅ <b>was practising</b> — yomg'ir boshlanganda mashq qilayotgan edi."], ["13. ___ late for the match!", ["Aren't", "Don't be"], 1, "✅ <b>Don't be</b> — buyruq mayli inkori: 'Don't be late!'."], ["14. While Jamila was cycling, she ___ a friend.", ["met", "was meeting"], 0, "✅ <b>met</b> — davom etayotgan harakatni bo'lgan qisqa harakat (Past Simple)."], ["15. My friend suggested ___ to the stadium.", ["to go", "going"], 1, "✅ <b>going</b> — 'suggest + V-ing'."], ["16. The coach asked us ___ up all the tennis balls.", ["to pick", "pick", "picking"], 0, "✅ <b>to pick</b> — 'ask somebody TO do something'."]]}, {"code": "Review 4 (Units 10–12)", "subtitle": "Present Perfect vs Past Simple", "passage": {"title": "Part 1: Present Perfect & Past Simple (Book p. 52 — Questions 9–16)", "text": "James (1) __________ (NOT ARRIVE) at school yet. William (2) __________ (STUDY) a lot of new things since last year, and I'm worried because Julie (3) __________ (NEVER BE) absent before. (4) __________ (DO) your homework last night? We (5) __________ (ALREADY HAVE) three maths lessons this week. The teacher (6) __________ (TAKE) the register for the first time with his new class last week. The good news is that nobody (7) __________ (FAIL) a test in this class since the beginning of the year, even though the bus (8) __________ (BE) late again this morning.", "answers": [["1", "NOT ARRIVE", "hasn't arrived", "<b>NOT ARRIVE &rarr; hasn't arrived</b> ('yet' bilan Present Perfect inkori)."], ["2", "STUDY", "has studied", "<b>STUDY &rarr; has studied</b> ('since last year' bilan Present Perfect)."], ["3", "NEVER BE", "has never been", "<b>NEVER BE &rarr; has never been</b> ('before' bilan hayotiy tajriba)."], ["4", "DO", "Did you do", "<b>DO &rarr; Did you do</b> ('last night' aniq o'tgan vaqt &rarr; Past Simple)."], ["5", "ALREADY HAVE", "have already had", "<b>ALREADY HAVE &rarr; have already had</b> ('already' + 'this week')."], ["6", "TAKE", "took", "<b>TAKE &rarr; took</b> ('last week' &rarr; Past Simple)."], ["7", "FAIL", "has failed", "<b>FAIL &rarr; has failed</b> ('since the beginning of the year' &rarr; Present Perfect)."], ["8", "BE", "was", "<b>BE &rarr; was</b> ('this morning' tugagan vaqt &rarr; Past Simple)."]]}, "mcqs": [["9. William ___ to university last year after passing all his exams.", ["has gone", "went"], 1, "✅ <b>went</b> — 'last year' aniq o'tgan vaqt."], ["10. The teacher ___ us about the test until today!", ["didn't tell", "hasn't told"], 1, "✅ <b>hasn't told</b> — 'until today' (hozirgacha)."], ["11. You ___ your homework for three weeks.", ["didn't do", "haven't done"], 1, "✅ <b>haven't done</b> — 'for three weeks' (3 haftadan beri)."], ["12. ___ this book yet?", ["Did you read", "Have you read"], 1, "✅ <b>Have you read</b> — 'yet' bilan Present Perfect."], ["13. Damien ___ all his exams with top marks.", ["has passed", "have passed"], 0, "✅ <b>has passed</b> — 'Damien' (he) birlik."], ["14. They ___ for being so rude.", ["never apologised", "have never apologised"], 1, "✅ <b>have never apologised</b> — Present Perfect."], ["15. ___ where you put your pencil?", ["Have you remembered", "Did you remember"], 0, "✅ <b>Have you remembered</b> — hozirgi natija."], ["16. He ___ twenty exam papers this morning.", ["has marked", "marked"], 0, "✅ <b>has marked</b> — Present Perfect."]]}, {"code": "Review 5 (Units 13–15)", "subtitle": "will, be going to & Pronouns / Possessive Determiners", "passage": {"title": "Part 1: Pronouns & Future Forms (Book p. 64 — Questions 16–25)", "text": "(1) __________ (SHE/THEY) is going on a business trip today. Will you drive (2) __________ (ME/MY) to work? That's (3) __________ (HERS/HER) office on the left. (4) __________ (IT/WE) are going to start our own business. Are those books (5) __________ (YOUR/YOURS)? That's (6) __________ (ME/MY) newspaper on the chair. Harry and Ben made the table by (7) __________ (OURSELVES/THEMSELVES). I'm going to call (8) __________ (THEM/THEIR) in the morning.", "answers": [["1", "SHE/THEY", "She", "<b>She</b> — 'is going' birlik bo'lgani uchun 'She'."], ["2", "ME/MY", "me", "<b>me</b> — fe'ldan ('drive') keyin obyekt olmoshi."], ["3", "HERS/HER", "her", "<b>her</b> — otdan ('office') oldin egalik aniqlovchisi."], ["4", "IT/WE", "We", "<b>We</b> — 'are going' ko'plik bo'lgani uchun 'We'."], ["5", "YOUR/YOURS", "yours", "<b>yours</b> — otdan alohida keladigan mutlaq egalik olmoshi."], ["6", "ME/MY", "my", "<b>my</b> — 'newspaper' otidan oldin egalik aniqlovchisi."], ["7", "OURSELVES/THEMSELVES", "themselves", "<b>themselves</b> — 'Harry and Ben' (they) &rarr; themselves."], ["8", "THEM/THEIR", "them", "<b>them</b> — 'call' fe'lidan keyin obyekt olmoshi."]]}, "mcqs": [["9. Ed isn't going to ___ at the factory.", ["be work", "works", "work"], 2, "✅ <b>work</b> — 'be going to + V1'."], ["10. They ___ going to train to be mechanics.", ["will", "be", "are"], 2, "✅ <b>are</b> — 'They are going to...'."], ["11. ___ give you some help carrying those books?", ["I will", "Shall I", "Am I going to"], 1, "✅ <b>Shall I</b> — taklif bildirishda 'Shall I...?'."], ["12. Dean ___ call you when he gets home from work.", ["going to", "is going", "will"], 2, "✅ <b>will</b> — 'will + V1'."], ["13. 'Will Charlie be able to meet us tonight?' 'No, ___.'", ["isn't", "he won't", "won't"], 1, "✅ <b>he won't</b> — to'liq qisqa javob: 'No, he won't.'"], ["14. ___ they going to arrange a meeting?", ["Are", "Is", "Will"], 0, "✅ <b>Are</b> — 'Are they going to...?'."], ["15. ___ to make a decision soon?", ["Sasha is going to", "Will Sasha", "Is Sasha going"], 2, "✅ <b>Is Sasha going</b> — 'Is Sasha going to make...?'."], ["16. The engineers ___ going to complete the building on time.", ["isn't", "won't", "aren't"], 2, "✅ <b>aren't</b> — 'The engineers' ko'plik."]]}, {"code": "Review 6 & 7 (Units 16–21)", "subtitle": "Future Tenses, Modal Verbs, The Passive & Articles", "passage": {"title": "Part 1: The Passive — La Tomatina Festival (Book p. 89 — Questions 41–50)", "text": "La Tomatina is a festival that (1) __________ (HOLD) in the small town of Buñol, in Spain. In this festival, lots of tomatoes (2) __________ (BRING) to the town from the farms nearby and people throw them at one another for fun! A big piece of meat (3) __________ (PUT) at the top of a greasy pole. Water (4) __________ (THROW) at the people all the time. When somebody brings the meat down, the signal (5) __________ (GIVE)! More than 150,000 tomatoes (6) __________ (USE) during the tomato war! In the end, all the people (7) __________ (COVER) in tomato juice, and the whole town (8) __________ (CLEAN) with water afterwards.", "answers": [["1", "HOLD", "is held", "<b>HOLD &rarr; is held</b> (Present Simple Passive, birlik)."], ["2", "BRING", "are brought", "<b>BRING &rarr; are brought</b> ('lots of tomatoes' ko'plik)."], ["3", "PUT", "is put", "<b>PUT &rarr; is put</b> ('A big piece of meat' birlik)."], ["4", "THROW", "is thrown", "<b>THROW &rarr; is thrown</b> ('Water' sanalmaydigan ot, birlik)."], ["5", "GIVE", "is given", "<b>GIVE &rarr; is given</b> ('the signal' birlik)."], ["6", "USE", "are used", "<b>USE &rarr; are used</b> ('150,000 tomatoes' ko'plik)."], ["7", "COVER", "are covered", "<b>COVER &rarr; are covered</b> ('all the people' ko'plik)."], ["8", "CLEAN", "is cleaned", "<b>CLEAN &rarr; is cleaned</b> ('the whole town' birlik)."]]}, "mcqs": [["9. ___ you close the door, please? It's cold in here.", ["Might", "Can", "May"], 1, "✅ <b>Can</b> — iltimos bildirish ('Can you...?')."], ["10. I'll use my umbrella when it ___.", ["will rain", "rains", "rained"], 1, "✅ <b>rains</b> — 'when' dan keyin Present Simple."], ["11. If you want some sugar, I ___ get you some while I'm out shopping.", ["might", "may", "could"], 2, "✅ <b>could</b> — imkoniyat/taklif."], ["12. There's ___ university in my town.", ["a", "an"], 0, "✅ <b>a</b> — 'university' [j] undosh tovushi bilan boshlanadi."], ["13. ___ in Egypt are over 4,000 years old!", ["Pyramids", "The pyramids"], 1, "✅ <b>The pyramids</b> — Misrdagi aniq piramidalar."], ["14. In the past, people believed that ___ was flat!", ["Earth", "an Earth", "the Earth"], 2, "✅ <b>the Earth</b> — yagona sayyora."], ["15. ___ British have some very interesting customs and traditions.", ["A", "The", "-"], 1, "✅ <b>The</b> — butun millatni bildirish uchun 'The British'."], ["16. Look! I found ___ MP3 player in the street!", ["an", "the", "a"], 0, "✅ <b>an</b> — 'MP3' [em-pi-three] unli tovush bilan boshlanadi."]]}, {"code": "Review 8–10 (Units 22–30)", "subtitle": "Nouns, Comparatives, Superlatives, Adverbs & Prepositions", "passage": {"title": "Part 1: Comparatives & Superlatives — Kamchatka (Book p. 116 — Questions 1–8)", "text": "The Kamchatka peninsula in Russia is an area of great natural beauty. It is also one of the (1) __________ (ACTIVE) volcanic regions in the world. Twenty-nine volcanoes in the Kamchatka region are active. Klyuchevskaya Sopka is the (2) __________ (HIGH) volcano in the Kamchatka region. However, Kronotsky is widely regarded as the (3) __________ (BEAUTIFUL) because of the perfect cone shape of the top of the volcano. Visiting the area can be difficult, but some volcanoes, such as Koryaksy, are (4) __________ (EASY) to get to than others. Earthquakes are (5) __________ (COMMON) in the Kamchatka region than they are in other parts of the country. One of the (6) __________ (GOOD) features of the area is its natural beauty.", "answers": [["1", "ACTIVE", "most active", "<b>ACTIVE &rarr; most active</b> ('one of the most active' — orttirma daraja)."], ["2", "HIGH", "highest", "<b>HIGH &rarr; highest</b> ('the highest volcano')."], ["3", "BEAUTIFUL", "most beautiful", "<b>BEAUTIFUL &rarr; most beautiful</b> ('the most beautiful')."], ["4", "EASY", "easier", "<b>EASY &rarr; easier</b> ('than others' bo'lgani uchun qiyosiy daraja)."], ["5", "COMMON", "more common", "<b>COMMON &rarr; more common</b> ('than they are' &rarr; qiyosiy daraja)."], ["6", "GOOD", "best", "<b>GOOD &rarr; best</b> ('One of the best features')."]]}, "mcqs": [["7. What sort of ___ music do you like?", ["-", "the", "a"], 0, "✅ <b>- (artiklsiz)</b> — 'music' sanalmaydigan ot."], ["8. You should see the ___ in the mountains!", ["scenery", "perfume"], 0, "✅ <b>scenery</b> — tog' manzarasi (sanalmaydigan ot)."], ["9. Excuse me, could you tell me ___ time please?", ["the", "-"], 0, "✅ <b>the</b> — 'tell me the time'."], ["10. He did really ___ in his exams.", ["good", "well"], 1, "✅ <b>well</b> — fe'ldan ('did') keyin ravish ('well') keladi."], ["11. He's a very ___ driver.", ["carefully", "careful"], 1, "✅ <b>careful</b> — otdan ('driver') oldin sifat ('careful')."], ["12. Everybody helped organise the trip but Callum worked ___ of all.", ["harder", "the hardest"], 1, "✅ <b>the hardest</b> — 'of all' bilan orttirma daraja."], ["13. When the traffic is this bad, it's quicker to get there ___ foot.", ["by", "on", "in"], 1, "✅ <b>on</b> — piyoda = 'on foot'."], ["14. My brother's coming from America and I'm meeting him ___ the airport.", ["at", "by", "into"], 0, "✅ <b>at</b> — 'at the airport'."]]}, {"code": "Review 11–14 (Units 31–42)", "subtitle": "Conditionals, Wish, So/Such, Tags, Relatives, Past Perfect & Reported Speech", "passage": {"title": "Part 1: Conditionals — Advice Column (Book p. 141 — Questions 42–50)", "text": "Dear Unhappy, Many young people face the same problems as you do. If you (1) __________ (WANT) to lose some weight, you should follow a balanced diet. You shouldn't go on a strict diet unless your doctor (2) __________ (TELL) you to do it. Also, you (3) __________ (SEE) great improvement in your fitness level if you drink enough water. But I (4) __________ (AVOID) drinking fizzy drinks if I (5) __________ (BE) you because they contain a lot of sugar. If you (6) __________ (ENJOY) exercising, you can try joining a sports club. And remember: your friends and family (7) __________ (NOT LOVE) you less if you looked different! So if I were you, I (8) __________ (NOT WORRY) too much!", "answers": [["1", "WANT", "want", "<b>WANT &rarr; want</b> (First Conditional 'if' qismi)."], ["2", "TELL", "tells", "<b>TELL &rarr; tells</b> ('unless' dan keyin Present Simple, 'your doctor' = he/she)."], ["3", "SEE", "will see", "<b>SEE &rarr; will see</b> (First Conditional asosiy qismi)."], ["4", "AVOID", "would avoid", "<b>AVOID &rarr; would avoid</b> ('If I were you, I would...' — Second Conditional)."], ["5", "BE", "were", "<b>BE &rarr; were</b> ('If I were you' qolipi)."], ["6", "ENJOY", "enjoy", "<b>ENJOY &rarr; enjoy</b> (First Conditional 'if' qismi)."], ["7", "NOT LOVE", "wouldn't love", "<b>NOT LOVE &rarr; wouldn't love</b> ('if you looked' Past Simple &rarr; Second Conditional)."], ["8", "NOT WORRY", "wouldn't worry", "<b>NOT WORRY &rarr; wouldn't worry</b> ('if I were you' &rarr; Second Conditional)."]]}, "mcqs": [["9. ___ I could help you more!", ["If only", "Unless"], 0, "✅ <b>If only</b> — 'If only I could...' (qaniydi yordam bera olsam)."], ["10. Nigel wishes he ___ ice-skate faster.", ["would", "could"], 1, "✅ <b>could</b> — qobiliyat uchun 'wish + could'."], ["11. He has ___ apps on his phone that he can't find the one he wants.", ["so many", "so much", "such a"], 0, "✅ <b>so many</b> — 'apps' sanaladigan ko'plik ot."], ["12. That's a new computer, ___?", ["isn't it", "doesn't it"], 0, "✅ <b>isn't it</b> — 'That is' &rarr; 'isn't it?'."], ["13. The river, ___ is quite shallow, is safe to swim in.", ["which", "that", "where"], 0, "✅ <b>which</b> — vergul bilan ajratilgan gapda faqat 'which' keladi."], ["14. By the time the police arrived, the thief ___.", ["disappeared", "had disappeared"], 1, "✅ <b>had disappeared</b> — 'By the time + Past Simple' &rarr; Past Perfect."], ["15. Lucy ___ the building before the bomb exploded.", ["was leaving", "had left", "was left"], 1, "✅ <b>had left</b> — portlashdan oldin chiqib ketgan edi."], ["16. The weather forecast says it ___ tomorrow.", ["snows", "is going to snow", "is snowing"], 1, "✅ <b>is going to snow</b> — ob-havo bashorati."]]}];
+        const letters = ["A", "B", "C", "D"];
+
+        let currentUnitIdx = 0;
+        let currentRevIdx = 0;
+        let currentMode = "exp"; // 'exp', 'sub', 'rev'
+        let studentName = "";
+
+        let unitMcqSelections = {};
+        let revMcqSelections = {};
+
+        function enterPlatform() {
+            studentName = "O'quvchi";
+            renderSidebar();
+            loadUnit(0);
+        }
+
+        function applyUnitTheme(themeObj) {
+            const r = document.documentElement;
+            r.style.setProperty("--primary", themeObj.main);
+            r.style.setProperty("--primary-dark", themeObj.dark);
+            r.style.setProperty("--primary-light", themeObj.light);
+            r.style.setProperty("--primary-grad", themeObj.grad);
+        }
+
+        function renderSidebar() {
+            const list = document.getElementById("units-list");
+            list.innerHTML = "";
+            a2Units.forEach((u, idx) => {
+                const li = document.createElement("li");
+                li.className = "unit-item" + (idx === currentUnitIdx ? " active" : "");
+                li.innerHTML = `<span class="u-badge" style="background:${u.theme.main};">${u.code}</span><span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${u.title}</span>`;
+                li.onclick = () => {
+                    loadUnit(idx);
+                    if (currentMode === "rev") switchMode("exp");
+                };
+                list.appendChild(li);
+            });
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            document.getElementById("mbtn-exp").classList.toggle("active", mode === "exp");
+            document.getElementById("mbtn-sub").classList.toggle("active", mode === "sub");
+            document.getElementById("mbtn-rev").classList.toggle("active", mode === "rev");
+
+            document.getElementById("exp-view").style.display = mode === "exp" ? "block" : "none";
+            document.getElementById("subex-view").style.display = mode === "sub" ? "block" : "none";
+            document.getElementById("review-view").style.display = mode === "rev" ? "block" : "none";
+
+            const uObj = a2Units[currentUnitIdx];
+            if (mode === "rev") {
+                buildBookReviewView(currentRevIdx);
+            } else {
+                document.getElementById("banner-unit-title").textContent = `${uObj.code}: ${uObj.title}`;
+                document.getElementById("banner-unit-uz").textContent = `🇺🇿 ${uObj.uzTitle}`;
+                document.getElementById("banner-counter").textContent = `${uObj.code} (${currentUnitIdx + 1} / 28) • Kitob mashqlari`;
+            }
+        }
+
+        function loadUnit(uIdx) {
+            currentUnitIdx = uIdx;
+            const uObj = a2Units[uIdx];
+            applyUnitTheme(uObj.theme);
+            renderSidebar();
+
+            document.getElementById("banner-unit-title").textContent = `${uObj.code}: ${uObj.title}`;
+            document.getElementById("banner-unit-uz").textContent = `🇺🇿 ${uObj.uzTitle}`;
+            document.getElementById("banner-counter").textContent = `${uObj.code} (${uIdx + 1} / 28) • Kitob mashqlari`;
+
+            document.getElementById("prev-unit-btn").disabled = uIdx === 0;
+            document.getElementById("next-unit-btn").disabled = uIdx === a2Units.length - 1;
+
+            buildExpView(uObj);
+            buildBookExercisesView(uObj);
+            if (currentMode !== "rev") switchMode(currentMode);
+        }
+
+        function changeUnit(dir) {
+            const next = currentUnitIdx + dir;
+            if (next >= 0 && next < a2Units.length) loadUnit(next);
+        }
+
+        // ================= 1. QOIDALAR (BILINGUAL EN & UZ) =================
+        function buildExpView(uObj) {
+            document.getElementById("exp-view").innerHTML = `
+                <div class="bilingual-exp-grid">
+                    <div class="exp-lang-card en-card">
+                        <span style="background:var(--primary); color:#fff; padding:4px 11px; border-radius:7px; font-weight:800; font-size:0.78rem;">🇬🇧 ENGLISH GRAMMAR RULES (DESTINATION A2)</span>
+                        <div style="margin-top:10px;">${uObj.enExp}</div>
+                    </div>
+                    <div class="exp-lang-card uz-card">
+                        <span style="background:#10b981; color:#fff; padding:4px 11px; border-radius:7px; font-weight:800; font-size:0.78rem;">🇺🇿 O'ZBEKCHA TO'LIQ TUSHUNTIRISH</span>
+                        <div style="margin-top:10px;">${uObj.uzExp}</div>
+                    </div>
+                </div>
+                <div style="text-align:center; margin: 12px 0 24px 0;">
+                    <button type="button" class="btn-start" style="max-width:440px;" onclick="switchMode('sub')">✍️ Qoidalarni tushundim — Kitob Mashqlariga o'tish &rarr;</button>
+                </div>
+            `;
+        }
+
+        // ================= 2. KITOBDAGI ICHKI MASHQLAR =================
+        function buildBookExercisesView(uObj) {
+            const keys = Object.keys(uObj.exercises);
+            const colors = {"A": "#2563eb", "B": "#0d9488", "C": "#d97706", "D": "#e11d48", "E": "#9333ea", "F": "#0284c7"};
+
+            const jumpBar = keys.length > 1 ? `
+                <div class="sec-pills-bar">
+                    ${keys.map(k => `<button type="button" class="sec-jump-btn" style="background:${colors[k] || '#2563eb'};" onclick="document.getElementById('book-sec-${k}').scrollIntoView({behavior:'smooth'})">Exercise ${k}</button>`).join("")}
+                </div>
+            ` : "";
+
+            const sectionsHtml = keys.map(k => {
+                const sec = uObj.exercises[k];
+                const col = colors[k] || uObj.theme.main;
+
+                const bankHtml = sec.bank ? `
+                    <div class="word-bank-box">
+                        <strong style="font-size:0.84rem; color:${col}; width:100%;">💡 Yordamchi so'zlar qutisi (Word Box):</strong>
+                        ${sec.bank.map(w => `<span class="wb-chip">${w}</span>`).join("")}
+                    </div>
+                ` : "";
+
+                let itemsHtml = "";
+                if (sec.type === "mcq") {
+                    itemsHtml = sec.items.map((item, idx) => `
+                        <div class="subex-item-block">
+                            <div style="font-weight:700; font-size:0.98rem; margin-bottom:6px;">${item[0]}</div>
+                            <div class="mcq-mini-grid">
+                                ${item[1].map((opt, oIdx) => `
+                                    <button type="button" class="mcq-mini-btn" id="umcq-${currentUnitIdx}-${k}-${idx}-${oIdx}" onclick="selectUnitMcq(${currentUnitIdx}, '${k}', ${idx}, ${oIdx})">
+                                        <strong style="color:${col};">${letters[oIdx]})</strong>
+                                        <span>${opt}</span>
+                                    </button>
+                                `).join("")}
+                            </div>
+                            <div class="item-uz-exp" id="uexp-${currentUnitIdx}-${k}-${idx}"></div>
+                        </div>
+                    `).join("");
+                } else {
+                    itemsHtml = sec.items.map((item, idx) => `
+                        <div class="subex-item-block">
+                            <div class="subex-row">
+                                <span style="flex:1; min-width:250px;">${item[0]}</span>
+                                <input type="text" class="subex-input" id="uinp-${currentUnitIdx}-${k}-${idx}" placeholder="javobni yozing..." autocomplete="off">
+                            </div>
+                            <div class="item-uz-exp" id="uexp-${currentUnitIdx}-${k}-${idx}"></div>
+                        </div>
+                    `).join("");
+                }
+
+                return `
+                    <div class="subex-card" id="book-sec-${k}" style="border-top: 5px solid ${col};">
+                        <h4 style="color:${col}; margin-bottom:12px;">${sec.title}</h4>
+                        ${bankHtml}
+                        ${itemsHtml}
+                        <div class="sec-score-pill" id="usec-score-${currentUnitIdx}-${k}"></div>
+                        <button type="button" style="margin-top:12px; background:${col}; color:#fff; border:none; padding:10px 20px; border-radius:8px; font-weight:800; cursor:pointer;" onclick="gradeSingleExerciseSection(${currentUnitIdx}, '${k}', false)">
+                            ✓ Exercise ${k} Tekshirish va O'zbekcha Izohlar
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            document.getElementById("subex-view").innerHTML = jumpBar + sectionsHtml + `
+                <button type="button" class="btn-finish-all" onclick="finishAllUnitExercises(${currentUnitIdx})">
+                    🏁 Barcha Mashqlarni Yakunlash (Natija va O'zbekcha Tahlil)
+                </button>
+            `;
+        }
+
+        function selectUnitMcq(uIdx, secKey, itemIdx, optIdx) {
+            const key = `${uIdx}_${secKey}_${itemIdx}`;
+            unitMcqSelections[key] = optIdx;
+            const sec = a2Units[uIdx].exercises[secKey];
+            const numOpts = sec.items[itemIdx][1].length;
+            for (let o = 0; o < numOpts; o++) {
+                const btn = document.getElementById(`umcq-${uIdx}-${secKey}-${itemIdx}-${o}`);
+                if (btn) btn.classList.toggle("selected", o === optIdx);
+            }
+        }
+
+        function normalizeStr(s) {
+            return (s || "").trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
+        function gradeSingleExerciseSection(uIdx, secKey, collectForModal) {
+            const uObj = a2Units[uIdx];
+            const sec = uObj.exercises[secKey];
+            let correct = 0;
+            let total = sec.items.length;
+            let modalHtml = "";
+
+            sec.items.forEach((item, idx) => {
+                const expEl = document.getElementById(`uexp-${uIdx}-${secKey}-${idx}`);
+                let isOk = false;
+                let userStr = "";
+                let rightStr = "";
+                let uzExplanation = "";
+
+                if (sec.type === "mcq") {
+                    const chosen = unitMcqSelections[`${uIdx}_${secKey}_${idx}`];
+                    const ansIdx = item[2];
+                    uzExplanation = item[3];
+                    isOk = (chosen === ansIdx);
+                    userStr = chosen !== undefined ? `${letters[chosen]}) ${item[1][chosen]}` : "Belgilanmagan";
+                    rightStr = `${letters[ansIdx]}) ${item[1][ansIdx]}`;
+
+                    for (let o = 0; o < item[1].length; o++) {
+                        const btn = document.getElementById(`umcq-${uIdx}-${secKey}-${idx}-${o}`);
+                        if (!btn) continue;
+                        btn.classList.remove("correct-opt", "wrong-opt");
+                        if (o === ansIdx) btn.classList.add("correct-opt");
+                        else if (chosen === o && chosen !== ansIdx) btn.classList.add("wrong-opt");
+                    }
+                } else {
+                    const inp = document.getElementById(`uinp-${uIdx}-${secKey}-${idx}`);
+                    const rawVal = inp ? inp.value : "";
+                    const normVal = normalizeStr(rawVal);
+                    const validArr = item[1].map(v => normalizeStr(v)).filter(v => v.length > 0);
+                    uzExplanation = item[2];
+                    isOk = normVal.length > 0 && validArr.includes(normVal);
+                    userStr = rawVal.trim() || "Yozilmagan";
+                    rightStr = item[1][0];
+
+                    if (inp) {
+                        inp.classList.remove("ok-inp", "bad-inp");
+                        inp.classList.add(isOk ? "ok-inp" : "bad-inp");
+                    }
+                }
+
+                if (isOk) correct++;
+
+                if (expEl) {
+                    expEl.style.display = "block";
+                    expEl.className = "item-uz-exp" + (isOk ? "" : " wrong-uz");
+                    expEl.innerHTML = `
+                        <strong>${isOk ? "✅ To'g'ri!" : `❌ Xato! (Sizning javobingiz: ${userStr})`}</strong> |
+                        To'g'ri javob: <b>${rightStr}</b><br>
+                        🇺🇿 <em>Tushuntirish:</em> ${uzExplanation}
+                    `;
+                }
+
+                if (collectForModal) {
+                    modalHtml += `
+                        <div class="wow-review-item" style="border-left:5px solid ${isOk ? '#10b981' : '#ef4444'}; background:${isOk ? '#f0fdf4' : '#fef2f2'};">
+                            <div style="font-weight:800; margin-bottom:3px;">${isOk ? "✅" : "❌"} [Exercise ${secKey}] ${item[0].replace(/<[^>]*>/g, '')}</div>
+                            <div style="font-size:0.86rem; margin-bottom:4px;">Sizning javobingiz: <b>${userStr}</b> | To'g'ri javob: <b style="color:#065f46;">${rightStr}</b></div>
+                            <div style="font-size:0.88rem;">🇺🇿 ${uzExplanation}</div>
+                        </div>
+                    `;
+                }
+            });
+
+            const pill = document.getElementById(`usec-score-${uIdx}-${secKey}`);
+            if (pill) {
+                pill.style.display = "block";
+                pill.innerHTML = `🏆 Exercise ${secKey} natijasi: ${correct} / ${total} (${Math.round((correct/total)*100)}%)`;
+            }
+
+            return { correct, total, modalHtml };
+        }
+
+        function finishAllUnitExercises(uIdx) {
+            const uObj = a2Units[uIdx];
+            const keys = Object.keys(uObj.exercises);
+            let grandCorrect = 0;
+            let grandTotal = 0;
+            let allModalHtml = "";
+
+            keys.forEach(k => {
+                const res = gradeSingleExerciseSection(uIdx, k, true);
+                grandCorrect += res.correct;
+                grandTotal += res.total;
+                allModalHtml += res.modalHtml;
+            });
+
+            const pct = Math.round((grandCorrect / grandTotal) * 100);
+            document.getElementById("wow-modal-title").textContent = `🏆 ${uObj.code} (${uObj.title}) — Barcha Mashqlar Natijasi`;
+            document.getElementById("wow-modal-sub").textContent = `Ishtirokchi: ${studentName} • To'liq O'zbekcha Tushuntirishlar`;
+            document.getElementById("wow-modal-body").innerHTML = `
+                <div class="wow-stats-row">
+                    <div class="wow-stat-box" style="background:#dcfce7; color:#065f46;">✅ To'g'ri: ${grandCorrect} / ${grandTotal}</div>
+                    <div class="wow-stat-box" style="background:#fee2e2; color:#991b1b;">❌ Xato: ${grandTotal - grandCorrect} / ${grandTotal}</div>
+                    <div class="wow-stat-box" style="background:#eff6ff; color:#1d4ed8;">📊 Umumiy Foiz: ${pct}%</div>
+                </div>
+                <h4 style="margin-bottom:12px; color:#0f172a;">🇺🇿 Barcha mashqlarning o'zbekcha tushuntirishi:</h4>
+                ${allModalHtml}
+            `;
+            document.getElementById("wow-modal").style.display = "flex";
+        }
+
+        // ================= 3. KITOBDAGI REVIEW MASHQLARI =================
+        function buildBookReviewView(rIdx) {
+            currentRevIdx = rIdx;
+            const rev = a2Reviews[rIdx];
+
+            document.getElementById("banner-unit-title").textContent = `🏆 ${rev.code} — Kitob Review Mashqlari`;
+            document.getElementById("banner-unit-uz").textContent = `🇺🇿 ${rev.subtitle}`;
+            document.getElementById("banner-counter").textContent = `Review ${rIdx + 1} / ${a2Reviews.length} • Kitob Review`;
+
+            const selectorHtml = `
+                <div class="rev-selector-bar">
+                    ${a2Reviews.map((r, idx) => `
+                        <button type="button" class="rev-pill-btn ${idx === rIdx ? 'active' : ''}" onclick="buildBookReviewView(${idx})">
+                            ${r.code}
+                        </button>
+                    `).join("")}
+                </div>
+            `;
+
+            // Part 1: Passage
+            let passageStr = rev.passage.text;
+            rev.passage.answers.forEach((ansTuple, idx) => {
+                const num = ansTuple[0];
+                const root = ansTuple[1];
+                const gapPattern = `(${num}) __________ (${root})`;
+                const replacement = `<span style="display:inline-flex; align-items:center; gap:4px;"><b>(${num})</b> <input type="text" class="wf-inline-inp" id="rev-wf-${rIdx}-${idx}" placeholder="javob..." autocomplete="off"> <span style="background:#fef3c7; color:#92400e; padding:1px 6px; border-radius:5px; font-weight:800; font-size:0.84rem;">(${root})</span></span>`;
+                passageStr = passageStr.replace(gapPattern, replacement);
+            });
+
+            const part1Html = `
+                <div class="subex-card" style="border-top: 5px solid #9333ea;">
+                    <h4 style="color:#7e22ce; margin-bottom:12px;">✍️ ${rev.passage.title}</h4>
+                    <div class="wf-passage-box">${passageStr}</div>
+                    <div id="rev-wf-exps-${rIdx}"></div>
+                </div>
+            `;
+
+            // Part 2: Multiple Choice
+            const part2Html = `
+                <div class="subex-card" style="border-top: 5px solid #e11d48;">
+                    <h4 style="color:#be123c; margin-bottom:12px;">🎯 Part 2: Grammar Multiple Choice (Questions 9–16)</h4>
+                    ${rev.mcqs.map((mq, idx) => `
+                        <div class="subex-item-block">
+                            <div style="font-weight:700; font-size:0.98rem; margin-bottom:6px;">${mq[0]}</div>
+                            <div class="mcq-mini-grid">
+                                ${mq[1].map((opt, oIdx) => `
+                                    <button type="button" class="mcq-mini-btn" id="revmcq-${rIdx}-${idx}-${oIdx}" onclick="selectReviewMcq(${rIdx}, ${idx}, ${oIdx})">
+                                        <strong style="color:#e11d48;">${letters[oIdx]})</strong>
+                                        <span>${opt}</span>
+                                    </button>
+                                `).join("")}
+                            </div>
+                            <div class="item-uz-exp" id="rev-mcq-exp-${rIdx}-${idx}"></div>
+                        </div>
+                    `).join("")}
+                </div>
+            `;
+
+            document.getElementById("review-view").innerHTML = selectorHtml + part1Html + part2Html + `
+                <button type="button" class="btn-finish-all" onclick="finishBookReview(${rIdx})">
+                    🏁 ${rev.code} Yakunlash va O'zbekcha Tushuntirishlarni Ko'rish
+                </button>
+            `;
+        }
+
+        function selectReviewMcq(rIdx, itemIdx, optIdx) {
+            revMcqSelections[`${rIdx}_${itemIdx}`] = optIdx;
+            const numOpts = a2Reviews[rIdx].mcqs[itemIdx][1].length;
+            for (let o = 0; o < numOpts; o++) {
+                const btn = document.getElementById(`revmcq-${rIdx}-${itemIdx}-${o}`);
+                if (btn) btn.classList.toggle("selected", o === optIdx);
+            }
+        }
+
+        function finishBookReview(rIdx) {
+            const rev = a2Reviews[rIdx];
+            let totalCorrect = 0;
+            let totalItems = rev.passage.answers.length + rev.mcqs.length;
+            let modalHtml = "";
+            let wfExpsHtml = "";
+
+            // Grade Part 1
+            rev.passage.answers.forEach((ansTuple, idx) => {
+                const num = ansTuple[0];
+                const root = ansTuple[1];
+                const target = normalizeStr(ansTuple[2]);
+                const uzExp = ansTuple[3];
+
+                const inp = document.getElementById(`rev-wf-${rIdx}-${idx}`);
+                const rawVal = inp ? inp.value : "";
+                const isOk = normalizeStr(rawVal) === target;
+                if (isOk) totalCorrect++;
+
+                if (inp) {
+                    inp.classList.remove("ok-inp", "bad-inp");
+                    inp.classList.add(isOk ? "ok-inp" : "bad-inp");
+                }
+
+                const blockHtml = `
+                    <div class="item-uz-exp ${isOk ? '' : 'wrong-uz'}" style="display:block; margin-bottom:6px;">
+                        <strong>${isOk ? "✅" : "❌"} (${num}) (${root}) &rarr; ${ansTuple[2]}</strong> |
+                        Sizning javobingiz: <b>${rawVal.trim() || "Bo'sh"}</b><br>
+                        🇺🇿 <em>Tushuntirish:</em> ${uzExp}
+                    </div>
+                `;
+                wfExpsHtml += blockHtml;
+                modalHtml += blockHtml;
+            });
+
+            const wfExpContainer = document.getElementById(`rev-wf-exps-${rIdx}`);
+            if (wfExpContainer) wfExpContainer.innerHTML = wfExpsHtml;
+
+            // Grade Part 2
+            rev.mcqs.forEach((mq, idx) => {
+                const chosen = revMcqSelections[`${rIdx}_${idx}`];
+                const ansIdx = mq[2];
+                const isOk = chosen === ansIdx;
+                if (isOk) totalCorrect++;
+
+                const uStr = chosen !== undefined ? `${letters[chosen]}) ${mq[1][chosen]}` : "Belgilanmagan";
+                const rStr = `${letters[ansIdx]}) ${mq[1][ansIdx]}`;
+
+                for (let o = 0; o < mq[1].length; o++) {
+                    const btn = document.getElementById(`revmcq-${rIdx}-${idx}-${o}`);
+                    if (!btn) continue;
+                    btn.classList.remove("correct-opt", "wrong-opt");
+                    if (o === ansIdx) btn.classList.add("correct-opt");
+                    else if (chosen === o && chosen !== ansIdx) btn.classList.add("wrong-opt");
+                }
+
+                const expEl = document.getElementById(`rev-mcq-exp-${rIdx}-${idx}`);
+                if (expEl) {
+                    expEl.style.display = "block";
+                    expEl.className = "item-uz-exp" + (isOk ? "" : " wrong-uz");
+                    expEl.innerHTML = `
+                        <strong>${isOk ? "✅ To'g'ri!" : `❌ Xato! (Sizniki: ${uStr})`}</strong> | To'g'ri javob: <b>${rStr}</b><br>
+                        🇺🇿 ${mq[3]}
+                    `;
+                }
+
+                modalHtml += `
+                    <div class="wow-review-item" style="border-left:5px solid ${isOk ? '#10b981' : '#ef4444'}; background:${isOk ? '#f0fdf4' : '#fef2f2'};">
+                        <strong>${isOk ? "✅" : "❌"} ${mq[0]}</strong><br>
+                        🇺🇿 ${mq[3]}
+                    </div>
+                `;
+            });
+
+            const pct = Math.round((totalCorrect / totalItems) * 100);
+            document.getElementById("wow-modal-title").textContent = `🏆 ${rev.code} — Yakuniy Natija va Tahlil`;
+            document.getElementById("wow-modal-sub").textContent = `Ishtirokchi: ${studentName} • To'liq O'zbekcha Tushuntirishlar`;
+            document.getElementById("wow-modal-body").innerHTML = `
+                <div class="wow-stats-row">
+                    <div class="wow-stat-box" style="background:#dcfce7; color:#065f46;">✅ To'g'ri: ${totalCorrect} / ${totalItems}</div>
+                    <div class="wow-stat-box" style="background:#fee2e2; color:#991b1b;">❌ Xato: ${totalItems - totalCorrect} / ${totalItems}</div>
+                    <div class="wow-stat-box" style="background:#eff6ff; color:#1d4ed8;">📊 Foiz: ${pct}%</div>
+                </div>
+                ${modalHtml}
+            `;
+            document.getElementById("wow-modal").style.display = "flex";
+        }
+
+        function closeWowModal() {
+            document.getElementById("wow-modal").style.display = "none";
+        }
+    
+        // Open immediately in the academy's HTML material viewer.
+        enterPlatform();
+        document.getElementById('za-fullscreen').addEventListener('click', async function () {
+            try {
+                if (document.fullscreenElement) await document.exitFullscreen();
+                else if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+            } catch (e) { this.textContent = 'Use viewer fullscreen'; }
+        });
+        document.addEventListener('fullscreenchange', function () {
+            document.getElementById('za-fullscreen').textContent = document.fullscreenElement ? 'Exit fullscreen' : '⛶ Full screen';
+        });
+</script>
+
+<script>window.ZA_SCORE=()=>{const m=[...document.querySelectorAll('.sec-score-pill')].map(x=>x.innerText.match(/(\d+)\s*\/\s*(\d+)/));if(!m.length||!m.every(Boolean))return [];const s=i=>m.reduce((a,x)=>a+Number(x[i]),0);return [[currentUnitIdx+1,s(1)/s(2)*100]]};</script><script src="/pack.js" data-at=".header-brand-left" data-back="/#olympiad/prep" data-key="od-a2g" data-read="#unit-score-banner" data-unit="#banner-unit-title"></script>
+</body></html>

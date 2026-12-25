@@ -1,0 +1,481 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IELTS Listening Test 6</title><style>
+:root{
+--ielts-red:#d2122e;--border:#c9c9c9;--text:#1a1a1a;--muted:#6b6b6b;
+--bg-panel:#f0f0f0;--focus-blue:#2b6fd6;--highlight:#ffe066;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;height:100%;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:#fff;}
+body{display:flex;flex-direction:column;overflow:hidden;}
+button,input,select{font:inherit;}
+#app{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;}
+
+
+
+.promo-banner{
+flex:0 0 68px;
+min-height:68px;
+width:100%;
+background:#1d3858;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:7px 18px;
+position:relative;
+z-index:200;
+}
+.promo-inner{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:20px;
+width:100%;
+}
+.promo-text{
+color:#fff;
+font-family:Georgia,"Times New Roman",serif;
+font-size:34px;
+line-height:1;
+font-weight:700;
+white-space:nowrap;
+}
+.promo-link{
+min-height:58px;
+padding:6px 24px 6px 10px;
+border:2px solid #fff;
+border-radius:32px;
+background:#51add8;
+display:inline-flex;
+align-items:center;
+gap:12px;
+color:#fff;
+text-decoration:none;
+font-family:Georgia,"Times New Roman",serif;
+font-size:27px;
+line-height:1;
+font-weight:700;
+white-space:nowrap;
+box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);
+}
+.promo-link:hover{background:#429ec9;}
+.promo-link:focus-visible{outline:3px solid #ffe066;outline-offset:2px;}
+.promo-icon{
+width:38px;
+height:38px;
+border-radius:50%;
+background:#fff;
+color:#51add8;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+font-family:Arial,Helvetica,sans-serif;
+font-size:20px;
+padding-left:3px;
+flex:0 0 38px;
+}
+
+.gate-screen{height:100%;display:flex;align-items:center;justify-content:center;background:#f5f5f5;padding:18px;}
+.gate-card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:40px 44px;width:min(380px,100%);box-shadow:0 2px 10px rgba(0,0,0,.08);text-align:center;}
+.gate-brand-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;}
+.gate-logo{font-size:26px;font-weight:800;color:var(--ielts-red);letter-spacing:1px;}
+.gate-sub{font-size:13px;color:var(--muted);margin-bottom:26px;}
+.gate-card label{display:block;text-align:left;font-size:13px;font-weight:bold;margin-bottom:6px;}
+.gate-card input[type=text],.gate-card input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:3px;font-size:15px;margin-bottom:18px;}
+.gate-card input:focus{outline:2px solid var(--focus-blue);border-color:var(--focus-blue);}
+.gate-btn{width:100%;padding:11px;background:#111;color:#fff;border:none;border-radius:3px;font-size:15px;cursor:pointer;}
+.gate-btn:hover{background:#000;}
+.gate-error{color:var(--ielts-red);font-size:13px;margin:-10px 0 14px;min-height:16px;text-align:left;}
+.gate-footer{margin-top:16px;font-size:11px;color:#999;}
+.gate-footer a{color:var(--focus-blue);text-decoration:none;}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-bottom:1px solid var(--border);flex-shrink:0;background:#fff;min-height:72px;gap:14px;}
+.topbar-left{display:flex;align-items:center;gap:14px;min-width:0;}
+.ielts-logo{font-size:20px;font-weight:800;color:var(--ielts-red);letter-spacing:.5px;}
+.taker-id-block{font-size:12px;line-height:1.35;min-width:0;}
+.status-line{color:#333;font-size:12px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:360px;}
+.status-line.low{color:var(--ielts-red);}
+.topbar-right{display:flex;align-items:center;gap:13px;font-size:18px;color:#222;flex-shrink:0;}
+.topbar-right .icon-btn{cursor:pointer;background:none;border:none;font-size:18px;color:#222;padding:4px;display:flex;align-items:center;}
+
+.main-wrap{flex:1;overflow:hidden;position:relative;display:flex;background:#fff;}
+.content{flex:1;overflow-y:auto;padding:22px 76px 90px 26px;scroll-behavior:smooth;}
+.part-banner{background:var(--bg-panel);border:1px solid #ddd;border-radius:2px;padding:12px 16px;margin-bottom:18px;}
+.part-banner b{font-size:14px;}
+.part-banner div.instr{font-size:13px;margin-top:2px;}
+.card-title{font-weight:bold;font-size:16px;text-align:center;margin:6px 0 16px;text-decoration:underline;}
+.notes-block{font-size:14px;line-height:2.3;max-width:980px;}
+.notes-row{margin:2px 0;}
+.section-title{font-weight:bold;margin:16px 0 6px;font-size:14px;}
+.question-block{scroll-margin-top:16px;border-radius:4px;padding:2px 3px;}
+.question-block.jump-flash{animation:jumpFlash 1.2s ease;}
+@keyframes jumpFlash{0%{background:#fff2a8;}100%{background:transparent;}}
+
+input.blank{border:1px solid var(--focus-blue);border-radius:2px;padding:5px 8px;font-size:14px;width:160px;text-align:center;font-family:inherit;background:#fff;color:#111;}
+input.blank.wide{width:190px;}
+input.blank:focus{outline:none;border-color:var(--focus-blue);box-shadow:0 0 0 1px var(--focus-blue);}
+select.blank-select{border:1px solid var(--focus-blue);border-radius:2px;padding:5px 6px;font-size:13px;font-family:inherit;background:#fafcff;width:150px;color:#111;}
+
+.mc-question{margin-bottom:20px;max-width:940px;line-height:1.5;}
+.mc-question .qnum,.matching-row .qnum{display:inline-block;border:1px solid #333;padding:1px 7px;font-size:12px;font-weight:bold;margin-right:6px;vertical-align:top;}
+.mc-opts{margin-top:6px;}
+.mc-opts label{display:block;font-size:13px;margin:6px 0 0 22px;cursor:pointer;}
+.mc-opts input{margin-right:8px;}
+
+.matching-key{border:1px solid #ddd;background:#fafafa;padding:12px 16px;margin:10px 0 18px;max-width:760px;font-size:13px;line-height:1.8;}
+.matching-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;max-width:760px;}
+.matching-row .label-text{flex:1;}
+
+.map-ref-wrap{margin:14px 0 18px;text-align:left;}
+.map-ref-wrap img{max-width:760px;width:100%;height:auto;border:1px solid #999;border-radius:2px;background:#fff;}
+.map-caption{font-size:11px;color:#777;margin-top:4px;}
+
+.audio-gate-overlay{position:absolute;inset:0;background:rgba(100,100,100,.68);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:30;color:#fff;text-align:center;padding:24px;}
+.audio-gate-overlay.show{display:flex;}
+.headphone-icon{font-size:70px;margin-bottom:10px;}
+.audio-gate-overlay p{max-width:600px;font-size:14px;margin:6px 0 4px;}
+.play-btn{margin-top:16px;background:#111;color:#fff;border:none;padding:10px 24px;font-size:15px;border-radius:3px;cursor:pointer;min-width:120px;}
+.play-btn:hover{background:#000;}
+.play-btn:disabled{background:#555;cursor:wait;}
+.audio-error{font-size:13px;color:#ffe066;min-height:18px;margin-top:12px;max-width:620px;}
+
+.nav-arrows{position:absolute;right:20px;bottom:18px;display:flex;gap:4px;z-index:10;}
+.nav-arrows button{width:44px;height:36px;background:#111;color:#fff;border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+.nav-arrows button:disabled{background:#ccc;cursor:not-allowed;color:#888;}
+.nav-arrows button:hover:not(:disabled){background:#000;}
+
+.selection-menu{position:fixed;background:#fff;border:1px solid #999;box-shadow:0 2px 8px rgba(0,0,0,.2);display:flex;z-index:100;border-radius:2px;}
+.selection-menu button{border:none;background:none;padding:8px 12px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;}
+.selection-menu button:hover{background:#f0f0f0;}
+.selection-menu button+button{border-left:1px solid #ddd;}
+mark.hl{background:var(--highlight);cursor:pointer;}
+
+.notes-panel{width:250px;border-left:1px solid var(--border);background:#f0f0f0;padding:16px;flex-shrink:0;display:none;overflow-y:auto;}
+.notes-panel.open{display:block;}
+.notes-panel-title{font-weight:bold;font-size:13px;margin-bottom:14px;color:var(--ielts-red);}
+.notes-panel-empty{color:#555;font-size:13px;text-align:center;margin-top:40px;line-height:1.6;}
+.note-entry{background:#fff;border:1px solid #ccc;border-radius:3px;padding:8px 10px;margin-bottom:10px;font-size:12px;}
+.note-entry .quoted{font-style:italic;color:#333;overflow-wrap:anywhere;}
+
+.bottombar{border-top:1px solid var(--border);display:flex;align-items:center;padding:0 20px;height:52px;flex-shrink:0;background:#fff;font-size:13px;justify-content:space-between;overflow-x:auto;gap:12px;}
+.part-nav-group{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.part-nav-group .part-label{font-weight:bold;color:#333;white-space:nowrap;cursor:pointer;padding:4px 10px;border-radius:3px;}
+.part-nav-group .part-label.active-part{color:#fff;background:var(--ielts-red);}
+.qnum-btn{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid transparent;color:#333;cursor:pointer;background:none;border-radius:2px;}
+.qnum-btn:hover{border-color:#aaa;}
+.qnum-btn.answered{color:var(--focus-blue);font-weight:bold;border-color:#9bb8e8;background:#f4f8ff;}
+.part-count{color:#777;font-size:12px;white-space:nowrap;}
+.submit-check{width:36px;height:36px;background:#f0f0f0;border:none;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;color:#333;flex-shrink:0;}
+.submit-check:hover{background:#e2e2e2;}
+
+.menu-overlay{position:absolute;inset:0;background:#fff;z-index:40;display:none;flex-direction:column;}
+.menu-overlay.open{display:flex;}
+.menu-header{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;padding:14px 16px;border-bottom:1px solid #eee;font-size:15px;font-weight:600;background:#fff;color:#111;}
+.menu-header .back-btn{grid-column:1;justify-self:start;background:none;border:none;cursor:pointer;font-size:14px;color:#111;display:none;align-items:center;gap:2px;padding:4px 0;white-space:nowrap;}
+.menu-header .back-btn.show{display:flex;}
+.menu-header .title-text{grid-column:2;text-align:center;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.menu-header .close-btn{grid-column:3;justify-self:end;background:none;border:none;cursor:pointer;font-size:18px;color:#111;}
+.menu-body{padding:20px;max-width:440px;margin:0 auto;width:100%;background:#fff;}
+.menu-item{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid #ddd;cursor:pointer;font-size:14px;background:#fff;color:#111;}
+.menu-item+.menu-item{border-top:none;}
+.menu-item.danger{background:var(--ielts-red);color:#fff;border-color:var(--ielts-red);font-weight:600;}
+.menu-item .chev{font-size:15px;}
+.option-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #ddd;font-size:13px;cursor:pointer;background:#fff;color:#111;}
+.option-row+.option-row{border-top:none;}
+.option-row .check{width:16px;color:#111;display:inline-block;}
+.swatch{width:60px;height:22px;border:1px solid #999;display:flex;align-items:center;justify-content:center;gap:2px;}
+.swatch .bar{width:3px;height:12px;}
+.sw-bw .bar{background:#333;}.sw-bw{background:#eee;}.sw-wb{background:#111;}.sw-wb .bar{background:#eee;}.sw-yb{background:#111;}.sw-yb .bar{background:#e8c400;}
+
+#app.textsize-large .content{font-size:16px;}
+#app.textsize-extralarge .content{font-size:19px;}
+
+.results-wrap{padding:26px 34px;overflow-y:auto;height:100%;}
+.results-wrap h1{color:var(--ielts-red);font-size:22px;margin-bottom:4px;}
+.score-box{display:inline-block;border:1px solid #ddd;border-radius:4px;padding:14px 26px;text-align:center;margin:14px 12px 22px 0;}
+.score-box .num{font-size:28px;font-weight:800;color:var(--ielts-red);}
+.score-box .lbl{font-size:11px;color:#666;}
+table.review-table{width:100%;border-collapse:collapse;font-size:13px;}
+table.review-table th,table.review-table td{border:1px solid #ddd;padding:7px 10px;text-align:left;vertical-align:top;}
+table.review-table th{background:var(--bg-panel);}
+.ok{color:#1a8a3d;font-weight:bold;}.no{color:var(--ielts-red);font-weight:bold;}
+.restart-btn{margin-top:20px;background:#111;color:#fff;border:none;padding:9px 20px;border-radius:3px;cursor:pointer;font-size:14px;}
+.brand-footer{margin-top:24px;padding-top:16px;border-top:1px solid #eee;font-size:12px;color:#666;}
+.brand-footer a{color:var(--focus-blue);text-decoration:none;font-weight:bold;}
+
+body.contrast-wb #app,body.contrast-wb .content,body.contrast-wb .main-wrap,body.contrast-wb .topbar,body.contrast-wb .bottombar,body.contrast-wb .menu-overlay,body.contrast-wb .menu-header,body.contrast-wb .menu-body{background:#000!important;color:#fff!important;}
+body.contrast-wb .part-banner{background:#1a1a1a;border-color:#444;}
+body.contrast-wb input.blank,body.contrast-wb select{background:#111;color:#fff;border-color:#666;}
+body.contrast-wb .matching-key{background:#111;border-color:#444;}
+body.contrast-wb .menu-item,body.contrast-wb .option-row{background:#111;color:#fff;border-color:#444;}
+body.contrast-wb .menu-item.danger{background:var(--ielts-red);color:#fff;}
+body.contrast-wb .menu-header .close-btn,body.contrast-wb .menu-header .back-btn,body.contrast-wb .qnum-btn{color:#fff;}
+body.contrast-wb .submit-check{background:#222;color:#fff;}
+body.contrast-wb .notes-panel{background:#111;color:#fff;}
+body.contrast-wb .note-entry{background:#1a1a1a;color:#fff;border-color:#444;}
+
+body.contrast-yb #app,body.contrast-yb .content,body.contrast-yb .main-wrap,body.contrast-yb .topbar,body.contrast-yb .bottombar,body.contrast-yb .menu-overlay,body.contrast-yb .menu-header,body.contrast-yb .menu-body{background:#000!important;color:#f2d70a!important;}
+body.contrast-yb .part-banner{background:#1a1a1a;border-color:#555;}
+body.contrast-yb input.blank,body.contrast-yb select{background:#111;color:#f2d70a;border-color:#f2d70a;}
+body.contrast-yb .matching-key{background:#111;border-color:#555;}
+body.contrast-yb .menu-item,body.contrast-yb .option-row{background:#111;color:#f2d70a;border-color:#555;}
+body.contrast-yb .menu-item.danger{background:var(--ielts-red);color:#fff;}
+body.contrast-yb .menu-header .close-btn,body.contrast-yb .menu-header .back-btn,body.contrast-yb .qnum-btn{color:#f2d70a;}
+body.contrast-yb .submit-check{background:#222;color:#f2d70a;}
+body.contrast-yb .notes-panel{background:#111;color:#f2d70a;}
+body.contrast-yb .note-entry{background:#1a1a1a;color:#f2d70a;border-color:#555;}
+
+
+.results-actions{display:flex;gap:10px;align-items:center;margin-top:20px;}
+.results-actions .restart-btn{margin-top:0;}
+.review-btn{background:var(--ielts-red);color:#fff;border:none;padding:9px 22px;border-radius:3px;cursor:pointer;font-size:14px;font-weight:700;}
+.review-btn:hover{filter:brightness(.92);}
+.review-transcript-panel{width:330px;flex:0 0 330px;border-right:1px solid var(--border);background:#f7f7f7;padding:16px 14px;overflow-y:auto;}
+.review-transcript-title{font-weight:800;font-size:15px;margin-bottom:10px;color:var(--ielts-red);}
+.review-transcript-panel audio{width:100%;margin-bottom:12px;}
+.review-transcript-note{font-size:12px;line-height:1.45;padding:9px 10px;border:1px solid #e0b45b;background:#fff8e5;border-radius:3px;margin-bottom:12px;color:#5d4a1c;}
+.review-transcript-body{font-size:12px;line-height:1.65;color:#333;white-space:pre-wrap;}
+.review-answer-badge{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:700;vertical-align:middle;}
+.review-answer-badge.correct{background:#e7f6ec;color:#147a35;border:1px solid #9dd3ad;}
+.review-answer-badge.incorrect{background:#fff0f0;color:#b42032;border:1px solid #e5a5ad;}
+.review-correct-answer{display:block;margin:5px 0 0 29px;font-size:12px;color:#555;}
+.review-mode-banner{background:#fff4d8;border:1px solid #e9c46a;padding:9px 12px;margin-bottom:14px;font-size:12px;border-radius:3px;}
+.review-back-btn{border:none;background:#111;color:#fff;border-radius:3px;padding:8px 13px;font-size:12px;cursor:pointer;white-space:nowrap;}
+.review-back-btn:hover{background:#000;}
+#screen-test.review-active .audio-gate-overlay{display:none!important;}
+#screen-test.review-active .main-audio-shell{display:none!important;}
+#screen-test.review-active #menu-submit-btn{display:none!important;}
+#screen-test.review-active input,#screen-test.review-active select{pointer-events:none;}
+#screen-test.review-active .content{padding-left:24px;}
+body.contrast-wb .review-transcript-panel{background:#111;color:#fff;border-color:#444;}
+body.contrast-wb .review-transcript-body{color:#eee;}
+body.contrast-yb .review-transcript-panel{background:#111;color:#f2d70a;border-color:#555;}
+body.contrast-yb .review-transcript-body{color:#f2d70a;}
+@media(max-width:900px){
+.review-transcript-panel{position:absolute;left:0;top:0;bottom:0;z-index:24;width:min(330px,85vw);box-shadow:2px 0 10px rgba(0,0,0,.15);}
+}
+
+
+/* In-app submit confirmation: works even when native window.confirm() is blocked in embeds/iframes. */
+.submit-confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:9999;display:none;align-items:center;justify-content:center;padding:20px;}
+.submit-confirm-overlay.open{display:flex;}
+.submit-confirm-card{width:min(460px,100%);background:#fff;color:#1a1a1a;border:1px solid #cfcfcf;border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.28);padding:24px;}
+.submit-confirm-card h2{margin:0 0 10px;font-size:20px;color:var(--ielts-red);}
+.submit-confirm-card p{margin:0 0 18px;font-size:14px;line-height:1.5;}
+.submit-confirm-actions{display:flex;justify-content:flex-end;gap:10px;}
+.submit-confirm-actions button{border-radius:4px;padding:9px 16px;font-size:14px;cursor:pointer;border:1px solid #bbb;background:#fff;color:#111;}
+.submit-confirm-actions .submit-confirm-yes{background:var(--ielts-red);border-color:var(--ielts-red);color:#fff;font-weight:700;}
+body.contrast-wb .submit-confirm-card{background:#111;color:#fff;border-color:#555;}
+body.contrast-yb .submit-confirm-card{background:#111;color:#f2d70a;border-color:#665b00;}
+body.contrast-wb .submit-confirm-actions button,body.contrast-yb .submit-confirm-actions button{background:#222;color:inherit;border-color:#666;}
+body.contrast-wb .submit-confirm-actions .submit-confirm-yes,body.contrast-yb .submit-confirm-actions .submit-confirm-yes{background:var(--ielts-red);color:#fff;border-color:var(--ielts-red);}
+
+.hidden{display:none!important;}
+@media(max-width:760px){
+.promo-banner{flex-basis:58px;min-height:58px;padding:6px 8px;}
+.promo-inner{gap:8px;}
+.promo-text{font-size:17px;}
+.promo-link{min-height:42px;padding:4px 12px 4px 6px;font-size:16px;gap:7px;border-width:1.5px;}
+.promo-icon{width:29px;height:29px;flex-basis:29px;font-size:14px;}
+
+.topbar{padding:8px 10px;}.ielts-logo{display:none}.topbar-right>span{display:none}.content{padding:16px 14px 88px}.notes-panel{position:absolute;right:0;top:0;bottom:0;z-index:25;width:min(280px,85vw)}.status-line{max-width:180px}.bottombar{padding:0 10px}.gate-card{padding:30px 24px}.results-wrap{padding:20px 14px}.review-table{min-width:650px}.results-wrap{overflow:auto}}
+
+.form-card{border:1px solid #999;max-width:930px;padding:22px 26px;margin:12px auto 20px;background:#fff;}
+.form-heading{text-align:center;font-weight:bold;font-size:17px;line-height:1.5;margin-bottom:18px;}
+.form-row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:14px;}
+.form-label{font-weight:500;}
+.form-notes{margin-top:7px;}
+.form-note-row{display:grid;grid-template-columns:220px 22px minmax(0,1fr);gap:8px;align-items:center;margin:8px 0;font-size:14px;}
+.timeline-card{border:1px solid #999;max-width:930px;padding:20px 24px;margin:12px auto 20px;background:#fff;}
+.timeline-title{text-align:center;font-weight:bold;font-size:16px;margin-bottom:16px;}
+.timeline-period{font-weight:bold;margin:18px 0 8px;}
+.timeline-sub{font-weight:bold;text-decoration:underline;margin:10px 0 5px;}
+.timeline-row{margin:7px 0;font-size:14px;line-height:1.8;}
+.timeline-bullet{margin:5px 0 5px 24px;font-size:14px;line-height:1.8;}
+.pair-help{font-size:12px;color:#666;margin:7px 0 12px;}
+@media(max-width:760px){.form-row{grid-template-columns:1fr}.form-note-row{grid-template-columns:22px 1fr}.form-note-row .form-label{grid-column:1/-1}.form-card,.timeline-card{padding:16px 14px}}
+
+
+.main-audio-shell{flex:0 0 64px;display:flex;align-items:center;padding:7px 14px;border-bottom:1px solid var(--border);background:#f7f8fa;}
+.main-audio-player{width:100%;height:48px;border:1px solid #cfd3d8;border-radius:25px;background:#f3f4f6;display:flex;align-items:center;gap:12px;padding:5px 12px;box-shadow:inset 0 1px 1px rgba(0,0,0,.03);}
+.audio-skip{height:38px;min-width:60px;border:1px solid #d0d4da;border-radius:20px;background:#fff;color:#111;font-weight:700;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;gap:2px;}
+.audio-skip:hover{background:#eceff3}.audio-play-main,.audio-icon-btn{border:none;background:transparent;cursor:pointer;color:#111;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+.audio-play-main{width:32px;height:32px;font-size:20px}.audio-icon-btn{width:30px;height:32px;font-size:20px}.audio-more{font-size:24px;line-height:1}
+.audio-time{font:14px/1 Arial,Helvetica,sans-serif;white-space:nowrap;min-width:94px;color:#202124}.audio-seek{flex:1;min-width:80px;accent-color:#5f6368;cursor:pointer}.audio-seek::-webkit-slider-runnable-track{height:4px}.audio-seek::-webkit-slider-thumb{margin-top:-6px}
+@media(max-width:760px){.main-audio-shell{padding:5px 6px;flex-basis:58px}.main-audio-player{gap:5px;padding:4px 7px}.audio-skip{min-width:44px;height:34px;font-size:11px}.audio-time{font-size:12px;min-width:78px}.audio-more{display:none}}
+
+
+/* Listening Test 7 question-content compatibility inside the main IELTS shell */
+.qgroup{margin-bottom:24px;max-width:980px}.qgroup>h2{font-size:15px;margin:0 0 7px;font-weight:700}.qgroup .instr{font-size:13px;margin-bottom:14px;line-height:1.55}
+.notes{font-size:14px;line-height:1.9;max-width:940px}.notes .notes-title{text-align:center;font-weight:700;font-size:16px;margin:5px 0 14px}.notes .subh{font-weight:700;margin:14px 0 4px}.notes ul{list-style:none;padding-left:22px;margin:0 0 9px}.notes li{position:relative}.notes li.bullet:before{content:'•';position:absolute;left:-15px}
+.q-item{padding:4px 0}.q-row{display:flex;align-items:flex-start;gap:8px}.q-main{flex:1}.q-stem{display:flex;gap:8px;align-items:flex-start;font-size:14px}.q-num{min-width:25px;height:22px;border:1px solid #333;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.opts{margin:7px 0 4px 31px}.opt{display:flex!important;align-items:flex-start;gap:9px;padding:6px 10px!important;cursor:pointer!important;font-size:13px!important;border-radius:3px}.opt:hover{background:#f2f5fb}.opt input{margin-top:2px}.opt:has(input:checked){background:#eef4ff}
+.optbox{border:1px solid #ddd;background:#fafafa;padding:12px 16px;margin:10px 0 16px;max-width:760px;font-size:13px;line-height:1.8}.optbox .obtitle{font-weight:700;margin-bottom:5px}
+.grid-wrap{overflow-x:auto;margin:8px 0 14px}table.matchgrid{border-collapse:collapse;width:100%;font-size:13px;max-width:930px}table.matchgrid th,table.matchgrid td{border:1px solid #ddd;padding:10px;text-align:left;vertical-align:middle}table.matchgrid thead th{background:#f0f0f0;text-align:center}table.matchgrid thead th.first{text-align:left}table.matchgrid td.letter{text-align:center;width:44px;padding:0;height:48px}table.matchgrid td.letter label{display:flex;align-items:center;justify-content:center;width:100%;height:100%;cursor:pointer}table.matchgrid td.letter input{position:absolute;opacity:0;pointer-events:none}table.matchgrid td.letter .tick{opacity:0;color:#2b6fd6;font-size:21px;font-weight:700}table.matchgrid td.letter:has(input:checked) .tick{opacity:1}
+.inline-question{display:inline-block}.blank.short{width:120px}.blank{margin:1px 3px}.centered-title{text-align:center;font-weight:700;font-size:16px;margin:4px 0 14px}
+body.contrast-wb .opt:hover,body.contrast-wb .opt:has(input:checked),body.contrast-wb .optbox,body.contrast-wb table.matchgrid thead th{background:#1a1a1a!important;color:#fff}body.contrast-wb table.matchgrid th,body.contrast-wb table.matchgrid td{border-color:#555}
+body.contrast-yb .opt:hover,body.contrast-yb .opt:has(input:checked),body.contrast-yb .optbox,body.contrast-yb table.matchgrid thead th{background:#1a1a1a!important;color:#f2d70a}body.contrast-yb table.matchgrid th,body.contrast-yb table.matchgrid td{border-color:#555}
+
+
+/* Volume 10 content compatibility */
+.framed-notes{border:1px solid #777;padding:20px 24px;max-width:920px;margin:10px 0 20px;line-height:2.05;background:#fff}
+.framed-notes h3{text-align:center;margin:0 0 10px;font-size:16px}
+.framed-notes .group-head{font-weight:700;margin:16px 0 5px}
+.framed-notes ul{margin:4px 0 8px;padding-left:28px}.framed-notes li{margin:5px 0}.framed-notes .sub-list{margin-top:2px}
+.notes-table{width:100%;max-width:920px;border-collapse:collapse;margin:12px 0 22px;font-size:14px}.notes-table td{border:1px solid #777;padding:9px 11px;vertical-align:top;line-height:1.8}.notes-table .th-cell{text-align:center;font-weight:700;background:#f0f0f0}
+.options-bank{border:1px solid #ddd;background:#fafafa;padding:12px 16px;margin:10px 0 18px;max-width:840px;font-size:13px;line-height:1.85}.options-bank .bank-title{font-weight:700;margin-bottom:4px}
+.flow-label{font-weight:600}.plain-line{margin:6px 0}.review-transcript-body .highlight{background:#ffe066;color:#111;padding:1px 2px;border-radius:2px;font-weight:700}
+body.contrast-wb .framed-notes,body.contrast-wb .notes-table td,body.contrast-wb .options-bank{background:#111;color:#fff;border-color:#555}body.contrast-wb .notes-table .th-cell{background:#1a1a1a}
+body.contrast-yb .framed-notes,body.contrast-yb .notes-table td,body.contrast-yb .options-bank{background:#111;color:#f2d70a;border-color:#555}body.contrast-yb .notes-table .th-cell{background:#1a1a1a}
+@media(max-width:760px){.framed-notes{padding:14px 12px}.notes-table{font-size:12px}.matching-row{align-items:flex-start;flex-wrap:wrap}.matching-row .label-text{min-width:65%}}
+
+
+/* Current FULL LISTENING content helpers */
+.notes-table{width:100%;border-collapse:collapse;margin:10px 0 22px;font-size:13px}.notes-table td{border:1px solid #999;padding:9px 10px;vertical-align:top;line-height:1.7}.notes-table .th-cell{font-weight:700;text-align:center;background:#f0f0f0}.blank.short{width:105px}.map-ref-wrap img{max-height:520px;object-fit:contain}
+body.contrast-wb .notes-table td{border-color:#666}body.contrast-wb .notes-table .th-cell{background:#1a1a1a}body.contrast-yb .notes-table td{border-color:#665}body.contrast-yb .notes-table .th-cell{background:#1a1a1a}
+
+/* TEST 72 table helpers */
+.test93-scroll{width:100%;overflow-x:auto;margin:10px 0 22px}.test93-table{width:100%;min-width:880px;border-collapse:collapse;background:#fff;font-size:14px}.test93-table th,.test93-table td{border:1px solid #8b8b8b;padding:10px 12px;vertical-align:top;line-height:1.65}.test93-table th{background:#eef5fb;font-weight:700;text-align:left}.test93-table ul{margin:0;padding-left:18px}.test93-table li{margin:3px 0}.test93-table .blank{width:135px;max-width:170px}.test93-table .web-line{white-space:nowrap}body.contrast-wb .test93-table,body.contrast-wb .test93-table th,body.contrast-wb .test93-table td{background:#111;color:#fff;border-color:#555}body.contrast-yb .test93-table,body.contrast-yb .test93-table th,body.contrast-yb .test93-table td{background:#111;color:#f2d70a;border-color:#555}@media(max-width:760px){.test93-table{font-size:12px}.test93-table th,.test93-table td{padding:8px}.test93-table .blank{width:110px}}
+
+/* TEST 72 content */
+.test72-notes{max-width:920px;margin:0 auto;border:1px solid #c9c9c9;padding:20px 24px;background:#fff;line-height:1.95}
+.test72-notes h3{margin:16px 0 6px;font-size:17px}.test72-notes h3:first-child{margin-top:0}
+.test72-line{margin:5px 0}.test72-indent{padding-left:22px}.test72-subtle{color:#555}
+.test72-map-wrap{display:grid;grid-template-columns:minmax(420px,1.2fr) minmax(320px,.8fr);gap:22px;align-items:start;max-width:1120px;margin:12px auto}
+.test72-map-card{border:1px solid #d9dde3;border-radius:8px;padding:12px;background:#fff;overflow:auto}
+.test72-map-title{text-align:center;font-weight:800;font-size:19px;margin:2px 0 10px}
+.test72-map-img{display:block;width:100%;height:auto;min-width:560px}
+.test72-map-answers{border:1px solid #d9dde3;border-radius:8px;background:#fff;padding:12px}
+.test72-map-answers .matching-row{grid-template-columns:44px minmax(120px,1fr) 105px}
+.test72-staff-table{width:100%;border-collapse:collapse;max-width:920px;margin:10px auto;background:#fff}
+.test72-staff-table th,.test72-staff-table td{border:1px solid #cfd4da;padding:11px 12px;text-align:left;vertical-align:middle}
+.test72-staff-table th{background:#f4f6f8;font-weight:800}.test72-staff-table td:first-child{width:34%;font-weight:700}
+.test72-match-bank{max-width:920px;margin:10px auto 18px;border:1px solid #d7dce2;border-radius:7px;padding:14px 18px;background:#fafbfc}
+.test72-match-bank .plain-line{margin:7px 0}
+.test72-benefits{max-width:900px;margin:12px auto;border:1px solid #d7dce2;padding:18px 22px;background:#fff;line-height:2}
+[data-contrast="whiteblack"] .test72-notes,[data-contrast="whiteblack"] .test72-map-card,[data-contrast="whiteblack"] .test72-map-answers,[data-contrast="whiteblack"] .test72-staff-table,[data-contrast="whiteblack"] .test72-benefits{background:#111;color:#fff;border-color:#555}
+@media(max-width:900px){.test72-map-wrap{grid-template-columns:1fr}.test72-map-img{min-width:620px}.test72-map-card{overflow-x:auto}}
+@media(max-width:650px){.test72-notes{padding:14px}.test72-staff-table{min-width:720px}.test72-table-scroll{overflow-x:auto}.test72-map-img{min-width:590px}}
+
+
+/* Test 27 question content only; original FULL LISTENING theme and shell unchanged. */
+#content .instr{font-size:13px;line-height:1.7;margin:7px 0 15px}
+#content .instr p{margin:3px 0}
+#content .notes{max-width:930px;font-size:14px;line-height:2.0;border:1px solid #c9c9c9;padding:18px 22px;background:#fff}
+#content .notes h4{font-size:14px;margin:12px 0 3px}
+#content .notes ul{margin:4px 0 12px;padding-left:22px}
+#content h3.title{text-align:center;font-size:17px;margin:16px 0}
+#content input.blank{max-width:100%;vertical-align:middle}
+#content .mcq{margin:13px 0 17px;max-width:950px}
+#content .mcq .q{display:flex;gap:9px;align-items:flex-start;font-weight:700;font-size:14px}
+#content .mcq .q .n{border:1px solid #333;padding:1px 7px;font-size:12px;min-width:23px;text-align:center}
+#content .mcq .opt{display:flex;gap:8px;margin:6px 0 4px 26px;font-size:13px;cursor:pointer}
+#content .mcq .opt input{flex-shrink:0;margin-top:3px}
+#content .multi-selects{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 5px}
+#content .multi-choice{margin:5px 0}
+#content .multi-choice label{font-size:13px;font-weight:700}
+#content .multi-choice select{margin-left:7px;width:min(400px,80vw);max-width:100%;font-size:13px}
+#content .mapimg{display:block;max-width:100%;height:auto;width:min(760px,100%);margin:12px auto;border:1px solid #999}
+#content .tablewrap{max-width:100%;overflow:auto}
+#content table.form{border-collapse:collapse;max-width:100%;font-size:13px}
+#content table.form td,#content table.form th{border:1px solid #aaa;padding:8px;vertical-align:top}
+#content .grid-wrap{max-width:100%;overflow-x:auto}
+#content .match{max-width:100%}
+@media(max-width:760px){#content .notes{padding:12px}#content .mcq .opt{margin-left:8px}#content .multi-choice select{margin-left:0;width:100%}}
+
+/* Test content controls — no changes to the canonical IELTS layout */
+#content .notes h4{font-size:14px;font-weight:700;margin:14px 0 5px}
+#content .notes li{margin:7px 0}
+#content .match{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,270px);gap:18px;align-items:start;margin:12px 0 24px}
+#content .mrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+#content .mrow .n{font-weight:700;min-width:24px}
+#content .mrow .lbl{flex:1;min-width:180px}
+#content .blank-select{font:inherit;font-size:13px;max-width:100%;width:125px;padding:6px;border:1px solid #999;border-radius:3px;background:#fff;color:#111}
+#content .pool{padding:12px 14px;background:#f8f8f8;border:1px solid #ddd;border-radius:3px}
+#content .pool h4{font-size:14px;margin-bottom:8px}
+#content .pool .chip{font-size:13px;margin:7px 0;display:flex;gap:8px;cursor:default}
+#content .pool .hint{font-size:11px;color:#555;margin-top:10px}
+#content .mcq .opt input{flex-shrink:0}
+#content .mcq .opt span{line-height:1.5}
+@media(max-width:680px){#content .match{grid-template-columns:1fr}#content .mrow .lbl{min-width:130px}#content .pool{position:static}}
+
+/* ONLY question-component rules for this test; the original FULL LISTENING visual shell remains untouched. */
+#content .notes{line-height:1.75}#content .notes ul{padding-left:24px}#content .notes li{margin:7px 0}
+#content .instr{margin:16px 0 12px}#content .instr p{margin:4px 0}
+#content .mcq{margin:18px 0}#content .mcq .q{font-weight:700;margin-bottom:8px}
+#content .mcq .opt{display:flex;gap:10px;align-items:flex-start;margin:7px 0;cursor:pointer}
+#content .mcq .opt input{margin-top:4px;accent-color:#c41230}
+#content .mcq .opt span{line-height:1.5}
+#content .match{display:block;margin-top:16px}#content .mrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:10px 0}
+#content .mrow .lbl{min-width:220px}#content .mrow .n{font-weight:700}
+#content .pool{border:1px solid #dedede;border-radius:4px;margin:14px 0;padding:12px;background:#fafafa}
+#content .pool .chip{display:flex;gap:12px;margin:6px 0}
+#content .blank-select{background:#fff;border:1px solid #9b9b9b;border-radius:3px;padding:5px 9px;min-width:76px;max-width:100%;font-size:15px}
+#content .pair-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:12px 0}
+#content .pair-row label{display:flex;align-items:center;gap:6px}
+#content input.blank{min-width:104px;max-width:190px;border:1px solid #777;border-radius:3px;padding:4px 8px;font:inherit}
+@media(max-width:600px){#content .mrow .lbl{min-width:0;flex-basis:100%}#content .pair-row{gap:8px}}
+
+
+:root{--za-navy:#142c46;--za-blue:#1765ac;--za-red:#b21836;--za-border:#d5dce3;--za-muted:#627185;--bg:#f4f6f8;--sur:#fff;--txt:#182435;--brd:#d5dce3;--nbg:#fff;--pbg:#f4f6f8;--pbd:#d5dce3}*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:auto!important;background:#f4f6f8!important;color:#182435;font:16px/1.55 Arial,Helvetica,sans-serif}body{display:block!important}button,input,select{font:inherit}button{cursor:pointer}#za-root{min-height:100vh;display:flex;flex-direction:column}.za-head{position:sticky;top:0;z-index:999;background:white;border-bottom:1px solid #d5dce3;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;padding:12px 24px}.za-logo{font-weight:800;font-size:23px;color:#b21836}.za-brand{margin-left:auto;color:#142c46;font-size:17px;font-weight:800;white-space:nowrap}.za-muted{font-size:13px;color:#627185}.za-btn{background:white;border:1px solid #c6d1db;border-radius:5px;padding:8px 13px;color:#142c46;font-weight:700}.za-primary{background:#1765ac;color:#fff;border-color:#1765ac}.za-finish{background:#b21836;border-color:#b21836;color:#fff}.za-start{max-width:520px;width:calc(100% - 32px);margin:8vh auto;background:white;padding:28px;border:1px solid #d5dce3;border-radius:10px;box-shadow:0 10px 35px #142c4610}.za-start h1{font-size:26px;margin:0 0 12px}.za-start label{display:block;font-weight:700;margin-top:18px}.za-start input{width:100%;padding:12px;border:1px solid #c6d1db;border-radius:5px;background:white;color:#182435;margin:5px 0 10px}.za-start button{width:100%;margin-top:12px}.za-audio{position:sticky;top:65px;z-index:990;background:#fff;border-bottom:1px solid #d5dce3;padding:8px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.za-audio audio{width:min(440px,100%);height:40px}.za-qa{width:min(1020px,100%);margin:0 auto;padding:24px 24px 140px;background:white;flex:1;line-height:1.65}.za-part{display:none}.za-part.za-active{display:block}.za-part img{max-width:100%;height:auto}.za-part .part-banner{position:static}.za-part input:not([type=radio]):not([type=checkbox]),.za-part select{background:white!important;color:#182435!important;border:1px solid #8594a5!important;border-radius:4px;padding:5px 8px;min-width:66px;max-width:100%;margin:3px 2px}.za-part input[type=radio]{accent-color:#1765ac;cursor:pointer}.za-part label{cursor:pointer}.za-part h2{font-size:19px;margin:18px 0 7px}.za-part table{max-width:100%;border-collapse:collapse}.za-part td,.za-part th{padding:6px}.za-part .main{padding:0!important;max-width:none!important}.za-part .card,.za-part .framed-notes{box-shadow:none!important;background:#fff;color:#182435}.za-part .option-box{background:#eef4fa!important;color:#182435!important}.za-part .mcq-opt{display:flex;gap:8px;align-items:center;cursor:pointer}.za-nav{position:fixed;bottom:0;left:0;right:0;z-index:998;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 20px;background:#fff;border-top:1px solid #d5dce3;box-shadow:0 -3px 20px #142c4610}.za-tabs,.za-numbers{display:flex;gap:5px;flex-wrap:wrap;align-items:center}.za-tabs button,.za-numbers button{border:1px solid #c6d1db;background:white;border-radius:4px;padding:7px 10px;color:#142c46}.za-tabs button.sel{background:#142c46;color:white}.za-numbers button.done{background:#e1f0e7;border-color:#5c9c75}.za-numbers button.flag{box-shadow:inset 0 -4px #e2ab30}.za-nav .za-finish{margin-left:auto}.za-results{max-width:1080px;margin:20px auto;padding:22px;background:white;border:1px solid #d5dce3;border-radius:8px;width:calc(100% - 24px)}.za-score{font-size:40px;font-weight:800;color:#142c46}.za-result-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.za-result-tabs button.sel{background:#142c46;color:white}.za-detail{border:1px solid #d5dce3;border-radius:6px;padding:13px;margin:8px 0;overflow-wrap:anywhere}.za-detail.good{border-left:5px solid #26845a}.za-detail.bad{border-left:5px solid #b21836}.za-detail.warn{border-left:5px solid #b8860b}.za-detail p{margin:4px 0}.za-result-pane[hidden],#za-root [hidden]{display:none!important}.za-transcript{white-space:pre-wrap;line-height:1.75;padding:16px;background:#f5f7fa;border-radius:5px}.za-vocab{width:100%;border-collapse:collapse}.za-vocab th,.za-vocab td{text-align:left;padding:10px;border-bottom:1px solid #d5dce3}.za-vocab th{background:#f2f5f8}.za-note{background:#fff8e9;border:1px solid #e7d6a9;padding:12px;border-radius:5px;font-size:14px}.za-qfocus{outline:3px solid #79ade0!important}.za-highlight{background:#ffe066;color:#182435}.za-review-audio{width:100%;max-width:600px}.za-part .blank{position:static!important}.za-test[hidden]{display:none!important}.za-part .question-block{scroll-margin-top:160px}.za-part [data-za-q]{scroll-margin-top:170px}.za-error{color:#b21836}.za-source{font-size:12px;color:#627185;margin-top:16px}.za-part .part-section,.za-part .part-page{display:block}.za-part .part-hdr{position:static}.za-part .submit-section,.za-part .subbtn-wrap{display:none!important}@media(max-width:700px){.za-head{padding:8px 12px;gap:8px}.za-logo{font-size:19px}.za-brand{font-size:14px}.za-audio{top:52px;padding:6px 10px;gap:5px}.za-qa{padding:14px 12px 190px}.za-nav{padding:7px 10px;gap:5px}.za-nav .za-finish{margin-left:0}.za-tabs button,.za-numbers button{padding:5px 8px}.za-results{padding:12px}.za-part table{display:block;overflow-x:auto}.za-start{margin:4vh auto}}</style></head><body><div id="za-root"><header class="za-head"><span class="za-logo">IELTS</span><b>Listening · Listening Test 6</b><span id="za-candidate" class="za-muted"></span><span class="za-brand">Zuxriddin Academy</span></header><section class="za-start" id="za-start"><div class="za-muted">COMPUTER-BASED PRACTICE</div><h1>Listening Test 6</h1><p>4 parts · 40 questions · Original audio</p><p class="za-note">Audio tayyor: Play tugmasini bosing. Quloqchin taqing, 40 daqiqa vaqt ajrating.</p><form id="za-form"><label for="za-name">Ism</label><input id="za-name" required autocomplete="given-name"><label for="za-surname">Familiya</label><input id="za-surname" required autocomplete="family-name"><button class="za-btn za-primary" type="submit">Start test</button></form><div class="za-source">Mustaqil mashq, rasmiy IELTS platformasi emas.</div></section><section id="za-test" class="za-test" hidden><div class="za-audio"><audio id="za-audio" controls preload="none" src="/ielts-tests/audio/l6.mp3"></audio><span id="za-audio-msg" class="za-muted">Audio tayyor: Play tugmasini bosing.</span><span id="za-timer" style="font-weight:bold;margin-left:auto">00:00</span><label hidden>Audio fayl <input id="za-file" type="file" accept="audio/*" style="width:115px;font-size:11px"></label></div><main id="za-qa" class="za-qa"><section class="za-part" id="za-part-1"><div class="za-muted">PART 1 · QUESTIONS 1–10</div><div class="part-banner"><b>Part 1</b><div class="instr">Answer questions 1–10.</div></div>
+<div class="instr"><p class="qn">Questions 1–6</p><p>Complete the notes below.</p><p>Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.</p></div>
+<h3 class="title">Travel Insurance</h3>
+<div class="notes"><ul><li>Type: <input aria-label="Question 1" autocomplete="off" class="blank" data-q="1" data-za-q="1" id="q1" placeholder="1" spellcheck="false" value=""/>, comprehensive</li></ul><h4>Section 1 – Baggage and personal effects</h4>
+<ul><li>Single <input aria-label="Question 2" autocomplete="off" class="blank" data-q="2" data-za-q="2" id="q2" placeholder="2" spellcheck="false" value=""/>: $1,500</li><li>Cameras and portable electronic <input aria-label="Question 3" autocomplete="off" class="blank" data-q="3" data-za-q="3" id="q3" placeholder="3" spellcheck="false" value=""/>: $2,500</li><li>Money: ($) <input aria-label="Question 4" autocomplete="off" class="blank" data-q="4" data-za-q="4" id="q4" placeholder="4" spellcheck="false" value=""/></li><li>Disrupted travel: reasonable <input aria-label="Question 5" autocomplete="off" class="blank" data-q="5" data-za-q="5" id="q5" placeholder="5" spellcheck="false" value=""/> (missed connections or early return, as verified by the <input aria-label="Question 6" autocomplete="off" class="blank" data-q="6" data-za-q="6" id="q6" placeholder="6" spellcheck="false" value=""/>)</li></ul></div>
+<div class="instr"><p class="qn">Questions 7–8</p><p>Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b>.</p></div>
+<div class="mcq" data-q="7" id="b7"><div class="q"><span class="n">7</span><span>The woman will buy</span></div><label class="opt" for="q7A"><input aria-label="Question 7" data-q="7" data-za-q="7" id="q7A" name="za-q7" type="radio" value="A"/><span><b>A</b>  a new motorbike.</span></label><label class="opt" for="q7B"><input aria-label="Question 7" data-q="7" data-za-q="7" id="q7B" name="za-q7" type="radio" value="B"/><span><b>B</b>  an old car.</span></label><label class="opt" for="q7C"><input aria-label="Question 7" data-q="7" data-za-q="7" id="q7C" name="za-q7" type="radio" value="C"/><span><b>C</b>  a new car.</span></label></div>
+<div class="mcq" data-q="8" id="b8"><div class="q"><span class="n">8</span><span>The woman does not want to insure her vehicle with a Multi-saver policy</span></div><label class="opt" for="q8A"><input aria-label="Question 8" data-q="8" data-za-q="8" id="q8A" name="za-q8" type="radio" value="A"/><span><b>A</b>  because it has too many conditions.</span></label><label class="opt" for="q8B"><input aria-label="Question 8" data-q="8" data-za-q="8" id="q8B" name="za-q8" type="radio" value="B"/><span><b>B</b>  because it is rather expensive.</span></label><label class="opt" for="q8C"><input aria-label="Question 8" data-q="8" data-za-q="8" id="q8C" name="za-q8" type="radio" value="C"/><span><b>C</b>  because it benefits homeowners.</span></label></div>
+<div class="instr"><p class="qn">Questions 9–10</p><p>Choose <b>TWO</b> letters, <b>A–E</b>.</p></div>
+<div class="mcq two" id="b9"><div class="q"><span class="n">9–10</span><span>Which TWO of the following relate to the Top Cover policy?</span></div><div class="pool"><div class="chip">A It includes an agreement on the value of a holder’s vehicle.</div><div class="chip">B It covers vehicles of any age.</div><div class="chip">C There is a stand-down period before it takes effect.</div><div class="chip">D It covers storm damage.</div><div class="chip">E It is cheaper than many other policies.</div></div><div class="pair-row"><label>Question 9 <select aria-label="Question 9" class="blank-select" data-q="9" data-za-q="9" id="q9"><option value="">Select</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></label><label>Question 10 <select aria-label="Question 10" class="blank-select" data-q="10" data-za-q="10" id="q10"><option value="">Select</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option></select></label></div><span id="b10"></span></div></section><section class="za-part" id="za-part-2"><div class="za-muted">PART 2 · QUESTIONS 11–20</div><div class="part-banner"><b>Part 2</b><div class="instr">Answer questions 11–20.</div></div>
+<div class="instr"><p class="qn">Questions 11–16</p><p>Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b>.</p></div>
+<h3 class="title">Eyesaver</h3>
+<div class="mcq" data-q="11" id="b11"><div class="q"><span class="n">11</span><span>When was Eyesaver founded?</span></div><label class="opt" for="q11A"><input aria-label="Question 11" data-q="11" data-za-q="11" id="q11A" name="za-q11" type="radio" value="A"/><span><b>A</b>  15 years ago</span></label><label class="opt" for="q11B"><input aria-label="Question 11" data-q="11" data-za-q="11" id="q11B" name="za-q11" type="radio" value="B"/><span><b>B</b>  30 years ago</span></label><label class="opt" for="q11C"><input aria-label="Question 11" data-q="11" data-za-q="11" id="q11C" name="za-q11" type="radio" value="C"/><span><b>C</b>  60 years ago</span></label></div>
+<div class="mcq" data-q="12" id="b12"><div class="q"><span class="n">12</span><span>What was the original aim of the program?</span></div><label class="opt" for="q12A"><input aria-label="Question 12" data-q="12" data-za-q="12" id="q12A" name="za-q12" type="radio" value="A"/><span><b>A</b>  to offer common equipment</span></label><label class="opt" for="q12B"><input aria-label="Question 12" data-q="12" data-za-q="12" id="q12B" name="za-q12" type="radio" value="B"/><span><b>B</b>  to offer medication to children with eye diseases</span></label><label class="opt" for="q12C"><input aria-label="Question 12" data-q="12" data-za-q="12" id="q12C" name="za-q12" type="radio" value="C"/><span><b>C</b>  to offer operational help to people who had eye problems</span></label></div>
+<div class="mcq" data-q="13" id="b13"><div class="q"><span class="n">13</span><span>The main funding comes from</span></div><label class="opt" for="q13A"><input aria-label="Question 13" data-q="13" data-za-q="13" id="q13A" name="za-q13" type="radio" value="A"/><span><b>A</b>  monthly donations.</span></label><label class="opt" for="q13B"><input aria-label="Question 13" data-q="13" data-za-q="13" id="q13B" name="za-q13" type="radio" value="B"/><span><b>B</b>  donations from rich people.</span></label><label class="opt" for="q13C"><input aria-label="Question 13" data-q="13" data-za-q="13" id="q13C" name="za-q13" type="radio" value="C"/><span><b>C</b>  money collected on the street.</span></label></div>
+<div class="mcq" data-q="14" id="b14"><div class="q"><span class="n">14</span><span>What does the speaker expect listeners to provide?</span></div><label class="opt" for="q14A"><input aria-label="Question 14" data-q="14" data-za-q="14" id="q14A" name="za-q14" type="radio" value="A"/><span><b>A</b>  glasses for the patients</span></label><label class="opt" for="q14B"><input aria-label="Question 14" data-q="14" data-za-q="14" id="q14B" name="za-q14" type="radio" value="B"/><span><b>B</b>  money donations</span></label><label class="opt" for="q14C"><input aria-label="Question 14" data-q="14" data-za-q="14" id="q14C" name="za-q14" type="radio" value="C"/><span><b>C</b>  voluntary work</span></label></div>
+<div class="mcq" data-q="15" id="b15"><div class="q"><span class="n">15</span><span>What is the main purpose of this program?</span></div><label class="opt" for="q15A"><input aria-label="Question 15" data-q="15" data-za-q="15" id="q15A" name="za-q15" type="radio" value="A"/><span><b>A</b>  to show people their donation can make a difference</span></label><label class="opt" for="q15B"><input aria-label="Question 15" data-q="15" data-za-q="15" id="q15B" name="za-q15" type="radio" value="B"/><span><b>B</b>  to show people how easily eye problems can be cured</span></label><label class="opt" for="q15C"><input aria-label="Question 15" data-q="15" data-za-q="15" id="q15C" name="za-q15" type="radio" value="C"/><span><b>C</b>  to educate people about common eye diseases</span></label></div>
+<div class="mcq" data-q="16" id="b16"><div class="q"><span class="n">16</span><span>Eyesaver advertises the program through</span></div><label class="opt" for="q16A"><input aria-label="Question 16" data-q="16" data-za-q="16" id="q16A" name="za-q16" type="radio" value="A"/><span><b>A</b>  computers.</span></label><label class="opt" for="q16B"><input aria-label="Question 16" data-q="16" data-za-q="16" id="q16B" name="za-q16" type="radio" value="B"/><span><b>B</b>  recordings.</span></label><label class="opt" for="q16C"><input aria-label="Question 16" data-q="16" data-za-q="16" id="q16C" name="za-q16" type="radio" value="C"/><span><b>C</b>  training.</span></label></div>
+<div class="instr"><p class="qn">Questions 17–20</p><p>What role does each of the following organisations play in the development of Eyesaver?</p><p>Write the correct letter, <b>A–F</b>, next to questions 17–20.</p></div>
+<div class="match"><div><div class="mrow" id="b17"><span class="n">17</span><span class="lbl">National Vision Funding Group</span><select aria-label="Question 17" class="blank-select" data-q="17" data-za-q="17" id="q17"><option value="">17</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></div><div class="mrow" id="b18"><span class="n">18</span><span class="lbl">Eye for the Future</span><select aria-label="Question 18" class="blank-select" data-q="18" data-za-q="18" id="q18"><option value="">18</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></div><div class="mrow" id="b19"><span class="n">19</span><span class="lbl">Sam’s Eyecare Institution</span><select aria-label="Question 19" class="blank-select" data-q="19" data-za-q="19" id="q19"><option value="">19</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></div><div class="mrow" id="b20"><span class="n">20</span><span class="lbl">Youth Health</span><select aria-label="Question 20" class="blank-select" data-q="20" data-za-q="20" id="q20"><option value="">20</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option></select></div></div>
+<div class="pool"><h4>Roles</h4><div class="chip" data-l="A" draggable="true"><b>A</b><span>gain more donations</span></div><div class="chip" data-l="B" draggable="true"><b>B</b><span>involve more children in need</span></div><div class="chip" data-l="C" draggable="true"><b>C</b><span>earn support from colleges</span></div><div class="chip" data-l="D" draggable="true"><b>D</b><span>help look for equipment manufacturers</span></div><div class="chip" data-l="E" draggable="true"><b>E</b><span>take the reputation to a higher level</span></div><div class="chip" data-l="F" draggable="true"><b>F</b><span>recruit and support staff</span></div></div></div></section><section class="za-part" id="za-part-3"><div class="za-muted">PART 3 · QUESTIONS 21–30</div><div class="part-banner"><b>Part 3</b><div class="instr">Answer questions 21–30.</div></div>
+<div class="instr"><p class="qn">Questions 21–30</p><p>Choose the correct letter, <b>A</b>, <b>B</b> or <b>C</b>.</p></div>
+<h3 class="title">Study Options</h3>
+<div class="mcq" data-q="21" id="b21"><div class="q"><span class="n">21</span><span>What was the Professor attending in Massachusetts and New York?</span></div><label class="opt" for="q21A"><input aria-label="Question 21" data-q="21" data-za-q="21" id="q21A" name="za-q21" type="radio" value="A"/><span><b>A</b>  physics conferences</span></label><label class="opt" for="q21B"><input aria-label="Question 21" data-q="21" data-za-q="21" id="q21B" name="za-q21" type="radio" value="B"/><span><b>B</b>  a physics class</span></label><label class="opt" for="q21C"><input aria-label="Question 21" data-q="21" data-za-q="21" id="q21C" name="za-q21" type="radio" value="C"/><span><b>C</b>  mechanics conferences</span></label></div>
+<div class="mcq" data-q="22" id="b22"><div class="q"><span class="n">22</span><span>What mark did Rangi receive for Classical Mechanics?</span></div><label class="opt" for="q22A"><input aria-label="Question 22" data-q="22" data-za-q="22" id="q22A" name="za-q22" type="radio" value="A"/><span><b>A</b>  C plus</span></label><label class="opt" for="q22B"><input aria-label="Question 22" data-q="22" data-za-q="22" id="q22B" name="za-q22" type="radio" value="B"/><span><b>B</b>  A plus</span></label><label class="opt" for="q22C"><input aria-label="Question 22" data-q="22" data-za-q="22" id="q22C" name="za-q22" type="radio" value="C"/><span><b>C</b>  B plus</span></label></div>
+<div class="mcq" data-q="23" id="b23"><div class="q"><span class="n">23</span><span>Which degree has Rangi decided to abandon?</span></div><label class="opt" for="q23A"><input aria-label="Question 23" data-q="23" data-za-q="23" id="q23A" name="za-q23" type="radio" value="A"/><span><b>A</b>  Maths and Physics</span></label><label class="opt" for="q23B"><input aria-label="Question 23" data-q="23" data-za-q="23" id="q23B" name="za-q23" type="radio" value="B"/><span><b>B</b>  Science</span></label><label class="opt" for="q23C"><input aria-label="Question 23" data-q="23" data-za-q="23" id="q23C" name="za-q23" type="radio" value="C"/><span><b>C</b>  Arts</span></label></div>
+<div class="mcq" data-q="24" id="b24"><div class="q"><span class="n">24</span><span>What did the Professor think about the Science Faculty?</span></div><label class="opt" for="q24A"><input aria-label="Question 24" data-q="24" data-za-q="24" id="q24A" name="za-q24" type="radio" value="A"/><span><b>A</b>  quick response to students’ queries</span></label><label class="opt" for="q24B"><input aria-label="Question 24" data-q="24" data-za-q="24" id="q24B" name="za-q24" type="radio" value="B"/><span><b>B</b>  has an unclear timetable for students</span></label><label class="opt" for="q24C"><input aria-label="Question 24" data-q="24" data-za-q="24" id="q24C" name="za-q24" type="radio" value="C"/><span><b>C</b>  has a comprehensive website</span></label></div>
+<div class="mcq" data-q="25" id="b25"><div class="q"><span class="n">25</span><span>A benefit of Rangi’s decision is that he will</span></div><label class="opt" for="q25A"><input aria-label="Question 25" data-q="25" data-za-q="25" id="q25A" name="za-q25" type="radio" value="A"/><span><b>A</b>  finish his degree earlier.</span></label><label class="opt" for="q25B"><input aria-label="Question 25" data-q="25" data-za-q="25" id="q25B" name="za-q25" type="radio" value="B"/><span><b>B</b>  receive higher marks.</span></label><label class="opt" for="q25C"><input aria-label="Question 25" data-q="25" data-za-q="25" id="q25C" name="za-q25" type="radio" value="C"/><span><b>C</b>  improve his writing style.</span></label></div>
+<div class="mcq" data-q="26" id="b26"><div class="q"><span class="n">26</span><span>The Professor thinks the claims of some lecturers are</span></div><label class="opt" for="q26A"><input aria-label="Question 26" data-q="26" data-za-q="26" id="q26A" name="za-q26" type="radio" value="A"/><span><b>A</b>  critical.</span></label><label class="opt" for="q26B"><input aria-label="Question 26" data-q="26" data-za-q="26" id="q26B" name="za-q26" type="radio" value="B"/><span><b>B</b>  doubtful.</span></label><label class="opt" for="q26C"><input aria-label="Question 26" data-q="26" data-za-q="26" id="q26C" name="za-q26" type="radio" value="C"/><span><b>C</b>  boastful.</span></label></div>
+<div class="mcq" data-q="27" id="b27"><div class="q"><span class="n">27</span><span>Rangi is disappointed because he</span></div><label class="opt" for="q27A"><input aria-label="Question 27" data-q="27" data-za-q="27" id="q27A" name="za-q27" type="radio" value="A"/><span><b>A</b>  will have to work in a bar again.</span></label><label class="opt" for="q27B"><input aria-label="Question 27" data-q="27" data-za-q="27" id="q27B" name="za-q27" type="radio" value="B"/><span><b>B</b>  cannot afford to study abroad.</span></label><label class="opt" for="q27C"><input aria-label="Question 27" data-q="27" data-za-q="27" id="q27C" name="za-q27" type="radio" value="C"/><span><b>C</b>  will not be going to Europe.</span></label></div>
+<div class="mcq" data-q="28" id="b28"><div class="q"><span class="n">28</span><span>The Professor offers Rangi</span></div><label class="opt" for="q28A"><input aria-label="Question 28" data-q="28" data-za-q="28" id="q28A" name="za-q28" type="radio" value="A"/><span><b>A</b>  a part-time job in his lab.</span></label><label class="opt" for="q28B"><input aria-label="Question 28" data-q="28" data-za-q="28" id="q28B" name="za-q28" type="radio" value="B"/><span><b>B</b>  supervision of his master’s degree.</span></label><label class="opt" for="q28C"><input aria-label="Question 28" data-q="28" data-za-q="28" id="q28C" name="za-q28" type="radio" value="C"/><span><b>C</b>  help with his laser experiments.</span></label></div>
+<div class="mcq" data-q="29" id="b29"><div class="q"><span class="n">29</span><span>In the Professor’s opinion, Rangi is</span></div><label class="opt" for="q29A"><input aria-label="Question 29" data-q="29" data-za-q="29" id="q29A" name="za-q29" type="radio" value="A"/><span><b>A</b>  quite likely to win a scholarship.</span></label><label class="opt" for="q29B"><input aria-label="Question 29" data-q="29" data-za-q="29" id="q29B" name="za-q29" type="radio" value="B"/><span><b>B</b>  not so likely to win a scholarship.</span></label><label class="opt" for="q29C"><input aria-label="Question 29" data-q="29" data-za-q="29" id="q29C" name="za-q29" type="radio" value="C"/><span><b>C</b>  highly likely to win a scholarship.</span></label></div>
+<div class="mcq" data-q="30" id="b30"><div class="q"><span class="n">30</span><span>What did Rangi feel by the end of the conversation?</span></div><label class="opt" for="q30A"><input aria-label="Question 30" data-q="30" data-za-q="30" id="q30A" name="za-q30" type="radio" value="A"/><span><b>A</b>  thrilled but nervous</span></label><label class="opt" for="q30B"><input aria-label="Question 30" data-q="30" data-za-q="30" id="q30B" name="za-q30" type="radio" value="B"/><span><b>B</b>  relieved and grateful</span></label><label class="opt" for="q30C"><input aria-label="Question 30" data-q="30" data-za-q="30" id="q30C" name="za-q30" type="radio" value="C"/><span><b>C</b>  a little apprehensive</span></label></div></section><section class="za-part" id="za-part-4"><div class="za-muted">PART 4 · QUESTIONS 31–40</div><div class="part-banner"><b>Part 4</b><div class="instr">Answer questions 31–40.</div></div>
+<div class="instr"><p class="qn">Questions 31–40</p><p>Complete the notes below.</p><p>Write <b>ONE WORD ONLY</b> for each answer.</p></div>
+<h3 class="title">Leatherback Turtles</h3>
+<div class="notes"><h4>Background</h4><ul><li>The advantageous <input aria-label="Question 31" autocomplete="off" class="blank" data-q="31" data-za-q="31" id="q31" placeholder="31" spellcheck="false" value=""/> of leatherback turtles makes them swim more efficiently than others.</li><li>It is one of the deepest <input aria-label="Question 32" autocomplete="off" class="blank" data-q="32" data-za-q="32" id="q32" placeholder="32" spellcheck="false" value=""/> reptiles.</li>
+<li>Its shell is <input aria-label="Question 33" autocomplete="off" class="blank" data-q="33" data-za-q="33" id="q33" placeholder="33" spellcheck="false" value=""/>, not bony, to avoid damage from high pressure.</li><li>Leatherbacks can <input aria-label="Question 34" autocomplete="off" class="blank" data-q="34" data-za-q="34" id="q34" placeholder="34" spellcheck="false" value=""/> in the water for several hours due to the size of their lungs.</li><li>Their main food, jellyfish, contains a high proportion of <input aria-label="Question 35" autocomplete="off" class="blank" data-q="35" data-za-q="35" id="q35" placeholder="35" spellcheck="false" value=""/> and minerals.</li></ul>
+<h4>Research methods</h4><ul><li>Scientists can learn their <input aria-label="Question 36" autocomplete="off" class="blank" data-q="36" data-za-q="36" id="q36" placeholder="36" spellcheck="false" value=""/> pattern in the Atlantic Ocean.</li><li>Scientists can start tracking when the turtle reaches the <input aria-label="Question 37" autocomplete="off" class="blank" data-q="37" data-za-q="37" id="q37" placeholder="37" spellcheck="false" value=""/>.</li><li>Huge front flippers can produce <input aria-label="Question 38" autocomplete="off" class="blank" data-q="38" data-za-q="38" id="q38" placeholder="38" spellcheck="false" value=""/> from strong muscles.</li>
+<li>A new recorder can monitor not only their location but also the <input aria-label="Question 39" autocomplete="off" class="blank" data-q="39" data-za-q="39" id="q39" placeholder="39" spellcheck="false" value=""/> in the sea.</li><li>Leatherback turtles are found using more <input aria-label="Question 40" autocomplete="off" class="blank" data-q="40" data-za-q="40" id="q40" placeholder="40" spellcheck="false" value=""/> to search for food.</li></ul></div></section></main><nav class="za-nav"><div id="za-tabs" class="za-tabs"></div><div id="za-numbers" class="za-numbers"></div><button id="za-flag" class="za-btn">⚑ Review</button><button id="za-highlight" class="za-btn">Highlight</button><span id="za-count" class="za-muted">0/40</span><button id="za-finish" class="za-btn za-finish">Yakunlash ✓</button></nav></section><section id="za-results" class="za-results" hidden><div class="za-muted">TEST NATIJASI</div><h1 id="za-result-name"></h1><div id="za-score" class="za-score"></div><p id="za-band"></p><p id="za-stats"></p><div class="za-result-tabs"><button class="za-btn" data-target="za-review">Javoblar va izoh</button><button class="za-btn" data-target="za-script">Audioscript / konspekt</button><button class="za-btn" data-target="za-vocabulary">Vocabulary</button><button class="za-btn" id="za-retry">Qayta ishlash</button></div><audio id="za-replay" class="za-review-audio" controls preload="none"></audio><section id="za-review" class="za-result-pane"><h2>Javoblar tahlili</h2><div id="za-review-list"></div></section><section id="za-script" class="za-result-pane" hidden><h2>Audioscript / o‘quv konspekti</h2><p id="za-script-note" class="za-note"></p><div id="za-script-text" class="za-transcript"></div></section><section id="za-vocabulary" class="za-result-pane" hidden><h2>Vocabulary</h2><p id="za-vocab-count"></p><input id="za-vocab-search" placeholder="So‘z qidirish" style="padding:8px;border:1px solid #aaa;border-radius:4px"><label style="margin-left:12px"><input id="za-hide" type="checkbox"> Tarjimani yashirish</label><table class="za-vocab"><thead><tr><th>#</th><th>English</th><th>O‘zbekcha</th></tr></thead><tbody id="za-vocab-body"></tbody></table></section><p class="za-source">Manba: FULL LISTENING.html. Kalit original manbadan olindi. Izohlar kalit va mavjud audioscript asosida.</p></section></div><script>const D={"source": "FULL LISTENING.html", "key": {"1": "individual", "2": "item", "3": "equipment", "4": "700", "5": "costs", "6": "airline", "7": "B", "8": "C", "9": "A", "10": "D", "11": "B", "12": "A", "13": "C", "14": "A", "15": "A", "16": "B", "17": "E", "18": "D", "19": "C", "20": "B", "21": "A", "22": "B", "23": "C", "24": "B", "25": "A", "26": "B", "27": "C", "28": "A", "29": "C", "30": "B", "31": "shape", "32": "diving/dives/diver", "33": "soft", "34": "sleep", "35": "protein", "36": "migration", "37": "surface", "38": "power", "39": "depth", "40": "energy"}, "alt": {"1": ["individual"], "2": ["item"], "3": ["equipment"], "4": ["700"], "5": ["costs"], "6": ["airline"], "7": ["B"], "8": ["C"], "9": ["A"], "10": ["D"], "11": ["B"], "12": ["A"], "13": ["C"], "14": ["A"], "15": ["A"], "16": ["B"], "17": ["E"], "18": ["D"], "19": ["C"], "20": ["B"], "21": ["A"], "22": ["B"], "23": ["C"], "24": ["B"], "25": ["A"], "26": ["B"], "27": ["C"], "28": ["A"], "29": ["C"], "30": ["B"], "31": ["shape"], "32": ["diving", "dives", "diver"], "33": ["soft"], "34": ["sleep"], "35": ["protein"], "36": ["migration"], "37": ["surface"], "38": ["power"], "39": ["depth"], "40": ["energy"]}, "transcript": "", "vocab": [["classical mechanics", "klassik mexanika"], ["leatherback turtles", "terisimon dengiz toshbaqalari"], ["portable electronic", "ko‘chma elektron"], ["missed connections", "o‘tkazib yuborilgan ulanish reyslari"], ["stand-down period", "amal qilishdan oldingi kutish davri"], ["disrupted travel", "uzilib qolgan safar"], ["personal effects", "shaxsiy buyumlar"], ["voluntary work", "ko‘ngilli mehnat"], ["high pressure", "yuqori bosim"], ["original aim", "dastlabki maqsad"], ["storm damage", "bo‘ron yetkazgan zarar"], ["comprehensive", "keng qamrovli"], ["advantageous", "afzallik beruvchi"], ["conversation", "suhbat"], ["conferences", "anjumanlar"], ["development", "rivojlanish"], ["efficiently", "unumli; samarali"], ["experiments", "tajribalar"], ["operational", "amaliy faoliyatga oid"], ["supervision", "nazorat"], ["conditions", "shartlar"], ["homeowners", "uy egalari"], ["medication", "dori-darmon"], ["proportion", "ulush"], ["reputation", "obro‘"], ["scientists", "olimlar"], ["agreement", "kelishuv"], ["donations", "xayriyalar"], ["equipment", "jihozlar"], ["insurance", "sug‘urta"], ["mechanics", "mexanika"], ["migration", "ko‘chib yurish"], ["voluntary", "ixtiyoriy"], ["benefits", "afzalliklar"], ["decision", "qaror"], ["flippers", "suzgich oyoqlar"], ["location", "joylashuv"], ["minerals", "minerallar"], ["patients", "bemorlar"], ["portable", "ko‘chma"], ["pressure", "bosim"], ["reptiles", "sudralib yuruvchilar"], ["research", "tadqiqot"], ["tracking", "kuzatib borish"], ["training", "tayyorgarlik, malaka oshirish"], ["verified", "tasdiqlangan"], ["abandon", "voz kechmoq"], ["baggage", "yuk, bagaj"], ["benefit", "foyda"], ["faculty", "fakultet"], ["funding", "moliyalashtirish"], ["methods", "usullar"], ["pattern", "andoza; qonuniyat"], ["physics", "fizika"], ["protein", "oqsil"], ["queries", "so‘rovlar"], ["surface", "sirt"], ["degree", "ilmiy daraja, diplom"], ["energy", "energiya"], ["insure", "sug‘urtalamoq"], ["policy", "sug‘urta polisi"], ["costs", "xarajatlar"]], "context": {"1": "Type: , comprehensive", "2": "Single : $1,500", "3": "Cameras and portable electronic : $2,500", "4": "Single : $1,500 Cameras and portable electronic : $2,500 Money: ($) Disrupted travel: reasonable (missed connections or early return, as verified by the )", "5": "Disrupted travel: reasonable (missed connections or early return, as verified by the )", "6": "Disrupted travel: reasonable (missed connections or early return, as verified by the )", "7": "7 The woman will buy A a new motorbike. B an old car. C a new car.", "8": "A because it has too many conditions.", "9": "Question 9 Select A B C D E", "10": "Question 10 Select A B C D E", "11": "A 15 years ago", "12": "C to offer operational help to people who had eye problems", "13": "C money collected on the street.", "14": "A glasses for the patients", "15": "A to show people their donation can make a difference", "16": "16 Eyesaver advertises the program through A computers. B recordings. C training.", "17": "17 National Vision Funding Group 17 A B C D E F", "18": "18 Eye for the Future 18 A B C D E F", "19": "19 Sam’s Eyecare Institution 19 A B C D E F", "20": "20 Youth Health 20 A B C D E F", "21": "C mechanics conferences", "22": "22 What mark did Rangi receive for Classical Mechanics? A C plus B A plus C B plus", "23": "23 Which degree has Rangi decided to abandon? A Maths and Physics B Science C Arts", "24": "B has an unclear timetable for students", "25": "A finish his degree earlier.", "26": "26 The Professor thinks the claims of some lecturers are A critical. B doubtful. C boastful.", "27": "A will have to work in a bar again.", "28": "B supervision of his master’s degree.", "29": "B not so likely to win a scholarship.", "30": "B relieved and grateful", "31": "The advantageous of leatherback turtles makes them swim more efficiently than others.", "32": "It is one of the deepest reptiles.", "33": "Its shell is , not bony, to avoid damage from high pressure.", "34": "Leatherbacks can in the water for several hours due to the size of their lungs.", "35": "Their main food, jellyfish, contains a high proportion of and minerals.", "36": "Scientists can learn their pattern in the Atlantic Ocean.", "37": "Scientists can start tracking when the turtle reaches the .", "38": "Huge front flippers can produce from strong muscles.", "39": "A new recorder can monitor not only their location but also the in the sea.", "40": "Leatherback turtles are found using more to search for food."}, "options": {"7": {"A": "A a new motorbike.", "B": "B an old car.", "C": "C a new car."}, "8": {"A": "A because it has too many conditions.", "B": "B because it is rather expensive.", "C": "C because it benefits homeowners."}, "11": {"A": "A 15 years ago", "B": "B 30 years ago", "C": "C 60 years ago"}, "12": {"A": "A to offer common equipment", "B": "B to offer medication to children with eye diseases", "C": "C to offer operational help to people who had eye problems"}, "13": {"A": "A monthly donations.", "B": "B donations from rich people.", "C": "C money collected on the street."}, "14": {"A": "A glasses for the patients", "B": "B money donations", "C": "C voluntary work"}, "15": {"A": "A to show people their donation can make a difference", "B": "B to show people how easily eye problems can be cured", "C": "C to educate people about common eye diseases"}, "16": {"A": "A computers.", "B": "B recordings.", "C": "C training."}, "21": {"A": "A physics conferences", "B": "B a physics class", "C": "C mechanics conferences"}, "22": {"A": "A C plus", "B": "B A plus", "C": "C B plus"}, "23": {"A": "A Maths and Physics", "B": "B Science", "C": "C Arts"}, "24": {"A": "A quick response to students’ queries", "B": "B has an unclear timetable for students", "C": "C has a comprehensive website"}, "25": {"A": "A finish his degree earlier.", "B": "B receive higher marks.", "C": "C improve his writing style."}, "26": {"A": "A critical.", "B": "B doubtful.", "C": "C boastful."}, "27": {"A": "A will have to work in a bar again.", "B": "B cannot afford to study abroad.", "C": "C will not be going to Europe."}, "28": {"A": "A a part-time job in his lab.", "B": "B supervision of his master’s degree.", "C": "C help with his laser experiments."}, "29": {"A": "A quite likely to win a scholarship.", "B": "B not so likely to win a scholarship.", "C": "C highly likely to win a scholarship."}, "30": {"A": "A thrilled but nervous", "B": "B relieved and grateful", "C": "C a little apprehensive"}}, "pairs": [[9, 10]], "warnings": {}, "evidence": {}};
+
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let part=1, finished=false, startTime=0, timer=null, selectedQ=1, flags=new Set(), user='', audio=$('za-audio'), seconds=0;
+const controls=q=>Array.from(document.querySelectorAll(`[data-za-q="${q}"]`));
+const val=q=>{const els=controls(q);if(!els.length)return '';if(els[0].type==='radio')return els.find(e=>e.checked)?.value||'';return els[0].value||''};
+function showPart(p,q){part=p;document.querySelectorAll('.za-part').forEach((el,i)=>el.classList.toggle('za-active',i===p-1));nav();if(q){selectedQ=q;let e=controls(q)[0];if(e){e.scrollIntoView({block:'center',behavior:'smooth'});e.focus({preventScroll:true});}}else{selectedQ=(p-1)*10+1;window.scrollTo(0,0)}}
+function nav(){let tabs='',nums='';for(let p=1;p<=4;p++){let a=0;for(let q=(p-1)*10+1;q<=p*10;q++)if(val(q).trim())a++;tabs+=`<button class="${part===p?'sel':''}" onclick="showPart(${p})">Part ${p} <small>${a}/10</small></button>`}for(let q=(part-1)*10+1;q<=part*10;q++)nums+=`<button class="${val(q).trim()?'done':''} ${flags.has(q)?'flag':''}" onclick="showPart(${part},${q})">${q}</button>`;$('za-tabs').innerHTML=tabs;$('za-numbers').innerHTML=nums;$('za-count').textContent=Array.from({length:40},(_,i)=>val(i+1)).filter(x=>x.trim()).length+'/40';}
+function format(s){return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+$('za-form').addEventListener('submit',e=>{e.preventDefault();user=$('za-name').value.trim()+' '+$('za-surname').value.trim();if(!$('za-name').value.trim()||!$('za-surname').value.trim())return;$('za-start').hidden=true;$('za-test').hidden=false;$('za-candidate').textContent=user;startTime=Date.now();timer=setInterval(()=>{$('za-timer').textContent=format(Math.floor((Date.now()-startTime)/1000));},1000);showPart(1);});
+$('za-qa').addEventListener('input',nav);$('za-qa').addEventListener('change',nav);$('za-qa').addEventListener('focusin',e=>{if(e.target.dataset.zaQ)selectedQ=Number(e.target.dataset.zaQ)});$('za-flag').onclick=()=>{flags.has(selectedQ)?flags.delete(selectedQ):flags.add(selectedQ);nav()};
+$('za-highlight').onmousedown=e=>e.preventDefault();$('za-highlight').onclick=()=>{let s=getSelection();if(s&&s.rangeCount&&!s.isCollapsed){let r=s.getRangeAt(0);if($('za-qa').contains(r.commonAncestorContainer)){try{let m=document.createElement('mark');m.className='za-highlight';r.surroundContents(m);s.removeAllRanges()}catch{}}}};
+audio.addEventListener('error',()=>{$('za-audio-msg').textContent='Audio ochilmadi. Internet yoki original audio manzilini tekshiring. Mahalliy audio faylni ham tanlashingiz mumkin.'});audio.addEventListener('loadedmetadata',()=>{$('za-audio-msg').textContent='Original audio tayyor.'});audio.addEventListener('ended',()=>{$('za-audio-msg').textContent='Audio tugadi. Javoblarni tekshirib, Yakunlash tugmasini bosing.'});
+$('za-file').onchange=e=>{if(e.target.files[0]){audio.src=URL.createObjectURL(e.target.files[0]);audio.load();}};
+const norm=x=>String(x??'').normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g,' ');
+function variants(q){let a=D.alt[q];if(!Array.isArray(a))a=a?[a]:[];let k=D.key[q];return [...new Set([...a,...String(k??'').split('/')].map(norm).filter(Boolean))]}
+function correct(q,v){return !!norm(v)&&variants(q).includes(norm(v))}
+function grade(){let res={};for(let q=1;q<=40;q++)res[q]=correct(q,val(q));for(let group of D.pairs){let used=new Set();for(let q of group){let v=norm(val(q));res[q]=!!v&&group.some(n=>variants(n).includes(v))&&!used.has(v);if(res[q])used.add(v)}}return res}
+function band(n){return [[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[6,3.5],[4,3],[3,2.5],[2,2],[1,1],[0,0]].find(x=>n>=x[0])[1]}
+function tab(id){document.querySelectorAll('.za-result-pane').forEach(e=>e.hidden=e.id!==id);document.querySelectorAll('.za-result-tabs button').forEach(e=>e.classList.toggle('sel',e.dataset.target===id))}
+function finish(){if(finished)return;finished=true;clearInterval(timer);audio.pause();let res=grade(),correctCount=0,checked=0,blank=0,rows='',recon='';for(let q=1;q<=40;q++){let v=val(q),warning=D.warnings[q],ok=res[q],k=D.key[q];if(!v.trim())blank++;if(!warning){checked++;if(ok)correctCount++}let status=warning?'Tekshirish talab etiladi':ok?'To‘g‘ri':v.trim()?'Xato':'Javobsiz';let context=D.context[q]||`Question ${q}`,answer=D.options[q]?.[String(k).toUpperCase()]||'';let exp=warning|| (ok?'Javob manbadagi kalitga mos.':v.trim()?'Javob manbadagi kalitga mos kelmadi.':'Savol javobsiz qoldirilgan.');let evidence=D.evidence[q];if(!warning){if(answer)exp+=' Kalitdagi variant: '+answer+'.';else exp+=' Manbadagi kutilgan javob: '+k+'.';if(!evidence)exp+=' Asl audio dalili bu faylda tasdiqlanmagan; qayta tinglab tekshiring.'}rows+=`<div class="za-detail ${warning?'warn':ok?'good':'bad'}"><b>${q}. ${esc(status)}</b><p>${esc(context)}</p><p>Sizning javobingiz: <b>${esc(v||'—')}</b> · Kalit: <b>${esc(k)}</b></p><p>${esc(exp)}</p>${evidence?`<p class="za-muted">Audioscriptdan parcha: ${esc(evidence)}</p>`:''}</div>`;if(!warning)recon+=`${q}. ${context}\nAnswer: ${k}${answer?' — '+answer:''}\n\n`;}
+$('za-test').hidden=true;$('za-results').hidden=false;$('za-result-name').textContent=user;$('za-score').textContent=correctCount+' / '+checked;$('za-band').textContent=checked===40?'Taxminiy IELTS Listening band: '+band(correctCount):'Ayrim savollar manbadagi muammo tufayli hisoblanmadi; band berilmadi.';$('za-stats').textContent=`${correctCount} to‘g‘ri · ${checked-correctCount} noto‘g‘ri yoki javobsiz · ${blank} jami javobsiz · ${40-checked} tekshirilmagan`; $('za-review-list').innerHTML=rows;$('za-replay').src=audio.src;$('za-script-text').textContent=D.transcript||recon;$('za-script-note').textContent=D.transcript?'Manbada berilgan audioscript. Audio bilan so‘zma-so‘z mosligi mustaqil transkripsiya orqali tekshirilmagan.':'Asl audioscript manbada yo‘q yoki mos kelmaydi. Quyidagi inglizcha o‘quv konspekti savollar va javob kalitidan tuzilgan; bu original audio transkripti emas.';$('za-vocab-count').textContent=D.vocab.length+' ta matnga mos lug‘at birligi. CEFR darajalari rasmiy tasdiqlanmagan.';vocab('');tab('za-review');window.scrollTo(0,0)}
+function vocab(s){let hide=$('za-hide').checked;$('za-vocab-body').innerHTML=D.vocab.filter(x=>x.join(' ').toLowerCase().includes(s.toLowerCase())).map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x[0])}</b></td><td>${hide?'<details><summary>Tarjimani ko‘rish</summary>'+esc(x[1])+'</details>':esc(x[1])}</td></tr>`).join('')}
+$('za-vocab-search').oninput=e=>vocab(e.target.value);$('za-hide').onchange=()=>vocab($('za-vocab-search').value);$('za-finish').onclick=finish;document.querySelectorAll('.za-result-tabs button').forEach(e=>e.onclick=()=>tab(e.dataset.target));$('za-retry').onclick=()=>location.reload();nav();
+</script><script src="/pack.js" data-at=".za-head" data-back="/#ielts/listening" data-key="il-6" data-read="#za-results:not([hidden]) #za-score"></script>
+</body></html>

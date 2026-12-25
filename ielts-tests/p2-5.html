@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+
+<!-- saved from url=(0067)file:///C:/Users/user/Downloads/Telegram%20Desktop/passage%202.html -->
+<html lang="en"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Libraries</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:Arial,sans-serif;font-size:14px;color:#222;background:#fff;overflow:hidden}
+body{display:flex;flex-direction:column}
+
+/* ID Screen */
+#idScreen{position:fixed;inset:0;background:#f0f0ec;display:flex;align-items:center;justify-content:center;z-index:9000}
+.id-card{background:#fff;border-radius:6px;padding:40px 44px;box-shadow:0 8px 40px rgba(0,0,0,.18);width:380px;text-align:center}
+.logo-big{background:#c8102e;color:#fff;font-weight:900;font-size:28px;padding:6px 14px;letter-spacing:3px;display:inline-block;margin-bottom:22px}
+.id-card h2{font-size:17px;font-weight:700;margin-bottom:6px}
+.id-card p{font-size:13px;color:#666;margin-bottom:22px}
+.id-card input{width:100%;border:1.5px solid #ccc;border-radius:3px;padding:10px 14px;font-size:15px;outline:none;margin-bottom:6px;text-align:center;letter-spacing:1px}
+.id-card input:focus{border-color:#c8102e}
+.id-err{color:#c8102e;font-size:12px;min-height:16px;margin-bottom:10px}
+.id-card button{width:100%;background:#c8102e;color:#fff;border:none;padding:12px;font-size:15px;font-weight:700;cursor:pointer;border-radius:3px}
+.id-card button:hover{background:#a80e26}
+
+/* Topbar */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:50px;border-bottom:2px solid #ddd;background:#fff;flex-shrink:0}
+.topbar-left{display:flex;align-items:center}
+.topbar-logo{background:#c8102e;color:#fff;font-weight:900;font-size:19px;padding:4px 9px;letter-spacing:2px}
+.tid{font-size:13px;color:#444;margin-left:12px;font-weight:600}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.timer{display:flex;align-items:center;gap:7px;border:1px solid #ccc;border-radius:3px;padding:5px 14px;font-size:15px;font-weight:700;color:#222;background:#f7f7f7}
+.timer svg{width:17px;height:17px}
+.timer.warn{color:#c8102e;border-color:#c8102e;background:#fff4f4;animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.submit-btn{background:#c8102e;color:#fff;border:none;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;border-radius:2px}
+.submit-btn:hover{background:#a80e26}
+
+/* Promo banner */
+.promo-banner{
+width:100%;
+background:#1d3557;
+border-bottom:1px solid #17304d;
+flex-shrink:0;
+}
+.promo-banner a{
+display:block;
+width:100%;
+line-height:0;
+cursor:pointer;
+}
+.promo-banner img{
+display:block;
+width:100%;
+max-width:100%;
+height:auto;
+}
+
+/* Header */
+.part-hdr{background:#f5f5f5;padding:10px 18px;border-bottom:1px solid #ccc;flex-shrink:0}
+.part-hdr strong{display:block;font-size:14px}
+.part-hdr span{font-size:13px;color:#555}
+
+/* Split Layout */
+.split{display:flex;flex:1;overflow:hidden}
+.left{width:52%;min-width:280px;overflow-y:auto;padding:26px 32px;line-height:1.78;font-size:14px;flex-shrink:0}
+.left h2{font-size:18px;font-weight:700;margin-bottom:14px;line-height:1.4;text-align:center}
+.left p{margin-bottom:12px;text-align:justify}
+.para-letter{font-size:20px;font-weight:700;margin-right:6px}
+.footnote{font-size:12px;color:#666;font-style:italic;margin-top:8px}
+
+/* highlights & notes */
+.hl-yellow{background:#fff176;border-radius:2px}
+.hl-note{background:#b3e5fc;border-radius:2px;position:relative}
+.hl-note::after{content:attr(data-note);display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:#333;color:#fff;font-size:12px;line-height:1.45;padding:6px 10px;border-radius:4px;white-space:pre-wrap;max-width:240px;z-index:600;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.hl-note:hover::after{display:block}
+
+/* Resizer */
+.handle{width:9px;flex-shrink:0;background:#e0e0e0;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;display:flex;align-items:center;justify-content:center}
+.handle::after{content:'⋮';font-size:18px;color:#bbb;pointer-events:none}
+.handle:hover,.handle.active{background:#c8102e}
+.handle:hover::after,.handle.active::after{color:#fff}
+
+/* Right Pane */
+.right{flex:1;min-width:300px;overflow-y:auto;padding:22px 26px}
+.right h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.instr{font-size:13px;color:#333;line-height:1.55;margin-bottom:18px;padding:10px 14px;background:#fafaf8;border-left:3px solid #c8102e}
+.qblock{margin-bottom:18px;scroll-margin-top:20px}
+
+/* Questions 14-20 heading bank */
+.heading-bank{border:1px solid #c9c9c9;background:#f8f8f8;padding:12px;border-radius:4px;margin-bottom:20px}
+.heading-bank-title{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.heading-bank-title b{font-size:14px}
+.heading-bank-title span{color:#666;font-size:12px;line-height:1.4}
+.heading-card{display:grid;grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:45px;padding:8px 10px;margin:7px 0;border:1px solid #aaa;border-radius:3px;background:#fff;cursor:grab;user-select:none;transition:transform .12s,border-color .12s,box-shadow .12s,opacity .12s}
+.heading-card:hover{border-color:#555;box-shadow:0 2px 8px rgba(0,0,0,.08);transform:translateY(-1px)}
+.heading-card.dragging{opacity:.45;transform:scale(.99)}
+.heading-card.used{background:#f0f3f6;border-color:#9aa6b2}
+.heading-card.used::after{content:'Used';font-size:10px;font-weight:800;color:#fff;background:#626f7b;border-radius:999px;padding:3px 7px}
+.heading-card.used em{display:none}
+.heading-card b{font-size:14px;color:#111;text-transform:lowercase}
+.heading-card span{font-size:13px;line-height:1.35}
+.heading-card em{font-size:10px;font-style:normal;font-weight:700;color:#777;text-transform:uppercase;letter-spacing:.5px}
+.heading-help{margin-top:9px;color:#666;font-size:11px;line-height:1.45}
+
+/* heading drop zones inside passage */
+.paragraph-block{margin:0 0 18px;scroll-margin-top:18px}
+.paragraph-block>p{margin-bottom:0}
+.heading-drop{
+min-height:54px;display:flex;align-items:stretch;gap:0;margin:0 0 10px;
+border:2px dashed #a9a9a9;background:#fafafa;border-radius:4px;
+transition:border-color .16s,background .16s,box-shadow .16s;overflow:hidden
+}
+.heading-drop.drag-over{border-color:#c8102e;background:#fff5f6;box-shadow:0 0 0 3px rgba(200,16,46,.10)}
+.heading-drop.answered{border-style:solid;border-color:#777;background:#fff}
+.heading-drop.flash-target{animation:targetFlash .8s ease}
+@keyframes targetFlash{0%,100%{box-shadow:none}45%{box-shadow:0 0 0 5px rgba(200,16,46,.18)}}
+.drop-qnum{
+width:46px;flex:0 0 46px;display:flex;align-items:center;justify-content:center;
+background:#eef3f9;border-right:1px solid #b9c2cc;font-size:15px;font-weight:800;color:#111
+}
+.drop-answer{flex:1;min-width:0;display:flex;align-items:center;gap:8px;padding:9px 11px;line-height:1.35}
+.drop-placeholder{color:#777;font-size:13px;font-style:italic}
+.drop-heading-code{min-width:34px;font-size:15px;font-weight:900;color:#c8102e;text-transform:lowercase}
+.drop-heading-text{flex:1;font-size:13px;font-weight:600;color:#222}
+.drop-clear{width:27px;height:27px;flex:0 0 27px;border:1px solid #bbb;background:#fff;border-radius:50%;cursor:pointer;color:#666;font-size:16px;line-height:1}
+.drop-clear:hover{border-color:#c8102e;color:#c8102e;background:#fff5f6}
+
+/* Select rows */
+.match-row{display:grid;grid-template-columns:48px minmax(0,1fr) 110px;align-items:center;border:1px solid #c7c7c7;border-radius:4px;overflow:hidden;margin-bottom:9px;background:#fff}
+.match-row .qnum{height:50px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-right:1px solid #b9c2cc;font-weight:800}
+.match-row .person{padding:0 12px;font-weight:700}
+.q-select{font-size:14px;border:1.5px solid #ccc;border-radius:3px;padding:6px 8px;outline:none;cursor:pointer;background:#fff;justify-self:center}
+.q-select:focus{border-color:#c8102e}
+
+.idea-box{border:1px solid #c7c7c7;background:#fafafa;padding:14px 16px;border-radius:3px;margin-bottom:14px}
+.idea-line{display:grid;grid-template-columns:28px minmax(0,1fr);gap:0;margin:8px 0;font-size:14px;line-height:1.35}
+.idea-line b{color:#111}
+/* Multiple choice: click the option itself (no dropdown) */
+.mcq-head{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;border:1px solid #c7c7c7;border-radius:4px;overflow:hidden;margin-bottom:9px;background:#fff}
+.mcq-head .qnum{height:50px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-right:1px solid #b9c2cc;font-weight:800}
+.mcq-head .person{padding:0 12px;font-weight:700}
+.idea-line.mcq-option{grid-template-columns:38px minmax(0,1fr);align-items:center;margin:7px 0;padding:9px 11px;border:1px solid #c7c7c7;border-radius:3px;background:#fff;cursor:pointer;transition:border-color .12s,background .12s,box-shadow .12s}
+.idea-line.mcq-option:hover{border-color:#888;background:#f7f7f7}
+.idea-line.mcq-option b{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border:1.5px solid #999;border-radius:2px;background:#fff}
+.idea-line.mcq-option.selected{border-color:#c8102e;background:#fff4f4;box-shadow:0 0 0 1px rgba(200,16,46,.08)}
+.idea-line.mcq-option.selected b{border-color:#c8102e;color:#c8102e}
+
+/* Summary */
+.summary-box{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:2}
+.summary-box h4{font-size:15px;font-weight:800;text-align:center;margin-bottom:12px}
+.word-input{width:140px;border:1.5px solid #ccc;border-radius:3px;padding:4px 8px;outline:none;font-size:14px;text-align:center;background:#fff;margin:0 3px}
+.word-input:focus{border-color:#c8102e}
+.inline-qnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid #888;border-radius:2px;font-size:12px;font-weight:700;vertical-align:middle;margin:0 4px}
+
+/* Bottom Nav */
+.bot{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-top:1px solid #ccc;background:#fff;flex-shrink:0}
+.bot-left{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.plabel{font-size:13px;font-weight:700;color:#333;margin-right:6px}
+.dot{width:28px;height:28px;border:1.5px solid #aaa;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;cursor:pointer;border-radius:2px;color:#555;background:#fff;transition:all .15s}
+.dot:hover{background:#f0f0f0;border-color:#888}
+.dot.ans{background:#555;color:#fff;border-color:#555}
+.dot.cur{border:2.5px solid #c8102e !important;color:#c8102e !important;background:#fff !important}
+.navbtns{display:flex;gap:8px}
+.nav{width:44px;height:38px;background:#555;color:#fff;border:none;font-size:20px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.nav:hover{background:#333}
+.nav:disabled{background:#ccc;cursor:not-allowed}
+
+/* Context Menu */
+.ctx-menu{position:fixed;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:8999;min-width:140px;overflow:hidden;display:none}
+.ctx-menu.show{display:block}
+.ctx-item{padding:10px 16px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:9px;user-select:none;transition:background .12s}
+.ctx-item:hover{background:#f5f5f5}
+.ctx-sep{height:1px;background:#eee}
+
+/* Note Dialog */
+.note-dialog{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9500;display:none;align-items:center;justify-content:center}
+.note-dialog.show{display:flex}
+.note-box{background:#fff;border-radius:4px;padding:22px 24px;width:340px;box-shadow:0 8px 32px rgba(0,0,0,.22)}
+.note-box h4{font-size:14px;font-weight:700;margin-bottom:10px}
+.note-box textarea{width:100%;height:90px;border:1px solid #ccc;border-radius:3px;padding:8px;font-size:13px;font-family:Arial,sans-serif;resize:none;outline:none}
+.note-box textarea:focus{border-color:#c8102e}
+.note-btns{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.note-btns button{padding:7px 18px;border:none;border-radius:2px;font-size:13px;cursor:pointer;font-weight:600}
+.note-save{background:#c8102e;color:#fff}.note-save:hover{background:#a80e26}
+.note-cancel{background:#eee;color:#333}.note-cancel:hover{background:#ddd}
+
+/* Review */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:7000;align-items:center;justify-content:center}
+.overlay.on{display:flex}
+.revbox{background:#fff;border-radius:4px;padding:28px 32px;max-width:680px;width:93%;max-height:86vh;overflow-y:auto}
+.revbox h2{font-size:18px;font-weight:700;color:#c8102e;margin-bottom:18px}
+.scorecard{background:#f9f9f6;border:1px solid #ccc;padding:16px 20px;border-radius:3px;margin-bottom:20px}
+.band{font-size:44px;font-weight:900;color:#c8102e}
+.ritem{margin-bottom:12px;padding:10px 14px;border:1px solid #e0e0e0;border-radius:3px;font-size:13px}
+.ritem .rlabel{font-size:11px;font-weight:700;text-transform:uppercase;color:#999;margin-bottom:4px}
+.ok-lbl{color:#28a745;font-weight:700}
+.bad-lbl{color:#c8102e;font-weight:700}
+.close-btn{background:#c8102e;color:#fff;border:none;padding:10px 28px;font-size:14px;cursor:pointer;border-radius:2px;margin-top:16px;font-weight:700}
+.close-btn:hover{background:#a80e26}
+
+@media(max-width:760px){
+.heading-card{grid-template-columns:34px minmax(0,1fr)}
+.heading-card em,.heading-card.used::after{display:none}
+.drop-qnum{width:40px;flex-basis:40px}
+.match-row{grid-template-columns:42px minmax(0,1fr) 92px}
+.promo-banner img{width:100%;height:auto}
+}
+
+/* Review explanations */
+.explain-box{margin-top:9px;padding:10px 12px;background:#f7f9fb;border-left:3px solid #1d3557;border-radius:2px;line-height:1.55;color:#333}
+.explain-box b{color:#1d3557}
+.evidence{margin-top:6px;color:#555;font-style:italic}
+.tf-options{padding:10px 12px;margin-bottom:15px}
+.tf-options .mcq-option{margin:6px 0}
+.completion-card{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;border:1px solid #c7c7c7;border-radius:4px;overflow:hidden;margin-bottom:13px;background:#fff}
+.completion-card .qnum{height:64px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-right:1px solid #b9c2cc;font-weight:800}
+.completion-card .completion-text{padding:10px 12px;line-height:1.55}
+.completion-card .word-input{width:180px;max-width:90%;margin-top:7px;text-align:left}
+@media(max-width:760px){.completion-card{grid-template-columns:42px minmax(0,1fr)}.completion-card .word-input{width:150px}}
+</style>
+<style>
+/* ZA — post-test learning studio */
+#zaExplanationBtn{border:1px solid #c7d8e7;border-radius:7px;padding:9px 13px;background:#eaf2f7;color:#183b59;font-weight:750;cursor:pointer;font-size:13px;white-space:nowrap}#zaExplanationBtn:disabled{opacity:.52;cursor:not-allowed}#zaExplanationBtn:not(:disabled){background:#087d76;color:white;border-color:#087d76}.revbox{width:min(1220px,98vw)!important;max-width:none!important;max-height:94vh!important;overscroll-behavior:contain}.za-review{font-family:system-ui,-apple-system,Arial,sans-serif;color:#152a3d;line-height:1.55;font-size:14px;text-align:left}.za-review *{box-sizing:border-box}.za-review [hidden]{display:none!important}.za-review .za-intro{background:linear-gradient(125deg,#142e4a,#246b73);padding:18px 20px;color:white;border-radius:12px;margin:14px 0}.za-intro small{font-size:11px;letter-spacing:.1em;font-weight:800;color:#c1f2dc}.za-intro h3{margin:6px 0;font-size:22px;color:white}.za-intro p{margin:0;color:#e0eef2}.za-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;position:sticky;top:0;z-index:2;background:#fff}.za-tab,.za-control{border:1px solid #ccdce2;padding:9px 13px;border-radius:7px;background:#fff;color:#1b3f55;font-weight:700;cursor:pointer}.za-tab[aria-selected=true]{background:#087d76;color:white;border-color:#087d76}.za-tools{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 15px;align-items:center}.za-tools input{border:1px solid #cbd9e2;border-radius:7px;padding:10px;min-width:170px;flex:1;font-size:14px}.za-card{border:1px solid #d9e4e9;border-radius:12px;padding:17px;margin:12px 0;background:#fff}.za-card h4{font-size:17px;line-height:1.4;margin:0 0 8px;color:#102c43}.za-answer{display:inline-block;background:#e2f5ed;color:#08604b;padding:5px 10px;border-radius:6px;font-weight:750;margin-bottom:12px}.za-type{font-size:11px;letter-spacing:.04em;font-weight:750;color:#435f79;margin-left:8px}.za-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 12px}.za-pair>div{border-radius:8px;padding:13px;background:#edf2ff;border:1px solid #d8e2f6}.za-pair>div+div{background:#e8f6f2;border-color:#c7e7da}.za-label{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.065em;color:#4a6578;margin-bottom:6px}.za-pair strong{display:block;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.za-evidence{border-left:4px solid #158d83;background:#f1f7f7;padding:11px 14px;border-radius:4px;margin:12px 0;line-height:1.65}.za-review mark{background:#ffde7d;color:#253342;font-weight:750;padding:1px 2px;border-radius:3px}.za-method{margin-top:12px;padding:10px 12px;background:#f7f9fc;border-radius:7px}.za-card details{margin-top:10px}.za-card summary{color:#08786c;font-weight:700;cursor:pointer}.za-full{white-space:normal;background:#f7f9fc;padding:10px;margin-top:8px;border-radius:6px}.za-vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.za-word{border:1px solid #dbe6ed;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:55px}.za-word strong{font-size:15px;overflow-wrap:anywhere}.za-no{font-size:11px;font-weight:700;color:#617e8e;margin-right:8px}.za-uz{grid-column:1/-1;background:#eaf6f0;color:#12634d;font-weight:650;padding:8px;border-radius:6px}.za-translate{border:1px solid #bcd6d0;color:#08756b;background:#fff;padding:6px 10px;border-radius:6px;font-weight:bold;cursor:pointer}.za-warning{background:#fff3dc;color:#78511c;padding:9px 12px;border-radius:6px;margin:12px 0}.za-caption{color:#5d7280;font-size:12px}.za-test-title{font-size:12px;color:#425d75;font-weight:650}.za-finished #qPane .za-lock{pointer-events:none}@media(max-width:600px){.za-pair,.za-vgrid{grid-template-columns:1fr}.za-card{padding:12px}.revbox{padding:10px!important}.topbar-right{gap:4px!important}#zaExplanationBtn{font-size:11px;padding:6px}.submit-btn{padding:6px 9px!important;font-size:11px!important}.za-intro h3{font-size:18px}}
+</style><style>
+/* Academy header */
+.topbar{height:auto;min-height:56px;gap:8px;padding:8px 18px;flex-wrap:wrap}
+.za-academy-brand{display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.2;text-align:left;color:#172b4d}
+.za-academy-brand strong{font-size:16px;font-weight:800;letter-spacing:-.15px}
+.za-academy-brand a{color:#087a78;font-size:13px;font-weight:700;text-decoration:none;width:fit-content}
+.za-academy-brand a:hover{text-decoration:underline}
+.za-academy-brand a:focus-visible{outline:2px solid #087a78;outline-offset:3px}
+@media(max-width:600px){.topbar{padding:8px 10px;align-items:flex-start}.za-academy-brand strong{font-size:14px}.topbar-right{gap:6px;flex-wrap:wrap}.topbar-right button{padding:7px 9px;font-size:12px}}
+</style></head>
+<body>
+
+
+<div class="topbar">
+<div class="topbar-left za-academy-brand"><strong>English Academy | Zuxriddin</strong><a href="https://t.me/englishzuxriddin" rel="noopener noreferrer" target="_blank">🔗 @englishzuxriddin</a></div>
+<div class="topbar-right">
+<div class="timer" id="timerBox">
+<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+<span id="timerTxt">20:00</span>
+</div>
+<button class="submit-btn" onclick="openReview()">Submit Test</button>
+</div>
+</div>
+<div class="part-hdr">
+<strong>Reading Passage 2</strong>
+<span>You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 2 below.</span>
+</div>
+<div class="split" id="splitWrap">
+<div class="left" id="passagePane">
+<h2>Libraries</h2>
+<p>Libraries have been in existence for thousands of years, but what is their role in today's world of mass media and the internet?</p>
+<p>Libraries are collections of materials containing information, ideas, and works of imagination that are organized for public use and staffed by people trained to provide a service. They take many physical forms ranging from large purpose-built buildings to rooms in parent institutions and small temporary structures. They are a vital resource in an age in which people and communities desperately need to consider alternative points of view and information in order to challenge the mass media and make up their own minds.</p>
+<p>Despite a popular misconception, libraries have never confined themselves to the collection of books. Traditionally, they have acquired a range of print-based materials, including newspapers, maps, pamphlets, illustrations, and many other items. Indeed, libraries pre-dated the invention of the book. For example, the original library in Alexandria, the capital of ancient Egypt, collected papyrus scrolls, and mediaeval monasteries collected manuscripts. It was therefore widely regarded as a logical step for libraries to collect every new medium that contained information as it emerged. All forms of sound and visual recording (for example, gramophone records, cassettes, videos, CDs, and DVDs) joined the collections in many libraries as they became available. Digital formats were also quickly added to collections and there are now countless libraries around the world which have fully integrated electronic resources such as e-books, audiobooks, online databases, and digitised archives.</p>
+<p>However, the role of libraries has expanded beyond mere collection. Modern libraries also function as community hubs, offering public internet access, literacy programmes, and spaces for civic engagement. In many regions, libraries provide essential services such as assistance with job applications, legal guidance, and support for small businesses. Furthermore, librarians have adapted to the digital age by developing skills in data management, digital literacy training, and fact-checking — all of which help users navigate an increasingly complex information landscape.</p>
+<p>Nevertheless, libraries face significant challenges. Budget cuts in many countries have reduced opening hours and staff numbers. Some critics argue that physical libraries are obsolete, given that so much information is now available online. Yet proponents maintain that libraries offer something the internet cannot: curated, trustworthy information and equitable access regardless of income or social status.</p>
+<p>In conclusion, while the format of materials has evolved, the core mission of libraries — to provide free and open access to knowledge — remains as relevant today as it was in ancient Alexandria.</p>
+</div>
+<div class="handle" id="dragHandle"></div>
+<div class="right" id="qPane">
+<h3>Questions 1–5</h3>
+<p class="instr">Do the following statements agree with the information given in Reading Passage 2?<br/><br/>Choose <b>TRUE</b>, <b>FALSE</b>, or <b>NOT GIVEN</b>.</p>
+<div class="qblock" id="qb-1">
+<div class="mcq-head"><div class="qnum">1</div><div class="person">Libraries have only existed since the invention of the printing press.</div></div>
+<div class="idea-box tf-options">
+<div class="idea-line mcq-option" onclick="pickMCQ('q1','TRUE',this)"><b>T</b><span>TRUE</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q1','FALSE',this)"><b>F</b><span>FALSE</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q1','NOT GIVEN',this)"><b>N</b><span>NOT GIVEN</span></div>
+</div></div>
+<div class="qblock" id="qb-2">
+<div class="mcq-head"><div class="qnum">2</div><div class="person">The library in Alexandria collected papyrus scrolls rather than books.</div></div>
+<div class="idea-box tf-options">
+<div class="idea-line mcq-option" onclick="pickMCQ('q2','TRUE',this)"><b>T</b><span>TRUE</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q2','FALSE',this)"><b>F</b><span>FALSE</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q2','NOT GIVEN',this)"><b>N</b><span>NOT GIVEN</span></div>
+</div></div>
+<div class="qblock" id="qb-3">
+<div class="mcq-head"><div class="qnum">3</div><div class="person">Modern librarians are trained to help users evaluate online information.</div></div>
+<div class="idea-box tf-options">
+<div class="idea-line mcq-option" onclick="pickMCQ('q3','TRUE',this)"><b>T</b><span>TRUE</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q3','FALSE',this)"><b>F</b><span>FALSE</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q3','NOT GIVEN',this)"><b>N</b><span>NOT GIVEN</span></div>
+</div></div>
+<div class="qblock" id="qb-4">
+<div class="mcq-head"><div class="qnum">4</div><div class="person">All countries have increased their spending on public libraries.</div></div>
+<div class="idea-box tf-options">
+<div class="idea-line mcq-option" onclick="pickMCQ('q4','TRUE',this)"><b>T</b><span>TRUE</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q4','FALSE',this)"><b>F</b><span>FALSE</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q4','NOT GIVEN',this)"><b>N</b><span>NOT GIVEN</span></div>
+</div></div>
+<div class="qblock" id="qb-5">
+<div class="mcq-head"><div class="qnum">5</div><div class="person">Libraries have never collected sound recordings such as cassettes or CDs.</div></div>
+<div class="idea-box tf-options">
+<div class="idea-line mcq-option" onclick="pickMCQ('q5','TRUE',this)"><b>T</b><span>TRUE</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q5','FALSE',this)"><b>F</b><span>FALSE</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q5','NOT GIVEN',this)"><b>N</b><span>NOT GIVEN</span></div>
+</div></div>
+<h3 style="margin-top:8px;">Questions 6–9</h3>
+<p class="instr">Complete the sentences below.<br/><br/>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.</p>
+<div class="completion-card qblock" id="qb-6"><div class="qnum">6</div><div class="completion-text">Libraries are described as a vital resource for people to challenge the …<br/><input aria-label="Question 6 answer" autocomplete="off" class="word-input" oninput="pickWord('q6',this.value)" type="text"/></div></div>
+<div class="completion-card qblock" id="qb-7"><div class="qnum">7</div><div class="completion-text">In mediaeval times, monasteries collected … instead of printed books.<br/><input aria-label="Question 7 answer" autocomplete="off" class="word-input" oninput="pickWord('q7',this.value)" type="text"/></div></div>
+<div class="completion-card qblock" id="qb-8"><div class="qnum">8</div><div class="completion-text">Besides information storage, modern libraries function as …<br/><input aria-label="Question 8 answer" autocomplete="off" class="word-input" oninput="pickWord('q8',this.value)" type="text"/></div></div>
+<div class="completion-card qblock" id="qb-9"><div class="qnum">9</div><div class="completion-text">Unlike the internet, libraries provide … access regardless of a person's financial situation.<br/><input aria-label="Question 9 answer" autocomplete="off" class="word-input" oninput="pickWord('q9',this.value)" type="text"/></div></div>
+<h3 style="margin-top:22px;">Questions 10–13</h3>
+<p class="instr">Choose the correct letter, <b>A, B, C, or D</b>.</p>
+<div class="qblock" id="qb-10">
+<div class="mcq-head"><div class="qnum">10</div><div class="person">According to the passage, libraries have traditionally collected:</div></div>
+<div class="idea-box">
+<div class="idea-line mcq-option" onclick="pickMCQ('q10','A',this)"><b>A</b><span>only books and manuscripts</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q10','B',this)"><b>B</b><span>a wide variety of print-based items</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q10','C',this)"><b>C</b><span>exclusively digital materials</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q10','D',this)"><b>D</b><span>only sound recordings</span></div>
+</div></div>
+<div class="qblock" id="qb-11">
+<div class="mcq-head"><div class="qnum">11</div><div class="person">What do critics of modern libraries argue?</div></div>
+<div class="idea-box">
+<div class="idea-line mcq-option" onclick="pickMCQ('q11','A',this)"><b>A</b><span>Libraries are too expensive to maintain.</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q11','B',this)"><b>B</b><span>Information is mostly available online, making libraries unnecessary.</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q11','C',this)"><b>C</b><span>Librarians lack proper training.</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q11','D',this)"><b>D</b><span>Libraries should focus only on e-books.</span></div>
+</div></div>
+<div class="qblock" id="qb-12">
+<div class="mcq-head"><div class="qnum">12</div><div class="person">Which of the following is mentioned as a service provided by modern libraries?</div></div>
+<div class="idea-box">
+<div class="idea-line mcq-option" onclick="pickMCQ('q12','A',this)"><b>A</b><span>Medical treatment</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q12','B',this)"><b>B</b><span>Housing assistance</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q12','C',this)"><b>C</b><span>Job application support</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q12','D',this)"><b>D</b><span>Free meals</span></div>
+</div></div>
+<div class="qblock" id="qb-13">
+<div class="mcq-head"><div class="qnum">13</div><div class="person">What is the author's conclusion about libraries today?</div></div>
+<div class="idea-box">
+<div class="idea-line mcq-option" onclick="pickMCQ('q13','A',this)"><b>A</b><span>They are no longer useful.</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q13','B',this)"><b>B</b><span>Their main purpose has completely changed.</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q13','C',this)"><b>C</b><span>Their fundamental mission remains the same despite changes in format.</span></div>
+<div class="idea-line mcq-option" onclick="pickMCQ('q13','D',this)"><b>D</b><span>They should only exist in large cities.</span></div>
+</div></div>
+</div>
+</div>
+<div class="bot">
+<div class="bot-left" id="dotsBar"></div>
+<div class="navbtns">
+<button class="nav" disabled="" id="btnPrev" onclick="navQ(-1)">←</button>
+<button class="nav" id="btnNext" onclick="navQ(1)">→</button>
+</div>
+</div>
+<div class="ctx-menu" id="ctxMenu">
+<div class="ctx-item" id="ctxHL" onclick="doHighlight()">🖊  Highlight</div>
+<div class="ctx-sep" id="ctxSep1"></div>
+<div class="ctx-item" id="ctxNote" onclick="openNoteDialog()">📝  Note</div>
+<div class="ctx-sep" id="ctxSep2" style="display:none"></div>
+<div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑  Clear</div>
+</div>
+<div class="note-dialog" id="noteDialog">
+<div class="note-box">
+<h4>📝 Add Note</h4>
+<textarea id="noteText" placeholder="Type your note here…"></textarea>
+<div class="note-btns">
+<button class="note-cancel" onclick="closeNote()">Cancel</button>
+<button class="note-save" onclick="saveNote()">Save Note</button>
+</div>
+</div>
+</div>
+<div class="overlay" id="overlay">
+<div class="revbox">
+<h2>📋 Test Results &amp; Explanations</h2>
+<div class="scorecard" id="scoreCard"></div>
+<div id="revItems"></div>
+<button class="close-btn" onclick="closeReview()">✕ Close</button>
+</div>
+</div>
+<script>
+const CORRECT = {
+  q1:'FALSE', q2:'TRUE', q3:'TRUE', q4:'FALSE', q5:'FALSE',
+  q6:'mass media', q7:'manuscripts', q8:'community hubs', q9:'equitable',
+  q10:'B', q11:'B', q12:'C', q13:'C'
+};
+
+const EXPLANATIONS = {
+  q1:'The statement says libraries began only after the printing press, but the passage says libraries have existed for thousands of years and even pre-dated the invention of the book. Therefore the statement contradicts the passage.',
+  q2:'The passage explicitly states that the original library in Alexandria collected papyrus scrolls. This directly supports the statement.',
+  q3:'The passage says librarians have developed skills in digital literacy training and fact-checking, helping users navigate a complex information landscape. These skills are used to evaluate and handle online information, so the statement agrees with the passage.',
+  q4:'The passage says budget cuts in many countries have reduced opening hours and staff numbers. This contradicts the claim that all countries have increased spending.',
+  q5:'The passage specifically says sound and visual recordings such as cassettes and CDs joined library collections. Therefore “never collected” is incorrect.',
+  q6:'The sentence in the passage says people need alternative points of view and information “in order to challenge the mass media”. The exact two-word answer is “mass media”.',
+  q7:'The passage states that mediaeval monasteries collected manuscripts. “Manuscripts” is therefore the exact word required from the passage.',
+  q8:'The passage says: “Modern libraries also function as community hubs”. Therefore the missing words are “community hubs”.',
+  q9:'The passage contrasts libraries with the internet and says libraries provide “equitable access regardless of income or social status”. The missing word is “equitable”.',
+  q10:'The passage says libraries traditionally acquired a range of print-based materials, including newspapers, maps, pamphlets and illustrations. This matches option B: a wide variety of print-based items.',
+  q11:'Critics argue that physical libraries are obsolete because so much information is now available online. This is exactly the idea expressed in option B.',
+  q12:'The passage lists assistance with job applications as one of the essential services provided by libraries. Therefore option C is correct.',
+  q13:'The conclusion says that although the format of materials has evolved, the core mission of libraries remains as relevant today as in ancient Alexandria. This matches option C.'
+};
+
+const EVIDENCE = {
+  q1:'“Libraries have been in existence for thousands of years” and “libraries pre-dated the invention of the book.”',
+  q2:'“the original library in Alexandria ... collected papyrus scrolls”',
+  q3:'“librarians have adapted to the digital age by developing skills in ... digital literacy training, and fact-checking”',
+  q4:'“Budget cuts in many countries have reduced opening hours and staff numbers.”',
+  q5:'“All forms of sound and visual recording ... cassettes ... CDs ... joined the collections”',
+  q6:'“... alternative points of view and information in order to challenge the mass media ...”',
+  q7:'“mediaeval monasteries collected manuscripts”',
+  q8:'“Modern libraries also function as community hubs”',
+  q9:'“equitable access regardless of income or social status”',
+  q10:'“Traditionally, they have acquired a range of print-based materials, including newspapers, maps, pamphlets, illustrations ...”',
+  q11:'“Some critics argue that physical libraries are obsolete, given that so much information is now available online.”',
+  q12:'“libraries provide essential services such as assistance with job applications”',
+  q13:'“while the format of materials has evolved, the core mission of libraries ... remains as relevant today as it was in ancient Alexandria.”'
+};
+
+const QLABELS_MAP = {
+  q1:'Libraries have only existed since the invention of the printing press.',
+  q2:'The library in Alexandria collected papyrus scrolls rather than books.',
+  q3:'Modern librarians are trained to help users evaluate online information.',
+  q4:'All countries have increased their spending on public libraries.',
+  q5:'Libraries have never collected sound recordings such as cassettes or CDs.',
+  q6:'Libraries are described as a vital resource for people to challenge the ...',
+  q7:'In mediaeval times, monasteries collected ... instead of printed books.',
+  q8:'Besides information storage, modern libraries function as ...',
+  q9:"Unlike the internet, libraries provide ... access regardless of a person's financial situation.",
+  q10:'According to the passage, libraries have traditionally collected:',
+  q11:'What do critics of modern libraries argue?',
+  q12:'Which service is mentioned as being provided by modern libraries?',
+  q13:"What is the author's conclusion about libraries today?"
+};
+
+const Q_IDS = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10','q11','q12','q13'];
+const Q_LABELS = ['1','2','3','4','5','6','7','8','9','10','11','12','13'];
+const answers = {};
+let currentQ = 0;
+
+function normalizeAnswer(v){
+  return String(v || '').trim().toLowerCase().replace(/\s+/g,' ');
+}
+function escapeHTML(v){
+  return String(v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function renderDots(){
+  let d = '<span class="plabel">Passage</span>';
+  Q_IDS.forEach((id,i)=>{
+    const filled = normalizeAnswer(answers[id]) !== '';
+    const cur = i === currentQ ? 'cur' : '';
+    d += `<div class="dot ${filled ? 'ans' : ''} ${cur}" onclick="jumpToQ(${i})">${Q_LABELS[i]}</div>`;
+  });
+  document.getElementById('dotsBar').innerHTML = d;
+  document.getElementById('btnPrev').disabled = currentQ === 0;
+  document.getElementById('btnNext').disabled = currentQ === Q_IDS.length - 1;
+}
+function jumpToQ(i){
+  currentQ = Math.max(0, Math.min(Q_IDS.length - 1, i));
+  const el = document.getElementById('qb-' + Q_LABELS[currentQ]);
+  if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+  renderDots();
+}
+function navQ(dir){ jumpToQ(currentQ + dir); }
+function setAnswer(id,val,advance=false){
+  answers[id] = val;
+  const i = Q_IDS.indexOf(id);
+  if(advance && i >= 0 && i < Q_IDS.length - 1) currentQ = i + 1;
+  else if(i >= 0) currentQ = i;
+  renderDots();
+}
+function pickMCQ(id,val,el){
+  const block = el.closest('.qblock');
+  if(block) block.querySelectorAll('.mcq-option').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected');
+  setAnswer(id,val,true);
+}
+function pickWord(id,val){ setAnswer(id,val,false); }
+
+/* Drag Handle */
+(function(){
+const handle = document.getElementById('dragHandle');
+let dragging=false, startX=0, startW=0;
+handle.addEventListener('mousedown',e=>{
+  dragging=true; startX=e.clientX; startW=document.getElementById('passagePane').offsetWidth;
+  handle.classList.add('active'); document.body.style.cursor='col-resize'; document.body.style.userSelect='none'; e.preventDefault();
+});
+document.addEventListener('mousemove',e=>{
+  if(!dragging) return;
+  const total = document.getElementById('splitWrap').offsetWidth - handle.offsetWidth;
+  let w = Math.max(240, Math.min(total - 280, startW + (e.clientX - startX)));
+  const p = document.getElementById('passagePane'); p.style.width = w + 'px'; p.style.minWidth = w + 'px';
+});
+document.addEventListener('mouseup',()=>{
+  if(!dragging) return; dragging=false; handle.classList.remove('active'); document.body.style.cursor=''; document.body.style.userSelect='';
+});
+})();
+
+/* Highlight & Notes */
+const ctxMenu = document.getElementById('ctxMenu');
+let savedRange = null, clickedHL = null;
+function onMU(e){
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+  const sel = window.getSelection(), txt = sel ? sel.toString().trim() : '', hlT = e.target.closest('.hl-yellow,.hl-note');
+  if(txt.length > 0){
+    savedRange = sel.getRangeAt(0).cloneRange(); clickedHL = null;
+    S('ctxHL',''); S('ctxSep1',''); S('ctxNote',''); H('ctxSep2'); H('ctxClear'); showMenu(e); e.stopPropagation();
+  } else if(hlT){
+    clickedHL = hlT; savedRange = null; H('ctxHL'); H('ctxSep1'); H('ctxNote'); S('ctxSep2',''); S('ctxClear',''); showMenu(e); e.stopPropagation();
+  }
+}
+document.getElementById('passagePane').addEventListener('mouseup',onMU);
+document.getElementById('qPane').addEventListener('mouseup',onMU);
+document.addEventListener('mousedown',e=>{ if(!ctxMenu.contains(e.target)) ctxMenu.classList.remove('show'); });
+function S(id,d=''){ document.getElementById(id).style.display=d; }
+function H(id){ document.getElementById(id).style.display='none'; }
+function showMenu(e){ ctxMenu.style.left=e.pageX+'px'; ctxMenu.style.top=e.pageY+'px'; ctxMenu.classList.add('show'); }
+function wrapRange(cls,note){
+  if(!savedRange) return;
+  try{ const sp=document.createElement('span'); sp.className=cls; if(note) sp.setAttribute('data-note',note); savedRange.surroundContents(sp); }
+  catch(err){ const f=savedRange.extractContents(); const sp=document.createElement('span'); sp.className=cls; if(note) sp.setAttribute('data-note',note); sp.appendChild(f); savedRange.insertNode(sp); }
+  window.getSelection().removeAllRanges(); savedRange=null;
+}
+function doHighlight(){ ctxMenu.classList.remove('show'); wrapRange('hl-yellow',null); }
+function openNoteDialog(){ ctxMenu.classList.remove('show'); document.getElementById('noteText').value=''; document.getElementById('noteDialog').classList.add('show'); }
+function closeNote(){ document.getElementById('noteDialog').classList.remove('show'); savedRange=null; }
+function saveNote(){ const v=document.getElementById('noteText').value.trim(); if(!v || !savedRange){ closeNote(); return; } wrapRange('hl-note',v); closeNote(); }
+function doClear(){ ctxMenu.classList.remove('show'); if(!clickedHL) return; const p=clickedHL.parentNode; while(clickedHL.firstChild) p.insertBefore(clickedHL.firstChild,clickedHL); p.removeChild(clickedHL); clickedHL=null; }
+
+/* Timer & Start */
+function startTest(){startTimer();}
+let secs = 20 * 60, timerStarted = false, timerInterval = null;
+function startTimer(){
+  if(timerStarted) return; timerStarted = true;
+  const tTxt=document.getElementById('timerTxt'), tBox=document.getElementById('timerBox');
+  timerInterval=setInterval(()=>{
+    secs--;
+    if(secs <= 0){ secs=0; tTxt.textContent='00:00'; tBox.classList.add('warn'); clearInterval(timerInterval); openReview(); return; }
+    tTxt.textContent=String(Math.floor(secs/60)).padStart(2,'0') + ':' + String(secs%60).padStart(2,'0');
+    if(secs <= 180) tBox.classList.add('warn');
+  },1000);
+}
+
+/* Review with explanation for every question */
+function openReview(){
+  let correct=0, html='';
+  Q_IDS.forEach((id,i)=>{
+    const user=(answers[id] || '').trim();
+    const expected=CORRECT[id];
+    const ok=normalizeAnswer(user)===normalizeAnswer(expected);
+    if(ok) correct++;
+    html += `<div class="ritem"><div class="rlabel">Q${Q_LABELS[i]}</div>
+      <div style="font-size:13px;margin-bottom:5px;">${escapeHTML(QLABELS_MAP[id])}</div>
+      <div>Your answer: <b>${escapeHTML(user || '—')}</b> &nbsp;
+      ${ok ? '<span class="ok-lbl">✓ Correct</span>' : '<span class="bad-lbl">✗ Incorrect</span> &nbsp; Correct: <b>'+escapeHTML(expected)+'</b>'}
+      </div>
+      <div class="explain-box"><b>Why this is the answer:</b> ${escapeHTML(EXPLANATIONS[id])}
+      <div class="evidence"><b>Evidence from the passage:</b> ${escapeHTML(EVIDENCE[id])}</div></div>
+      </div>`;
+  });
+  const pct=correct/Q_IDS.length;
+  const band=pct>=.90?8.5:pct>=.77?7.5:pct>=.62?6.5:pct>=.46?5.5:pct>=.31?4.5:3.5;
+  document.getElementById('scoreCard').innerHTML=
+    '<div style="font-size:12px;font-weight:700;letter-spacing:1px;color:#888;margin-bottom:6px;">PASSAGE SCORE / ESTIMATED BAND</div>'+ 
+    '<div class="band">'+band+' <span style="font-size:16px;font-weight:400;color:#999;">/ 9.0</span></div>'+ 
+    '<div style="font-size:13px;margin-top:7px;color:#555;">'+correct+' correct out of '+Q_IDS.length+'</div>';
+  document.getElementById('revItems').innerHTML=html;
+  document.getElementById('overlay').classList.add('on');
+}
+function closeReview(){ document.getElementById('overlay').classList.remove('on'); }
+
+renderDots();
+</script>
+<section class="za-review" hidden="" id="zaReview"><div class="za-intro"><small>ZUXRIDDIN ACADEMY · IELTS READING REVIEW</small><h3>Libraries</h3><p>13 savol tahlili · 50 ta matndan olingan so‘z va ibora · O‘zbekcha izoh</p><p id="zaElapsed"></p></div><div class="za-tabs" role="tablist"><button aria-selected="true" class="za-tab" data-za-tab="analysis" type="button">Answer analysis · 13</button><button aria-selected="false" class="za-tab" data-za-tab="words" type="button">Vocabulary · 50</button><button aria-selected="false" class="za-tab" data-za-tab="results" type="button">Test results</button></div><section data-za-panel="analysis"><p class="za-caption">Savol mazmunini matndagi sinonim, parafraz, asosiy g‘oya yoki qarama-qarshi dalil bilan solishtiring. NOT GIVEN holatida ko‘rsatilgan jumla faqat izlash yo‘nalishidir.</p><article class="za-card" data-question="q1"><h4>Question 1 · Libraries have only existed since the invention of the printing press.</h4><span class="za-answer">Correct answer: FALSE</span><span class="za-type">QARAMA-QARSHILIK</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>only existed since the invention</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>libraries pre-dated the invention of the book</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 3</span>Traditionally, they have acquired a range of print-based materials, including newspapers, maps, pamphlets, illustrations, and many other items. Indeed, <mark>libraries pre-dated the invention of the book</mark>. For example, the original library in Alexandria, the capital of ancient Egypt, collected papyrus scrolls, and mediaeval monasteries collected manuscripts.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Kutubxonalar kitobdan oldin mavjud edi, demak bosmaxonadan keyingina paydo bo‘lgan degan fikr FALSE.</p></div><details><summary>To‘liq xatboshini ko‘rish · 3</summary><div class="za-full">Despite a popular misconception, libraries have never confined themselves to the collection of books. Traditionally, they have acquired a range of print-based materials, including newspapers, maps, pamphlets, illustrations, and many other items. Indeed, <mark>libraries pre-dated the invention of the book</mark>. For example, the original library in Alexandria, the capital of ancient Egypt, collected papyrus scrolls, and mediaeval monasteries collected manuscripts. It was therefore widely regarded as a logical step for libraries to collect every new medium that contained information as it emerged. All forms of sound and visual recording (for example, gramophone records, cassettes, videos, CDs, and DVDs) joined the collections in many libraries as they became available. Digital formats were also quickly added to collections and there are now countless libraries around the world which have fully integrated electronic resources such as e-books, audiobooks, online databases, and digitised archives.</div></details></article><article class="za-card" data-question="q2"><h4>Question 2 · The library in Alexandria collected papyrus scrolls rather than books.</h4><span class="za-answer">Correct answer: TRUE</span><span class="za-type">BEVOSITA DALIL</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>papyrus scrolls rather than books</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>collected papyrus scrolls</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 3</span>Indeed, libraries pre-dated the invention of the book. For example, the original library in Alexandria, the capital of ancient Egypt, <mark>collected papyrus scrolls</mark>, and mediaeval monasteries collected manuscripts. It was therefore widely regarded as a logical step for libraries to collect every new medium that contained information as it emerged.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Iskandariya kutubxonasi papirus o‘ramlarini to‘plagan; TRUE.</p></div><details><summary>To‘liq xatboshini ko‘rish · 3</summary><div class="za-full">Despite a popular misconception, libraries have never confined themselves to the collection of books. Traditionally, they have acquired a range of print-based materials, including newspapers, maps, pamphlets, illustrations, and many other items. Indeed, libraries pre-dated the invention of the book. For example, the original library in Alexandria, the capital of ancient Egypt, <mark>collected papyrus scrolls</mark>, and mediaeval monasteries collected manuscripts. It was therefore widely regarded as a logical step for libraries to collect every new medium that contained information as it emerged. All forms of sound and visual recording (for example, gramophone records, cassettes, videos, CDs, and DVDs) joined the collections in many libraries as they became available. Digital formats were also quickly added to collections and there are now countless libraries around the world which have fully integrated electronic resources such as e-books, audiobooks, online databases, and digitised archives.</div></details></article><article class="za-card" data-question="q3"><h4>Question 3 · Modern librarians are trained to help users evaluate online information.</h4><span class="za-answer">Correct answer: TRUE</span><span class="za-type">PARAFRAZ</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>evaluate online information</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>digital literacy training, and fact-checking</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 4</span>In many regions, libraries provide essential services such as assistance with job applications, legal guidance, and support for small businesses. Furthermore, librarians have adapted to the digital age by developing skills in data management, <mark>digital literacy training, and fact-checking</mark> — all of which help users navigate an increasingly complex information landscape.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Raqamli savodxonlik va fakt tekshirish axborotni baholashni anglatadi; TRUE.</p></div><details><summary>To‘liq xatboshini ko‘rish · 4</summary><div class="za-full">However, the role of libraries has expanded beyond mere collection. Modern libraries also function as community hubs, offering public internet access, literacy programmes, and spaces for civic engagement. In many regions, libraries provide essential services such as assistance with job applications, legal guidance, and support for small businesses. Furthermore, librarians have adapted to the digital age by developing skills in data management, <mark>digital literacy training, and fact-checking</mark> — all of which help users navigate an increasingly complex information landscape.</div></details></article><article class="za-card" data-question="q4"><h4>Question 4 · All countries have increased their spending on public libraries.</h4><span class="za-answer">Correct answer: FALSE</span><span class="za-type">QARAMA-QARSHILIK</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>All countries have increased their spending</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>Budget cuts in many countries</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 5</span>Nevertheless, libraries face significant challenges. <mark>Budget cuts in many countries</mark> have reduced opening hours and staff numbers. Some critics argue that physical libraries are obsolete, given that so much information is now available online.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Ko‘p mamlakatda budjet qisqargan, hammasida oshgan emas; FALSE.</p></div><details><summary>To‘liq xatboshini ko‘rish · 5</summary><div class="za-full">Nevertheless, libraries face significant challenges. <mark>Budget cuts in many countries</mark> have reduced opening hours and staff numbers. Some critics argue that physical libraries are obsolete, given that so much information is now available online. Yet proponents maintain that libraries offer something the internet cannot: curated, trustworthy information and equitable access regardless of income or social status.</div></details></article><article class="za-card" data-question="q5"><h4>Question 5 · Libraries have never collected sound recordings such as cassettes or CDs.</h4><span class="za-answer">Correct answer: FALSE</span><span class="za-type">QARAMA-QARSHILIK</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>never collected sound recordings</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>joined the collections in many libraries</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 3</span>It was therefore widely regarded as a logical step for libraries to collect every new medium that contained information as it emerged. All forms of sound and visual recording (for example, gramophone records, cassettes, videos, CDs, and DVDs) <mark>joined the collections in many libraries</mark> as they became available. Digital formats were also quickly added to collections and there are now countless libraries around the world which have fully integrated electronic resources such as e-books, audiobooks, online databases, and digitised archives.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Kassetalar va CDlar to‘plamlarga qo‘shilgan; FALSE.</p></div><details><summary>To‘liq xatboshini ko‘rish · 3</summary><div class="za-full">Despite a popular misconception, libraries have never confined themselves to the collection of books. Traditionally, they have acquired a range of print-based materials, including newspapers, maps, pamphlets, illustrations, and many other items. Indeed, libraries pre-dated the invention of the book. For example, the original library in Alexandria, the capital of ancient Egypt, collected papyrus scrolls, and mediaeval monasteries collected manuscripts. It was therefore widely regarded as a logical step for libraries to collect every new medium that contained information as it emerged. All forms of sound and visual recording (for example, gramophone records, cassettes, videos, CDs, and DVDs) <mark>joined the collections in many libraries</mark> as they became available. Digital formats were also quickly added to collections and there are now countless libraries around the world which have fully integrated electronic resources such as e-books, audiobooks, online databases, and digitised archives.</div></details></article><article class="za-card" data-question="q6"><h4>Question 6 · Libraries are described as a vital resource for people to challenge the ...</h4><span class="za-answer">Correct answer: mass media</span><span class="za-type">BEVOSITA DALIL</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>challenge the</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>challenge the mass media</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 2</span>They take many physical forms ranging from large purpose-built buildings to rooms in parent institutions and small temporary structures. They are a vital resource in an age in which people and communities desperately need to consider alternative points of view and information in order to <mark>challenge the mass media</mark> and make up their own minds.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Matndagi aynan shu iboradan mass media olinadi.</p></div><details><summary>To‘liq xatboshini ko‘rish · 2</summary><div class="za-full">Libraries are collections of materials containing information, ideas, and works of imagination that are organized for public use and staffed by people trained to provide a service. They take many physical forms ranging from large purpose-built buildings to rooms in parent institutions and small temporary structures. They are a vital resource in an age in which people and communities desperately need to consider alternative points of view and information in order to <mark>challenge the mass media</mark> and make up their own minds.</div></details></article><article class="za-card" data-question="q7"><h4>Question 7 · In mediaeval times, monasteries collected ... instead of printed books.</h4><span class="za-answer">Correct answer: manuscripts</span><span class="za-type">BEVOSITA DALIL</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>monasteries collected</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>mediaeval monasteries collected manuscripts</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 3</span>Indeed, libraries pre-dated the invention of the book. For example, the original library in Alexandria, the capital of ancient Egypt, collected papyrus scrolls, and <mark>mediaeval monasteries collected manuscripts</mark>. It was therefore widely regarded as a logical step for libraries to collect every new medium that contained information as it emerged.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>O‘rta asr monastirlari qo‘lyozmalar yig‘gan; manuscripts.</p></div><details><summary>To‘liq xatboshini ko‘rish · 3</summary><div class="za-full">Despite a popular misconception, libraries have never confined themselves to the collection of books. Traditionally, they have acquired a range of print-based materials, including newspapers, maps, pamphlets, illustrations, and many other items. Indeed, libraries pre-dated the invention of the book. For example, the original library in Alexandria, the capital of ancient Egypt, collected papyrus scrolls, and <mark>mediaeval monasteries collected manuscripts</mark>. It was therefore widely regarded as a logical step for libraries to collect every new medium that contained information as it emerged. All forms of sound and visual recording (for example, gramophone records, cassettes, videos, CDs, and DVDs) joined the collections in many libraries as they became available. Digital formats were also quickly added to collections and there are now countless libraries around the world which have fully integrated electronic resources such as e-books, audiobooks, online databases, and digitised archives.</div></details></article><article class="za-card" data-question="q8"><h4>Question 8 · Besides information storage, modern libraries function as ...</h4><span class="za-answer">Correct answer: community hubs</span><span class="za-type">BEVOSITA DALIL</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>modern libraries function as</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>function as community hubs</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 4</span>However, the role of libraries has expanded beyond mere collection. Modern libraries also <mark>function as community hubs</mark>, offering public internet access, literacy programmes, and spaces for civic engagement. In many regions, libraries provide essential services such as assistance with job applications, legal guidance, and support for small businesses.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Kutubxonalar jamoat markazlari vazifasini ham bajaradi; community hubs.</p></div><details><summary>To‘liq xatboshini ko‘rish · 4</summary><div class="za-full">However, the role of libraries has expanded beyond mere collection. Modern libraries also <mark>function as community hubs</mark>, offering public internet access, literacy programmes, and spaces for civic engagement. In many regions, libraries provide essential services such as assistance with job applications, legal guidance, and support for small businesses. Furthermore, librarians have adapted to the digital age by developing skills in data management, digital literacy training, and fact-checking — all of which help users navigate an increasingly complex information landscape.</div></details></article><article class="za-card" data-question="q9"><h4>Question 9 · Unlike the internet, libraries provide ... access regardless of a person's financial situation.</h4><span class="za-answer">Correct answer: equitable</span><span class="za-type">PARAFRAZ</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>regardless of a person's financial situation</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>equitable access regardless of income</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 5</span>Some critics argue that physical libraries are obsolete, given that so much information is now available online. Yet proponents maintain that libraries offer something the internet cannot: curated, trustworthy information and <mark>equitable access regardless of income</mark> or social status.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Moliyaviy holat = income (daromad); teng imkoniyat equitable.</p></div><details><summary>To‘liq xatboshini ko‘rish · 5</summary><div class="za-full">Nevertheless, libraries face significant challenges. Budget cuts in many countries have reduced opening hours and staff numbers. Some critics argue that physical libraries are obsolete, given that so much information is now available online. Yet proponents maintain that libraries offer something the internet cannot: curated, trustworthy information and <mark>equitable access regardless of income</mark> or social status.</div></details></article><article class="za-card" data-question="q10"><h4>Question 10 · According to the passage, libraries have traditionally collected:</h4><span class="za-answer">Correct answer: B</span><span class="za-type">SINONIM</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>wide variety of print-based items</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>a range of print-based materials</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 3</span>Despite a popular misconception, libraries have never confined themselves to the collection of books. Traditionally, they have acquired <mark>a range of print-based materials</mark>, including newspapers, maps, pamphlets, illustrations, and many other items. Indeed, libraries pre-dated the invention of the book.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>range = variety; bosma materiallar gazeta va xaritalarni ham o‘z ichiga oladi; B.</p></div><details><summary>To‘liq xatboshini ko‘rish · 3</summary><div class="za-full">Despite a popular misconception, libraries have never confined themselves to the collection of books. Traditionally, they have acquired <mark>a range of print-based materials</mark>, including newspapers, maps, pamphlets, illustrations, and many other items. Indeed, libraries pre-dated the invention of the book. For example, the original library in Alexandria, the capital of ancient Egypt, collected papyrus scrolls, and mediaeval monasteries collected manuscripts. It was therefore widely regarded as a logical step for libraries to collect every new medium that contained information as it emerged. All forms of sound and visual recording (for example, gramophone records, cassettes, videos, CDs, and DVDs) joined the collections in many libraries as they became available. Digital formats were also quickly added to collections and there are now countless libraries around the world which have fully integrated electronic resources such as e-books, audiobooks, online databases, and digitised archives.</div></details></article><article class="za-card" data-question="q11"><h4>Question 11 · What do critics of modern libraries argue?</h4><span class="za-answer">Correct answer: B</span><span class="za-type">PARAFRAZ</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>making libraries unnecessary</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>physical libraries are obsolete</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 5</span>Budget cuts in many countries have reduced opening hours and staff numbers. Some critics argue that <mark>physical libraries are obsolete</mark>, given that so much information is now available online. Yet proponents maintain that libraries offer something the internet cannot: curated, trustworthy information and equitable access regardless of income or social status.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Tanqidchilar axborot onlayn bo‘lgani uchun kutubxonani eskirgan deb biladi; B.</p></div><details><summary>To‘liq xatboshini ko‘rish · 5</summary><div class="za-full">Nevertheless, libraries face significant challenges. Budget cuts in many countries have reduced opening hours and staff numbers. Some critics argue that <mark>physical libraries are obsolete</mark>, given that so much information is now available online. Yet proponents maintain that libraries offer something the internet cannot: curated, trustworthy information and equitable access regardless of income or social status.</div></details></article><article class="za-card" data-question="q12"><h4>Question 12 · Which service is mentioned as being provided by modern libraries?</h4><span class="za-answer">Correct answer: C</span><span class="za-type">SINONIM</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>Job application support</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>assistance with job applications</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 4</span>Modern libraries also function as community hubs, offering public internet access, literacy programmes, and spaces for civic engagement. In many regions, libraries provide essential services such as <mark>assistance with job applications</mark>, legal guidance, and support for small businesses. Furthermore, librarians have adapted to the digital age by developing skills in data management, digital literacy training, and fact-checking — all of which help users navigate an increasingly complex information landscape.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>assistance = support (yordam); C.</p></div><details><summary>To‘liq xatboshini ko‘rish · 4</summary><div class="za-full">However, the role of libraries has expanded beyond mere collection. Modern libraries also function as community hubs, offering public internet access, literacy programmes, and spaces for civic engagement. In many regions, libraries provide essential services such as <mark>assistance with job applications</mark>, legal guidance, and support for small businesses. Furthermore, librarians have adapted to the digital age by developing skills in data management, digital literacy training, and fact-checking — all of which help users navigate an increasingly complex information landscape.</div></details></article><article class="za-card" data-question="q13"><h4>Question 13 · What is the author's conclusion about libraries today?</h4><span class="za-answer">Correct answer: C</span><span class="za-type">PARAFRAZ</span><div class="za-pair"><div><span class="za-label">Question keywords · Savoldagi kalit mazmun</span><strong>fundamental mission remains the same</strong></div><div><span class="za-label">Passage wording · Matndagi ifoda</span><strong>core mission of libraries</strong></div></div><div class="za-evidence"><span class="za-label">Matndan dalil · Xatboshi 6</span>In conclusion, while the format of materials has evolved, the <mark>core mission of libraries</mark> — to provide free and open access to knowledge — remains as relevant today as it was in ancient Alexandria.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Yakunda format o‘zgargani, asosiy vazifa dolzarb qolishi aytiladi; C.</p></div><details><summary>To‘liq xatboshini ko‘rish · 6</summary><div class="za-full">In conclusion, while the format of materials has evolved, the <mark>core mission of libraries</mark> — to provide free and open access to knowledge — remains as relevant today as it was in ancient Alexandria.</div></details></article></section><section data-za-panel="words" hidden=""><div class="za-tools"><input aria-label="Lug‘at qidirish" id="zaVocabSearch" placeholder="Search English / Uzbek" type="search"/><button class="za-control" id="zaRevealAll" type="button">Show all UZ</button><button class="za-control" id="zaHideAll" type="button">Hide all</button></div><div class="za-vgrid"><div class="za-word" data-search="in existence mavjud"><strong><span class="za-no">01</span>in existence</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">mavjud <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="mass media ommaviy axborot vositalari"><strong><span class="za-no">02</span>mass media</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ommaviy axborot vositalari <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="collections to‘plamlar"><strong><span class="za-no">03</span>collections</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">to‘plamlar <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="works of imagination ijodiy asarlar"><strong><span class="za-no">04</span>works of imagination</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ijodiy asarlar <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="public use umumiy foydalanish"><strong><span class="za-no">05</span>public use</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">umumiy foydalanish <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="staffed xodimlar bilan ta’minlangan"><strong><span class="za-no">06</span>staffed</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">xodimlar bilan ta’minlangan <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="purpose-built maxsus qurilgan"><strong><span class="za-no">07</span>purpose-built</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">maxsus qurilgan <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="parent institutions asosiy muassasalar"><strong><span class="za-no">08</span>parent institutions</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">asosiy muassasalar <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="temporary structures vaqtinchalik inshootlar"><strong><span class="za-no">09</span>temporary structures</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">vaqtinchalik inshootlar <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="vital resource muhim manba"><strong><span class="za-no">10</span>vital resource</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">muhim manba <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="desperately juda zarur holda"><strong><span class="za-no">11</span>desperately</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">juda zarur holda <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="alternative points of view muqobil qarashlar"><strong><span class="za-no">12</span>alternative points of view</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">muqobil qarashlar <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="challenge shubha ostiga olmoq"><strong><span class="za-no">13</span>challenge</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">shubha ostiga olmoq <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="make up their own minds mustaqil xulosa chiqarmoq"><strong><span class="za-no">14</span>make up their own minds</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">mustaqil xulosa chiqarmoq <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="misconception noto‘g‘ri tushuncha"><strong><span class="za-no">15</span>misconception</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">noto‘g‘ri tushuncha <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="confined cheklangan"><strong><span class="za-no">16</span>confined</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">cheklangan <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="acquired qo‘lga kiritgan"><strong><span class="za-no">17</span>acquired</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">qo‘lga kiritgan <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="print-based materials bosma materiallar"><strong><span class="za-no">18</span>print-based materials</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">bosma materiallar <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="pamphlets risolalar"><strong><span class="za-no">19</span>pamphlets</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">risolalar <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="illustrations rasmlar"><strong><span class="za-no">20</span>illustrations</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">rasmlar <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="pre-dated oldin mavjud bo‘lgan"><strong><span class="za-no">21</span>pre-dated</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">oldin mavjud bo‘lgan <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="papyrus scrolls papirus o‘ramlari"><strong><span class="za-no">22</span>papyrus scrolls</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">papirus o‘ramlari <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="mediaeval monasteries o‘rta asr monastirlari"><strong><span class="za-no">23</span>mediaeval monasteries</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">o‘rta asr monastirlari <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="manuscripts qo‘lyozmalar"><strong><span class="za-no">24</span>manuscripts</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">qo‘lyozmalar <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="regarded hisoblangan"><strong><span class="za-no">25</span>regarded</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">hisoblangan <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="logical step mantiqiy qadam"><strong><span class="za-no">26</span>logical step</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">mantiqiy qadam <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="emerged paydo bo‘lgan"><strong><span class="za-no">27</span>emerged</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">paydo bo‘lgan <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="visual recording tasvir yozuvi"><strong><span class="za-no">28</span>visual recording</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">tasvir yozuvi <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="countless son-sanoqsiz"><strong><span class="za-no">29</span>countless</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">son-sanoqsiz <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="integrated birlashtirilgan"><strong><span class="za-no">30</span>integrated</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">birlashtirilgan <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="electronic resources elektron resurslar"><strong><span class="za-no">31</span>electronic resources</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">elektron resurslar <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="digitised archives raqamlashtirilgan arxivlar"><strong><span class="za-no">32</span>digitised archives</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">raqamlashtirilgan arxivlar <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="expanded kengaygan"><strong><span class="za-no">33</span>expanded</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">kengaygan <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="mere shunchaki"><strong><span class="za-no">34</span>mere</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">shunchaki <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="community hubs jamoat markazlari"><strong><span class="za-no">35</span>community hubs</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">jamoat markazlari <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="literacy programmes savodxonlik dasturlari"><strong><span class="za-no">36</span>literacy programmes</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">savodxonlik dasturlari <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="civic engagement fuqarolik faolligi"><strong><span class="za-no">37</span>civic engagement</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">fuqarolik faolligi <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="essential services zarur xizmatlar"><strong><span class="za-no">38</span>essential services</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">zarur xizmatlar <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="assistance yordam"><strong><span class="za-no">39</span>assistance</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yordam <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="legal guidance huquqiy maslahat"><strong><span class="za-no">40</span>legal guidance</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">huquqiy maslahat <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="adapted moslashgan"><strong><span class="za-no">41</span>adapted</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">moslashgan <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="data management ma’lumotlarni boshqarish"><strong><span class="za-no">42</span>data management</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ma’lumotlarni boshqarish <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="fact-checking faktlarni tekshirish"><strong><span class="za-no">43</span>fact-checking</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">faktlarni tekshirish <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="navigate yo‘l topmoq"><strong><span class="za-no">44</span>navigate</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yo‘l topmoq <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="budget cuts budjet qisqartirilishi"><strong><span class="za-no">45</span>Budget cuts</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">budjet qisqartirilishi <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="obsolete eskirgan"><strong><span class="za-no">46</span>obsolete</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">eskirgan <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="proponents tarafdorlar"><strong><span class="za-no">47</span>proponents</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">tarafdorlar <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="curated saralangan"><strong><span class="za-no">48</span>curated</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">saralangan <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="equitable access teng imkoniyat"><strong><span class="za-no">49</span>equitable access</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">teng imkoniyat <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="core mission asosiy vazifa"><strong><span class="za-no">50</span>core mission</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">asosiy vazifa <span class="za-caption">· Xatboshi 6</span></div></div></div></section><section data-za-panel="results" hidden=""><p class="za-caption">Asl testning javoblari va hisoblangan natijasi.</p></section></section><script>
+(function(){
+const overlay=document.getElementById('overlay'), score=document.getElementById('scoreCard'), originalItems=document.getElementById('revItems'), panel=document.getElementById('zaReview'), header=document.querySelector('.topbar-right'), finishBtn=document.querySelector('[onclick="openReview()"]'), btn=document.createElement('button');
+btn.type='button';btn.id='zaExplanationBtn';btn.disabled=true;btn.textContent='🔒 Explanation';btn.title='Finish / Yakunlash tugmasidan keyin ochiladi';header.insertBefore(btn,finishBtn);finishBtn.textContent='Finish / Yakunlash';
+score.after(panel);panel.hidden=true;
+let finished=false,clock=null,deadline=0,started=false;
+const originalReview=openReview;
+const timer=document.getElementById('timerTxt');
+const format=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+let left=1200;timer.textContent=format(left);
+startTimer=function(){if(started||finished)return;started=true;deadline=Date.now()+1200000;clock=setInterval(()=>{left=Math.max(0,Math.ceil((deadline-Date.now())/1000));timer.textContent=format(left);if(left<=180)timer.closest('.timer')?.classList.add('warn');if(left===0)openReview();},250);};
+function tab(name){panel.querySelectorAll('[data-za-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.zaTab===name)));panel.querySelectorAll('[data-za-panel]').forEach(el=>el.hidden=el.dataset.zaPanel!==name);originalItems.hidden=name!=='results';}
+panel.querySelectorAll('[data-za-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.zaTab)));
+function translate(b,show){const el=b.closest('.za-word').querySelector('.za-uz');el.hidden=!show;b.setAttribute('aria-expanded',String(show));b.textContent=show?'Hide':'UZ';}
+panel.querySelectorAll('.za-translate').forEach(b=>b.addEventListener('click',()=>translate(b,b.getAttribute('aria-expanded')!=='true')));
+panel.querySelector('#zaRevealAll').addEventListener('click',()=>panel.querySelectorAll('.za-translate').forEach(b=>translate(b,true)));
+panel.querySelector('#zaHideAll').addEventListener('click',()=>panel.querySelectorAll('.za-translate').forEach(b=>translate(b,false)));
+panel.querySelector('#zaVocabSearch').addEventListener('input',e=>{let t=e.target.value.toLowerCase().trim();panel.querySelectorAll('.za-word').forEach(x=>x.hidden=!x.dataset.search.includes(t));});
+const freeze=()=>{document.querySelectorAll('#qPane input,#qPane select,#qPane textarea,#qPane button').forEach(el=>el.disabled=true);document.querySelectorAll('#qPane [draggable]').forEach(el=>el.draggable=false);document.querySelectorAll('#qPane [contenteditable]').forEach(el=>el.contentEditable='false');document.body.classList.add('za-finished');};
+const q=document.getElementById('qPane');['click','change','input','drop','dragstart','keydown'].forEach(ev=>q.addEventListener(ev,e=>{if(finished&&e.target.closest('input,select,textarea,button,[onclick],[draggable],[contenteditable],.drop-zone,.multi-option,.choice,.option')){e.preventDefault();e.stopImmediatePropagation();}},true));
+const show=()=>{overlay.classList.add('on');panel.hidden=false;tab('analysis');const box=overlay.querySelector('.revbox');if(box)box.scrollTop=0;};
+openReview=function(){if(finished){show();return;}if(!started)return;clearInterval(clock);left=Math.max(0,Math.ceil((deadline-Date.now())/1000));timer.textContent=format(1200-left);originalReview();finished=true;timer.textContent=format(left);freeze();btn.disabled=false;btn.textContent='Explanation';btn.title='Review vocabulary and evidence';finishBtn.textContent='View results';panel.querySelector('#zaElapsed').textContent='Time used: '+format(1200-left)+' · Remaining: '+format(left);show();};
+btn.addEventListener('click',()=>{if(finished)show();});
+})();
+</script><script>
+startTest();
+</script><script src="/pack.js" data-at=".topbar" data-back="/#ielts/reading" data-key="rp2-5" data-read="#overlay.on #scoreCard"></script>
+</body></html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+
+<html lang="en"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>IELTS Reading · Business Innovation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:Arial,sans-serif;font-size:14px;color:#222;background:#fff;overflow:hidden}
+body{display:flex;flex-direction:column}
+#idScreen{position:fixed;inset:0;background:#f0f0ec;display:flex;align-items:center;justify-content:center;z-index:9000}
+.id-card{background:#fff;border-radius:6px;padding:40px 44px;box-shadow:0 8px 40px rgba(0,0,0,.18);width:380px;max-width:92vw;text-align:center}
+.logo-big{background:#c8102e;color:#fff;font-weight:900;font-size:28px;padding:6px 14px;letter-spacing:3px;display:inline-block;margin-bottom:22px}
+.id-card h2{font-size:17px;font-weight:700;margin-bottom:6px}
+.id-card p{font-size:13px;color:#666;margin-bottom:22px}
+.id-card input{width:100%;border:1.5px solid #ccc;border-radius:3px;padding:10px 14px;font-size:15px;outline:none;margin-bottom:6px;text-align:center;letter-spacing:1px}
+.id-card input:focus{border-color:#c8102e}
+.id-err{color:#c8102e;font-size:12px;min-height:16px;margin-bottom:10px}
+.id-card button{width:100%;background:#c8102e;color:#fff;border:none;padding:12px;font-size:15px;font-weight:700;cursor:pointer;border-radius:3px}
+.id-card button:hover{background:#a80e26}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:50px;border-bottom:2px solid #ddd;background:#fff;flex-shrink:0}
+.topbar-left{display:flex;align-items:center}
+.topbar-logo{background:#c8102e;color:#fff;font-weight:900;font-size:19px;padding:4px 9px;letter-spacing:2px}
+.tid{font-size:13px;color:#444;margin-left:12px;font-weight:600}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.timer{display:flex;align-items:center;gap:7px;border:1px solid #ccc;border-radius:3px;padding:5px 14px;font-size:15px;font-weight:700;color:#222;background:#f7f7f7}
+.timer svg{width:17px;height:17px}
+.submit-btn{background:#c8102e;color:#fff;border:none;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;border-radius:2px}
+.submit-btn:hover{background:#a80e26}
+.promo-banner{width:100%;background:#1d3557;border-bottom:1px solid #17304d;flex-shrink:0;line-height:0}
+.promo-banner a,.promo-banner img{display:block;width:100%;max-width:100%}
+.part-hdr{background:#f5f5f5;padding:10px 18px;border-bottom:1px solid #ccc;flex-shrink:0}
+.part-hdr strong{display:block;font-size:14px}
+.part-hdr span{font-size:13px;color:#555}
+.split{display:flex;flex:1;overflow:hidden}
+.left{width:52%;min-width:280px;overflow-y:auto;padding:26px 32px;line-height:1.78;font-size:14px;flex-shrink:0}
+.left h2{font-size:20px;font-weight:700;margin-bottom:6px;line-height:1.4;text-align:center}
+.subtitle{text-align:center;font-style:italic;margin-bottom:20px;color:#444}
+.left p{margin-bottom:12px;text-align:justify}
+.paragraph-block{margin:0 0 20px;scroll-margin-top:18px}
+.para-letter{font-size:20px;font-weight:700;margin-right:6px}
+.handle{width:9px;flex-shrink:0;background:#e0e0e0;border-left:1px solid #ccc;border-right:1px solid #ccc;cursor:col-resize;display:flex;align-items:center;justify-content:center}
+.handle::after{content:'⋮';font-size:18px;color:#bbb;pointer-events:none}
+.handle:hover,.handle.active{background:#c8102e}
+.handle:hover::after,.handle.active::after{color:#fff}
+.right{flex:1;min-width:300px;overflow-y:auto;padding:22px 26px}
+.right h3{font-size:15px;font-weight:700;margin-bottom:10px}
+.instr{font-size:13px;color:#333;line-height:1.55;margin-bottom:18px;padding:10px 14px;background:#fafaf8;border-left:3px solid #c8102e}
+.qblock{margin-bottom:14px;scroll-margin-top:20px}
+.match-row{display:grid;grid-template-columns:48px minmax(0,1fr) 96px;align-items:stretch;border:1px solid #c7c7c7;border-radius:4px;overflow:hidden;margin-bottom:9px;background:#fff}
+.match-row .qnum{min-height:58px;display:flex;align-items:center;justify-content:center;background:#eef3f9;border-right:1px solid #b9c2cc;font-weight:800}
+.match-row .person{padding:10px 12px;font-weight:600;line-height:1.45;display:flex;align-items:center}
+.q-select{font-size:14px;border:1.5px solid #ccc;border-radius:3px;padding:6px 8px;outline:none;cursor:pointer;background:#fff;align-self:center;margin:8px}
+.q-select:focus{border-color:#c8102e}
+.summary-box{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:2.15;margin-bottom:22px}
+.summary-box h4{font-size:15px;font-weight:800;text-align:center;margin-bottom:12px}
+.word-input{width:150px;border:1.5px solid #ccc;border-radius:3px;padding:4px 8px;outline:none;font-size:14px;text-align:center;background:#fff;margin:0 6px;vertical-align:middle}
+.word-input:focus{border-color:#c8102e}
+.inline-qnum{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1.5px solid #888;border-radius:2px;font-size:12px;font-weight:700;vertical-align:middle;margin:0 4px}
+.multi-card{border:1px solid #c7c7c7;border-radius:4px;background:#fff;margin-bottom:22px;overflow:hidden;scroll-margin-top:20px}
+.multi-title{padding:12px 14px;background:#fafafa;border-bottom:1px solid #e1e1e1;font-weight:700;line-height:1.45}
+.multi-options{padding:8px 10px 10px}
+.multi-option{display:grid;grid-template-columns:38px minmax(0,1fr);align-items:start;gap:0;margin:7px 0;padding:9px 11px;border:1px solid #c7c7c7;border-radius:3px;background:#fff;cursor:pointer;transition:.12s;font-size:13px;line-height:1.45;user-select:none}
+.multi-option:hover{border-color:#888;background:#f7f7f7}
+.multi-option .letter{display:flex;align-items:center;justify-content:center;width:25px;height:25px;border:1.5px solid #999;border-radius:2px;background:#fff;font-weight:800}
+.multi-option.selected{border-color:#c8102e;background:#fff4f4;box-shadow:0 0 0 1px rgba(200,16,46,.08)}
+.multi-option.selected .letter{border-color:#c8102e;color:#c8102e}
+.multi-note{font-size:11px;color:#666;padding:0 14px 12px}
+.bot{display:flex;align-items:center;justify-content:space-between;padding:8px 18px;border-top:1px solid #ccc;background:#fff;flex-shrink:0}
+.bot-left{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.plabel{font-size:13px;font-weight:700;color:#333;margin-right:6px}
+.dot{width:28px;height:28px;border:1.5px solid #aaa;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;cursor:pointer;border-radius:2px;color:#555;background:#fff;transition:all .15s}
+.dot:hover{background:#f0f0f0;border-color:#888}
+.dot.ans{background:#555;color:#fff;border-color:#555}
+.dot.cur{border:2.5px solid #c8102e!important;color:#c8102e!important;background:#fff!important}
+.navbtns{display:flex;gap:8px}
+.nav{width:44px;height:38px;background:#555;color:#fff;border:none;font-size:20px;cursor:pointer;border-radius:2px;display:flex;align-items:center;justify-content:center}
+.nav:hover{background:#333} .nav:disabled{background:#ccc;cursor:not-allowed}
+.hl-yellow{background:#fff176;border-radius:2px}
+.hl-note{background:#b3e5fc;border-radius:2px;position:relative}
+.hl-note::after{content:attr(data-note);display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:#333;color:#fff;font-size:12px;line-height:1.45;padding:6px 10px;border-radius:4px;white-space:pre-wrap;max-width:240px;z-index:600;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+.hl-note:hover::after{display:block}
+.ctx-menu{position:fixed;background:#fff;border:1px solid #ccc;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.18);z-index:8999;min-width:140px;overflow:hidden;display:none}
+.ctx-menu.show{display:block}
+.ctx-item{padding:10px 16px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:9px;user-select:none}
+.ctx-item:hover{background:#f5f5f5} .ctx-sep{height:1px;background:#eee}
+.note-dialog{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9500;display:none;align-items:center;justify-content:center}
+.note-dialog.show{display:flex}
+.note-box{background:#fff;border-radius:4px;padding:22px 24px;width:340px;max-width:92vw;box-shadow:0 8px 32px rgba(0,0,0,.22)}
+.note-box h4{font-size:14px;font-weight:700;margin-bottom:10px}
+.note-box textarea{width:100%;height:90px;border:1px solid #ccc;border-radius:3px;padding:8px;font-size:13px;font-family:Arial,sans-serif;resize:none;outline:none}
+.note-btns{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.note-btns button{padding:7px 18px;border:none;border-radius:2px;font-size:13px;cursor:pointer;font-weight:600}
+.note-save{background:#c8102e;color:#fff} .note-cancel{background:#eee;color:#333}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:7000;align-items:center;justify-content:center}
+.overlay.on{display:flex}
+.revbox{background:#fff;border-radius:4px;padding:28px 32px;max-width:760px;width:93%;max-height:86vh;overflow-y:auto}
+.revbox h2{font-size:18px;font-weight:700;color:#c8102e;margin-bottom:18px}
+.scorecard{background:#f9f9f6;border:1px solid #ccc;padding:16px 20px;border-radius:3px;margin-bottom:20px}
+.band{font-size:44px;font-weight:900;color:#c8102e}
+.ritem{margin-bottom:12px;padding:10px 14px;border:1px solid #e0e0e0;border-radius:3px;font-size:13px}
+.ritem .rlabel{font-size:11px;font-weight:700;text-transform:uppercase;color:#999;margin-bottom:4px}
+.ok-lbl{color:#28a745;font-weight:700} .bad-lbl{color:#c8102e;font-weight:700}
+.explain-box{margin-top:9px;padding:10px 12px;background:#f7f9fb;border-left:3px solid #1d3557;border-radius:2px;line-height:1.55;color:#333}
+.explain-box b{color:#1d3557} .evidence{margin-top:6px;color:#555;font-style:italic}
+.close-btn{background:#c8102e;color:#fff;border:none;padding:10px 28px;font-size:14px;cursor:pointer;border-radius:2px;margin-top:16px;font-weight:700}
+@media(max-width:760px){
+  .topbar{padding:0 8px} .tid{display:none} .topbar-right{gap:6px} .timer{padding:5px 8px} .submit-btn{padding:8px 10px}
+  .split{display:block;overflow-y:auto} .left,.right{width:100%!important;min-width:0!important;overflow:visible;padding:18px} .handle{display:none}
+  .bot{padding:7px 8px} .dot{width:24px;height:24px;font-size:9px} .match-row{grid-template-columns:42px minmax(0,1fr) 88px}
+}
+</style>
+<style>
+.tfng-row{grid-template-columns:48px minmax(0,1fr) 150px}
+.tfng-row .q-select{width:132px;justify-self:center}
+.note-section{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:1.65;margin-bottom:22px}
+.note-section h4{font-size:15px;font-weight:800;margin:0 0 12px}
+.note-line{display:flex;align-items:flex-start;gap:8px;margin:10px 0;scroll-margin-top:20px}
+.note-bullet{font-weight:800;line-height:30px}
+.note-text{flex:1}
+.note-line .word-input{width:145px;margin:0 4px}
+@media(max-width:760px){
+  .tfng-row{grid-template-columns:42px minmax(0,1fr)}
+  .tfng-row .q-select{grid-column:2;width:150px;justify-self:start;margin:0 10px 10px}
+  .note-line{display:block}
+  .note-bullet{display:inline}
+  .note-line .word-input{width:135px;margin:6px 4px}
+}
+</style>
+<style>
+.completion-table{width:100%;border-collapse:collapse;margin:0 0 24px;font-size:13px}
+.completion-table th,.completion-table td{border:1px solid #c7c7c7;padding:9px 10px;vertical-align:top;line-height:1.5}
+.completion-table th{background:#eef3f9;font-weight:800;text-align:left}
+.completion-table td{background:#fff}
+.completion-table ul{margin:0;padding-left:18px}
+.completion-table li{margin:4px 0}
+.table-title{text-align:center;font-size:14px;font-weight:800;padding:10px;border:1px solid #c7c7c7;border-bottom:0;background:#fafafa}
+.museum-input{width:125px;max-width:100%;border:1.5px solid #aaa;border-radius:3px;padding:5px 7px;outline:none;font-size:13px;text-align:center;background:#fff}
+.museum-input:focus{border-color:#c8102e}
+.notes-card{border:1px solid #c7c7c7;background:#fafafa;padding:16px 18px;border-radius:3px;line-height:1.75;margin-bottom:26px}
+.notes-card h4{text-align:center;font-size:15px;margin-bottom:10px}
+.note-item{margin:8px 0;scroll-margin-top:20px}
+.tfng-row{grid-template-columns:48px minmax(0,1fr) 150px}
+.tfng-row .q-select{width:132px;justify-self:center}
+@media(max-width:760px){
+  .completion-table{font-size:12px}
+  .completion-table th,.completion-table td{padding:6px}
+  .museum-input{width:100px}
+  .tfng-row{grid-template-columns:42px minmax(0,1fr) 112px}
+  .tfng-row .q-select{width:98px;font-size:12px}
+}
+</style>
+<style>
+.answer-choice:focus{outline:2px solid #c8102e;outline-offset:2px}
+.left .paragraph-block p{margin-bottom:0}
+</style>
+<style>
+/* ZA — post-test learning studio */
+#zaExplanationBtn{border:1px solid #c7d8e7;border-radius:7px;padding:9px 13px;background:#eaf2f7;color:#183b59;font-weight:750;cursor:pointer;font-size:13px;white-space:nowrap}#zaExplanationBtn:disabled{opacity:.52;cursor:not-allowed}#zaExplanationBtn:not(:disabled){background:#087d76;color:white;border-color:#087d76}.revbox{width:min(1220px,98vw)!important;max-width:none!important;max-height:94vh!important;overscroll-behavior:contain}.za-review{font-family:system-ui,-apple-system,Arial,sans-serif;color:#152a3d;line-height:1.55;font-size:14px;text-align:left}.za-review *{box-sizing:border-box}.za-review [hidden]{display:none!important}.za-review .za-intro{background:linear-gradient(125deg,#142e4a,#246b73);padding:18px 20px;color:white;border-radius:12px;margin:14px 0}.za-intro small{font-size:11px;letter-spacing:.1em;font-weight:800;color:#c1f2dc}.za-intro h3{margin:6px 0;font-size:22px;color:white}.za-intro p{margin:0;color:#e0eef2}.za-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;position:sticky;top:0;z-index:2;background:#fff}.za-tab,.za-control{border:1px solid #ccdce2;padding:9px 13px;border-radius:7px;background:#fff;color:#1b3f55;font-weight:700;cursor:pointer}.za-tab[aria-selected=true]{background:#087d76;color:white;border-color:#087d76}.za-tools{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0 15px;align-items:center}.za-tools input{border:1px solid #cbd9e2;border-radius:7px;padding:10px;min-width:170px;flex:1;font-size:14px}.za-card{border:1px solid #d9e4e9;border-radius:12px;padding:17px;margin:12px 0;background:#fff}.za-card h4{font-size:17px;line-height:1.4;margin:0 0 8px;color:#102c43}.za-answer{display:inline-block;background:#e2f5ed;color:#08604b;padding:5px 10px;border-radius:6px;font-weight:750;margin-bottom:12px}.za-type{font-size:11px;letter-spacing:.04em;font-weight:750;color:#435f79;margin-left:8px}.za-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 12px}.za-pair>div{border-radius:8px;padding:13px;background:#edf2ff;border:1px solid #d8e2f6}.za-pair>div+div{background:#e8f6f2;border-color:#c7e7da}.za-label{display:block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.065em;color:#4a6578;margin-bottom:6px}.za-pair strong{display:block;font-size:16px;line-height:1.45;overflow-wrap:anywhere}.za-evidence{border-left:4px solid #158d83;background:#f1f7f7;padding:11px 14px;border-radius:4px;margin:12px 0;line-height:1.65}.za-review mark{background:#ffde7d;color:#253342;font-weight:750;padding:1px 2px;border-radius:3px}.za-method{margin-top:12px;padding:10px 12px;background:#f7f9fc;border-radius:7px}.za-card details{margin-top:10px}.za-card summary{color:#08786c;font-weight:700;cursor:pointer}.za-full{white-space:normal;background:#f7f9fc;padding:10px;margin-top:8px;border-radius:6px}.za-vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.za-word{border:1px solid #dbe6ed;border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;min-height:55px}.za-word strong{font-size:15px;overflow-wrap:anywhere}.za-no{font-size:11px;font-weight:700;color:#617e8e;margin-right:8px}.za-uz{grid-column:1/-1;background:#eaf6f0;color:#12634d;font-weight:650;padding:8px;border-radius:6px}.za-translate{border:1px solid #bcd6d0;color:#08756b;background:#fff;padding:6px 10px;border-radius:6px;font-weight:bold;cursor:pointer}.za-warning{background:#fff3dc;color:#78511c;padding:9px 12px;border-radius:6px;margin:12px 0}.za-caption{color:#5d7280;font-size:12px}.za-test-title{font-size:12px;color:#425d75;font-weight:650}.za-finished #qPane .za-lock{pointer-events:none}@media(max-width:600px){.za-pair,.za-vgrid{grid-template-columns:1fr}.za-card{padding:12px}.revbox{padding:10px!important}.topbar-right{gap:4px!important}#zaExplanationBtn{font-size:11px;padding:6px}.submit-btn{padding:6px 9px!important;font-size:11px!important}.za-intro h3{font-size:18px}}
+
+
+/* Academy header */
+.topbar{height:auto;min-height:56px;gap:8px;padding:8px 18px;flex-wrap:wrap}
+.za-academy-brand{display:flex;flex-direction:column;gap:3px;min-width:0;line-height:1.2;text-align:left;color:#172b4d}
+.za-academy-brand strong{font-size:16px;font-weight:800;letter-spacing:-.15px}
+.za-academy-brand a{color:#087a78;font-size:13px;font-weight:700;text-decoration:none;width:fit-content}
+.za-academy-brand a:hover{text-decoration:underline}
+.za-academy-brand a:focus-visible{outline:2px solid #087a78;outline-offset:3px}
+@media(max-width:600px){.topbar{padding:8px 10px;align-items:flex-start}.za-academy-brand strong{font-size:14px}.topbar-right{gap:6px;flex-wrap:wrap}.topbar-right button{padding:7px 9px;font-size:12px}}
+
+.za-review [hidden]{display:none!important}.za-pair strong{overflow-wrap:anywhere}.za-card .za-source-q{font-size:13px;color:#475569;margin:7px 0 12px;line-height:1.5}.za-review .za-notice{padding:12px;border:1px solid #ecd4a5;background:#fff8e8;color:#805512;border-radius:9px;margin:12px 0}.za-vgrid .za-word{min-width:0}.za-review .za-evidence{white-space:normal}.za-academy-brand a{color:#12645c}.za-full{line-height:1.6}.za-method p{line-height:1.6}@media(max-width:650px){.topbar{padding:8px}.topbar-right{gap:6px;flex-wrap:wrap}.za-academy-brand{font-size:12px}.za-pair{grid-template-columns:1fr!important}.za-vgrid{grid-template-columns:1fr!important}.za-review .za-tabs{flex-wrap:wrap}}</style></head>
+<body>
+
+
+
+<div class="topbar">
+<div class="topbar-left za-academy-brand"><strong>English Academy | Zuxriddin</strong><a href="https://t.me/englishzuxriddin" rel="noopener noreferrer" target="_blank">🔗 @englishzuxriddin</a></div>
+<div class="topbar-right">
+<div class="timer" id="timerBox"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span id="timerTxt">00:00</span></div>
+<button class="submit-btn" onclick="openReview()">Submit</button>
+</div>
+</div>
+<div class="part-hdr"><strong>Reading Passage 3</strong><span>You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3.</span></div>
+<div class="split" id="splitWrap">
+<div class="left" id="passagePane">
+<h2>Business Innovation</h2>
+<div class="subtitle">As new 'wonder products' are getting harder and harder to find, what should companies do to survive in today's ever more competitive markets?</div>
+<div class="paragraph-block" id="para-1"><p>The Oxford English Dictionary defines innovation as 'making changes to something established'. Invention, by contrast, is the act of 'coming upon or finding; discovery'. Revolutionary 'inventions' of 20th-century US firms include, for example, the safety razor, the hydraulic brake, and DNA finger-printing. However, as Adrian Slywotsky of Mercer Management Consulting says, 'In most industries, truly differentiating new-product breakthroughs are becoming increasingly rare.' And as 'blockbuster' novel products become steadily more elusive, big companies would do well to focus instead on making lots of small things better.</p></div>
+<div class="paragraph-block" id="para-2"><p>Unfortunately, big companies often have big problems with innovation. 'Innovators try to change the status quo,' says Bhaskar Chakravorti of the Monitor Group, 'which is why markets tend to resist them.' Innovations frequently disrupt the way companies do things (and may have been doing them for years). And it is not just markets that are nervous of innovation. Michael Hammer, co-author of 'Re-engineering the Corporation', cites the case of a PC-maker that set out to imitate Dell's famous 'Build to Order' system of computer assembly. The company found its attempts were frustrated by both its head of manufacturing, who feared for his job, and its head of marketing, who did not want to upset his existing retail outlets. So the proposal got nowhere, and Dell continued to dominate the business.</p></div>
+<div class="paragraph-block" id="para-3"><p>Clayton Christensen, a Harvard Business School Professor, describes how disruptive innovations — simpler, cheaper and more convenient products that seriously upset the status quo — often herald the rapid downfall of thriving, long-standing businesses. This, it is widely recognised, is because most such organisations are designed to grow through a series of sustaining innovations — the sort which simply improve on existing products for existing markets.</p></div>
+<div class="paragraph-block" id="para-4"><p>William Baumol, professor at New York University, argues that large companies have been learning important lessons from the history of innovation. Most have both cut back and re-directed their Research and Development spending in recent years. Innovation by big companies is now based less on the discoveries of white-coated scientists, and more on incremental improvements in the processes that constitute daily operations.</p></div>
+<div class="paragraph-block" id="para-5"><p>According to marketing specialist Vijay Vishwanath, companies also need to adjust to the ongoing fragmentation of markets. Once-uniform mass markets are breaking up into countless 'niches', in which everything has to be customised for a small group of consumers. Looking for blockbusters in such a world is a daunting task. Another problem, according to Chakravorti, lies in the marketing of innovations. Too many executives are still stuck with the strategies used to sell Kodak's first camera 120 years ago, when the product was so revolutionary that the company could forget about competition for at least a decade. Today, rival products can be rushed onto the market at speeds which would have been unimaginable in those days.</p></div>
+<div class="paragraph-block" id="para-6"><p>Companies that fail to come up with headline-hitting new products should not despair. 'There are plenty of other, albeit less glamorous, areas where innovation can take place,' says Erik Brynjolfsson of the MIT Sloan School of Management. He claims that the roots of the USA's productivity surge originate in 'a genuine revolution in how American companies are using information technology to reinvent their business processes from top to bottom'.</p></div>
+<div class="paragraph-block" id="para-7"><p>Hammer highlights several instances where firms have added considerably to their shareholder value through what he calls operational innovations — creativity in their business processes. Notable among these is the American retail giant Wal-Mart. While superficially mundane, their pioneering idea of 'cross-docking' — shifting merchandise off trucks from suppliers and straight onto trucks heading for stores — has been fundamental to the company's ability to offer low prices, the platform for its outstanding success.</p></div>
+<div class="paragraph-block" id="para-8"><p>Companies are also being encouraged to embrace strategic innovations, following the example of such firms as Southwest Airlines, a low-cost American regional carrier, whose creative strategies and shrewd timing won it a victory over its ailing competitor US Airways. The Swedish packaging company Tetra Pak also used this style of innovation, by moving away from delivering ready-made containers for customers into providing machinery and supplying dedicated materials for them to make their own packaging. This strips out many costs from the process, and also makes it very difficult for the customer to switch suppliers. Like Southwest Airlines, they achieved success through strategic innovations alone with little innovation in either the underlying technology or the product sold.</p></div>
+<div class="paragraph-block" id="para-9"><p>In his book 'How to Grow When Markets Don't', Slywotsky and his co-author Richard Wise recommend what they call demand innovations. A few far-sighted organisations such as the French industrial gas company Air Liquide have found success not — as in the case of strategic innovations — by meeting existing demand in a new way, but by discovering new forms of demand and adapting to supply the products or services required. Air Liquide had been a leading supplier of industrial gases until the early 1990s, when gas became a commodity and their operational income plunged. Realising the value of the skills they had gained over the decades, the company became a supplier not only of gas, but also of the management services to accompany it. Within a short time their profits rose again.</p></div>
+<div class="paragraph-block" id="para-10"><p>There are certain things that managers can do to make innovations like these happen within their organisations. For example, projects with potential should be rapidly hived off into independent business units, away from the smothering influence of the status quo. The ultimate outcome of any one innovation may still be unpredictable, the process from which it emerges is not.</p></div>
+</div>
+<div class="handle" id="dragHandle"></div>
+<div class="right" id="qPane">
+<h3>Questions 27–31</h3>
+<div class="instr">Do the following statements agree with the views of the writer in Reading Passage 3?<br/><br/>
+    Choose <b>YES</b> if the statement agrees with the views of the writer, <b>NO</b> if it contradicts the views of the writer, or <b>NOT GIVEN</b> if it is impossible to say what the writer thinks about this.</div>
+<div class="match-row tfng-row qblock" id="qb-27">
+<div class="qnum">27</div>
+<div class="person">In order to stay in the market, companies today need to concentrate their efforts on finding genuinely original products.</div>
+<select aria-label="Question 27" class="q-select answer-select" data-q="q27">
+<option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+</select>
+</div>
+<div class="match-row tfng-row qblock" id="qb-28">
+<div class="qnum">28</div>
+<div class="person">Disruptive innovations often pose serious threats to even successful, well-established companies.</div>
+<select aria-label="Question 28" class="q-select answer-select" data-q="q28">
+<option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+</select>
+</div>
+<div class="match-row tfng-row qblock" id="qb-29">
+<div class="qnum">29</div>
+<div class="person">A key stage in the development of sustaining innovations involves research into the strengths and weaknesses of competitor's products.</div>
+<select aria-label="Question 29" class="q-select answer-select" data-q="q29">
+<option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+</select>
+</div>
+<div class="match-row tfng-row qblock" id="qb-30">
+<div class="qnum">30</div>
+<div class="person">Manufacturers today are able to compete with innovations over shorter time periods than in the past.</div>
+<select aria-label="Question 30" class="q-select answer-select" data-q="q30">
+<option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+</select>
+</div>
+<div class="match-row tfng-row qblock" id="qb-31">
+<div class="qnum">31</div>
+<div class="person">It is hard to tell what the long-term result of any one innovation might be.</div>
+<select aria-label="Question 31" class="q-select answer-select" data-q="q31">
+<option value="">—</option><option value="YES">YES</option><option value="NO">NO</option><option value="NOT GIVEN">NOT GIVEN</option>
+</select>
+</div>
+<h3 style="margin-top:26px">Questions 32–35</h3>
+<div class="instr">Look at the following statements and the list of people below.<br/>
+    Match each statement with the correct person, <b>A–E</b>.</div>
+<div class="summary-box" style="margin-bottom:14px">
+<h4>List of People</h4>
+<div style="margin:6px 0"><b>A</b>  Bhaskar Chakravorti</div><div style="margin:6px 0"><b>B</b>  Michael Hammer</div><div style="margin:6px 0"><b>C</b>  William Baumol</div><div style="margin:6px 0"><b>D</b>  Vijay Vishwanath</div><div style="margin:6px 0"><b>E</b>  Erik Brynjolfsson</div>
+</div>
+<div class="match-row qblock" id="qb-32">
+<div class="qnum">32</div>
+<div class="person">the need for companies to cater for ever more specialised sets of customers</div>
+<select aria-label="Question 32" class="q-select answer-select" data-q="q32">
+<option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+</select>
+</div>
+<div class="match-row qblock" id="qb-33">
+<div class="qnum">33</div>
+<div class="person">an explanation for the recent upward trend in the US economy</div>
+<select aria-label="Question 33" class="q-select answer-select" data-q="q33">
+<option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+</select>
+</div>
+<div class="match-row qblock" id="qb-34">
+<div class="qnum">34</div>
+<div class="person">an example of company personnel who resisted innovation</div>
+<select aria-label="Question 34" class="q-select answer-select" data-q="q34">
+<option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+</select>
+</div>
+<div class="match-row qblock" id="qb-35">
+<div class="qnum">35</div>
+<div class="person">a shift in the way many companies are organising their budgets</div>
+<select aria-label="Question 35" class="q-select answer-select" data-q="q35">
+<option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option>
+</select>
+</div>
+<h3 style="margin-top:26px">Questions 36–40</h3>
+<div class="instr">Complete the table below.<br/>
+Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.</div>
+<div class="table-title">Type of innovations</div>
+<table class="completion-table">
+<thead>
+<tr>
+<th>Type of innovations</th>
+<th>Definition</th>
+<th>Example</th>
+<th>Company</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operational innovations</td>
+<td>Being innovative in the way existing business <span class="inline-qnum" id="qb-36">36</span><input autocomplete="off" class="word-input answer-input" data-q="q36" type="text"/> are carried out</td>
+<td>Moving goods by system known as:<br/><span class="inline-qnum" id="qb-37">37</span><input autocomplete="off" class="word-input answer-input" data-q="q37" type="text"/></td>
+<td>Wal-Mart</td>
+</tr>
+<tr>
+<td><span class="inline-qnum" id="qb-38">38</span><input autocomplete="off" class="word-input answer-input" data-q="q38" type="text"/> innovations</td>
+<td>Developing new approaches to meeting needs of existing markets</td>
+<td>Giving customers means to manufacture products themselves</td>
+<td>Tetra Pak</td>
+</tr>
+<tr>
+<td><span class="inline-qnum" id="qb-39">39</span><input autocomplete="off" class="word-input answer-input" data-q="q39" type="text"/> innovations</td>
+<td>Identifying and meeting new types of customer needs</td>
+<td>Offering customers <span class="inline-qnum" id="qb-40">40</span><input autocomplete="off" class="word-input answer-input" data-q="q40" type="text"/> to go with the main product</td>
+<td>Air Liquide</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="bot"><div class="bot-left" id="dotsBar"><span class="plabel">Passage 1</span><div class="dot cur" onclick="jumpToQ(0)">1</div><div class="dot" onclick="jumpToQ(1)">2</div><div class="dot" onclick="jumpToQ(2)">3</div><div class="dot" onclick="jumpToQ(3)">4</div><div class="dot" onclick="jumpToQ(4)">5</div><div class="dot" onclick="jumpToQ(5)">6</div><div class="dot" onclick="jumpToQ(6)">7</div><div class="dot" onclick="jumpToQ(7)">8</div><div class="dot" onclick="jumpToQ(8)">9</div><div class="dot" onclick="jumpToQ(9)">10</div><div class="dot" onclick="jumpToQ(10)">11</div><div class="dot" onclick="jumpToQ(11)">12</div><div class="dot" onclick="jumpToQ(12)">13</div></div><div class="navbtns"><button class="nav" disabled="" id="btnPrev" onclick="navQ(-1)">←</button><button class="nav" id="btnNext" onclick="navQ(1)">→</button></div></div>
+<div class="ctx-menu" id="ctxMenu">
+<div class="ctx-item" id="ctxHL" onclick="doHighlight()">🖊  Highlight</div>
+<div class="ctx-sep" id="ctxSep1"></div>
+<div class="ctx-item" id="ctxNote" onclick="openNoteDialog()">📝  Note</div>
+<div class="ctx-sep" id="ctxSep2" style="display:none"></div>
+<div class="ctx-item" id="ctxClear" onclick="doClear()" style="display:none">🗑  Clear</div>
+</div>
+<div class="note-dialog" id="noteDialog"><div class="note-box"><h4>📝 Add Note</h4><textarea id="noteText" placeholder="Type your note here…"></textarea><div class="note-btns"><button class="note-cancel" onclick="closeNote()">Cancel</button><button class="note-save" onclick="saveNote()">Save Note</button></div></div></div>
+<div class="overlay" id="overlay"><div class="revbox"><h2>📋 Test Results</h2><div class="scorecard" id="scoreCard"></div><div id="revItems"></div><button class="close-btn" onclick="closeReview()">✕ Close</button></div></div>
+<script>
+const CORRECT={
+  "q27": "NO",
+  "q28": "YES",
+  "q29": "NOT GIVEN",
+  "q30": "YES",
+  "q31": "YES",
+  "q32": "D",
+  "q33": "E",
+  "q34": "B",
+  "q35": "C",
+  "q36": "processes",
+  "q37": "cross-docking",
+  "q38": "Strategic",
+  "q39": "Demand",
+  "q40": "management services"
+};
+const ACCEPT={
+  "q36": [
+    "processes"
+  ],
+  "q37": [
+    "cross-docking",
+    "cross docking"
+  ],
+  "q38": [
+    "strategic"
+  ],
+  "q39": [
+    "demand"
+  ],
+  "q40": [
+    "management services"
+  ]
+};
+const EXPLAIN={
+  "q27": "Not YES - the writer argues the opposite of the statement. Because breakthrough products are increasingly rare, firms should make many small improvements rather than chase genuinely original ones. Not NOT GIVEN either, since the view is stated outright.",
+  "q28": "Not NO - the passage confirms the threat rather than denying it, and Christensen's point is precisely that the victims are thriving, well-established firms, so NOT GIVEN is wrong too.",
+  "q29": "Not YES - the passage never mentions researching competitors' strengths and weaknesses at any stage of developing sustaining innovations, and it never denies it either, so no view can be attributed to the writer.",
+  "q30": "Not NO - the Kodak comparison (a decade free of competition 120 years ago) is used precisely to show that response times are now far shorter, which is what the statement says.",
+  "q31": "Not NOT GIVEN - the writer states it directly in the closing sentence. The contrast drawn there is that the process is predictable even though the outcome is not.",
+  "q32": "Not A (Chakravorti) - he is quoted later in the same paragraph on the marketing of innovations, not on catering for smaller and smaller groups of customers.",
+  "q33": "Not C (Baumol) - Baumol describes a change in how firms spend on research, not an explanation for the recent rise in the US economy.",
+  "q34": "Not A (Chakravorti) - he is quoted in the same paragraph on markets resisting innovators, which is resistance from outside the firm, not from its own staff.",
+  "q35": "Not E (Brynjolfsson) - he talks about how information technology is used to reinvent business processes, not about how companies allocate their budgets.",
+  "q36": "The plural is fixed by the frame - existing business ... are carried out. 'Operations' does not fit, because the table is defining operational innovations in terms of business processes.",
+  "q37": "The table asks for the name of the system, so 'shifting merchandise' (what it does) is wrong; cross-docking is the term the passage supplies, and it is within the two-word limit.",
+  "q38": "Not 'demand' - demand innovations belong to Air Liquide in the next paragraph. Strategic innovation is the one that meets existing demand in a new way, which matches the definition in this row.",
+  "q39": "Not 'strategic' - the passage explicitly contrasts the two: demand innovation discovers new forms of demand rather than meeting existing demand in a new way, and Air Liquide is its example.",
+  "q40": "Not 'skills' - those are what Air Liquide had gained over the decades, not what it offered customers. 'Services' alone loses the word the passage actually uses, and both words fit the two-word limit."
+};
+const EVIDENCE={
+  "q27": "Paragraph 1: \"as 'blockbuster' novel products become steadily more elusive, big companies would do well to focus instead on making lots of small things better.\"",
+  "q28": "Paragraph 3: disruptive innovations 'often herald the rapid downfall of thriving, long-standing businesses.'",
+  "q29": "Paragraph 3: sustaining innovations are defined only as 'the sort which simply improve on existing products for existing markets.'",
+  "q30": "Paragraph 5: 'Today, rival products can be rushed onto the market at speeds which would have been unimaginable in those days.'",
+  "q31": "Paragraph 10: 'The ultimate outcome of any one innovation may still be unpredictable.'",
+  "q32": "Paragraph 5: 'companies also need to adjust to the ongoing fragmentation of markets. Once-uniform mass markets are breaking up into countless niches, in which everything has to be customised for a small group of consumers.'",
+  "q33": "Paragraph 6: he claims that the roots of the USA's productivity surge originate in 'a genuine revolution in how American companies are using information technology to reinvent their business processes.'",
+  "q34": "Paragraph 2: Hammer cites a PC-maker whose attempts 'were frustrated by both its head of manufacturing, who feared for his job, and its head of marketing.'",
+  "q35": "Paragraph 4: 'Most have both cut back and re-directed their Research and Development spending in recent years.'",
+  "q36": "Paragraph 7: operational innovations are 'creativity in their business processes'; paragraph 4 speaks of 'the processes that constitute daily operations.'",
+  "q37": "Paragraph 7: 'their pioneering idea of cross-docking - shifting merchandise off trucks from suppliers and straight onto trucks heading for stores.'",
+  "q38": "Paragraph 8: 'Companies are also being encouraged to embrace strategic innovations ... The Swedish packaging company Tetra Pak also used this style of innovation.'",
+  "q39": "Paragraph 9: 'Slywotsky and his co-author Richard Wise recommend what they call demand innovations. A few far-sighted organisations such as the French industrial gas company Air Liquide.'",
+  "q40": "Paragraph 9: 'the company became a supplier not only of gas, but also of the management services to accompany it.'"
+};
+const Q_IDS=["q27", "q28", "q29", "q30", "q31", "q32", "q33", "q34", "q35", "q36", "q37", "q38", "q39", "q40"];
+const Q_LABELS=["27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40"];
+const QTEXT={
+  "q27": "In order to stay in the market, companies today need to concentrate their efforts on finding genuinely original products.",
+  "q28": "Disruptive innovations often pose serious threats to even successful, well-established companies.",
+  "q29": "A key stage in the development of sustaining innovations involves research into the strengths and weaknesses of competitor's products.",
+  "q30": "Manufacturers today are able to compete with innovations over shorter time periods than in the past.",
+  "q31": "It is hard to tell what the long-term result of any one innovation might be.",
+  "q32": "the need for companies to cater for ever more specialised sets of customers",
+  "q33": "an explanation for the recent upward trend in the US economy",
+  "q34": "an example of company personnel who resisted innovation",
+  "q35": "a shift in the way many companies are organising their budgets",
+  "q36": "Being innovative in the way existing business _____ are carried out",
+  "q37": "Moving goods by system known as: _____",
+  "q38": "_____ innovations — developing new approaches to meeting needs of existing markets",
+  "q39": "_____ innovations — identifying and meeting new types of customer needs",
+  "q40": "Offering customers _____ to go with the main product"
+};
+const answers={};
+let currentQ=0;
+
+function normalizeAnswer(v){return String(v||'').trim().toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ');}
+function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function answersMatch(id,user){
+ const u=normalizeAnswer(user); if(!u)return false;
+ const list=ACCEPT[id]||[CORRECT[id]];
+ return list.some(x=>normalizeAnswer(x)===u);
+}
+function setCurrent(id){const i=Q_IDS.indexOf(id);if(i>=0){currentQ=i;renderDots();}}
+function isAnswered(id){return normalizeAnswer(answers[id])!=='';}
+
+document.querySelectorAll('.answer-select').forEach(el=>{
+ el.addEventListener('change',()=>{answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+ el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+document.querySelectorAll('.answer-input').forEach(el=>{
+ el.addEventListener('input',()=>{answers[el.dataset.q]=el.value;setCurrent(el.dataset.q);renderDots();});
+ el.addEventListener('focus',()=>setCurrent(el.dataset.q));
+});
+
+function renderDots(){
+ let d='<span class="plabel">Passage 3</span>';
+ Q_IDS.forEach((id,i)=>{d+=`<div class="dot ${isAnswered(id)?'ans':''} ${i===currentQ?'cur':''}" onclick="jumpToQ(${i})">${Q_LABELS[i]}</div>`;});
+ document.getElementById('dotsBar').innerHTML=d;
+ document.getElementById('btnPrev').disabled=currentQ===0;
+ document.getElementById('btnNext').disabled=currentQ===Q_IDS.length-1;
+}
+function jumpToQ(i){
+ currentQ=Math.max(0,Math.min(Q_IDS.length-1,i));
+ const n=Q_LABELS[currentQ], el=document.getElementById('qb-'+n);
+ if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+ const inp=document.querySelector(`[data-q="q${n}"]`); if(inp&&inp.focus)inp.focus();
+ renderDots();
+}
+function navQ(dir){jumpToQ(currentQ+dir);}
+
+// Highlight + notes
+const ctxMenu=document.getElementById('ctxMenu');let savedRange=null,clickedHL=null;
+function show(id){document.getElementById(id).style.display='';} function hide(id){document.getElementById(id).style.display='none';}
+function showMenu(e){ctxMenu.style.left=e.pageX+'px';ctxMenu.style.top=e.pageY+'px';ctxMenu.classList.add('show');}
+function onMU(e){
+ if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName))return;
+ const sel=window.getSelection(),txt=sel?sel.toString().trim():'',hlT=e.target.closest('.hl-yellow,.hl-note');
+ if(txt.length>0){savedRange=sel.getRangeAt(0).cloneRange();clickedHL=null;show('ctxHL');show('ctxSep1');show('ctxNote');hide('ctxSep2');hide('ctxClear');showMenu(e);e.stopPropagation();}
+ else if(hlT){clickedHL=hlT;savedRange=null;hide('ctxHL');hide('ctxSep1');hide('ctxNote');show('ctxSep2');show('ctxClear');showMenu(e);e.stopPropagation();}
+}
+document.getElementById('passagePane').addEventListener('mouseup',onMU);
+document.getElementById('qPane').addEventListener('mouseup',onMU);
+document.addEventListener('mousedown',e=>{if(!ctxMenu.contains(e.target))ctxMenu.classList.remove('show');});
+function wrapRange(cls,note){if(!savedRange)return;try{const sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;savedRange.surroundContents(sp);}catch(err){const f=savedRange.extractContents(),sp=document.createElement('span');sp.className=cls;if(note)sp.dataset.note=note;sp.appendChild(f);savedRange.insertNode(sp);}window.getSelection().removeAllRanges();savedRange=null;}
+function doHighlight(){ctxMenu.classList.remove('show');wrapRange('hl-yellow',null);}
+function openNoteDialog(){ctxMenu.classList.remove('show');document.getElementById('noteText').value='';document.getElementById('noteDialog').classList.add('show');}
+function closeNote(){document.getElementById('noteDialog').classList.remove('show');savedRange=null;}
+function saveNote(){const v=document.getElementById('noteText').value.trim();if(!v||!savedRange){closeNote();return;}wrapRange('hl-note',v);closeNote();}
+function doClear(){ctxMenu.classList.remove('show');if(!clickedHL)return;const p=clickedHL.parentNode;while(clickedHL.firstChild)p.insertBefore(clickedHL.firstChild,clickedHL);p.removeChild(clickedHL);clickedHL=null;}
+
+// Draggable divider
+(function(){
+ const handle=document.getElementById('dragHandle');let dragging=false,startX=0,startW=0;
+ handle.addEventListener('mousedown',e=>{dragging=true;startX=e.clientX;startW=document.getElementById('passagePane').offsetWidth;handle.classList.add('active');document.body.style.cursor='col-resize';document.body.style.userSelect='none';e.preventDefault();});
+ document.addEventListener('mousemove',e=>{if(!dragging)return;const total=document.getElementById('splitWrap').offsetWidth-handle.offsetWidth;let w=Math.max(240,Math.min(total-280,startW+(e.clientX-startX)));const p=document.getElementById('passagePane');p.style.width=w+'px';p.style.minWidth=w+'px';});
+ document.addEventListener('mouseup',()=>{if(!dragging)return;dragging=false;handle.classList.remove('active');document.body.style.cursor='';document.body.style.userSelect='';});
+})();
+
+function startTest(){startTimer();}
+let secs=0,timerStarted=false,timerStopped=false,timerInterval=null;
+function renderTimer(){const mins=Math.floor(secs/60),seconds=secs%60;document.getElementById('timerTxt').textContent=String(mins).padStart(2,'0')+':'+String(seconds).padStart(2,'0');}
+function startTimer(){if(timerStarted||timerStopped)return;timerStarted=true;renderTimer();timerInterval=setInterval(()=>{secs++;renderTimer();},1000);}
+function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;}timerStarted=false;timerStopped=true;}
+
+function openReview(){
+ stopTimer();
+ let score=0, items='';
+ Q_IDS.forEach(id=>{
+   const user=answers[id]||'', ok=answersMatch(id,user);
+   if(ok)score++;
+   items+=`<div class="ritem">
+     <div class="rlabel">Question ${id.slice(1)}</div>
+     <div style="margin-bottom:5px">${escapeHTML(QTEXT[id])}</div>
+     <div>Your answer: <b>${escapeHTML(user||'—')}</b> &nbsp;
+       ${ok?'<span class="ok-lbl">✓ Correct</span>':'<span class="bad-lbl">✗ Incorrect</span> &nbsp; Correct: <b>'+escapeHTML(CORRECT[id])+'</b>'}
+     </div>
+     <div class="explain-box">
+       <b>Evidence:</b> ${escapeHTML(EVIDENCE[id]||'')}<br>
+       <b>Explanation:</b> ${escapeHTML(EXPLAIN[id]||'')}
+     </div>
+   </div>`;
+ });
+ document.getElementById('scoreCard').innerHTML=`<div class="band">${score} / ${Q_IDS.length}</div><div><b>Correct answers:</b> ${score} &nbsp; | &nbsp; <b>Time:</b> ${document.getElementById('timerTxt').textContent}</div>`;
+ document.getElementById('revItems').innerHTML=items;
+ document.getElementById('overlay').classList.add('on');
+}
+function closeReview(){document.getElementById('overlay').classList.remove('on');}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===e.currentTarget)closeReview();});
+renderDots();
+
+
+
+
+</script>
+<section class="za-review" hidden="" id="zaReview"><div class="za-intro"><small>IELTS READING REVIEW</small><h3>Business Innovation</h3><p>14 savol tahlili · 50 ta matndan olingan so‘z va ibora · O‘zbekcha izoh</p><p id="zaElapsed"></p></div><div class="za-tabs" role="tablist"><button aria-selected="true" class="za-tab" data-za-tab="analysis" type="button">Answer analysis · 14</button><button aria-selected="false" class="za-tab" data-za-tab="words" type="button">Vocabulary · 50</button><button aria-selected="false" class="za-tab" data-za-tab="results" type="button">Test results</button></div><section data-za-panel="analysis"><p class="za-caption">Savol va javob variantidagi kalit mazmunni matndagi aniq ifoda bilan solishtiring. NOT GIVEN uchun ko‘rsatilgan jumla faqat izlash yo‘nalishi.</p><article class="za-card" data-question="q27"><h4>Question 27 · Xatboshi 1</h4><span class="za-answer">Source answer: NO</span> <span class="za-type">Qarama-qarshi mazmun</span><p class="za-source-q">In order to stay in the market, companies today need to concentrate their efforts on finding genuinely original products.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>concentrate on genuinely original products</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>focus instead on making lots of small things better</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 1</span>However, as Adrian Slywotsky of Mercer Management Consulting says, 'In most industries, truly differentiating new-product breakthroughs are becoming increasingly rare.' And as 'blockbuster' novel products become steadily more elusive, big companies would do well to <mark>focus instead on making lots of small things better</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Muallif katta ixtiro izlash o‘rniga ko‘p kichik takomillashuvni tavsiya qiladi, NO.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 1</summary><div class="za-full">The Oxford English Dictionary defines innovation as 'making changes to something established'. Invention, by contrast, is the act of 'coming upon or finding; discovery'. Revolutionary 'inventions' of 20th-century US firms include, for example, the safety razor, the hydraulic brake, and DNA finger-printing. However, as Adrian Slywotsky of Mercer Management Consulting says, 'In most industries, truly differentiating new-product breakthroughs are becoming increasingly rare.' And as 'blockbuster' novel products become steadily more elusive, big companies would do well to <mark>focus instead on making lots of small things better</mark>.</div></details></article><article class="za-card" data-question="q28"><h4>Question 28 · Xatboshi 3</h4><span class="za-answer">Source answer: YES</span> <span class="za-type">Mazmun mosligi</span><p class="za-source-q">Disruptive innovations often pose serious threats to even successful, well-established companies.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>serious threats to well-established companies</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>rapid downfall of thriving, long-standing businesses</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 3</span>Clayton Christensen, a Harvard Business School Professor, describes how disruptive innovations — simpler, cheaper and more convenient products that seriously upset the status quo — often herald the <mark>rapid downfall of thriving, long-standing businesses</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Thriving = muvaffaqiyatli, long-standing = uzoq yillik; disruptiv yangilik ularni qulatishi mumkin.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 3</summary><div class="za-full">Clayton Christensen, a Harvard Business School Professor, describes how disruptive innovations — simpler, cheaper and more convenient products that seriously upset the status quo — often herald the <mark>rapid downfall of thriving, long-standing businesses</mark>. This, it is widely recognised, is because most such organisations are designed to grow through a series of sustaining innovations — the sort which simply improve on existing products for existing markets.</div></details></article><article class="za-card" data-question="q29"><h4>Question 29 · Xatboshi 3</h4><span class="za-answer">Source answer: NOT GIVEN</span> <span class="za-type">NOT GIVEN · dalil yetarli emas</span><p class="za-source-q">A key stage in the development of sustaining innovations involves research into the strengths and weaknesses of competitor's products.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>research into competitors’ strengths and weaknesses</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>simply improve on existing products for existing markets</strong></div></div><div class="za-evidence"><span class="za-label">Izlash yo‘nalishi (javobni tasdiqlamaydi) · Xatboshi 3</span>This, it is widely recognised, is because most such organisations are designed to grow through a series of sustaining innovations — the sort which <mark>simply improve on existing products for existing markets</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Sustaining innovation mavjud mahsulotni yaxshilaydi; raqib tahlili shartligi aytilmagan.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 3</summary><div class="za-full">Clayton Christensen, a Harvard Business School Professor, describes how disruptive innovations — simpler, cheaper and more convenient products that seriously upset the status quo — often herald the rapid downfall of thriving, long-standing businesses. This, it is widely recognised, is because most such organisations are designed to grow through a series of sustaining innovations — the sort which <mark>simply improve on existing products for existing markets</mark>.</div></details></article><article class="za-card" data-question="q30"><h4>Question 30 · Xatboshi 5</h4><span class="za-answer">Source answer: YES</span> <span class="za-type">Mazmun mosligi</span><p class="za-source-q">Manufacturers today are able to compete with innovations over shorter time periods than in the past.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>shorter time periods</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>rival products can be rushed onto the market</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 5</span>Today, <mark>rival products can be rushed onto the market</mark> at speeds which would have been unimaginable in those days.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Ilgari Kodak uzoq vaqt raqobsiz qolgan, hozir raqib mahsulot tez chiqariladi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 5</summary><div class="za-full">According to marketing specialist Vijay Vishwanath, companies also need to adjust to the ongoing fragmentation of markets. Once-uniform mass markets are breaking up into countless 'niches', in which everything has to be customised for a small group of consumers. Looking for blockbusters in such a world is a daunting task. Another problem, according to Chakravorti, lies in the marketing of innovations. Too many executives are still stuck with the strategies used to sell Kodak's first camera 120 years ago, when the product was so revolutionary that the company could forget about competition for at least a decade. Today, <mark>rival products can be rushed onto the market</mark> at speeds which would have been unimaginable in those days.</div></details></article><article class="za-card" data-question="q31"><h4>Question 31 · Xatboshi 10</h4><span class="za-answer">Source answer: YES</span> <span class="za-type">Mazmun mosligi</span><p class="za-source-q">It is hard to tell what the long-term result of any one innovation might be.</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>hard to tell the long-term result</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>ultimate outcome of any one innovation may still be unpredictable</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 10</span>The <mark>ultimate outcome of any one innovation may still be unpredictable</mark>, the process from which it emerges is not.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Unpredictable = oldindan aytib bo‘lmaydigan, YES.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 10</summary><div class="za-full">There are certain things that managers can do to make innovations like these happen within their organisations. For example, projects with potential should be rapidly hived off into independent business units, away from the smothering influence of the status quo. The <mark>ultimate outcome of any one innovation may still be unpredictable</mark>, the process from which it emerges is not.</div></details></article><article class="za-card" data-question="q32"><h4>Question 32 · Xatboshi 5</h4><span class="za-answer">Source answer: D</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">the need for companies to cater for ever more specialised sets of customers</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>specialised sets of customers</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>customised for a small group of consumers</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 5</span>Once-uniform mass markets are breaking up into countless 'niches', in which everything has to be <mark>customised for a small group of consumers</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Vishwanath bozor kichik segmentlarga bo‘linayotganini aytadi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 5</summary><div class="za-full">According to marketing specialist Vijay Vishwanath, companies also need to adjust to the ongoing fragmentation of markets. Once-uniform mass markets are breaking up into countless 'niches', in which everything has to be <mark>customised for a small group of consumers</mark>. Looking for blockbusters in such a world is a daunting task. Another problem, according to Chakravorti, lies in the marketing of innovations. Too many executives are still stuck with the strategies used to sell Kodak's first camera 120 years ago, when the product was so revolutionary that the company could forget about competition for at least a decade. Today, rival products can be rushed onto the market at speeds which would have been unimaginable in those days.</div></details></article><article class="za-card" data-question="q33"><h4>Question 33 · Xatboshi 6</h4><span class="za-answer">Source answer: E</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">an explanation for the recent upward trend in the US economy</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>upward trend in the US economy</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>roots of the USA's productivity surge</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 6</span>He claims that the <mark>roots of the USA's productivity surge</mark> originate in 'a genuine revolution in how American companies are using information technology to reinvent their business processes from top to bottom'.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Brynjolfsson axborot texnologiyalari ish jarayonlarini qayta tashkil etgani sabab unumdorlik oshganini aytadi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 6</summary><div class="za-full">Companies that fail to come up with headline-hitting new products should not despair. 'There are plenty of other, albeit less glamorous, areas where innovation can take place,' says Erik Brynjolfsson of the MIT Sloan School of Management. He claims that the <mark>roots of the USA's productivity surge</mark> originate in 'a genuine revolution in how American companies are using information technology to reinvent their business processes from top to bottom'.</div></details></article><article class="za-card" data-question="q34"><h4>Question 34 · Xatboshi 2</h4><span class="za-answer">Source answer: B</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">an example of company personnel who resisted innovation</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>personnel who resisted innovation</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>frustrated by both its head of manufacturing</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 2</span>The company found its attempts were <mark>frustrated by both its head of manufacturing</mark>, who feared for his job, and its head of marketing, who did not want to upset his existing retail outlets.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Hammer ishlab chiqarish va marketing rahbarlarining qarshiligiga misol beradi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 2</summary><div class="za-full">Unfortunately, big companies often have big problems with innovation. 'Innovators try to change the status quo,' says Bhaskar Chakravorti of the Monitor Group, 'which is why markets tend to resist them.' Innovations frequently disrupt the way companies do things (and may have been doing them for years). And it is not just markets that are nervous of innovation. Michael Hammer, co-author of 'Re-engineering the Corporation', cites the case of a PC-maker that set out to imitate Dell's famous 'Build to Order' system of computer assembly. The company found its attempts were <mark>frustrated by both its head of manufacturing</mark>, who feared for his job, and its head of marketing, who did not want to upset his existing retail outlets. So the proposal got nowhere, and Dell continued to dominate the business.</div></details></article><article class="za-card" data-question="q35"><h4>Question 35 · Xatboshi 4</h4><span class="za-answer">Source answer: C</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">a shift in the way many companies are organising their budgets</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>organising budgets</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>cut back and re-directed their Research and Development spending</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 4</span>Most have both <mark>cut back and re-directed their Research and Development spending</mark> in recent years.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Baumol tadqiqot xarajatlari qisqarib, boshqa yo‘nalishga o‘tganini tushuntiradi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 4</summary><div class="za-full">William Baumol, professor at New York University, argues that large companies have been learning important lessons from the history of innovation. Most have both <mark>cut back and re-directed their Research and Development spending</mark> in recent years. Innovation by big companies is now based less on the discoveries of white-coated scientists, and more on incremental improvements in the processes that constitute daily operations.</div></details></article><article class="za-card" data-question="q36"><h4>Question 36 · Xatboshi 7</h4><span class="za-answer">Source answer: processes</span> <span class="za-type">Matndan so‘z olish</span><p class="za-source-q">Being innovative in the way existing business _____ are carried out</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>business processes</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>creativity in their business processes</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 7</span>Hammer highlights several instances where firms have added considerably to their shareholder value through what he calls operational innovations — <mark>creativity in their business processes</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Operational innovation — ish jarayonlarini ijodkorona yaxshilash.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 7</summary><div class="za-full">Hammer highlights several instances where firms have added considerably to their shareholder value through what he calls operational innovations — <mark>creativity in their business processes</mark>. Notable among these is the American retail giant Wal-Mart. While superficially mundane, their pioneering idea of 'cross-docking' — shifting merchandise off trucks from suppliers and straight onto trucks heading for stores — has been fundamental to the company's ability to offer low prices, the platform for its outstanding success.</div></details></article><article class="za-card" data-question="q37"><h4>Question 37 · Xatboshi 7</h4><span class="za-answer">Source answer: cross-docking</span> <span class="za-type">Matndan so‘z olish</span><p class="za-source-q">Moving goods by system known as: _____</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>Moving goods by system</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>cross-docking</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 7</span>While superficially mundane, their pioneering idea of '<mark>cross-docking</mark>' — shifting merchandise off trucks from suppliers and straight onto trucks heading for stores — has been fundamental to the company's ability to offer low prices, the platform for its outstanding success.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Tovar yuk mashinasidan do‘konga ketadigan boshqa mashinaga o‘tkaziladi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 7</summary><div class="za-full">Hammer highlights several instances where firms have added considerably to their shareholder value through what he calls operational innovations — creativity in their business processes. Notable among these is the American retail giant Wal-Mart. While superficially mundane, their pioneering idea of '<mark>cross-docking</mark>' — shifting merchandise off trucks from suppliers and straight onto trucks heading for stores — has been fundamental to the company's ability to offer low prices, the platform for its outstanding success.</div></details></article><article class="za-card" data-question="q38"><h4>Question 38 · Xatboshi 9</h4><span class="za-answer">Source answer: Strategic</span> <span class="za-type">Sinonim / parafraz / mazmun</span><p class="za-source-q">_____ innovations — developing new approaches to meeting needs of existing markets</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>meeting existing needs</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>meeting existing demand in a new way</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 9</span>A few far-sighted organisations such as the French industrial gas company Air Liquide have found success not — as in the case of strategic innovations — by <mark>meeting existing demand in a new way</mark>, but by discovering new forms of demand and adapting to supply the products or services required.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Strategic innovation mavjud talabga yangicha javob beradi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 9</summary><div class="za-full">In his book 'How to Grow When Markets Don't', Slywotsky and his co-author Richard Wise recommend what they call demand innovations. A few far-sighted organisations such as the French industrial gas company Air Liquide have found success not — as in the case of strategic innovations — by <mark>meeting existing demand in a new way</mark>, but by discovering new forms of demand and adapting to supply the products or services required. Air Liquide had been a leading supplier of industrial gases until the early 1990s, when gas became a commodity and their operational income plunged. Realising the value of the skills they had gained over the decades, the company became a supplier not only of gas, but also of the management services to accompany it. Within a short time their profits rose again.</div></details></article><article class="za-card" data-question="q39"><h4>Question 39 · Xatboshi 9</h4><span class="za-answer">Source answer: Demand</span> <span class="za-type">Matndan so‘z olish</span><p class="za-source-q">_____ innovations — identifying and meeting new types of customer needs</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>new types of customer needs</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>discovering new forms of demand</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 9</span>A few far-sighted organisations such as the French industrial gas company Air Liquide have found success not — as in the case of strategic innovations — by meeting existing demand in a new way, but by <mark>discovering new forms of demand</mark> and adapting to supply the products or services required.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Demand innovation yangi talabni aniqlaydi.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 9</summary><div class="za-full">In his book 'How to Grow When Markets Don't', Slywotsky and his co-author Richard Wise recommend what they call demand innovations. A few far-sighted organisations such as the French industrial gas company Air Liquide have found success not — as in the case of strategic innovations — by meeting existing demand in a new way, but by <mark>discovering new forms of demand</mark> and adapting to supply the products or services required. Air Liquide had been a leading supplier of industrial gases until the early 1990s, when gas became a commodity and their operational income plunged. Realising the value of the skills they had gained over the decades, the company became a supplier not only of gas, but also of the management services to accompany it. Within a short time their profits rose again.</div></details></article><article class="za-card" data-question="q40"><h4>Question 40 · Xatboshi 9</h4><span class="za-answer">Source answer: management services</span> <span class="za-type">Matndan so‘z olish</span><p class="za-source-q">Offering customers _____ to go with the main product</p><div class="za-pair"><div><span class="za-label">QUESTION / OPTION · Kalit mazmun</span><strong>services to go with main product</strong></div><div><span class="za-label">PASSAGE · Matndagi aniq ifoda</span><strong>management services to accompany it</strong></div></div><div class="za-evidence"><span class="za-label">Matndagi dalil · Xatboshi 9</span>Realising the value of the skills they had gained over the decades, the company became a supplier not only of gas, but also of the <mark>management services to accompany it</mark>.</div><div class="za-method"><strong>Qanday topamiz? · O‘zbekcha tahlil</strong><p>Air Liquide gaz bilan birga boshqaruv xizmatlarini taklif qilgan.</p></div><details><summary>To‘liq xatboshini ko‘rish · Xatboshi 9</summary><div class="za-full">In his book 'How to Grow When Markets Don't', Slywotsky and his co-author Richard Wise recommend what they call demand innovations. A few far-sighted organisations such as the French industrial gas company Air Liquide have found success not — as in the case of strategic innovations — by meeting existing demand in a new way, but by discovering new forms of demand and adapting to supply the products or services required. Air Liquide had been a leading supplier of industrial gases until the early 1990s, when gas became a commodity and their operational income plunged. Realising the value of the skills they had gained over the decades, the company became a supplier not only of gas, but also of the <mark>management services to accompany it</mark>. Within a short time their profits rose again.</div></details></article></section><section data-za-panel="words" hidden=""><div class="za-tools"><input aria-label="Lug‘at qidirish" id="zaVocabSearch" placeholder="Search English / Uzbek" type="search"/><button class="za-control" id="zaRevealAll" type="button">Show all UZ</button><button class="za-control" id="zaHideAll" type="button">Hide all</button></div><div class="za-vgrid"><div class="za-word" data-search="innovation yangilik kiritish"><strong><span class="za-no">01</span> innovation</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yangilik kiritish <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="invention ixtiro"><strong><span class="za-no">02</span> invention</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ixtiro <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="established o'rnashgan"><strong><span class="za-no">03</span> established</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">o‘rnashgan <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="hydraulic brake gidravlik tormoz"><strong><span class="za-no">04</span> hydraulic brake</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">gidravlik tormoz <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="breakthroughs katta yutuqlar"><strong><span class="za-no">05</span> breakthroughs</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">katta yutuqlar <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="elusive topilishi qiyin"><strong><span class="za-no">06</span> elusive</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">topilishi qiyin <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="blockbuster katta muvaffaqiyatli mahsulot"><strong><span class="za-no">07</span> blockbuster</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">katta muvaffaqiyatli mahsulot <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="novel yangi"><strong><span class="za-no">08</span> novel</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yangi <span class="za-caption">· Xatboshi 1</span></div></div><div class="za-word" data-search="assembly yig'ish"><strong><span class="za-no">09</span> assembly</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">yig‘ish <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="frustrated to'sqinlikka uchragan"><strong><span class="za-no">10</span> frustrated</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">to‘sqinlikka uchragan <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="manufacturing ishlab chiqarish"><strong><span class="za-no">11</span> manufacturing</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ishlab chiqarish <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="retail outlets chakana savdo nuqtalari"><strong><span class="za-no">12</span> retail outlets</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">chakana savdo nuqtalari <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="proposal taklif"><strong><span class="za-no">13</span> proposal</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">taklif <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="disruptive innovations bozorni tubdan o'zgartiruvchi yangiliklar"><strong><span class="za-no">14</span> disruptive innovations</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">bozorni tubdan o‘zgartiruvchi yangiliklar <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="status quo mavjud holat"><strong><span class="za-no">15</span> status quo</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">mavjud holat <span class="za-caption">· Xatboshi 2</span></div></div><div class="za-word" data-search="herald xabar bermoq"><strong><span class="za-no">16</span> herald</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">xabar bermoq <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="downfall qulash"><strong><span class="za-no">17</span> downfall</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">qulash <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="thriving gullab-yashnayotgan"><strong><span class="za-no">18</span> thriving</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">gullab-yashnayotgan <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="sustaining innovations mavjud mahsulotni takomillashtiruvchi yangiliklar"><strong><span class="za-no">19</span> sustaining innovations</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">mavjud mahsulotni takomillashtiruvchi yangiliklar <span class="za-caption">· Xatboshi 3</span></div></div><div class="za-word" data-search="cut back qisqartirmoq"><strong><span class="za-no">20</span> cut back</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">qisqartirmoq <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="incremental improvements bosqichli takomillashuvlar"><strong><span class="za-no">21</span> incremental improvements</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">bosqichli takomillashuvlar <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="daily operations kundalik amallar"><strong><span class="za-no">22</span> daily operations</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">kundalik amallar <span class="za-caption">· Xatboshi 4</span></div></div><div class="za-word" data-search="fragmentation bo'linish"><strong><span class="za-no">23</span> fragmentation</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">bo‘linish <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="mass markets ommaviy bozorlar"><strong><span class="za-no">24</span> mass markets</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ommaviy bozorlar <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="niches tor bozor segmentlari"><strong><span class="za-no">25</span> niches</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">tor bozor segmentlari <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="customised moslashtirilgan"><strong><span class="za-no">26</span> customised</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">moslashtirilgan <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="daunting task mashaqqatli vazifa"><strong><span class="za-no">27</span> daunting task</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">mashaqqatli vazifa <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="executives rahbarlar"><strong><span class="za-no">28</span> executives</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">rahbarlar <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="rival products raqib mahsulotlar"><strong><span class="za-no">29</span> rival products</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">raqib mahsulotlar <span class="za-caption">· Xatboshi 5</span></div></div><div class="za-word" data-search="despair umidsizlikka tushmoq"><strong><span class="za-no">30</span> despair</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">umidsizlikka tushmoq <span class="za-caption">· Xatboshi 6</span></div></div><div class="za-word" data-search="glamorous jozibali"><strong><span class="za-no">31</span> glamorous</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">jozibali <span class="za-caption">· Xatboshi 6</span></div></div><div class="za-word" data-search="productivity surge unumdorlikning keskin oshishi"><strong><span class="za-no">32</span> productivity surge</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">unumdorlikning keskin oshishi <span class="za-caption">· Xatboshi 6</span></div></div><div class="za-word" data-search="reinvent qaytadan tashkil etmoq"><strong><span class="za-no">33</span> reinvent</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">qaytadan tashkil etmoq <span class="za-caption">· Xatboshi 6</span></div></div><div class="za-word" data-search="shareholder value aksiyadorlar uchun qiymat"><strong><span class="za-no">34</span> shareholder value</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">aksiyadorlar uchun qiymat <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="operational innovations amaliy jarayon yangiliklari"><strong><span class="za-no">35</span> operational innovations</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">amaliy jarayon yangiliklari <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="mundane oddiy"><strong><span class="za-no">36</span> mundane</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">oddiy <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="pioneering ilk bor qo'llanilgan"><strong><span class="za-no">37</span> pioneering</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">ilk bor qo‘llanilgan <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="cross-docking omborsiz yuk o'tkazish"><strong><span class="za-no">38</span> cross-docking</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">omborsiz yuk o‘tkazish <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="merchandise tovarlar"><strong><span class="za-no">39</span> merchandise</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">tovarlar <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="fundamental asosiy"><strong><span class="za-no">40</span> fundamental</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">asosiy <span class="za-caption">· Xatboshi 7</span></div></div><div class="za-word" data-search="strategic innovations strategik yangiliklar"><strong><span class="za-no">41</span> strategic innovations</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">strategik yangiliklar <span class="za-caption">· Xatboshi 8</span></div></div><div class="za-word" data-search="shrewd timing vaqtni zukkolik bilan tanlash"><strong><span class="za-no">42</span> shrewd timing</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">vaqtni zukkolik bilan tanlash <span class="za-caption">· Xatboshi 8</span></div></div><div class="za-word" data-search="ailing qiynalayotgan"><strong><span class="za-no">43</span> ailing</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">qiynalayotgan <span class="za-caption">· Xatboshi 8</span></div></div><div class="za-word" data-search="dedicated materials maxsus materiallar"><strong><span class="za-no">44</span> dedicated materials</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">maxsus materiallar <span class="za-caption">· Xatboshi 8</span></div></div><div class="za-word" data-search="strips out olib tashlaydi"><strong><span class="za-no">45</span> strips out</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">olib tashlaydi <span class="za-caption">· Xatboshi 8</span></div></div><div class="za-word" data-search="demand innovations talabga oid yangiliklar"><strong><span class="za-no">46</span> demand innovations</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">talabga oid yangiliklar <span class="za-caption">· Xatboshi 9</span></div></div><div class="za-word" data-search="far-sighted uzoqni ko'zlovchi"><strong><span class="za-no">47</span> far-sighted</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">uzoqni ko‘zlovchi <span class="za-caption">· Xatboshi 9</span></div></div><div class="za-word" data-search="commodity standart tovar"><strong><span class="za-no">48</span> commodity</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">standart tovar <span class="za-caption">· Xatboshi 9</span></div></div><div class="za-word" data-search="plunged keskin tushgan"><strong><span class="za-no">49</span> plunged</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">keskin tushgan <span class="za-caption">· Xatboshi 9</span></div></div><div class="za-word" data-search="hived off alohida birlikka ajratilgan"><strong><span class="za-no">50</span> hived off</strong><button aria-expanded="false" class="za-translate" type="button">UZ</button><div class="za-uz" hidden="">alohida birlikka ajratilgan <span class="za-caption">· Xatboshi 10</span></div></div></div></section><section data-za-panel="results" hidden=""><p class="za-caption">Sizning javoblaringiz va manbadagi javob kaliti.</p></section></section><script>
+(function(){
+const overlay=document.getElementById('overlay'), score=document.getElementById('scoreCard'), originalItems=document.getElementById('revItems'), panel=document.getElementById('zaReview'), header=document.querySelector('.topbar-right'), finishBtn=document.querySelector('[onclick="openReview()"]'), btn=document.createElement('button');
+btn.type='button';btn.id='zaExplanationBtn';btn.disabled=true;btn.textContent='🔒 Explanation';btn.title='Finish / Yakunlash tugmasidan keyin ochiladi';header.insertBefore(btn,finishBtn);finishBtn.textContent='Finish / Yakunlash';
+score.after(panel);panel.hidden=true;
+let finished=false,clock=null,deadline=0,started=false;
+const originalReview=openReview;
+const timer=document.getElementById('timerTxt');
+const format=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+let left=1200;timer.textContent=format(left);
+startTimer=function(){if(started||finished)return;started=true;deadline=Date.now()+1200000;clock=setInterval(()=>{left=Math.max(0,Math.ceil((deadline-Date.now())/1000));timer.textContent=format(left);if(left<=180)timer.closest('.timer')?.classList.add('warn');if(left===0)openReview();},250);};
+function tab(name){panel.querySelectorAll('[data-za-tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.zaTab===name)));panel.querySelectorAll('[data-za-panel]').forEach(el=>el.hidden=el.dataset.zaPanel!==name);originalItems.hidden=name!=='results';}
+panel.querySelectorAll('[data-za-tab]').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.zaTab)));
+function translate(b,show){const el=b.closest('.za-word').querySelector('.za-uz');el.hidden=!show;b.setAttribute('aria-expanded',String(show));b.textContent=show?'Hide':'UZ';}
+panel.querySelectorAll('.za-translate').forEach(b=>b.addEventListener('click',()=>translate(b,b.getAttribute('aria-expanded')!=='true')));
+panel.querySelector('#zaRevealAll').addEventListener('click',()=>panel.querySelectorAll('.za-translate').forEach(b=>translate(b,true)));
+panel.querySelector('#zaHideAll').addEventListener('click',()=>panel.querySelectorAll('.za-translate').forEach(b=>translate(b,false)));
+panel.querySelector('#zaVocabSearch').addEventListener('input',e=>{let t=e.target.value.toLowerCase().trim();panel.querySelectorAll('.za-word').forEach(x=>x.hidden=!x.dataset.search.includes(t));});
+const freeze=()=>{document.querySelectorAll('#qPane input,#qPane select,#qPane textarea,#qPane button').forEach(el=>el.disabled=true);document.querySelectorAll('#qPane [draggable]').forEach(el=>el.draggable=false);document.querySelectorAll('#qPane [contenteditable]').forEach(el=>el.contentEditable='false');document.body.classList.add('za-finished');};
+const q=document.getElementById('qPane');['click','change','input','drop','dragstart','keydown'].forEach(ev=>q.addEventListener(ev,e=>{if(finished&&e.target.closest('input,select,textarea,button,[onclick],[draggable],[contenteditable],.drop-zone,.multi-option,.choice,.option')){e.preventDefault();e.stopImmediatePropagation();}},true));
+const show=()=>{overlay.classList.add('on');panel.hidden=false;tab('analysis');const box=overlay.querySelector('.revbox');if(box)box.scrollTop=0;};
+openReview=function(){if(finished){show();return;}if(!started)return;clearInterval(clock);left=Math.max(0,Math.ceil((deadline-Date.now())/1000));timer.textContent=format(left);originalReview();const correct=originalItems.querySelectorAll('.ok-lbl').length;score.innerHTML='<div style="font-weight:800;font-size:13px;color:#526578">PASSAGE RESULT · NATIJA</div><div class="band">'+correct+' / '+Q_IDS.length+'</div><div style="font-size:13px;color:#526578">'+Math.round(correct/Q_IDS.length*100)+'% · Bu bitta passage natijasi, to‘liq IELTS band emas.</div>';finished=true;timer.textContent=format(left);freeze();btn.disabled=false;btn.textContent='Explanation';btn.title='Review vocabulary and evidence';finishBtn.textContent='View results';panel.querySelector('#zaElapsed').textContent='Time used: '+format(1200-left)+' · Remaining: '+format(left);show();};
+btn.addEventListener('click',()=>{if(finished)show();});
+})();
+</script><script>startTest();</script><script src="/pack.js" data-at=".topbar" data-back="/#ielts/reading" data-key="rp3-3" data-read="#overlay.on #scoreCard"></script>
+</body></html>

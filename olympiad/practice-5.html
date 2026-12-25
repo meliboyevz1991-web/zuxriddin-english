@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ingliz Tili Viloyat Olimpiadasi — 9, 10, 11-Sinflar (Jami 90 ta Savol)</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --primary-light: #eef2ff;
+            --g9-color: #0d9488;
+            --g10-color: #7c3aed;
+            --g11-color: #e11d48;
+            --active-color: #0d9488;
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --danger: #ef4444;
+            --danger-bg: #fee2e2;
+            --bg-body: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+        }
+
+        /* Kirish Ekrani */
+        .login-overlay {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .login-card {
+            background: #ffffff;
+            padding: 40px 35px;
+            border-radius: 22px;
+            width: 92%;
+            max-width: 540px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+        }
+
+        .badge-olymp {
+            display: inline-block;
+            background: linear-gradient(90deg, #0d9488, #7c3aed, #e11d48);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 6px 18px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .login-card h1 { font-size: 1.7rem; margin-bottom: 10px; color: #0f172a; }
+        .login-card p { color: var(--text-muted); font-size: 0.94rem; margin-bottom: 24px; line-height: 1.55; }
+
+        .login-input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        .login-input:focus { border-color: var(--primary); }
+
+        .btn-start {
+            width: 100%;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        /* Asosiy Tuzilma */
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        .top-header {
+            height: 72px;
+            background: var(--bg-card);
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+            gap: 10px;
+        }
+
+        .brand-box { display: flex; align-items: center; gap: 10px; }
+
+        .brand-logo {
+            background: var(--active-color);
+            color: #fff;
+            font-weight: 900;
+            padding: 8px 12px;
+            border-radius: 9px;
+            font-size: 0.92rem;
+        }
+
+        .brand-title h2 { font-size: 1.05rem; font-weight: 800; }
+        .brand-title span { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+
+        /* Sinf va Part Switcher */
+        .controls-center {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .grade-switcher, .part-switcher {
+            display: flex;
+            gap: 5px;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 12px;
+        }
+
+        .grade-btn {
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            background: transparent;
+            color: #475569;
+            transition: all 0.2s;
+        }
+
+        .grade-btn.g9.active { background: var(--g9-color); color: #fff; }
+        .grade-btn.g10.active { background: var(--g10-color); color: #fff; }
+        .grade-btn.g11.active { background: var(--g11-color); color: #fff; }
+
+        .subpart-btn {
+            border: 1px solid #cbd5e1;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+            background: #ffffff;
+            color: #334155;
+            transition: all 0.2s;
+        }
+
+        .subpart-btn.active {
+            background: #1e293b;
+            color: #ffffff;
+            border-color: #1e293b;
+        }
+
+        .header-right { display: flex; align-items: center; gap: 10px; }
+
+        .timer-badge {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+            font-weight: 800;
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.96rem;
+        }
+
+        .student-pill {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .tg-link {
+            text-decoration: none;
+            color: #0088cc;
+            border: 2px solid #0088cc;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            transition: all 0.2s;
+        }
+
+        .tg-link:hover { background: #0088cc; color: #ffffff; }
+
+        /* O'rta Ishchi Maydon (Ikki Oynali Reading + O'ng Panel) */
+        .workspace {
+            display: flex;
+            flex: 1;
+            gap: 18px;
+            padding: 16px 24px;
+            overflow: hidden;
+        }
+
+        /* 1-Oyna: Reading Passage */
+        .passage-pane {
+            flex: 1.08;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 28px;
+            overflow-y: auto;
+            line-height: 1.8;
+            font-size: 1.03rem;
+        }
+
+        .passage-meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--active-color);
+        }
+
+        .passage-title {
+            font-size: 1.38rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        .passage-text p {
+            margin-bottom: 16px;
+            text-align: justify;
+            color: #1e293b;
+        }
+
+        .roman-num {
+            display: inline-block;
+            background: #ede9fe;
+            color: #6d28d9;
+            font-weight: 900;
+            padding: 2px 10px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-size: 0.88rem;
+        }
+
+        .hl-mark {
+            background-color: #fef08a;
+            padding: 1px 3px;
+            border-radius: 3px;
+        }
+
+        /* 2-Oyna: Savollar Ro'yxati */
+        .questions-pane {
+            flex: 1.02;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 22px 24px;
+            overflow-y: auto;
+        }
+
+        .instruction-box {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--active-color);
+            padding: 12px 16px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .reference-list-box {
+            background: #fffbeb;
+            border: 2px solid #fde68a;
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            font-size: 0.91rem;
+            line-height: 1.65;
+            color: #78350f;
+        }
+
+        .q-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px 18px;
+            margin-bottom: 14px;
+            background: #ffffff;
+        }
+
+        .q-prompt {
+            font-weight: 800;
+            font-size: 0.96rem;
+            margin-bottom: 10px;
+            line-height: 1.45;
+            color: var(--text-main);
+        }
+
+        .letter-pills-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .letter-pill {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            background: #f8fafc;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .letter-pill:hover {
+            border-color: var(--active-color);
+            background: var(--primary-light);
+        }
+
+        .letter-pill.selected {
+            border-color: var(--active-color);
+            background: var(--active-color);
+            color: #ffffff;
+        }
+
+        .opt-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: all 0.15s;
+        }
+
+        .opt-item:hover {
+            border-color: var(--active-color);
+            background: var(--primary-light);
+        }
+
+        .opt-item.selected {
+            border-color: var(--active-color);
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .correct-choice {
+            border-color: var(--success) !important;
+            background: var(--success-bg) !important;
+            color: #065f46 !important;
+            font-weight: 800;
+        }
+
+        .wrong-choice {
+            border-color: var(--danger) !important;
+            background: var(--danger-bg) !important;
+            color: #991b1b !important;
+        }
+
+        .exp-box {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+
+        .exp-box.wrong-exp {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #991b1b;
+        }
+
+        /* O'ng Panel: Shu sinfning 30 talik Savollar Navigatsiyasi */
+        .side-nav-panel {
+            width: 265px;
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-shrink: 0;
+            overflow-y: auto;
+        }
+
+        .side-part-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin: 8px 0 5px 0;
+        }
+
+        .nav-grid-5 {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .nav-q-btn {
+            padding: 7px 0;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .nav-q-btn:hover { border-color: var(--active-color); color: var(--active-color); }
+        .nav-q-btn.answered { background: var(--active-color); color: #ffffff; border-color: var(--active-color); }
+        .nav-q-btn.correct-btn { background: var(--success); color: #ffffff; border-color: var(--success); }
+        .nav-q-btn.wrong-btn { background: var(--danger); color: #ffffff; border-color: var(--danger); }
+
+        .score-box {
+            display: none;
+            background: #f8fafc;
+            border: 2px solid var(--active-color);
+            color: var(--text-main);
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.84rem;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .btn-finish {
+            width: 100%;
+            background: #ef4444;
+            color: #ffffff;
+            border: none;
+            padding: 11px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-bottom: 6px;
+        }
+
+        .btn-reset {
+            width: 100%;
+            background: #64748b;
+            color: #ffffff;
+            border: none;
+            padding: 9px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        /* Pastki Footer */
+        .bottom-footer {
+            height: 52px;
+            background: var(--bg-card);
+            border-top: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            flex-shrink: 0;
+        }
+
+        .creator-center { font-weight: 800; color: #334155; font-size: 0.94rem; }
+
+        .nav-step-btn {
+            background: var(--active-color);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.88rem;
+        }
+
+        .nav-step-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+        @media (max-width: 1120px) {
+            html, body { overflow: auto; }
+            .app-container { height: auto; min-height: 100vh; }
+            .top-header { height: auto; padding: 12px; flex-wrap: wrap; }
+            .workspace { flex-direction: column; }
+            .side-nav-panel { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Kirish Oynasi -->
+    <div class="login-overlay" id="login-overlay">
+        <div class="login-card">
+            <span class="badge-olymp">VILOYAT OLIMPIADASI • 9, 10, 11-SINFLAR (90 SAVOL)</span>
+            <h1>Olimpiada Reading Mega-Test</h1>
+            <p>
+                • <strong>9-Sinf (30 ta savol):</strong> Part 1 (1–10) • Part 2 (11–20) • Part 3 (21–30)<br>
+                • <strong>10-Sinf (30 ta savol):</strong> Part 1 (1–10) • Part 2 (11–20) • Part 3 (21–30)<br>
+                • <strong>11-Sinf (30 ta savol):</strong> Part 1 (1–10) • Part 2 (11–20) • Part 3 (21–30)<br>
+                🎯 <strong>Jami: 9 ta murakkab maqola va 90 ta olimpiada savoli!</strong><br><br>
+                Boshlash uchun Familiya va Ismingizni kiriting:
+            </p>
+            <input type="text" id="student-name-input" class="login-input" placeholder="Familiya va Ismingizni kiriting..." autocomplete="off">
+            <button type="button" class="btn-start" onclick="enterPlatform()">Olimpiadani Boshlash</button>
+        </div>
+    </div>
+
+    <!-- Asosiy Ilova -->
+    <div class="app-container">
+        <header class="top-header">
+            <div class="brand-box">
+                <div class="brand-logo" id="brand-logo">9-SINF</div>
+                <div class="brand-title">
+                    <h2>INGLIZ TILI | VILOYAT OLIMPIADASI (90 SAVOL)</h2>
+                    <span id="header-sub-label">Har bir sinfda 30 tadan savol (Part 1 • Part 2 • Part 3)</span>
+                </div>
+            </div>
+
+            <div class="controls-center">
+                <!-- Sinf tanlash -->
+                <div class="grade-switcher">
+                    <button type="button" class="grade-btn g9 active" id="gbtn-0" onclick="selectGrade(0)">9-SINF (30)</button>
+                    <button type="button" class="grade-btn g10" id="gbtn-1" onclick="selectGrade(1)">10-SINF (30)</button>
+                    <button type="button" class="grade-btn g11" id="gbtn-2" onclick="selectGrade(2)">11-SINF (30)</button>
+                </div>
+
+                <!-- Shu sinfning Part 1, 2, 3 larini tanlash -->
+                <div class="part-switcher">
+                    <button type="button" class="subpart-btn active" id="pbtn-0" onclick="selectPart(0)">Part 1 (1–10)</button>
+                    <button type="button" class="subpart-btn" id="pbtn-1" onclick="selectPart(1)">Part 2 (11–20)</button>
+                    <button type="button" class="subpart-btn" id="pbtn-2" onclick="selectPart(2)">Part 3 (21–30)</button>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="timer-badge" id="timer-display">60:00</div>
+                <div class="student-pill" id="student-name-display">Ishtirokchi</div>
+                <a href="https://t.me/meliboyevzblog" target="_blank" class="tg-link">@meliboyevzblog</a>
+            </div>
+        </header>
+
+        <!-- Ikki Oynali Ishchi Maydon -->
+        <div class="workspace">
+            <!-- CHAP OYNA: MATN -->
+            <div class="passage-pane">
+                <div class="passage-meta-bar">
+                    <span id="passage-part-indicator">9-SINF | PART 1 (Questions 1–10)</span>
+                    <button type="button" class="nav-step-btn" style="padding: 4px 12px; font-size: 0.78rem;" onclick="highlightSelection()">🖍 Highlight</button>
+                </div>
+                <h3 class="passage-title" id="passage-title">Title</h3>
+                <div class="passage-text" id="passage-body"></div>
+            </div>
+
+            <!-- O'RTA OYNA: SAVOLLAR -->
+            <div class="questions-pane" id="questions-pane"></div>
+
+            <!-- O'NG PANEL: TANLANGAN SINFNING 1 DAN 30 GACHA SAVOLLARI -->
+            <div class="side-nav-panel">
+                <div>
+                    <h4 style="text-align: center; margin-bottom: 4px;" id="panel-grade-title">9-Sinf Paneli (30 ta)</h4>
+                    <p id="answered-counter" style="text-align: center; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px;">Belgilandi: 0 / 30</p>
+
+                    <div class="side-part-label">Part 1: Matching & MCQ (1–10)</div>
+                    <div class="nav-grid-5" id="nav-grid-p0"></div>
+
+                    <div class="side-part-label">Part 2: Headings & MCQ (11–20)</div>
+                    <div class="nav-grid-5" id="nav-grid-p1"></div>
+
+                    <div class="side-part-label">Part 3: True/False & MCQ (21–30)</div>
+                    <div class="nav-grid-5" id="nav-grid-p2"></div>
+                </div>
+
+                <div>
+                    <div class="score-box" id="score-box"></div>
+                    <button type="button" class="btn-finish" onclick="checkCurrentGrade()">Shu Sinfni Tekshirish (30 ta)</button>
+                    <button type="button" class="btn-reset" onclick="resetCurrentGrade()">Sinf Javoblarini Tozalash</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="bottom-footer">
+            <button type="button" class="nav-step-btn" id="prev-part-btn" onclick="moveStep(-1)">&#8592; Oldingi bo'lim</button>
+            <div class="creator-center">Tuzuvchi: Meliboyev Zuxriddin</div>
+            <button type="button" class="nav-step-btn" id="next-part-btn" onclick="moveStep(1)">Keyingi bo'lim &#8594;</button>
+        </footer>
+    </div>
+
+    <script>
+        // ================= 9, 10, 11-SINFLARNING HAR BIRI UCHUN 30 TADAN (JAMI 90 TA) OLIMPIADA READING BAZASI =================
+        const allGradesOlympiadData = [
+            // =========================================================================
+            // 1. 9-SINF (30 TA SAVOL: PART 1 [1-10], PART 2 [11-20], PART 3 [21-30])
+            // =========================================================================
+            {
+                gradeTitle: "9-SINF",
+                color: "#0d9488",
+                parts: [
+                    // --- 9-SINF: PART 1 (Questions 1–10) ---
+                    {
+                        headerLabel: "9-SINF | READING PART 1 (Questions 1–10 • 1 point each)",
+                        title: "The Architecture of Adolescent Sleep and Memory Consolidation",
+                        paragraphs: [
+                            "For decades, educators assumed that academic achievement depended almost exclusively on the number of hours students spent studying at their desks. However, modern chronobiology has overturned this view, demonstrating that what happens inside the teenage brain during sleep is just as critical for learning. Research from Stanford University School of Medicine reveals that during puberty, the brain's master circadian clock undergoes a biological shift known as 'sleep phase delay'. Melatonin—the hormone that signals sleepiness—is released up to two hours later in adolescents than in children or adults, making it biologically difficult for teenagers to fall asleep before 11:00 PM.",
+                            "When teenagers finally fall asleep, their brains do not simply shut down; instead, they enter an intensive night-shift of memory processing. During slow-wave deep sleep, the hippocampus—which acts as the brain's temporary inbox for new facts—replays the day's lessons and transfers them to the neocortex for permanent long-term storage. A 2023 neuroimaging study at the University of Oxford found that students who slept for eight hours after learning complex vocabulary retained 35 percent more words a week later than peers who stayed awake reviewing flashcards.",
+                            "Despite this biological reality, traditional school timetables often work against the adolescent clock. When classes begin at 7:30 AM, teenagers are forced to wake up during their deepest REM sleep stage—the phase vital for emotional regulation and creative problem-solving. Data from the American Academy of Pediatrics (AAP) indicate that nearly 73 percent of high-school students suffer from chronic sleep deprivation, sleeping less than the recommended eight to ten hours. This sleep deficit impairs focus, weakens the immune system, and increases the likelihood of mood swings.",
+                            "These scientific insights have sparked policy debates over school operating hours worldwide. Several districts in Seattle, the United Kingdom, and South Korea have experimented with delaying morning school start times to 8:45 AM or 9:00 AM. Follow-up evaluations showed that students in these schools did not stay up later; instead, they gained an average of 45 minutes of extra sleep per night, resulting in higher grades and a 28 percent drop in tardiness. Nevertheless, most educational systems globally remain hesitant to change schedules due to bus logistics.",
+                            "Understanding the biology of adolescent sleep does not mean teenagers have no responsibility for their bedtime habits. Evening exposure to blue light from smartphones tricks the brain into suppressing melatonin even further. As sleep neuroscientist Dr. Matthew Walker notes, 'Sleep is not an optional lifestyle luxury; it is a non-negotiable biological necessity—our superpower for learning.' Experts recommend combining sensible school start times with digital curfews at home so young learners can unlock their full cognitive potential."
+                        ],
+                        refTitle: "For questions 1–5, match Statements 1–5 with the Descriptions A–F. There is ONE extra option.",
+                        refList: [
+                            "A. claimed that teenagers require less sleep than adults to memorize vocabulary.",
+                            "B. emphasized that sleep is an essential biological need rather than a luxury.",
+                            "C. proved that eight hours of sleep improves long-term word retention more than extra cramming.",
+                            "D. showed that puberty shifts the release of sleep hormones to a later time at night.",
+                            "E. delayed morning class schedules, leading to better attendance and academic results.",
+                            "F. reported that the vast majority of high-schoolers fail to get sufficient nightly rest."
+                        ],
+                        questions: [
+                            { num: 1, type: "letter", letters: ["A","B","C","D","E","F"], q: "1. The research at Stanford University School of Medicine …", ans: "D", exp: "1-paragrafda Stanford tadqiqoti o'smirlarda melatonin gormoni 2 soat kechroq ajralishini ko'rsatgan." },
+                            { num: 2, type: "letter", letters: ["A","B","C","D","E","F"], q: "2. The 2023 study at the University of Oxford …", ans: "C", exp: "2-paragrafda Oxford tadqiqoti 8 soat uxlaganlar so'zlarni 35% ko'proq eslab qolganini isbotlagan." },
+                            { num: 3, type: "letter", letters: ["A","B","C","D","E","F"], q: "3. The American Academy of Pediatrics (AAP) …", ans: "F", exp: "3-paragrafda AAP yuqori sinf o'quvchilarining 73 foizi to'yib uxlamasligini ma'lum qilgan." },
+                            { num: 4, type: "letter", letters: ["A","B","C","D","E","F"], q: "4. School districts in Seattle, the UK, and South Korea …", ans: "E", exp: "4-paragrafda ushbu hududlar dars vaqtini kechiktirib, davomat va baholarni yaxshilagani aytilgan." },
+                            { num: 5, type: "letter", letters: ["A","B","C","D","E","F"], q: "5. Neuroscientist Dr. Matthew Walker …", ans: "B", exp: "5-paragrafda Dr. Walker uyqu biologik zarurat ekanini ta'kidlagan." },
+                            { num: 6, type: "mcq", q: "6. Why do teenagers often find it difficult to fall asleep before 11:00 PM?", opts: ["A) Their brains stop producing melatonin completely.", "B) A biological shift during puberty delays their sleep hormone release.", "C) The hippocampus erases tiredness in the evening.", "D) They do not use their neocortex during daytime lessons."], ans: "B", exp: "1-paragrafda 'sleep phase delay' sababli melatonin kech ajralishi tushuntirilgan." },
+                            { num: 7, type: "mcq", q: "7. What is the role of the hippocampus during slow-wave deep sleep?", opts: ["A) It shuts down all brain activity permanently.", "B) It replays daily lessons and transfers them to the neocortex for long-term storage.", "C) It produces blue light inside the eyes.", "D) It deletes 35 percent of learned vocabulary."], ans: "B", exp: "2-paragrafda gippokamp yangi ma'lumotlarni doimiy xotira uchun neokorteksga o'tkazishi aytilgan." },
+                            { num: 8, type: "mcq", q: "8. What happens when 7:30 AM classes wake teenagers up too early?", opts: ["A) They lose REM sleep, which is vital for emotional control and creativity.", "B) Their immune systems become twice as strong.", "C) They automatically sleep two hours earlier the next day.", "D) They no longer need flashcards."], ans: "A", exp: "3-paragrafda erta uyg'onish REM uyqu bosqichini kesib qo'yishi aytilgan." },
+                            { num: 9, type: "mcq", q: "9. What did evaluations of 9:00 AM school start times reveal?", opts: ["A) Students stayed up much later and slept less.", "B) Tardiness increased by 28 percent.", "C) Students gained extra sleep, improved grades, and arrived late less often.", "D) Every country immediately adopted the new schedule."], ans: "C", exp: "4-paragrafda o'quvchilar 45 daqiqa ko'proq uxlab, baholari oshgani va kechikishlar 28% kamaygani yozilgan." },
+                            { num: 10, type: "mcq", q: "10. What does the author conclude about smartphone use at night?", opts: ["A) Biology excuses teenagers from controlling their screen habits.", "B) Blue light from phones suppresses melatonin, so digital curfews are needed.", "C) Smartphones help the brain produce more melatonin.", "D) Only doctors should use phones in the evening."], ans: "B", exp: "5-paragrafda telefonning ko'k nuri melatoninni bo'g'ib qo'yishi va kechki cheklov zarurligi aytilgan." }
+                        ]
+                    },
+                    // --- 9-SINF: PART 2 (Questions 11–20) ---
+                    {
+                        headerLabel: "9-SINF | READING PART 2 (Questions 11–20 • 1 point each)",
+                        title: "Urban Micro-Forests and the 'Miyawaki' Method",
+                        paragraphs: [
+                            "<span class='roman-num'>Paragraph I</span><br>For decades, city planners attempted to combat urban pollution by planting single rows of decorative trees along concrete boulevards. While visually pleasant, these isolated street trees grow slowly, offer minimal shade, and support very little wildlife. Recently, however, a revolutionary Japanese forestry technique known as the 'Miyawaki method' has transformed how cities around the world create green spaces—turning tiny vacant lots the size of a tennis court into dense, self-sustaining micro-forests.",
+                            "<span class='roman-num'>Paragraph II</span><br>Developed by botanist Dr. Akira Miyawaki in the 1970s, the method is based on planting native tree species very close together—up to three saplings per square metre. Unlike commercial timber plantations that use only one tree species, a Miyawaki forest combines thirty to forty different native varieties of canopy trees, shrubs, and ground plants. Because the saplings compete for sunlight in rich, composted soil, they grow ten times faster and become thirty times denser than conventional plantations, reaching maturity in just twenty years instead of two centuries.",
+                            "<span class='roman-num'>Paragraph III</span><br>The ecological and social rewards of these pocket forests are remarkable. Research from Wageningen University in the Netherlands (2022) demonstrated that a single urban micro-forest absorbs forty times more carbon dioxide than a standard city lawn and lowers surrounding street temperatures by up to 5 degrees Celsius during summer heatwaves. Moreover, the thick vegetation acts as a natural sound barrier against traffic noise and attracts hundreds of species of songbirds, butterflies, and soil fungi back into metropolitan neighbourhoods.",
+                            "<span class='roman-num'>Paragraph IV</span><br>Nevertheless, the rapid global spread of micro-forests is not without practical challenges. Preparing the soil deeply and planting thousands of diverse saplings in a small area requires high initial funding and intensive community labour during the first two years of weeding and watering. Critics also warn that some city councils use tiny micro-forests as an excuse to cut down large, existing parks for commercial real estate. Furthermore, if planners select non-native trees that cannot survive local droughts, the entire project can fail.",
+                            "<span class='roman-num'>Paragraph V</span><br>Looking ahead, urban ecologists view micro-forests as a vital tool for climate-resilient cities, especially when integrated into schoolyards. In countries ranging from France and India to Uzbekistan, students are now planting 'school pocket forests' and using them as outdoor biology laboratories. Experts conclude that while micro-forests cannot replace vast national parks, weaving thousands of these green islands into city streets can reconnect urban youth with nature."
+                        ],
+                        refTitle: "Match each paragraph (questions 11–15) with the correct heading (A–E).",
+                        refList: [
+                            "A. Measurable Cooling and Biodiversity Benefits",
+                            "B. From Isolated Street Trees to Dense Pocket Forests",
+                            "C. Outdoor Classrooms and the Future of Green Cities",
+                            "D. How Native Competition Accelerates Forest Growth",
+                            "E. Financial Costs and the Risk of Misuse by Developers"
+                        ],
+                        questions: [
+                            { num: 11, type: "letter", letters: ["A","B","C","D","E"], q: "11. Paragraph I ________", ans: "B", exp: "Paragraph I da yakka ko'cha daraxtlaridan zich mikro-o'rmonlarga o'tish (From Isolated Street Trees to Dense Pocket Forests) bayon qilingan." },
+                            { num: 12, type: "letter", letters: ["A","B","C","D","E"], q: "12. Paragraph II ________", ans: "D", exp: "Paragraph II da 30-40 xil mahalliy daraxtlarning quyosh uchun raqobatlashib 10 barobar tez o'sishi tushuntirilgan." },
+                            { num: 13, type: "letter", letters: ["A","B","C","D","E"], q: "13. Paragraph III ________", ans: "A", exp: "Paragraph III da Niderlandiya tadqiqoti: haroratni 5°C tushirish va bio-xilma-xillik foydalari yoritilgan." },
+                            { num: 14, type: "letter", letters: ["A","B","C","D","E"], q: "14. Paragraph IV ________", ans: "E", exp: "Paragraph IV da dastlabki xarajatlar va katta bog'larni buzish uchun bahona sifatida ishlatilish xavfi aytilgan." },
+                            { num: 15, type: "letter", letters: ["A","B","C","D","E"], q: "15. Paragraph V ________", ans: "C", exp: "Paragraph V da maktab hovlilarida ochiq biologiya laboratoriyalari va yashil shaharlar kelajagi haqida so'z boradi." },
+                            { num: 16, type: "mcq", q: "16. Why do trees in a Miyawaki micro-forest grow ten times faster than normal plantations?", opts: ["A) They are watered with chemical fertilizers every hour.", "B) Diverse native saplings planted closely in rich soil compete upwards for sunlight.", "C) Only one single species of fast-growing foreign pine is used.", "D) Artificial lamps shine on them all night."], ans: "B", exp: "II paragrafda ko'chatlar zich ekilgani uchun quyosh nuri uchun raqobatlashib 10 barobar tez o'sishi aytilgan." },
+                            { num: 17, type: "mcq", q: "17. What did the 2022 Wageningen University study reveal about urban micro-forests?", opts: ["A) They increase street noise and summer heat.", "B) They absorb 40 times more CO2 than lawns and cool nearby streets by up to 5°C.", "C) They take two hundred years to attract any birds.", "D) They only grow in Japan."], ans: "B", exp: "III paragrafda maysazorga qaraganda 40 barobar ko'p CO2 yutishi va havoni 5 gradusgacha sovitishi keltirilgan." },
+                            { num: 18, type: "mcq", q: "18. Why do some environmental critics express concern in Paragraph IV?", opts: ["A) Micro-forests produce too much oxygen for cities.", "B) Developers might destroy large existing parks and claim a tiny micro-forest is enough.", "C) Native trees never need watering during the first two years.", "D) Tennis courts are more important than trees."], ans: "B", exp: "IV paragrafda ba'zi shahar kengashlari katta bog'larni qurilish uchun kesib, o'rniga kichik mikro-o'rmonni bahona qilishidan ogohlantirilgan." },
+                            { num: 19, type: "mcq", q: "19. What is essential for a Miyawaki forest to survive local climate conditions?", opts: ["A) Selecting native tree species adapted to the local environment.", "B) Planting plastic trees alongside real ones.", "C) Cutting down all shrubs after six months.", "D) Building a glass roof over the trees."], ans: "A", exp: "II va IV paragraflarda mahalliy iqlim va qurg'oqchilikka mos mahalliy (native) daraxtlarni tanlash shartligi aytilgan." },
+                            { num: 20, type: "mcq", q: "20. How are schools in several countries using micro-forests according to Paragraph V?", opts: ["A) As parking lots for school buses.", "B) As living outdoor laboratories for biology education.", "C) To replace all indoor classrooms permanently.", "D) To sell timber for school budgets."], ans: "B", exp: "V paragrafda o'quvchilar maktab mikro-o'rmonlaridan ochiq biologiya laboratoriyasi sifatida foydalanayotgani yozilgan." }
+                        ]
+                    },
+                    // --- 9-SINF: PART 3 (Questions 21–30) ---
+                    {
+                        headerLabel: "9-SINF | READING PART 3 (Questions 21–30 • 1 point each)",
+                        title: "The Psychology of Gamification in Education",
+                        paragraphs: [
+                            "Open any popular language-learning or math application today, and you are greeted by animated mascots, daily 'streak' flames,經驗 points (XP), and competitive leaderboards. This design strategy—known as 'gamification'—applies video-game mechanics to non-game contexts like education. Software developers argue that turning study routines into a game makes learning effortless and addictive in a positive way. However, cognitive psychologists warn that when point-scoring replaces genuine curiosity, students may focus on winning the game rather than mastering the subject.",
+                            "At the heart of gamification is the distinction between 'extrinsic' (external) and 'intrinsic' (internal) motivation. Badges, virtual coins, and streak counters provide immediate extrinsic rewards that trigger small bursts of dopamine, encouraging users to open the app daily. Yet a 2023 study by the Educational Research Institute found that over-reliance on external rewards can trigger the 'overjustification effect': once the points or prizes are removed, students' natural interest in learning drops lower than it was before they started.",
+                            "Furthermore, streak mechanics can inadvertently distort how students study. To avoid losing a 100-day streak at 11:55 PM, many learners rush through the easiest possible beginner lesson in thirty seconds rather than tackling challenging new grammar. While the app congratulates them for 'consistency', actual cognitive growth is minimal. Real learning requires deep concentration and making mistakes, whereas leaderboard algorithms often reward speed and repetition of already familiar material.",
+                            "Social comparison on public leaderboards introduces another psychological risk. While top-ranking students feel a temporary boost in pride, learners who fall behind due to illness or school exams often experience demotivation and anxiety. A survey of 1,200 teenage app users revealed that 58 percent felt stressed about maintaining their digital streaks, with many admitting they cared more about their league ranking than their actual ability to speak the language in real life.",
+                            "Despite these pitfalls, educational psychologists do not suggest abandoning gamification altogether; instead, they advocate 'meaningful gamification'. When digital platforms reward effort, detailed problem-solving, and collaborative team quests rather than mere speed or daily logins, game mechanics can genuinely support learning. Experts conclude that apps should serve as a fun warm-up supplement, while deep mastery still requires reading books, writing essays, and engaging in real human conversation."
+                        ],
+                        refTitle: "For questions 21–27, decide whether each statement is True (A) or False (B) according to the text.",
+                        refList: [
+                            "Write A if the statement is True.",
+                            "Write B if the statement is False."
+                        ],
+                        questions: [
+                            { num: 21, type: "tf", q: "21. Gamification involves using video-game elements such as points and leaderboards in educational apps.", ans: "A", exp: "TRUE (A): 1-paragrafda gamifikatsiya o'yin elementlarini ta'limga qo'llash ekani aytilgan." },
+                            { num: 22, type: "tf", q: "22. The 'overjustification effect' means that external prizes permanently increase a student's internal curiosity.", ans: "B", exp: "FALSE (B): 2-paragrafda tashqi mukofotlar olib tashlangach, ichki qiziqish avvalgidan ham pasayib ketishi aytilgan." },
+                            { num: 23, type: "tf", q: "23. Some users repeat easy lessons late at night just to keep their daily streak alive without learning new material.", ans: "A", exp: "TRUE (A): 3-paragrafda streak'ni yo'qotmaslik uchun oson darsni 30 soniyada bajarib qo'yishlari yozilgan." },
+                            { num: 24, type: "tf", q: "24. Leaderboard algorithms always reward deep concentration more than speed.", ans: "B", exp: "FALSE (B): 3-paragraf oxirida algoritmlar ko'pincha tezlik va takrorni rag'batlantirishi aytilgan." },
+                            { num: 25, type: "tf", q: "25. More than half of surveyed teenage users reported feeling stressed about keeping their digital streaks.", ans: "A", exp: "TRUE (A): 4-paragrafda 58 foiz o'smirlar streak saqlashdan stress his qilgani ko'rsatilgan." },
+                            { num: 26, type: "tf", q: "26. Psychologists recommend banning all educational apps and games from schools.", ans: "B", exp: "FALSE (B): 5-paragrafda ularni butunlay taqiqlash emas, balki 'meaningful gamification' qo'llash tavsiya etilgan." },
+                            { num: 27, type: "tf", q: "27. Experts believe that gamified apps work best as a supplement alongside real reading and conversation.", ans: "A", exp: "TRUE (A): 5-paragraf oxirida ilovalar qo'shimcha vosita bo'lib, haqiqiy bilim kitob va jonli muloqot talab qilishi aytilgan." },
+                            { num: 28, type: "mcq", q: "28. What is the main danger of focusing too much on XP points and streaks?", opts: ["A) Smartphones use too much battery power.", "B) Students prioritize winning digital points over genuine understanding of the subject.", "C) Apps become too expensive for schools to buy.", "D) Students learn grammar too quickly."], ans: "B", exp: "1- va 3-paragraflarda ochko yig'ish haqiqiy bilim olishning o'rnini bosib qolishi asosiy xavf sifatida ko'rsatilgan." },
+                            { num: 29, type: "mcq", q: "29. How does 'meaningful gamification' differ from standard point-scoring?", opts: ["A) It rewards problem-solving, effort, and teamwork rather than just speed.", "B) It gives cash prizes to the fastest players.", "C) It removes all lessons and only shows cartoons.", "D) It punishes students who make grammar mistakes."], ans: "A", exp: "5-paragrafda 'meaningful gamification' tezlikni emas, balki mehnat, muammo yechish va jamoaviy ishlashni rag'batlantirishi aytilgan." },
+                            { num: 30, type: "mcq", q: "30. What is the author's overall attitude toward gamified learning apps?", opts: ["A) They are completely useless and harmful in every way.", "B) They can replace schools, teachers, and books entirely.", "C) They are useful for daily motivation, but cannot replace deep study and real practice.", "D) Only primary school children should be allowed to use them."], ans: "C", exp: "Muallif ilovalar motivatsiya uchun foydali qo'shimcha ekanini, ammo chuqur o'qish va jonli muloqot o'rnini bosmasligini ta'kidlaydi." }
+                        ]
+                    }
+                ]
+            },
+
+            // =========================================================================
+            // 2. 10-SINF (30 TA SAVOL: PART 1 [1-10], PART 2 [11-20], PART 3 [21-30])
+            // =========================================================================
+            {
+                gradeTitle: "10-SINF",
+                color: "#7c3aed",
+                parts: [
+                    // --- 10-SINF: PART 1 (Questions 1–10) ---
+                    {
+                        headerLabel: "10-SINF | READING PART 1 (Questions 1–10 • 1 point each)",
+                        title: "The Neuroscience of Bilingualism and Cognitive Reserve",
+                        paragraphs: [
+                            "Throughout the early twentieth century, a widespread pedagogical myth suggested that growing up with two languages confused children's minds and slowed down their academic development. Modern neuroimaging has thoroughly refuted this misconception. Research from York University in Toronto, led by neuroscientist Dr. Ellen Bialystok, demonstrates that managing two or more languages acts as a continuous workout for the brain. Because both languages remain active simultaneously in a bilingual person's mind, the brain must constantly select the target word while inhibiting the other language.",
+                            "This mental juggling strengthens the brain's 'executive control network'—located in the prefrontal cortex—which governs attention, multitasking, and conflict resolution. In a 2022 brain-scan study at the University of Edinburgh, researchers compared monolingual and bilingual young adults performing complex logic tasks in noisy environments. The results showed that bilingual participants filtered out distracting background noise 30 percent more efficiently and switched between changing rules with significantly fewer errors.",
+                            "The advantages of a bilingual brain extend far beyond school and workplace focus; they offer profound protection during old age. Clinical records analyzed by the World Federation of Neurology indicate that lifelong bilinguals develop symptoms of Alzheimer's disease and dementia an average of 4.5 years later than monolinguals—even when physical brain scans show similar levels of age-related pathology. Scientists call this phenomenon 'cognitive reserve': by building denser grey matter and alternative neural pathways over decades, the bilingual brain can bypass damaged areas and continue functioning normally.",
+                            "Recognizing these cognitive and economic benefits, several governments have reformed their national language curricula. Countries such as Luxembourg, Singapore, and Kazakhstan have implemented trilingual or dual-language education models starting from primary school, where science and humanities are taught in multiple languages. However, education experts point out that in many other regions, foreign-language classes still rely on passive grammar translation rather than active speaking, preventing students from gaining the full neurological benefits of bilingualism.",
+                            "Crucially, neuroplasticity research confirms that it is never too late to reshape the brain. As cognitive psychologist Dr. Thomas Bak explains, 'Learning a new language is gymnastics for the mind at any age—even six months of intensive study in adulthood visibly thickens the cerebral cortex.' By combining communicative school teaching with daily practice, societies can equip citizens with both global communication skills and lifelong mental resilience."
+                        ],
+                        refTitle: "For questions 1–5, match Statements 1–5 with the Descriptions A–F. There is ONE extra option.",
+                        refList: [
+                            "A. proved that learning a language in adulthood still physically strengthens the brain's cortex.",
+                            "B. claimed that speaking two languages causes permanent speech delays in teenagers.",
+                            "C. showed that bilinguals ignore distractions and switch tasks more accurately in noisy settings.",
+                            "D. documented that speaking two languages delays dementia symptoms by over four years.",
+                            "E. demonstrated that suppressing one language while speaking another trains the brain's control system.",
+                            "F. introduced multilingual school models where subjects are taught in more than one language."
+                        ],
+                        questions: [
+                            { num: 1, type: "letter", letters: ["A","B","C","D","E","F"], q: "1. Dr. Ellen Bialystok's research at York University …", ans: "E", exp: "1-paragrafda bir tilni gapirganda ikkinchisini ushlab turish miya boshqaruv tizimini mashq qildirishi ko'rsatilgan." },
+                            { num: 2, type: "letter", letters: ["A","B","C","D","E","F"], q: "2. The 2022 study at the University of Edinburgh …", ans: "C", exp: "2-paragrafda Edinburg tadqiqoti ikki tilli yoshlar shovqinda chalg'ituvchi ovozlarni 30% samaraliroq filtrlashini isbotlagan." },
+                            { num: 3, type: "letter", letters: ["A","B","C","D","E","F"], q: "3. The World Federation of Neurology …", ans: "D", exp: "3-paragrafda ikki tilli insonlarda demensiya belgilari 4.5 yil kechroq paydo bo'lishi qayd etilgan." },
+                            { num: 4, type: "letter", letters: ["A","B","C","D","E","F"], q: "4. Educational systems in Luxembourg, Singapore, and Kazakhstan …", ans: "F", exp: "4-paragrafda ushbu davlatlar boshlang'ich maktabdan ko'p tilli ta'lim modellarini joriy qilgani aytilgan." },
+                            { num: 5, type: "letter", letters: ["A","B","C","D","E","F"], q: "5. Cognitive psychologist Dr. Thomas Bak …", ans: "A", exp: "5-paragrafda Dr. Bak katta yoshda ham 6 oy til o'rganish bosh miya po'stlog'ini qalinlashtirishini tushuntirgan." },
+                            { num: 6, type: "mcq", q: "6. Why does speaking two languages exercise the prefrontal cortex?", opts: ["A) Because one language is completely deleted when the other is spoken.", "B) Because both languages are active, requiring the brain to select one and inhibit the other.", "C) Because bilingual people never use their memory.", "D) Because the prefrontal cortex only works in childhood."], ans: "B", exp: "1-paragrafda ikkala til bir vaqtda faol bo'lgani uchun miya kerakli so'zni tanlab, ikkinchisini tormozlab turishi aytilgan." },
+                            { num: 7, type: "mcq", q: "7. What does the term 'cognitive reserve' in Paragraph 3 refer to?", opts: ["A) A bank account used to pay for university language courses.", "B) The brain's ability to build denser neural pathways that compensate for age-related damage.", "C) A list of vocabulary words memorized before an exam.", "D) A medical cure that completely removes Alzheimer's pathology from the brain."], ans: "B", exp: "3-paragrafda 'cognitive reserve' — qalinroq kulrang modda va muqobil neyron yo'llari orqali shikastlangan joylarni aylanib o'tish qobiliyati deb izohlangan." },
+                            { num: 8, type: "mcq", q: "8. Why do some foreign-language classes fail to give students full brain benefits?", opts: ["A) They focus too much on active speaking and conversation.", "B) They rely on passive grammar translation rather than active communication.", "C) They start teaching languages too early in primary school.", "D) They use too many native speakers."], ans: "B", exp: "4-paragrafda faol muloqot o'rniga passiv grammatik tarjima bilan cheklanish to'liq neyrologik foyda bermasligi aytilgan." },
+                            { num: 9, type: "mcq", q: "9. What can be inferred about adult language learners from Paragraph 5?", opts: ["A) Adults cannot form new neural connections after age twenty.", "B) Even six months of active language study in adulthood physically improves brain structure.", "C) Adults learn pronunciation faster than five-year-old children.", "D) Only trilingual adults gain cognitive reserve."], ans: "B", exp: "5-paragrafda katta yoshda ham 6 oylik jadal o'qish miya po'stlog'ini ko'zga ko'rinarli darajada mustahkamlashi aytilgan." },
+                            { num: 10, type: "mcq", q: "10. What is the main purpose of the passage?", opts: ["A) To warn parents against teaching children two languages.", "B) To explain how bilingualism strengthens attention and protects long-term brain health.", "C) To compare the grammar rules of English and Kazakh.", "D) To argue that translation apps make language learning unnecessary."], ans: "B", exp: "Matnning asosiy maqsadi ikki tillilikning diqqatga va uzoq muddatli miya salomatligiga ijobiy ta'sirini ilmiy tushuntirishdir." }
+                        ]
+                    },
+                    // --- 10-SINF: PART 2 (Questions 11–20) ---
+                    {
+                        headerLabel: "10-SINF | READING PART 2 (Questions 11–20 • 1 point each)",
+                        title: "The Rise of Micro-Credentials and Skill-Based Hiring",
+                        paragraphs: [
+                            "<span class='roman-num'>Paragraph I</span><br>For more than half a century, a four-year university diploma served as the undisputed golden ticket to professional employment. Job applicants without a traditional bachelor's degree were routinely filtered out before reaching an interview. Today, however, the global labour market is undergoing a structural transformation: employers are shifting away from degree-only requirements toward 'skill-based hiring' and short-term digital micro-credentials.",
+                            "<span class='roman-num'>Paragraph II</span><br>Recent workforce reports from Coursera, edX, and the World Economic Forum (2024) reveal that enrollments in professional micro-certificates—short, intensive courses lasting three to six months in fields like data analytics, cloud computing, and UX design—have tripled since 2020. Major corporations, including Google, IBM, and Siemens, have dropped four-year degree requirements for nearly 45 percent of their entry-level technical roles. For ambitious young learners in developing economies, accredited online certificates offer an affordable pathway into high-growth industries.",
+                            "<span class='roman-num'>Paragraph III</span><br>Beyond cost savings, micro-credentials provide an agility that traditional universities struggle to match. Academic curricula often take years to update, meaning computer-science students may study technologies that are already becoming obsolete. In contrast, industry-designed micro-courses are updated quarterly to reflect real-time workplace tools. In a 2023 global HR survey, 68 percent of hiring managers stated that candidates holding verified project certificates demonstrated stronger practical readiness than graduates with purely theoretical degrees.",
+                            "<span class='roman-num'>Paragraph IV</span><br>Nevertheless, the rapid explosion of alternative credentials has created a confusing 'Wild West' for both students and employers. Thousands of unregulated online academies now sell expensive 'masterclass badges' that carry zero recognition in the real job market. Without standardized quality control, learners risk wasting money on superficial certificates. Moreover, critics argue that narrow technical bootcamps neglect the broader critical thinking, ethical reasoning, and interpersonal communication skills nurtured during a university education.",
+                            "<span class='roman-num'>Paragraph V</span><br>Looking to the future, education specialists predict convergence rather than competition between universities and micro-credentials. Leading universities in Australia, Europe, and Central Asia have begun embedding industry-recognized certificates directly into their degree programmes, allowing students to earn 'stackable credits'. If governments establish national qualification frameworks to verify online providers, micro-credentials will serve as a dynamic bridge keeping graduates relevant throughout their careers."
+                        ],
+                        refTitle: "Match each paragraph (questions 11–15) with the correct heading (A–E).",
+                        refList: [
+                            "A. Quality Concerns and the Limits of Narrow Training",
+                            "B. From Traditional Degrees to Verified Skills",
+                            "C. Merging Academic Depth with Industry Certificates",
+                            "D. Global Growth and Corporate Adoption of Short Courses",
+                            "E. Practical Agility and Workplace Readiness"
+                        ],
+                        questions: [
+                            { num: 11, type: "letter", letters: ["A","B","C","D","E"], q: "11. Paragraph I ________", ans: "B", exp: "Paragraph I: 4 yillik diplomdan ko'nikmaga asoslangan ishga olishga o'tish." },
+                            { num: 12, type: "letter", letters: ["A","B","C","D","E"], q: "12. Paragraph II ________", ans: "D", exp: "Paragraph II: Qisqa kurslarning global o'sishi va yirik kompaniyalar tomonidan tan olinishi." },
+                            { num: 13, type: "letter", letters: ["A","B","C","D","E"], q: "13. Paragraph III ________", ans: "E", exp: "Paragraph III: Amaliy moslashuvchanlik va ishga tayyorlik darajasi." },
+                            { num: 14, type: "letter", letters: ["A","B","C","D","E"], q: "14. Paragraph IV ________", ans: "A", exp: "Paragraph IV: Sifat nazorati muammolari va tor texnik kurslarning cheklovlari." },
+                            { num: 15, type: "letter", letters: ["A","B","C","D","E"], q: "15. Paragraph V ________", ans: "C", exp: "Paragraph V: Universitet bilimi va sanoat sertifikatlarining uyg'unlashuvi." },
+                            { num: 16, type: "mcq", q: "16. Why are micro-credentials attractive to young learners in developing economies?", opts: ["A) They require ten years of study.", "B) They provide an affordable route into modern industries without high tuition costs.", "C) They guarantee a job without any tests.", "D) They are only taught in person."], ans: "B", exp: "II paragrafga ko'ra, ular qimmat kontraktsiz zamonaviy sohalarga kirish imkonini beradi." },
+                            { num: 17, type: "mcq", q: "17. What advantage do micro-courses have over traditional university curricula?", opts: ["A) They never change their topics.", "B) They are updated quarterly to match current workplace tools.", "C) They only teach ancient literature.", "D) They do not require internet access."], ans: "B", exp: "III paragrafda ular har chorakda yangilanib, zamonaviy ish qurollariga moslashishi aytilgan." },
+                            { num: 18, type: "mcq", q: "18. What risk is implied by the phrase 'confusing Wild West' in Paragraph IV?", opts: ["A) Unregulated online academies sell worthless certificates due to a lack of quality standards.", "B) All online courses are taught in America.", "C) Employers refuse to use computers.", "D) Universities have banned textbooks."], ans: "A", exp: "IV paragrafda sifat standarti yo'qligi sababli tan olinmaydigan sertifikatlar ko'payib ketgani aytilgan." },
+                            { num: 19, type: "mcq", q: "19. What do narrow technical bootcamps often fail to teach according to critics?", opts: ["A) Data analytics and cloud computing.", "B) Broader critical thinking, ethics, and interpersonal communication skills.", "C) How to use a keyboard.", "D) How to apply for online courses."], ans: "B", exp: "IV paragraf oxirida tanqidiy fikrlash, etika va muloqot ko'nikmalari yetishmasligi ta'kidlangan." },
+                            { num: 20, type: "mcq", q: "20. What future trend do specialists predict in Paragraph V?", opts: ["A) Universities will embed industry certificates into degree programmes as stackable credits.", "B) All universities will close down.", "C) Online certificates will be banned by governments.", "D) Companies will stop hiring young people."], ans: "A", exp: "V paragrafda universitetlar o'z dasturlariga sanoat sertifikatlarini qo'shishi bashorat qilingan." }
+                        ]
+                    },
+                    // --- 10-SINF: PART 3 (Questions 21–30) ---
+                    {
+                        headerLabel: "10-SINF | READING PART 3 (Questions 21–30 • 1 point each)",
+                        title: "Algorithmic Echo Chambers and Teen News Consumption",
+                        paragraphs: [
+                            "A generation ago, citizens consumed news through evening television broadcasts or printed morning newspapers, where professional editors selected a shared menu of national and global events. Today, however, more than 75 percent of teenagers get their daily news from algorithmic social-media feeds. While digital platforms offer instant access to diverse voices, media sociologists warn that recommendation algorithms are not designed to inform the public—they are engineered to maximize screen time by feeding users content that triggers strong emotional reactions.",
+                            "At the core of this system is the 'echo chamber' effect. Whenever a teenager pauses on a video, clicks a headline, or leaves a comment, the platform's artificial intelligence records that preference and floods their feed with ratusan of similar viewpoints. Within days, a user is surrounded by a personalized information bubble that confirms their existing beliefs while hiding opposing perspectives. A 2023 Stanford Graduate School of Education study found that 82 percent of middle- and high-school students struggled to distinguish between a neutral news report and a sponsored opinion piece disguised as news.",
+                            "Furthermore, outrage and fear travel much faster on algorithmic networks than calm, balanced facts. Research published in the journal Science demonstrated that sensational falsehoods and conspiracy theories are shared 70 percent more frequently online than accurate scientific corrections. Because algorithms reward high engagement—measured in angry comments and rapid shares—divisive rumours are automatically promoted to the top of users' feeds, distorting how young people perceive social and health issues.",
+                            "This fragmented media environment has serious consequences for civic life and mental wellbeing. When different groups of citizens consume completely different versions of 'truth', polite debate in classrooms and communities becomes increasingly difficult. Moreover, constant exposure to alarming, sensationalized headlines—a habit known as 'doomscrolling'—fuels chronic anxiety and a sense of helplessness among adolescents.",
+                            "Nevertheless, educators and technologists are developing practical defences against algorithmic manipulation. Countries like Finland and Canada have integrated 'lateral reading' into their national school curricula, teaching students to leave an unfamiliar post and verify the source across multiple independent websites within seconds. Experts maintain that while algorithms will continue to shape digital feeds, training young citizens in critical media literacy empowers them to burst their filter bubbles and think independently."
+                        ],
+                        refTitle: "For questions 21–27, decide whether each statement is True (A) or False (B) according to the text.",
+                        refList: [
+                            "Write A if the statement is True.",
+                            "Write B if the statement is False."
+                        ],
+                        questions: [
+                            { num: 21, type: "tf", q: "21. Social-media algorithms are primarily designed to maximize user screen time rather than provide balanced news.", ans: "A", exp: "TRUE (A): 1-paragraf oxirida algoritmlar xolis axborot berish uchun emas, balki ekran vaqtini oshirish uchun yaratilgani aytilgan." },
+                            { num: 22, type: "tf", q: "22. An 'echo chamber' exposes users to a wide variety of opposing opinions every day.", ans: "B", exp: "FALSE (B): 2-paragrafda 'echo chamber' faqat bir xil fikrlarni ko'rsatib, qarama-qarshi fikrlarni yashirishi tushuntirilgan." },
+                            { num: 23, type: "tf", q: "23. The 2023 Stanford study showed that most students easily separated neutral news from sponsored opinion pieces.", ans: "B", exp: "FALSE (B): 2-paragrafda o'quvchilarning 82 foizi oddiy xabar bilan reklama maqolasini farqlashga qiynalgani aytilgan." },
+                            { num: 24, type: "tf", q: "24. According to the journal Science, sensational falsehoods spread 70 percent more often online than accurate facts.", ans: "A", exp: "TRUE (A): 3-paragrafda shov-shuvli yolg'onlar haqiqatga qaraganda 70% ko'proq ulashilishi qayd etilgan." },
+                            { num: 25, type: "tf", q: "25. 'Doomscrolling' refers to the habit of reading calm, printed newspapers in the morning.", ans: "B", exp: "FALSE (B): 4-paragrafda 'doomscrolling' — vahimali onlayn sarlavhalarni tinimsiz o'qib, xavotirga tushish odati deb ta'riflangan." },
+                            { num: 26, type: "tf", q: "26. Schools in Finland and Canada teach 'lateral reading' to help students verify online sources across independent websites.", ans: "A", exp: "TRUE (A): 5-paragrafda Finlyandiya va Kanadada manbani boshqa mustaqil saytlardan tekshirish ('lateral reading') o'rgatilishi yozilgan." },
+                            { num: 27, type: "tf", q: "27. Experts believe that critical media literacy is useless against social-media filter bubbles.", ans: "B", exp: "FALSE (B): 5-paragraf oxirida media-savodxonlik yoshlarga axborot qobig'ini yorib chiqishga kuch berishi ta'kidlangan." },
+                            { num: 28, type: "mcq", q: "28. Why do social-media algorithms promote divisive and sensational posts?", opts: ["A) Because professional newspaper editors choose every post manually.", "B) Because emotional posts generate more clicks, comments, and shares.", "C) Because calm scientific articles are illegal on social media.", "D) Because teenagers prefer reading long academic textbooks."], ans: "B", exp: "1- va 3-paragraflarga ko'ra, hissiyot va bahs uyg'otuvchi postlar ko'p izoh hamda ulashish (engagement) yig'gani uchun algoritm ularni yuqoriga chiqaradi." },
+                            { num: 29, type: "mcq", q: "29. What is one social consequence of algorithmic filter bubbles mentioned in Paragraph 4?", opts: ["A) Citizens agree on every political and health issue.", "B) Polite discussion becomes harder when groups consume completely different versions of truth.", "C) Teenagers stop using smartphones altogether.", "D) Printed newspapers become free for everyone."], ans: "B", exp: "4-paragrafda turli guruhlar mutlaqo boshqa-boshqa 'haqiqat'ni o'qigani sababli o'zaro madaniyatli bahs qilish qiyinlashishi aytilgan." },
+                            { num: 30, type: "mcq", q: "30. What does the technique of 'lateral reading' train students to do?", opts: ["A) Read only the comments section under a video.", "B) Leave an unfamiliar post and cross-check the claim on independent, reliable websites.", "C) Share news headlines immediately without reading the article.", "D) Trust any influencer who has more than a million followers."], ans: "B", exp: "5-paragrafda 'lateral reading' — shubhali postdan chiqib, ma'lumotni bir nechta mustaqil manbalar orqali tekshirish usuli ekani tushuntirilgan." }
+                        ]
+                    }
+                ]
+            },
+
+            // =========================================================================
+            // 3. 11-SINF (30 TA SAVOL: PART 1 [1-10], PART 2 [11-20], PART 3 [21-30])
+            // =========================================================================
+            {
+                gradeTitle: "11-SINF",
+                color: "#e11d48",
+                parts: [
+                    // --- 11-SINF: PART 1 (Questions 1–10) ---
+                    {
+                        headerLabel: "11-SINF | READING PART 1 (Questions 1–10 • 1 point each)",
+                        title: "Circadian Medicine and the Timing of Clinical Treatments",
+                        paragraphs: [
+                            "For over a century, modern pharmacology operated on the assumption that the human body responds to medication in the same way at 8:00 AM as it does at 8:00 PM. Dosages were calculated based on a patient's age and weight, while the time of day was treated as a matter of mere convenience. Today, however, the emerging field of 'chronotherapy'—or circadian medicine—is revolutionizing clinical care. Research from the University of Pennsylvania Perelman School of Medicine demonstrates that nearly half of all human genes, including those governing liver enzymes and immune cells, switch on and off in strict 24-hour rhythms.",
+                            "Because the body's internal chemistry fluctuates dramatically between dawn and midnight, the exact hour a patient takes a pill or receives a vaccine can determine its success or toxicity. A landmark 2022 clinical trial at the University of Birmingham investigated flu vaccination in elderly adults. The researchers discovered that patients vaccinated between 9:00 AM and 11:00 AM produced up to four times more protective antibodies a month later than those vaccinated in the late afternoon, when immune-cell activity naturally declines.",
+                            "Chronotherapy has shown even more striking results in oncology and cardiology. Since healthy cells divide at predictable hours while certain cancer cells multiply erratically, administering chemotherapy at specific circadian windows can destroy tumours while reducing toxic side effects on healthy tissue by 40 percent. Similarly, data from the European Society of Cardiology (ESC) reveal that taking blood-pressure medication at bedtime—rather than upon waking—cuts the risk of morning heart attacks and strokes nearly in half, as it targets the natural pre-dawn surge in blood pressure.",
+                            "Despite this compelling evidence, integrating circadian timing into everyday hospital routines remains slow. Fewer than 5 percent of medical prescriptions worldwide currently specify an optimal biological hour. Hospital shifts, pharmacy schedules, and drug-approval trials are still organized around standard daytime working hours rather than patients' internal clocks. Moreover, modern hospital wards—with 24-hour fluorescent lights and midnight machine alarms—actively disrupt patients' circadian rhythms, slowing down post-surgical recovery.",
+                            "Bridging the gap between laboratory chronobiology and bedside care requires both technological innovation and medical-school reform. Wearable biosensors can now track an individual's unique internal time—known as their 'chronotype'—through skin temperature and heart-rate patterns. As chronobiologist Dr. Satchin Panda observes, 'When you take a medicine is often just as important as what medicine you take.' By aligning treatments with the body's biological clock, medicine can become safer and more effective without spending billions on inventing new drugs."
+                        ],
+                        refTitle: "For questions 1–5, match Statements 1–5 with the Descriptions A–F. There is ONE extra option.",
+                        refList: [
+                            "A. showed that morning vaccinations generate significantly higher antibody levels than afternoon doses.",
+                            "B. argued that the timing of a drug is irrelevant as long as the patient's weight is measured.",
+                            "C. revealed that taking blood-pressure pills before sleep sharply reduces morning cardiovascular risks.",
+                            "D. demonstrated that almost 50 percent of human genes follow a daily 24-hour activation cycle.",
+                            "E. stated that the hour a medication is taken is often as crucial as the medication itself.",
+                            "F. redesigned all hospital wards worldwide to eliminate fluorescent lights in 2010."
+                        ],
+                        questions: [
+                            { num: 1, type: "letter", letters: ["A","B","C","D","E","F"], q: "1. The research at the University of Pennsylvania Perelman School of Medicine …", ans: "D", exp: "1-paragrafda inson genlarining deyarli yarmi 24 soatlik ritmda yoqilib-o'chishi ko'rsatilgan." },
+                            { num: 2, type: "letter", letters: ["A","B","C","D","E","F"], q: "2. The 2022 clinical trial at the University of Birmingham …", ans: "A", exp: "2-paragrafda ertalab (9:00–11:00) emlanganlarda antitanachalar 4 barobar ko'p hosil bo'lgani isbotlangan." },
+                            { num: 3, type: "letter", letters: ["A","B","C","D","E","F"], q: "3. Data from the European Society of Cardiology (ESC) …", ans: "C", exp: "3-paragrafda qon bosimi dorisini uxlashdan oldin ichish ertalabki infarkt xavfini deyarli ikki barobar kamaytirishi aytilgan." },
+                            { num: 4, type: "letter", letters: ["A","B","C","D","E","F"], q: "4. Traditional twentieth-century pharmacology …", ans: "B", exp: "1-paragraf boshida avvalgi farmakologiya dori ichish soatiga e'tibor bermay, faqat yosh va vaznga qaragani aytilgan." },
+                            { num: 5, type: "letter", letters: ["A","B","C","D","E","F"], q: "5. Chronobiologist Dr. Satchin Panda …", ans: "E", exp: "5-paragrafda Dr. Panda dorini qachon ichish qanday dori ichish kabi muhim ekanini ta'kidlagan." },
+                            { num: 6, type: "mcq", q: "6. Why does the effectiveness of a vaccine or pill change depending on the time of day?", opts: ["A) Because the chemical formula inside the glass bottle changes at night.", "B) Because liver enzymes and immune cells fluctuate according to 24-hour circadian rhythms.", "C) Because patients drink more water in the afternoon.", "D) Because gravity is stronger in the morning."], ans: "B", exp: "1- va 2-paragraflarda jigar fermentlari va immunitet hujayralari 24 soatlik biologik ritmga ko'ra o'zgarib turishi tushuntirilgan." },
+                            { num: 7, type: "mcq", q: "7. How does chronotherapy improve cancer treatment according to Paragraph 3?", opts: ["A) It replaces chemotherapy with herbal tea.", "B) Timed doses target tumours when healthy cells are less vulnerable, cutting side effects by 40%.", "C) It allows patients to take ten times the normal dose at noon.", "D) It eliminates the need for doctors."], ans: "B", exp: "3-paragrafda kimyoterapiyani biologik vaqtga moslab berish sog'lom hujayralarga zararni 40% ga kamaytirishi aytilgan." },
+                            { num: 8, type: "mcq", q: "8. Why has circadian medicine been slow to spread in hospitals according to Paragraph 4?", opts: ["A) Clinical trials have proved that chronotherapy does not work.", "B) Hospital routines and drug trials are still structured around standard daytime staff schedules.", "C) Wearable biosensors are illegal in hospitals.", "D) Patients refuse to take medicine at bedtime."], ans: "B", exp: "4-paragrafda shifoxona smenalari va dori sinovlari bemorning ichki soatiga emas, odatiy kunduzgi ish grafigiga moslangani aytilgan." },
+                            { num: 9, type: "mcq", q: "9. How do modern hospital wards inadvertently harm patient recovery?", opts: ["A) By turning off all lights at 6:00 PM.", "B) Through 24-hour artificial lights and nighttime alarms that disrupt circadian rhythms.", "C) By giving patients too much sleep.", "D) By checking skin temperature with biosensors."], ans: "B", exp: "4-paragraf oxirida shifoxonalardagi 24 soatlik yorug'lik va tungi apparat ovozlari bemorlarning biologik soatini buzishi yozilgan." },
+                            { num: 10, type: "mcq", q: "10. What is the main advantage of chronotherapy highlighted in the final paragraph?", opts: ["A) It makes existing medicines safer and more effective without the cost of inventing new drugs.", "B) It allows pharmaceutical companies to double the price of pills.", "C) It proves that everyone has the exact same chronotype.", "D) It replaces all surgeries with sleep."], ans: "A", exp: "5-paragraf oxirida yangi dori o'ylab topishga milliardlab pul sarflamasdan, mavjud dorilar samaradorligini oshirish mumkinligi xulosa qilingan." }
+                        ]
+                    },
+                    // --- 11-SINF: PART 2 (Questions 11–20) ---
+                    {
+                        headerLabel: "11-SINF | READING PART 2 (Questions 11–20 • 1 point each)",
+                        title: "The Circular Economy vs. Planned Obsolescence",
+                        paragraphs: [
+                            "<span class='roman-num'>Paragraph I</span><br>In the early twentieth century, consumer goods—from cast-iron cookware to mechanical watches—were engineered to last a lifetime. That philosophy shifted dramatically in the 1920s when lightbulb manufacturers realized that bulbs lasting 2,500 hours hurt repeat sales. Thus was born 'planned obsolescence': the deliberate design of products with an artificially limited lifespan so consumers are forced to buy replacements. Today, this linear 'take-make-waste' model dominates global manufacturing, particularly in consumer electronics and home appliances.",
+                            "<span class='roman-num'>Paragraph II</span><br>Modern electronics manufacturers employ sophisticated tactics to shorten product lifespans. Smartphones and laptops are increasingly sealed with industrial glue rather than standard screws, making battery or screen replacement nearly impossible for independent repair shops. Furthermore, software updates frequently slow down older devices or render perfectly functional printers and washing machines incompatible with new operating systems. According to the United Nations Global E-Waste Monitor (2024), humanity now generates a staggering 62 million tonnes of electronic waste annually, less than a quarter of which is formally recycled.",
+                            "<span class='roman-num'>Paragraph III</span><br>In response to this mounting ecological crisis, economists and engineers are championing the 'circular economy'—an industrial system designed to eliminate waste through modular design, repairability, and material recovery. In a circular model, a smartphone or washing machine is built like Lego blocks: if a camera module or motor fails, the user simply swaps out that single part rather than discarding the entire machine. Studies by the Ellen MacArthur Foundation estimate that transitioning to circular manufacturing in Europe could reduce industrial carbon emissions by 48 percent by 2030 while creating hundreds of thousands of local repair and remanufacturing jobs.",
+                            "<span class='roman-num'>Paragraph IV</span><br>However, dismantling a century of linear business habits faces fierce corporate resistance. Manufacturers argue that glued, ultra-thin devices are what consumers demand for water resistance and sleek aesthetics, and that allowing third-party repairs compromises safety and intellectual property. Moreover, in many countries, high labour taxes make hiring a technician to repair a broken toaster more expensive than buying a brand-new imported one, trapping low-income consumers in a cycle of disposable purchases.",
+                            "<span class='roman-num'>Paragraph V</span><br>Looking forward, legislation is beginning to tip the scales in favour of durability. The European Union and several U.S. states have enacted 'Right to Repair' laws, compelling manufacturers to supply spare parts, diagnostic tools, and repair manuals to consumers for up to ten years. France has even introduced a mandatory 'Repairability Index' score from 1 to 10 on electronics price tags. Experts conclude that when legal mandates are combined with tax breaks for repair services, the circular economy can move from an environmental ideal to mainstream industrial reality."
+                        ],
+                        refTitle: "Match each paragraph (questions 11–15) with the correct heading (A–E).",
+                        refList: [
+                            "A. Legislative Reforms and the 'Right to Repair'",
+                            "B. The Origins of Deliberately Shortened Product Lifespans",
+                            "C. Modular Design and the Promise of Circular Manufacturing",
+                            "D. Glue, Software Locks, and the Global E-Waste Mountain",
+                            "E. Corporate Objections and the High Cost of Repair Labour"
+                        ],
+                        questions: [
+                            { num: 11, type: "letter", letters: ["A","B","C","D","E"], q: "11. Paragraph I ________", ans: "B", exp: "Paragraph I: 1920-yillardagi lampochkalardan boshlangan 'planned obsolescence' (ataylab umrini qisqartirish) tarixi." },
+                            { num: 12, type: "letter", letters: ["A","B","C","D","E"], q: "12. Paragraph II ________", ans: "D", exp: "Paragraph II: Yelimlangan gadjetlar, dasturiy cheklovlar va 62 million tonna elektron chiqindi." },
+                            { num: 13, type: "letter", letters: ["A","B","C","D","E"], q: "13. Paragraph III ________", ans: "C", exp: "Paragraph III: Modulli (Lego kabi) dizayn va aylanma iqtisodiyot (circular economy) afzalliklari." },
+                            { num: 14, type: "letter", letters: ["A","B","C","D","E"], q: "14. Paragraph IV ________", ans: "E", exp: "Paragraph IV: Korporatsiyalarning qarshiligi va usta haqining yangi buyumdan qimmatligi." },
+                            { num: 15, type: "letter", letters: ["A","B","C","D","E"], q: "15. Paragraph V ________", ans: "A", exp: "Paragraph V: 'Right to Repair' qonunlari va Fransiyadagi ta'mirlanuvchanlik indeksi." },
+                            { num: 16, type: "mcq", q: "16. What is 'planned obsolescence' as defined in Paragraph I?", opts: ["A) Designing products to last for a hundred years.", "B) Deliberately limiting a product's lifespan so consumers must buy replacements.", "C) Recycling old lightbulbs into glass bottles.", "D) Giving free electronics to low-income families."], ans: "B", exp: "I paragrafda xaridorlar qayta-qayta sotib olishi uchun mahsulot umrini ataylab cheklab loyihalash deb ta'riflangan." },
+                            { num: 17, type: "mcq", q: "17. How do modern manufacturers make independent repairs difficult according to Paragraph II?", opts: ["A) By using standard screws and providing free manuals.", "B) By sealing devices with industrial glue and using software updates that slow down older models.", "C) By making batteries last for twenty years.", "D) By opening free repair shops in every city."], ans: "B", exp: "II paragrafda vint o'rniga sanoat yelimi ishlatilishi va dasturiy yangilanishlar eski qurilmalarni sekinlashtirishi aytilgan." },
+                            { num: 18, type: "mcq", q: "18. How does a product work in a 'circular economy' model (Paragraph III)?", opts: ["A) It is thrown away as soon as the battery dies.", "B) It is built with modular parts so a single broken component can be easily replaced.", "C) It is made entirely of single-use plastic.", "D) It cannot be opened by anyone."], ans: "B", exp: "III paragrafda xuddi Lego bloklaridek buzilgan bitta qismini almashtirib ishlatishda davom etish tushuntirilgan." },
+                            { num: 19, type: "mcq", q: "19. Why do many consumers buy a new appliance instead of repairing a broken one (Paragraph IV)?", opts: ["A) Because repairing is illegal in all countries.", "B) Because high labour costs often make repairs more expensive than cheap new imports.", "C) Because technicians refuse to fix toasters.", "D) Because new appliances never break."], ans: "B", exp: "IV paragrafda ustaning mehnat haqi va soliqlar yuqoriligi sababli tuzatish yangi arzon buyum olishdan qimmatga tushishi aytilgan." },
+                            { num: 20, type: "mcq", q: "20. What does France's 'Repairability Index' do according to Paragraph V?", opts: ["A) It bans all smartphones from French schools.", "B) It displays a score from 1 to 10 on price tags showing how easy a device is to repair.", "C) It forces consumers to repair their own cars.", "D) It increases taxes on repair shops."], ans: "B", exp: "V paragrafda Fransiyada texnika narxnomalarida 1 dan 10 gacha ta'mirlash osonligi balli ko'rsatilishi yozilgan." }
+                        ]
+                    },
+                    // --- 11-SINF: PART 3 (Questions 21–30) ---
+                    {
+                        headerLabel: "11-SINF | READING PART 3 (Questions 21–30 • 1 point each)",
+                        title: "The Illusion of Eco-Friendly Consumerism: Decoding 'Greenwashing'",
+                        paragraphs: [
+                            "Walk down any modern retail aisle or browse an online store, and you are immediately surrounded by earthy green packaging, leaf icons, and soothing promises such as 'eco-conscious', '100% biodegradable', or 'planet-friendly'. As climate anxiety grows among younger generations, environmental responsibility has become a powerful selling point. Yet environmental watchdogs warn that behind many of these virtuous labels lies a deceptive marketing strategy known as 'greenwashing'—spending more time and money claiming to be green through advertising than actually minimizing environmental harm.",
+                            "A pervasive misconception in the consumer mindset is that a single positive attribute makes an entire product sustainable. Fast-fashion brands, for instance, frequently launch 'Conscious Collections' made with 15 percent recycled polyester, while the remaining 85 percent of their production relies on virgin petrochemicals and high-emission factories. By spotlighting one minor eco-friendly detail, corporations create a 'halo effect' that distracts shoppers from the company's broader carbon footprint. A 2023 European Commission audit of corporate environmental claims revealed that 53 percent of green labels were vague, misleading, or completely unfounded.",
+                            "Another widespread tactic is the reliance on carbon-offsetting pledges to market high-emission services as 'carbon-neutral'. Airlines and fossil-fuel companies routinely invite customers to pay a small extra fee to plant trees, implying that the environmental damage of a flight is instantly erased. In reality, forest ecologists point out that newly planted saplings take decades to absorb significant carbon—and only if those trees survive wildfires, droughts, and logging. Presenting tree-planting offsets as an immediate license to pollute creates a dangerous mirage: that humanity can shop and fly its way out of an ecological crisis without reducing actual consumption.",
+                            "The digital ecosystem has amplified this manipulation through 'eco-influencers' and sponsored lifestyle content. Social-media personalities promote bamboo toothbrushes, 'zero-waste' haul videos, and green gadgets as effortless badges of moral superiority. Paradoxically, this trend fuels 'green materialism'—encouraging followers to throw away perfectly usable items just to buy aesthetically pleasing 'sustainable' replacements. Research from the Consumer Policy Institute indicates that nearly two-thirds of young shoppers struggle to distinguish between legally certified eco-labels and decorative marketing buzzwords.",
+                            "Despite this widespread deception, regulatory and educational countermeasures are gaining momentum. The European Union's new 'Green Claims Directive' bans generic terms like 'eco-friendly' or 'climate-neutral' unless companies provide independently verified lifecycle evidence. Simultaneously, universities and consumer-rights groups are introducing sustainability-literacy programmes that train citizens to scrutinize supply chains rather than packaging colours. Experts maintain that a critically informed public—capable of separating genuine ecological stewardship from corporate PR—is the most effective defence against greenwashing."
+                        ],
+                        refTitle: "For questions 21–27, decide whether each statement is True (A) or False (B) according to the text.",
+                        refList: [
+                            "Write A if the statement is True.",
+                            "Write B if the statement is False."
+                        ],
+                        questions: [
+                            { num: 21, type: "tf", q: "21. 'Greenwashing' occurs when companies invest more in advertising their eco-image than in genuinely reducing environmental damage.", ans: "A", exp: "TRUE (A): 1-paragrafda greenwashing ta'rifi aynan shunday berilgan." },
+                            { num: 22, type: "tf", q: "22. The 2023 European Commission audit proved that nearly all corporate green labels were scientifically accurate.", ans: "B", exp: "FALSE (B): 2-paragrafda yorliqlarning 53 foizi chalg'ituvchi yoki asossiz ekani aniqlangan." },
+                            { num: 23, type: "tf", q: "23. According to forest ecologists, planting saplings immediately cancels out the carbon emissions of an airplane flight.", ans: "B", exp: "FALSE (B): 3-paragrafda nihollar karbonat angidridni yutishi uchun o'nlab yillar kerakligi aytilgan." },
+                            { num: 24, type: "tf", q: "24. Social media sometimes encourages people to discard working items just to buy new 'eco-friendly' products.", ans: "A", exp: "TRUE (A): 4-paragrafda 'green materialism' ishlab turgan buyumni tashlab, yangi eko-buyum olishga undashi yozilgan." },
+                            { num: 25, type: "tf", q: "25. Most young shoppers can easily tell the difference between official eco-certifications and marketing buzzwords.", ans: "B", exp: "FALSE (B): 4-paragraf oxirida yosh xaridorlarning uchdan ikki qismi buni farqlashga qiynalishi aytilgan." },
+                            { num: 26, type: "tf", q: "26. The EU's 'Green Claims Directive' requires independent scientific proof before companies can use labels like 'climate-neutral'.", ans: "A", exp: "TRUE (A): 5-paragrafda mustaqil tasdiqlangan ilmiy dalil talab qilinishi ko'rsatilgan." },
+                            { num: 27, type: "tf", q: "27. The text suggests that teaching sustainability literacy is ineffective against corporate manipulation.", ans: "B", exp: "FALSE (B): 5-paragraf oxirida tanqidiy savodxonlik eng samarali himoya ekani ta'kidlangan." },
+                            { num: 28, type: "mcq", q: "28. What is meant by the 'halo effect' in Paragraph 2?", opts: ["A) Using 100 percent solar energy in all clothing factories.", "B) Highlighting one small eco-feature to hide a company's overall pollution.", "C) Giving free recycled clothes to environmental scientists.", "D) Banning plastic bags in European supermarkets."], ans: "B", exp: "2-paragrafda bitta kichik ekologik detalni ko'rsatib, asosiy zararni yashirish 'halo effect' deb tushuntirilgan." },
+                            { num: 29, type: "mcq", q: "29. Why does the author use the word 'mirage' in Paragraph 3?", opts: ["A) To describe how desert trees grow faster than forest trees.", "B) To show that carbon-offsetting creates a false illusion of guilt-free pollution.", "C) To prove that airlines no longer burn fossil fuels.", "D) To praise fossil-fuel companies for saving rainforests."], ans: "B", exp: "3-paragrafda 'mirage' (sarob) so'zi daraxt ekish uchun ozgina pul to'lash bilan zarar darhol yuviladi degan yolg'on tasavvurni bildiradi." },
+                            { num: 30, type: "mcq", q: "30. What is the author's main message in the final paragraph?", opts: ["A) Consumers should stop buying all products and live without electricity.", "B) Strict laws and critical public awareness are both needed to stop deceptive green marketing.", "C) Packaging colours are the most reliable way to judge a product's quality.", "D) Social-media influencers should be in charge of environmental laws."], ans: "B", exp: "5-paragrafda qonunchilik va tanqidiy savodxonlik uyg'unligi yolg'on marketingga qarshi eng to'g'ri yo'l ekani xulosa qilingan." }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // Holat o'zgaruvchilari (3 ta sinf × 30 ta savol = 90 ta javob)
+        let currentGradeIdx = 0; // 0 = 9-sinf, 1 = 10-sinf, 2 = 11-sinf
+        let currentPartIdx = 0;  // 0 = Part 1 (1-10), 1 = Part 2 (11-20), 2 = Part 3 (21-30)
+        let userAnswersByGrade = [
+            new Array(30).fill(null),
+            new Array(30).fill(null),
+            new Array(30).fill(null)
+        ];
+        let checkedGrades = [false, false, false];
+        let studentName = "";
+
+        // 60 daqiqalik taymer
+        let timeLeft = 60 * 60;
+        let timerInterval = null;
+
+        document.getElementById("student-name-input").addEventListener("keydown", function(e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                enterPlatform();
+            }
+        });
+
+        function enterPlatform() {
+            const val = document.getElementById("student-name-input").value.trim();
+            studentName = val !== "" ? val : "Ishtirokchi";
+            document.getElementById("student-name-display").textContent = studentName;
+            document.getElementById("login-overlay").style.display = "none";
+
+            try {
+                if (document.documentElement.requestFullscreen) {
+                    document.documentElement.requestFullscreen().catch(function(){});
+                }
+            } catch (e) {}
+
+            selectGrade(0);
+            startTimer();
+        }
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (timeLeft > 0) {
+                    timeLeft--;
+                    const m = Math.floor(timeLeft / 60).toString().padStart(2, "0");
+                    const s = (timeLeft % 60).toString().padStart(2, "0");
+                    document.getElementById("timer-display").textContent = `${m}:${s}`;
+                } else {
+                    clearInterval(timerInterval);
+                }
+            }, 1000);
+        }
+
+        function selectGrade(gIdx) {
+            currentGradeIdx = gIdx;
+            currentPartIdx = 0;
+
+            const gData = allGradesOlympiadData[gIdx];
+            document.documentElement.style.setProperty("--active-color", gData.color);
+            document.getElementById("brand-logo").textContent = gData.gradeTitle;
+            document.getElementById("panel-grade-title").textContent = `${gData.gradeTitle} Paneli (30 ta)`;
+
+            for (let i = 0; i < 3; i++) {
+                document.getElementById(`gbtn-${i}`).classList.toggle("active", i === gIdx);
+            }
+
+            initSideNavForCurrentGrade();
+            selectPart(0);
+            updateGradeScoreBanner();
+        }
+
+        function selectPart(pIdx) {
+            currentPartIdx = pIdx;
+
+            for (let i = 0; i < 3; i++) {
+                document.getElementById(`pbtn-${i}`).classList.toggle("active", i === pIdx);
+            }
+
+            document.getElementById("prev-part-btn").disabled = (currentGradeIdx === 0 && currentPartIdx === 0);
+            document.getElementById("next-part-btn").disabled = (currentGradeIdx === 2 && currentPartIdx === 2);
+
+            const partObj = allGradesOlympiadData[currentGradeIdx].parts[pIdx];
+            document.getElementById("passage-part-indicator").textContent = partObj.headerLabel;
+            document.getElementById("passage-title").textContent = partObj.title;
+            document.getElementById("passage-body").innerHTML = partObj.paragraphs.map(p => `<p>${p}</p>`).join("");
+
+            renderQuestionsForCurrentPart();
+        }
+
+        function moveStep(dir) {
+            let nextP = currentPartIdx + dir;
+            if (nextP >= 0 && nextP < 3) {
+                selectPart(nextP);
+            } else if (nextP >= 3 && currentGradeIdx < 2) {
+                selectGrade(currentGradeIdx + 1);
+            } else if (nextP < 0 && currentGradeIdx > 0) {
+                selectGrade(currentGradeIdx - 1);
+                selectPart(2);
+            }
+        }
+
+        function initSideNavForCurrentGrade() {
+            const gData = allGradesOlympiadData[currentGradeIdx];
+            const ansArr = userAnswersByGrade[currentGradeIdx];
+            const isChk = checkedGrades[currentGradeIdx];
+
+            for (let p = 0; p < 3; p++) {
+                const grid = document.getElementById(`nav-grid-p${p}`);
+                grid.innerHTML = "";
+                gData.parts[p].questions.forEach((qObj) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    const qIdx = qObj.num - 1;
+                    let cls = "nav-q-btn";
+                    if (isChk) {
+                        cls += (ansArr[qIdx] === qObj.ans) ? " correct-btn" : " wrong-btn";
+                    } else if (ansArr[qIdx] !== null) {
+                        cls += " answered";
+                    }
+                    btn.className = cls;
+                    btn.id = `nav-btn-${qObj.num}`;
+                    btn.textContent = qObj.num;
+                    btn.onclick = () => {
+                        if (currentPartIdx !== p) selectPart(p);
+                        setTimeout(() => {
+                            const card = document.getElementById(`q-card-${qObj.num}`);
+                            if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+                        }, 50);
+                    };
+                    grid.appendChild(btn);
+                });
+            }
+
+            const count = ansArr.filter(a => a !== null).length;
+            document.getElementById("answered-counter").textContent = `Belgilandi: ${count} / 30`;
+        }
+
+        function renderQuestionsForCurrentPart() {
+            const partData = allGradesOlympiadData[currentGradeIdx].parts[currentPartIdx];
+            const ansArr = userAnswersByGrade[currentGradeIdx];
+            const isChk = checkedGrades[currentGradeIdx];
+            const qPane = document.getElementById("questions-pane");
+
+            let html = `
+                <div class="instruction-box">
+                    <strong>${partData.refTitle}</strong>
+                </div>
+                <div class="reference-list-box">
+                    ${partData.refList.map(item => `<div><strong>${item.slice(0,2)}</strong>${item.slice(2)}</div>`).join("")}
+                </div>
+            `;
+
+            partData.questions.forEach((qObj) => {
+                const qIdx = qObj.num - 1;
+                const chosen = ansArr[qIdx];
+
+                if (qObj.type === "letter" || qObj.type === "tf") {
+                    const lettersArr = qObj.type === "tf" ? ["A (True)", "B (False)"] : qObj.letters;
+                    html += `
+                        <div class="q-card" id="q-card-${qObj.num}">
+                            <div class="q-prompt">${qObj.q}</div>
+                            <div class="letter-pills-row">
+                                ${lettersArr.map(lItem => {
+                                    const val = lItem.charAt(0);
+                                    let cls = "letter-pill";
+                                    if (chosen === val) cls += " selected";
+                                    if (isChk) {
+                                        if (val === qObj.ans) cls += " correct-choice";
+                                        else if (chosen === val && chosen !== qObj.ans) cls += " wrong-choice";
+                                    }
+                                    return `<button type="button" class="${cls}" onclick="selectAnswer(${qObj.num}, '${val}')">${lItem}</button>`;
+                                }).join("")}
+                            </div>
+                            <div class="exp-box ${isChk && chosen !== qObj.ans ? 'wrong-exp' : ''}" style="display: ${isChk ? 'block' : 'none'};">
+                                ${isChk ? `<strong>${chosen === qObj.ans ? '✓ To\'g\'ri (+1 ball)!' : '✗ Xato (0 ball)!'}</strong> To'g'ri javob: <b>${qObj.ans}</b><br><em>Izoh: ${qObj.exp}</em>` : ''}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="q-card" id="q-card-${qObj.num}">
+                            <div class="q-prompt">${qObj.q}</div>
+                            <div>
+                                ${qObj.opts.map((optText) => {
+                                    const val = optText.charAt(0);
+                                    let cls = "opt-item";
+                                    if (chosen === val) cls += " selected";
+                                    if (isChk) {
+                                        if (val === qObj.ans) cls += " correct-choice";
+                                        else if (chosen === val && chosen !== qObj.ans) cls += " wrong-choice";
+                                    }
+                                    return `
+                                        <div class="${cls}" onclick="selectAnswer(${qObj.num}, '${val}')">
+                                            <span>${optText}</span>
+                                        </div>
+                                    `;
+                                }).join("")}
+                            </div>
+                            <div class="exp-box ${isChk && chosen !== qObj.ans ? 'wrong-exp' : ''}" style="display: ${isChk ? 'block' : 'none'};">
+                                ${isChk ? `<strong>${chosen === qObj.ans ? '✓ To\'g\'ri (+1 ball)!' : '✗ Xato (0 ball)!'}</strong> To'g'ri javob: <b>${qObj.ans}</b><br><em>Izoh: ${qObj.exp}</em>` : ''}
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            qPane.innerHTML = html;
+        }
+
+        function selectAnswer(qNum, val) {
+            if (checkedGrades[currentGradeIdx]) return;
+            userAnswersByGrade[currentGradeIdx][qNum - 1] = val;
+
+            const navBtn = document.getElementById(`nav-btn-${qNum}`);
+            if (navBtn) navBtn.classList.add("answered");
+
+            const count = userAnswersByGrade[currentGradeIdx].filter(a => a !== null).length;
+            document.getElementById("answered-counter").textContent = `Belgilandi: ${count} / 30`;
+
+            renderQuestionsForCurrentPart();
+        }
+
+        function highlightSelection() {
+            const sel = window.getSelection();
+            if (!sel.rangeCount || sel.isCollapsed) return;
+            const range = sel.getRangeAt(0);
+            const span = document.createElement("span");
+            span.className = "hl-mark";
+            try { range.surroundContents(span); } catch (e) {}
+            sel.removeAllRanges();
+        }
+
+        function checkCurrentGrade() {
+            const ansArr = userAnswersByGrade[currentGradeIdx];
+            const unanswered = ansArr.filter(a => a === null).length;
+            if (unanswered > 0 && !checkedGrades[currentGradeIdx]) {
+                if (!confirm(`${allGradesOlympiadData[currentGradeIdx].gradeTitle}da hali ${unanswered} ta belgilanmagan savol bor. Tekshirishni xohlaysizmi?`)) return;
+            }
+
+            checkedGrades[currentGradeIdx] = true;
+            initSideNavForCurrentGrade();
+            updateGradeScoreBanner();
+            renderQuestionsForCurrentPart();
+        }
+
+        function updateGradeScoreBanner() {
+            const sBox = document.getElementById("score-box");
+            if (!checkedGrades[currentGradeIdx]) {
+                sBox.style.display = "none";
+                return;
+            }
+
+            const gData = allGradesOlympiadData[currentGradeIdx];
+            const ansArr = userAnswersByGrade[currentGradeIdx];
+            let pScores = [0, 0, 0];
+            let total = 0;
+
+            gData.parts.forEach((part, pIdx) => {
+                part.questions.forEach((qObj) => {
+                    if (ansArr[qObj.num - 1] === qObj.ans) {
+                        pScores[pIdx]++;
+                        total++;
+                    }
+                });
+            });
+
+            sBox.style.display = "block";
+            sBox.innerHTML = `
+                🏆 <strong>${gData.gradeTitle} Natijasi: ${total} / 30</strong><br>
+                Part 1: ${pScores[0]}/10 | Part 2: ${pScores[1]}/10 | Part 3: ${pScores[2]}/10
+            `;
+        }
+
+        function resetCurrentGrade() {
+            userAnswersByGrade[currentGradeIdx] = new Array(30).fill(null);
+            checkedGrades[currentGradeIdx] = false;
+            initSideNavForCurrentGrade();
+            updateGradeScoreBanner();
+            renderQuestionsForCurrentPart();
+        }
+    </script>
+<script src="/pack.js" data-back="/#olympiad/prep" data-key="op-5" data-read="#score-box strong"></script>
+</body>
+</html>
