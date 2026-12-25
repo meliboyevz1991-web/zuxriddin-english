@@ -83,7 +83,7 @@ const route = () => { try { return decodeURIComponent(location.hash.slice(1) || 
 const isDone = l => progress[l.id]?.score >= 80;
 // Matnli darslar (#text/...): grammatika va so'z darslari videodarsning o'z matni va testidan, qolganlari texts.js dan tuziladi
 const TEXT_SRC = window.ZA_TEXTS || {};
-const TEXTS = [...VIDEOS.filter(v => (window.ZA_GRAMMAR || {})[v.id] || WORDS[v.id]), ...Object.entries(TEXT_SRC).map(([id, x]) => { const [s, l, t, uz, uses, table] = x.split('\n')[0].split('|'); return {id, s, l, t, uz, uses, table, own: true}; })];
+const TEXTS = [...VIDEOS.filter(v => (window.ZA_GRAMMAR || {})[v.id] || WORDS[v.id]), ...Object.entries(TEXT_SRC).map(([id, x]) => { const [s, l, t, uz, uses, table, video, min] = x.split('\n')[0].split('|'); return {id, s, l, t, uz, uses, table, video, min: +min || 0, own: true}; })];
 const textBest = x => tests[x.own ? 'ex-' + x.id : x.id];
 const textDone = x => textBest(x) >= 70;
 // Eski 2–3 savolli grammatika va so'z darslari ro'yxatda ko'rinmaydi, faqat bajarilganlari hisobda qoladi
@@ -198,19 +198,20 @@ function skillPage(key, level) {
     + (groups || '<p class="note">Bu daraja uchun video hali yo‘q. Boshqa darajani tanlang.</p>');
 }
 
-const textRow = (x, no) => { const best = textBest(x), n = x.own || GRAMMAR[x.id] ? gramSize(parseGrammar(x.id)) : 0; return `<a class="lesson-row" href="#text/${x.id}"><span class="lesson-num${textDone(x) ? ' done' : ''}">${textDone(x) ? icon('check') : no}</span><span class="grow"><b>${esc(x.t)}</b><small>${esc(x.uz)} · ${n ? n + ' ta mashq' : 'so‘zlar ro‘yxati'}${x.own ? '' : ' va test'}</small></span><span class="row-go">${best === undefined ? 'Ochish' : best + '%'}</span></a>`; };
+const textRow = (x, no) => { const best = textBest(x), n = x.own || GRAMMAR[x.id] ? gramSize(parseGrammar(x.id)) : 0; return `<a class="lesson-row" href="#text/${x.id}"><span class="lesson-num${textDone(x) ? ' done' : ''}">${textDone(x) ? icon('check') : no}</span><span class="grow"><b>${esc(x.t)}</b><small>${esc(x.uz)} · ${n ? n + ' ta mashq' : 'so‘zlar ro‘yxati'}${x.own ? x.min ? ' va yozma topshiriq' : '' : ' va test'}</small></span><span class="row-go">${best === undefined ? 'Ochish' : best + '%'}</span></a>`; };
 function textPage(x) {
   const all = TEXTS.filter(y => y.s === x.s), i = all.indexOf(x), prev = all[i - 1], next = all[i + 1];
   return `<a class="backlink" href="#general/${x.s}/${x.l}">← ${SKILLS[x.s][0]} · ${x.l}</a><div class="text-page k-${x.s}">
-    <div class="watch-head"><div><h1>${esc(x.t)}</h1><p>${esc(x.uz)}</p></div>${x.own ? '' : `<a class="action secondary" href="#video/${x.id}">${icon('play')} Shu mavzuning videosi</a>`}</div>
+    <div class="watch-head"><div><h1>${esc(x.t)}</h1><p>${esc(x.uz)}</p></div>${x.own && !x.video ? '' : `<a class="action secondary" href="#video/${x.video || x.id}">${icon('play')} Shu mavzuning videosi</a>`}</div>
     <div class="watch-tags">${levelBadge(x.l)}<b>${LEVEL_NAMES[LEVELS.indexOf(x.l)]} daraja · ${i + 1} / ${all.length} dars</b></div>
     ${WORDS[x.id] ? wordsPanel(x) : grammarHtml(x)}
-    ${x.own ? '' : '<section class="quiz" id="quiz" aria-label="Mavzu testi"></section>'}
+    ${x.own ? '' : '<section class="quiz" id="quiz" aria-label="Mavzu testi"></section>'}${x.min ? writeTaskHtml(x.id, {...parseGrammar(x.id), min: x.min}) : ''}
     <div class="watch-nav">${prev ? `<a class="action secondary" href="#text/${prev.id}">← Oldingi dars</a>` : '<span></span>'}${next ? `<a class="action secondary" id="nextLesson" href="#text/${next.id}">Keyingi dars →</a>` : `<a class="action secondary" href="#general/${x.s}">Bo‘limga qaytish</a>`}</div></div>`;
 }
 function bindText(x) {
   bindWords();
   if (!WORDS[x.id]) bindGrammar(x);
+  if (x.min) bindWriteTask(x.id, {min: x.min});
   if (!x.own) makeQuiz({...x, open: true}, () => {}, () => {}).intro();
 }
 
@@ -226,7 +227,7 @@ function videoPage(v) {
     <div class="watch-tags">${levelBadge(v.l)}<b>${LEVEL_NAMES[LEVELS.indexOf(v.l)]} daraja</b></div>
     ${WORDS[v.id] ? wordsPanel(v) : ''}
     ${GRAMMAR[v.id] ? grammarHtml(v) : ''}
-    ${QUIZZES[v.id] || WRITING[v.id] || SPEAKING[v.id] ? '<section class="quiz" id="quiz" aria-label="Mavzu testi"></section>' : ''}${WRITING[v.id] ? writeTaskHtml(v.id, parseWriting(v.id)) : ''}${GUIDES.filter(g => g.v === v.id).map(g => `<div class="lesson-list guide-link">${guideRow(g)}</div>`).join('')}
+    ${QUIZZES[v.id] || WRITING[v.id] || SPEAKING[v.id] ? '<section class="quiz" id="quiz" aria-label="Mavzu testi"></section>' : ''}${WRITING[v.id] ? writeTaskHtml(v.id, parseWriting(v.id)) : ''}${GUIDES.filter(g => g.v === v.id).map(g => `<div class="lesson-list guide-link">${guideRow(g)}</div>`).join('')}${TEXTS.filter(x => x.video === v.id).map(x => `<div class="lesson-list guide-link">${textRow(x, icon('writing'))}</div>`).join('')}
     <div class="watch-nav">${prev ? `<a class="action secondary" href="#video/${prev.id}">← Oldingi dars</a>` : '<span></span>'}${next ? `<a class="action secondary" id="nextLesson" href="#video/${next.id}">Keyingi dars →</a>` : `<a class="action secondary" href="#general/${v.s}">Bo‘limga qaytish</a>`}</div>
     <p class="muted small">Video muallifi: <span id="channel">${esc(v.c)}</span> (YouTube). Video ochilmasa, <a id="ytLink" href="https://www.youtube.com/watch?v=${v.v}" target="_blank" rel="noopener noreferrer">YouTube’da ko‘ring</a>.</p>
   </div>
@@ -412,13 +413,23 @@ function confetti(box) {
 
 /* ---------- Grammatika: yozma tushuntirish va mashqlar (grammar.js) ---------- */
 const GRAMMAR = window.ZA_GRAMMAR || {};
+// Diagramma: birinchi qator sarlavha va ustun nomlari, keyingilari ko'rsatkich va sonlar
+function chartHtml([head, ...rows]) {
+  if (!head) return '';
+  const [title, ...keys] = head, top = Math.max(...rows.flatMap(r => r.slice(1).map(Number)));
+  return `<figure class="data-chart" lang="en"><figcaption>${esc(title)}</figcaption><p class="chart-keys">${keys.map((k, i) => `<span><i class="bar${i}"></i>${esc(k)}</span>`).join('')}</p>${rows.map(([name, ...v]) => `<div class="chart-row"><b>${esc(name)}</b><div>${v.map((n, i) => `<span class="chart-line"><i class="bar${i}" style="width:${n / top * 85}%"></i><span class="sr-only">${esc(keys[i])}: </span>${n}</span>`).join('')}</div></div>`).join('')}</figure>`;
+}
 function parseGrammar(id) {
-  const o = {about: '', use: [], table: [], avoid: [], parts: [], model: []};
+  const o = {about: '', use: [], table: [], avoid: [], parts: [], model: [], chart: [], taskChart: [], task: '', say: []};
   (GRAMMAR[id] || TEXT_SRC[id].slice(TEXT_SRC[id].indexOf('\n') + 1)).split('\n').forEach((line, i) => {
     const c = line[0], s = line.slice(2);
     if (!i) o.about = line;
     else if (c === '+') o.use.push(s.split('|'));
     else if (c === '>') o.model.push(s.split('|'));
+    else if (c === '%') o.chart.push(s.split('|'));
+    else if (c === '&') o.taskChart.push(s.split('|'));
+    else if (c === 'T') o.task = s;
+    else if (c === 'S') o.say = s.split('|');
     else if (c === '|') o.table.push(line.slice(1).split('|'));
     else if (c === 'x') o.avoid.push(s.split('|'));
     else if (c === '=') o.parts.push([s, []]);
@@ -432,7 +443,7 @@ function grammarHtml(v) {
   return `<article class="gram" aria-label="Mavzu tushuntirishi"><h2>Mavzuni tushunib olamiz</h2><p class="gram-about">${esc(g.about)}</p>
   <h3>${v.uses || 'Qachon ishlatiladi'}</h3><ul class="gram-use">${g.use.map(([t, en, uz]) => `<li><b>${esc(t)}</b><span lang="en">${esc(en)}</span><em>${esc(uz)}</em></li>`).join('')}</ul>
   <h3>${v.table || 'Jadval'}</h3><div class="gram-table"><table><thead><tr>${top.map(c => `<th scope="col">${esc(c.trim())}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  ${g.model.length ? `<h3>${v.s === 'speaking' ? 'Namuna suhbat' : 'Namuna matn'} <button type="button" class="icon-button" data-voice="${esc(g.model.map(m => m[0].replace(/^[A-Z][a-z]*: /, '')).join(' '))}" aria-label="Namunani tinglash">${icon('sound')}</button></h3><div class="gram-model">${g.model.map(([en, uz]) => `<p lang="en">${esc(en).replace(/^([A-ZO‘a-z]+:) /, '<b>$1</b> ')}${uz ? `<em lang="uz">${esc(uz)}</em>` : ''}</p>`).join('')}</div><p id="voiceStatus" class="muted small" role="status"></p>` : ''}
+  ${g.model.length ? `<h3>${v.s === 'speaking' ? 'Namuna suhbat' : 'Namuna matn'} <button type="button" class="icon-button" data-voice="${esc(g.model.map(m => m[0].replace(/^[A-Z][a-z]*: /, '')).join(' '))}" aria-label="Namunani tinglash">${icon('sound')}</button></h3>${chartHtml(g.chart)}<div class="gram-model">${g.model.map(([en, uz]) => `<p lang="en">${esc(en).replace(/^([A-ZO‘a-z]+:) /, '<b>$1</b> ')}${uz ? `<em lang="uz">${esc(uz)}</em>` : ''}</p>`).join('')}</div><p id="voiceStatus" class="muted small" role="status"></p>` : ''}
   <h3>Ko‘p uchraydigan xatolar</h3><div class="guide-avoid">${g.avoid.map(([no, yes, why]) => `<div><p class="no">${esc(no)}</p><p class="yes">${esc(yes)}</p><small>${esc(why)}</small></div>`).join('')}</div>
   <div class="gram-go"><button type="button" class="action sun" id="gramStart">Mavzuni tushundim, mashqlarga o‘tish</button><small>${gramSize(g)} ta mashq${best === undefined ? '' : ` · eng yaxshi natijangiz: ${best}%`}</small></div></article><section class="gram-test" id="gramTest" aria-label="Mashqlar" hidden></section>`;
 }
@@ -470,7 +481,7 @@ function bindGrammar(v) {
       tests[key] = Math.max(p, tests[key] || 0);
       save('zea-student-tests', tests);
       $('gramWarn').textContent = '';
-      $('gramEnd').innerHTML = `<div class="gram-result" tabindex="-1">${starRow(p)}<div class="grow"><b>${items.length} tadan ${right} ta to‘g‘ri · ${p}%</b><small>${p >= PASS ? $('quiz') ? 'Mavzuni yaxshi tushunibsiz. Endi yakuniy testni ishlang.' : 'Mavzuni yaxshi tushunibsiz. Keyingi darsga o‘ting.' : 'Qizil javoblarni ko‘rib chiqing, tushuntirishni yana o‘qing va qayta ishlang.'}</small></div><button type="button" class="action secondary" id="gramAgain">Qayta ishlash</button>${$('quiz') ? '<button type="button" class="action sun" id="gramNext">Yakuniy testga o‘tish</button>' : ''}</div>`;
+      $('gramEnd').innerHTML = `<div class="gram-result" tabindex="-1">${starRow(p)}<div class="grow"><b>${items.length} tadan ${right} ta to‘g‘ri · ${p}%</b><small>${p >= PASS ? v.min ? 'Mavzuni yaxshi tushunibsiz. Endi pastdagi yozma topshiriqni bajaring.' : $('quiz') ? 'Mavzuni yaxshi tushunibsiz. Endi yakuniy testni ishlang.' : 'Mavzuni yaxshi tushunibsiz. Keyingi darsga o‘ting.' : 'Qizil javoblarni ko‘rib chiqing, tushuntirishni yana o‘qing va qayta ishlang.'}</small></div><button type="button" class="action secondary" id="gramAgain">Qayta ishlash</button>${$('quiz') ? '<button type="button" class="action sun" id="gramNext">Yakuniy testga o‘tish</button>' : ''}</div>`;
       $('gramAgain').onclick = open;
       if ($('gramNext')) $('gramNext').onclick = () => { $('quiz').scrollIntoView({behavior: 'smooth', block: 'center'}); $('quizStart')?.focus({preventScroll: true}); };
       $('gramEnd').firstChild.focus({preventScroll: true});
@@ -713,7 +724,7 @@ const wordsIn = s => (s.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}’'‘-]*/gu) || [])
 const cleanText = s => s.replace(/\r/g, '').trim().slice(0, 5000);
 const quotes = s => s.trim().replace(/[‘’ʻʼ`´′]/g, "'").replace(/\s+/g, ' ');
 const bare = s => quotes(s).toLowerCase().replace(/[.,!?;:]+$/, '');
-const writingTitle = id => { const e = examWork(id); if (e) return e; if (id.startsWith('real-multilevel-1-')) return {t: 'Full Mock 1, ' + REAL_MULTI[id.slice(18)], l: 'Multilevel', url: '/multilevel-mock-1/'}; const g = GUIDES.find(x => x.id === id), v = VIDEOS.find(x => x.id === id); return g ? {t: g.t, l: g.l, url: '#guide/' + id} : v && {t: v.t, l: v.l, url: '#video/' + id}; };
+const writingTitle = id => { const e = examWork(id); if (e) return e; if (id.startsWith('real-multilevel-1-')) return {t: 'Full Mock 1, ' + REAL_MULTI[id.slice(18)], l: 'Multilevel', url: '/multilevel-mock-1/'}; const g = GUIDES.find(x => x.id === id), v = VIDEOS.find(x => x.id === id), x = TEXTS.find(y => y.id === id); return x ? {t: x.t, l: x.l, url: '#text/' + id} : g ? {t: g.t, l: g.l, url: '#guide/' + id} : v && {t: v.t, l: v.l, url: '#video/' + id}; };
 function parseWriting(id) {
   const o = {rule: '', items: [], say: [], sample: []};
   WRITING[id].split('\n').forEach((line, i) => {
@@ -830,7 +841,7 @@ function makeWriting(v) {
 }
 
 // Yozma topshiriq: matn o'qituvchiga yuboriladi, bahosi shu yerda chiqadi
-const writeTaskHtml = (id, {task, say, min}) => `<section class="write-task" id="writeTask" aria-label="Yozma topshiriq"><h2>Endi o‘zingiz yozing</h2><p class="write-q">${esc(task)}</p>${say?.length ? `<details${innerWidth > 760 ? ' open' : ''}><summary>Yordam beradigan iboralar</summary><ul lang="en">${say.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}<label for="writeText">Matningiz</label><textarea id="writeText" lang="en" rows="${min > 100 ? 14 : 8}" maxlength="5000" spellcheck="false" placeholder="Shu yerga inglizcha yozing…"></textarea><div class="write-foot"><span id="writeCount"></span><button type="button" class="action" id="writeSend">O‘qituvchiga yuborish</button></div><p class="read-warn" id="writeWarn" role="alert"></p><div id="writeState" aria-live="polite"></div></section>`;
+const writeTaskHtml = (id, {task, say, min, taskChart = []}) => `<section class="write-task" id="writeTask" aria-label="Yozma topshiriq"><h2>Endi o‘zingiz yozing</h2><p class="write-q">${esc(task)}</p>${chartHtml(taskChart)}${say?.length ? `<details${innerWidth > 760 ? ' open' : ''}><summary>Yordam beradigan iboralar</summary><ul lang="en">${say.map(x => `<li>${esc(x)}</li>`).join('')}</ul></details>` : ''}<label for="writeText">Matningiz</label><textarea id="writeText" lang="en" rows="${min > 100 ? 14 : 8}" maxlength="5000" spellcheck="false" placeholder="Shu yerga inglizcha yozing…"></textarea><div class="write-foot"><span id="writeCount"></span><button type="button" class="action" id="writeSend">O‘qituvchiga yuborish</button></div><p class="read-warn" id="writeWarn" role="alert"></p><div id="writeState" aria-live="polite"></div></section>`;
 let writePanel = null;
 function bindWriteTask(id, {min, sample}) {
   const area = $('writeText');

@@ -1,5 +1,6 @@
 // Speaking va Writing matnli darslari (hammasi original). Belgilar grammar.js dagidek, qo'shimchasi: > namuna qatori: matn|tarjima.
 // Birinchi qator: ko'nikma|daraja|nomi|o'zbekchasi|1-qism sarlavhasi|jadval sarlavhasi. Ikkinchi qator: qisqa izoh.
+// Birinchi qatorga video raqami (id) va yozma topshiriq uchun eng kam so'z soni ham qo'shilishi mumkin. T topshiriq matni, S yordamchi iboralar, % namuna diagrammasi, & topshiriq diagrammasi.
 // Mashqlar: ? tanlash: gap|to'g'ri|xato|xato. _ bo'sh joyga yozish: gap|javob / boshqa javob. ~ gapni to'liq yozish. Har darsda 12 ta.
 window.ZA_TEXTS = {
 'text-greetings': `speaking|A0|Hello and goodbye|Salomlashish va xayrlashish|Asosiy iboralar|Qachon nima deymiz
@@ -648,7 +649,7 @@ _ I am interested ___ your weekend tours.|in
 ~ When does the museum open? (Could you tell me when …)|Could you tell me when the museum opens?
 ~ I want a new ticket. (I would like …)|I would like a new ticket.`,
 
-'text-paraphrasing': `writing|B2|Paraphrasing|Boshqa so‘z bilan aytish|To‘rtta usul|Usul va misol
+'text-paraphrasing': `writing|B2|Paraphrasing|Boshqa so‘z bilan aytish|To‘rtta usul|Usul va misol|writing-paraphrasing
 Savolni ko‘chirib yozish ball bermaydi. Ma’noni saqlab, so‘zni, gap turini yoki tuzilishini o‘zgartiring. Atamalarni (children, internet) majburan almashtirish shart emas.
 + Sinonim|important → essential, crucial|Ma’nosi yaqin so‘z
 + So‘z turkumi|People consume more. → Consumption has risen.|Fe’ldan otga
@@ -681,7 +682,171 @@ _ Online ___ (educate) is becoming popular.|education
 ~ People speak English all over the world.|English is spoken all over the world.
 ~ They will open a new hospital next year.|A new hospital will be opened next year. / A new hospital will be opened next year by them.`,
 
-'text-academic-style': `writing|C1|Academic style|Akademik uslub|Asosiy tamoyillar|Oddiydan akademikka
+'text-review': `writing|B2|Writing a review|Taqriz yozish|Foydali iboralar|Taqriz rejasi|writing-writing-a-review|140
+Taqriz o‘quvchiga bitta savolga javob beradi: bunga vaqt va pul sarflashga arziydimi? Shuning uchun voqeani to‘liq aytib bermang. Nima yoqqani, nima yoqmagani va kimga tavsiya qilishingizni yozing.
++ Tanishtirish|The film is set in a small fishing village.|Voqea joyini aytadi
++ Maqtash|What impressed me most was the acting.|Eng kuchli tomoni
++ Kamchiligini aytish|My only complaint is that the ending feels rushed.|Muloyim tanqid
++ Tavsiya|I’d recommend it to anyone who enjoys family stories.|Kimga mosligini aytadi
+|Xatboshi|Nima yoziladi|Boshlanishi
+|1. Tanishtirish|nomi, turi, qayerda va qachon|I recently watched / read / visited …
+|2. Yaxshi tomoni|1–2 ta sabab va misol|What I liked most was …
+|3. Kamchiligi|bitta aniq kamchilik|On the downside, …
+|4. Xulosa|kimga tavsiya qilasiz|All in all, …
+> I went to see “The Last Bus” last weekend, mainly because my sister had a spare ticket. It is a quiet comedy about a driver who has one day left before he retires.
+> What I liked most was the main actor. He hardly says anything in the first half hour, yet you know exactly how he feels. The dialogue is very natural too, and there is a scene with a lost goat that had the whole cinema laughing.
+> On the downside, the film is a little slow in the middle. There is a long story about his neighbour which doesn’t really lead anywhere, and I caught myself looking at my watch.
+> All in all, though, I came out smiling. If you want car chases, this isn’t for you, but I’d recommend it to anyone who enjoys warm, funny stories about ordinary people. Take your parents. Mine have already asked to see it again!
+x The film is very interesting and very good.|The film is gripping from the first scene.|Very good o‘rniga aniqroq sifat tanlang.
+x In the end he dies and she marries his brother.|I won’t give away the ending.|Oxirini aytib qo‘ymang.
+x I recommend you to see it.|I recommend seeing it. / I’d recommend it.|Recommend dan keyin -ing yoki ot keladi.
+= A. To‘g‘risini tanlang
+? The novel is ___ in Bukhara in the 1920s.|set|put|placed at
+? I’d recommend this café ___ anyone who loves good coffee.|to|for to|at
+? What ___ me most was the music.|impressed|impressing|was impressed
+? Kitobni qo‘ldan qo‘ygingiz kelmadi. Qaysi sifat mos?|gripping|dull|predictable
+? Taqrizda nima yozilmaydi?|voqeaning oxiri|kamchiligi|tavsiya
+? ___, the service was slow, but the food was worth the wait.|On the downside|In conclusion to|For example of
+= B. Bo‘sh joyga bitta so‘z yozing
+_ I recommend ___ (visit) the museum early in the morning.|visiting
+_ My only ___ is that the rooms are small. (shikoyat)|complaint / criticism
+_ All in ___, it was a lovely evening.|all
+_ It is a film ___ a boy who finds an old map.|about
+= C. Berilgan boshlanish bilan qayta yozing
+~ I liked the photos most. (What I liked …)|What I liked most was the photos. / What I liked most were the photos.
+~ You should read this book. It’s worth it. (This book is worth …)|This book is worth reading.
+T Yaqinda ko‘rgan filmingiz, o‘qigan kitobingiz yoki borgan kafengiz haqida saytga taqriz yozing. Nima yoqqanini, bitta kamchiligini va kimga tavsiya qilishingizni ayting (140–190 so‘z).
+S I recently …|It is set in … / It is located in …|What I liked most was …|On the downside, …|All in all, …|I’d recommend it to anyone who …`,
+
+'text-report': `writing|B2|Writing a report|Hisobot yozish|Foydali iboralar|Hisobot tuzilishi|writing-writing-a-report|140
+Hisobotni band odam o‘qiydi, shuning uchun u kerakli joyni darrov topishi kerak. Matnni sarlavhali bo‘limlarga ajrating, avval faktlarni, oxirida esa taklifni yozing.
++ Maqsad|The aim of this report is to describe the school library.|Birinchi gapda aytiladi
++ Manba|It is based on a survey of 60 students.|Ma’lumot qayerdan olingan
++ Natija|The majority of students said that the room was too noisy.|So‘rov natijasi
++ Taklif|I would recommend extending the opening hours.|Yechim beradi
+|Bo‘lim|Vazifasi|Boshlanishi
+|Introduction|maqsad va manba|The aim of this report is to …
+|Findings|faktlar, raqamlar|Most students felt that …
+|Conclusion|qisqa xulosa|Overall, …
+|Recommendations|aniq takliflar|I would therefore suggest …
+> Introduction
+> The aim of this report is to describe how students use the college canteen and to suggest improvements. It is based on short interviews with 45 students.
+> What works well
+> Most students were satisfied with the prices, and several praised the friendly staff. The soup and fresh bread were mentioned again and again.
+> Problems
+> The main problem is the queue. Two thirds of those interviewed said they waited more than fifteen minutes at lunchtime, which is half of their break. In addition, there is little choice for students who do not eat meat.
+> Recommendations
+> The canteen is popular, but it cannot cope with the lunchtime rush. I would therefore recommend the following:
+> 1. opening a second till between twelve and one;
+> 2. adding at least one hot meal without meat every day;
+> 3. letting students order in advance by phone.
+> If these changes were made, I believe that more students would eat at college.
+x I think the gym is awful!|Many members were dissatisfied with the gym.|Hisobotda his-tuyg‘u emas, fakt yoziladi.
+x I suggest to buy new chairs.|I suggest buying new chairs.|Suggest dan keyin -ing.
+x The most of students agreed.|Most students agreed. / Most of the students agreed.|Most oldidan the kelmaydi.
+= A. To‘g‘risini tanlang
+? The ___ of this report is to compare two hotels.|aim|end|reason why
+? I would suggest ___ more bins in the park.|putting|to put|put to
+? The report is based ___ interviews with visitors.|on|in|from
+? Hisobotga eng mos gap:|Several visitors complained about the noise.|The noise drove me crazy!|You won’t believe how loud it was.
+? ___ students were happy with the timetable.|Most|The most|Most of
+? “I would recommend …” qaysi bo‘limga yoziladi?|Recommendations|Introduction|Findings
+= B. Bo‘sh joyga bitta so‘z yozing
+_ The ___ of visitors, 70%, came by car. (ko‘pchilik)|majority
+_ I would recommend ___ (open) the library on Sundays.|opening
+_ Two ___ of the students (66%) walk to school.|thirds
+_ If these changes were made, more people ___ use the pool.|would
+= C. Rasmiyroq qilib, berilgan boshlanish bilan yozing
+~ This report describes the town’s sports centre. (The aim of this report …)|The aim of this report is to describe the town’s sports centre.
+~ Why don’t we repair the lights? (I would suggest …)|I would suggest repairing the lights. / I would suggest that we repair the lights.
+T Maktabingiz, kollejingiz yoki mahallangizdagi bitta joy (kutubxona, sport zal, park) haqida rahbariyatga hisobot yozing. Nimasi yaxshi, qanday muammo borligini yozing va kamida ikkita taklif bering. Bo‘limlarga sarlavha qo‘ying (140–190 so‘z).
+S The aim of this report is to …|It is based on …|Most people felt that …|The main problem is …|I would therefore recommend …|If these changes were made, …`,
+
+'text-cv': `writing|B2|CV and cover letter|CV va ilova xati|Ilova xati iboralari|CV bo‘limlari|writing-cv-and-cover-letter|140
+CV faktlar ro‘yxati, ilova xati esa nega aynan siz mos kelishingizni tushuntiradi. Har bir ish joyiga alohida xat yozing va e’londagi talablarga misol bilan javob bering.
++ Maqsad|I am writing to apply for the position of receptionist.|Qaysi ishga yozayotganingiz
++ Tajriba|In my current job, I deal with about fifty guests a day.|Raqam ishonch uyg‘otadi
++ Moslik|I believe my experience would be useful to your team.|Foydangizni ko‘rsatadi
++ Yakun|I would welcome the chance to discuss the role in person.|Suhbatga tayyorligingiz
+|Bo‘lim|Nima yoziladi|Namuna
+|Personal details|ism, telefon, email, shahar|Dilshod Rahimov, Tashkent
+|Profile|2 qatorda kimligingiz|Organised receptionist with two years’ experience
+|Work experience|oxirgi ishdan boshlab|2024–present: Receptionist, City Hotel
+|Education|o‘qish joyi va yili|2020–2024: BA in Tourism
+|Skills|til, dastur, guvohnoma|English (B2), Excel, driving licence
+> Dear Ms Green,
+> I am writing to apply for the position of receptionist at the Garden Hotel, which I saw advertised on your website.
+> For the past two years, I have worked at the front desk of a small family hotel in Samarkand. I check in about fifty guests a day, answer emails in English and Russian, and deal with problems when they come up. Last summer, for example, our booking system failed on a Saturday morning. I wrote everything down by hand, and nobody had to wait longer than ten minutes.
+> Your advertisement mentions that you need someone who can work at weekends. This suits me well, as I already do so. I am also taking an evening course in German because many of your guests come from Germany and Austria.
+> I have attached my CV and would welcome the chance to discuss the role in person. I am available for an interview any weekday afternoon.
+> I look forward to hearing from you.
+> Yours sincerely, Dilshod Rahimov
+x I want this job because I need money.|I am keen to develop my skills in a busy hotel.|Ish beruvchiga foydangizni ko‘rsating.
+x I am hard-working, creative and friendly.|I trained three new colleagues last year.|Sifatlarni sanamang, misol keltiring.
+x Email: superboy2008@…|Email: ism.familiya@…|Emailingiz jiddiy ko‘rinsin.
+= A. To‘g‘risini tanlang
+? I am writing to apply ___ the position of sales assistant.|for|to|on
+? CV da ish tajribasi qaysi tartibda yoziladi?|oxirgi ishdan boshlab|birinchi ishdan boshlab|alifbo tartibida
+? Eng ishonarlisi qaysi?|I increased online sales by 15% in one year.|I am the best seller in the world.|I am quite good at selling.
+? Please find my CV ___.|attached|attaching|attach
+? I am available ___ an interview next week.|for|at|to
+? CV dagi tajriba uchun eng mos yozuv:|Trained four new members of staff|I was training like four people|Training was done to people by me
+= B. Bo‘sh joyga bitta so‘z yozing
+_ I have worked here ___ 2023.|since
+_ I am responsible ___ answering customers’ emails.|for
+_ I would ___ the opportunity to meet you. (mamnuniyat bilan)|welcome / appreciate
+_ I look forward to ___ (discuss) the role with you.|discussing
+= C. Rasmiyroq qilib, berilgan boshlanish bilan yozing
+~ I want the job of tour guide. (I am writing to apply …)|I am writing to apply for the job of tour guide. / I am writing to apply for the position of tour guide.
+~ I can come for an interview on Monday. (I am available …)|I am available for an interview on Monday.
+T Quyidagi e’longa ilova xati yozing: “City Museum is looking for part-time guides. Good English needed. You should enjoy working with people and be free at weekends. Write to Ms Carter.” Tajribangizdan kamida bitta aniq misol keltiring (140–190 so‘z).
+S I am writing to apply for the position of …|For the past … years, I have …|For example, last year I …|Your advertisement mentions that …|I have attached my CV and would welcome the chance to …`,
+
+'text-task-1': `writing|B2|IELTS Writing Task 1|IELTS Writing 1-topshiriq|Foydali iboralar|To‘rt xatboshi|writing-ielts-writing-task-1|150
+Academic Task 1 da diagramma, jadval yoki jarayonni 20 daqiqada kamida 150 so‘z bilan tasvirlaysiz. Fikringiz va sabablar so‘ralmaydi: faqat ko‘rinib turgan narsa yoziladi. Eng muhim xatboshi overview, unda umumiy manzara beriladi.
++ Kirish|The chart shows the proportion of waste that was recycled.|Savolni o‘z so‘zingiz bilan aytasiz
++ Overview|Overall, rates rose for all three materials.|Raqamsiz umumiy manzara
++ O‘zgarish|The figure rose from 10% to 45%.|Dan … gacha
++ Taqqoslash|Paper reached 70%, whereas glass climbed to only 50%.|Ikki narsani solishtiradi
+|Xatboshi|Nima yoziladi|Boshlanishi
+|1. Introduction|diagramma nimani ko‘rsatadi|The bar chart shows / compares …
+|2. Overview|2 ta asosiy xulosa|Overall, …
+|3. Details|birinchi guruh, raqamlar bilan|In 2005, …
+|4. Details|ikkinchi guruh, taqqoslash|By contrast, …
+% Recycling rates in one city (%)|2005|2015|2025
+% Paper|40|55|70
+% Glass|35|45|50
+% Plastic|10|20|45
+> The bar chart shows the proportion of paper, glass and plastic that was recycled in one city in 2005, 2015 and 2025.
+> Overall, recycling rates rose for all three materials over the period. Paper was the most recycled material throughout, while plastic saw the greatest increase.
+> In 2005, 40% of paper was recycled, slightly more than glass, at 35%. Both figures went up over the next twenty years, although not at the same speed. By 2025, the rate for paper had reached 70%, whereas glass had climbed to only 50%.
+> Plastic followed a different pattern. At the start of the period, just one tenth of it was recycled, which was by far the lowest figure. This share doubled to 20% by 2015 and then more than doubled again, ending at 45% in 2025. As a result, the gap between plastic and glass narrowed from 25 percentage points to only five, although plastic was still in last place.
+x I think people should recycle more.|Overall, recycling rates rose.|Task 1 da shaxsiy fikr yozilmaydi.
+x Sales increased to 20% from 100 to 120.|Sales increased by 20%, from 100 to 120.|By — qancha o‘zgargani, to — qayergacha yetgani.
+x The number of plastic rose.|The amount of plastic rose.|Sanalmaydigan ot bilan amount.
+= A. To‘g‘risini tanlang
+? Overview da nima yoziladi?|umumiy manzara|shaxsiy fikr|hamma raqamlar
+? The figure rose ___ 30% in 2010 to 45% in 2020.|from|by|at
+? Glass went up from 35% to 50%. It rose ___ 15 percentage points.|by|to|at
+? 10% → 45%. Qaysi gap to‘g‘ri?|There was a sharp rise.|There was a slight rise.|The figure remained stable.
+? 60% → 61% → 60%. Qaysi gap to‘g‘ri?|The figure remained stable.|The figure fell sharply.|The figure doubled.
+? 20 → 40. Qaysi fe’l mos?|doubled|halved|dropped
+= B. Bo‘sh joyga bitta so‘z yozing
+_ ___, sales increased in all four shops. (overview boshi)|Overall
+_ There was a steady ___ (grow) in tourism.|growth
+_ Tea sales rose, ___ coffee sales fell.|whereas / while / but
+_ The number of visitors ___ (fall) sharply in 2020.|fell
+= C. Berilgan boshlanish bilan qayta yozing
+~ Sales rose sharply. (There was …)|There was a sharp rise in sales. / There was a sharp increase in sales.
+~ Prices fell slightly. (There was …)|There was a slight fall in prices. / There was a slight decrease in prices. / There was a slight drop in prices. / There was a slight decline in prices.
+T The chart below shows the average number of hours per week that people in three age groups spent on three free-time activities. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words. (20 daqiqa, 150–190 so‘z)
+& Hours per week by age group|16–24|25–44|45 and over
+& Online|28|20|11
+& Reading|3|4|9
+& Sport|6|4|3
+S The bar chart compares …|Overall, … was the most popular …|People aged 16–24 spent …|… more than twice as much time …|By contrast, …|The opposite was true of …`,
+
+'text-academic-style': `writing|C1|Academic style|Akademik uslub|Asosiy tamoyillar|Oddiydan akademikka|writing-academic-style
 Akademik matn xolis, aniq va ehtiyotkor bo‘ladi. His-tuyg‘uni emas, dalilni oldinga chiqaradi va kuchli da’voni yumshatadi.
 + Shaxssiz tuzilish|It is widely accepted that sleep aids memory.|Umum e’tirof etgan
 + Ehtiyotkorlik|This may explain the difference in results.|Izohlashi mumkin
@@ -712,7 +877,7 @@ _ Further ___ is needed to confirm these findings. (tadqiqot)|research / study /
 ~ People believe that music helps learning. (It is believed …)|It is believed that music helps learning.
 ~ We cannot ignore this problem. (This problem …)|This problem cannot be ignored.`,
 
-'text-cohesion': `writing|C1|Cohesion and coherence|Bog‘liqlik va mantiq|Bog‘lash usullari|Usul va vosita
+'text-cohesion': `writing|C1|Cohesion and coherence|Bog‘liqlik va mantiq|Bog‘lash usullari|Usul va vosita|writing-cohesion-and-coherence
 Coherence — fikrlar mantiqan tartibli ekani, cohesion — gaplar tilda bir-biriga ulangani. Eng yaxshi bog‘lash ko‘pincha bog‘lovchi so‘zsiz bo‘ladi: this, such, the former kabi vositalar yetadi.
 + This + ot|Rents doubled. This increase forced many to leave.|Oldingi gapni bitta otga yig‘adi
 + Such|Some firms ban phones. Such rules rarely work.|Bunday

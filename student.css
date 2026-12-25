@@ -675,3 +675,8 @@ html[data-theme=dark] .slogan strong{color:#5fe0a0}html[data-theme=dark] .slogan
 .text-page{max-width:1000px}.gram-model{background:var(--bg);border-radius:18px;padding:14px 20px;border-left:5px solid var(--primary)}.gram-model p{margin:0;padding:7px 0;font-size:17.5px;line-height:1.65}.gram-model em{display:block;color:var(--sub);font-size:15px}
 .gram h3 .icon-button{vertical-align:middle;margin-left:6px}
 .pack-box .lesson-list{padding-bottom:16px}
+.data-chart{margin:0 0 16px;padding:16px 20px;border:1px solid var(--stroke);border-radius:18px;background:var(--panel)}.data-chart figcaption{font-weight:700}
+.chart-keys{display:flex;flex-wrap:wrap;gap:6px 18px;margin:8px 0 4px;font-size:15px}.chart-keys i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:7px;vertical-align:-1px}
+.chart-row{display:grid;grid-template-columns:90px 1fr;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--stroke)}.chart-row b{font-size:15.5px}
+.chart-line{display:flex;align-items:center;gap:8px;font-size:14.5px;line-height:1.55}.chart-line i{height:13px;border-radius:0 5px 5px 0}
+.data-chart .bar0{background:#7c4dff}.data-chart .bar1{background:#e8590c}.data-chart .bar2{background:#0b9488}
