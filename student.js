@@ -1247,27 +1247,37 @@ function levelMap() {
   ${STOPS.map(([x, y], i) => { const l = LEVELS[i], vs = VIDEOS.filter(v => v.l === l), n = vs.filter(v => watched[v.id]).length; return `<a class="stop lv${i}${l === current ? ' here' : ''}" style="left:${x}%;top:${y}%" href="#general/${l}" aria-label="${l}, ${LEVEL_NAMES[i]}: ${vs.length} video, ${n} ko‘rildi"><span class="coin">${n === vs.length ? icon('star') : l}</span><span class="stop-name">${LEVEL_NAMES[i]}</span></a>`; }).join('')}</nav>`;
 }
 
-// Top 5: ro'yxat serverdan keladi, kelmasa yoki bo'sh bo'lsa bo'lim ko'rinmaydi
+// Top 5: tepadagi tugma bosilganda oynada ochiladi, ro'yxat serverdan keladi
 let topList = null, topAt = 0;
-function topHtml() {
-  if (!topList?.length) return '';
-  return `<div class="top-head"><div><h2>Top ${topList.length} Students</h2><p>Eng ko‘p ball yig‘gan o‘quvchilar</p></div><svg viewBox="0 0 200 116" aria-hidden="true">${ART.olympiad}</svg></div>
-  <ol class="top-list">${topList.map((s, i) => `<li class="t${i + 1}"><span class="top-no">${i + 1}</span><b>${esc(s.name)}</b><span class="top-xp"><b>${s.xp}</b> ball</span></li>`).join('')}</ol>
-  <p class="top-foot">${user ? `Sizning ballingiz: <b>${xp()}</b>. ` : ''}Test 15, mashq 10, videodars 5 ball beradi. ${user ? '' : '<button type="button" id="topJoin">Ism bilan kiring</button> va reytingga qo‘shiling.'}</p>`;
+const TOP_LABEL = `<svg viewBox="40 6 124 108" aria-hidden="true">${ART.olympiad}</svg><span>Top 5 Students</span>`;
+function topHtml(failed) {
+  const rows = topList?.length ? `<ol class="top-list">${topList.map((s, i) => `<li class="t${i + 1}"><span class="top-no">${i + 1}</span><b>${esc(s.name)}</b><span class="top-xp"><b>${s.xp}</b> ball</span></li>`).join('')}</ol>`
+    : `<p class="top-wait" role="status">${failed ? 'Ro‘yxatni hozir ochib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.' : topList ? 'Hali hech kim ball yig‘magan. Birinchi bo‘ling!' : 'Ro‘yxat yuklanmoqda…'}</p>`;
+  return `<div class="top-box"><button type="button" class="top-close" id="topClose" aria-label="Yopish">×</button><div class="top-head"><svg viewBox="40 6 124 108" aria-hidden="true">${ART.olympiad}</svg><div><h2>Top 5 Students</h2><p>Eng ko‘p ball yig‘gan o‘quvchilar</p></div></div>
+  ${rows}
+  <p class="top-foot">${user ? `Sizning ballingiz: <b>${xp()}</b>. ` : ''}Test 15, mashq 10, videodars 5 ball beradi. ${user ? '' : '<button type="button" id="topJoin">Ism bilan kiring</button> va reytingga qo‘shiling.'}</p></div>`;
 }
-function bindTop() {
-  const draw = () => { const box = $('topBox'); if (!box) return; box.innerHTML = topHtml(); box.hidden = !box.innerHTML; if ($('topJoin')) $('topJoin').onclick = () => $('account').click(); };
+function openTop() {
+  const d = $('login');
+  const draw = failed => {
+    d.innerHTML = topHtml(failed);
+    $('topClose').onclick = () => d.close();
+    if ($('topJoin')) $('topJoin').onclick = askName;
+  };
   draw();
+  if (!d.open) d.showModal();
   if (Date.now() - topAt < 60000) return;
-  topAt = Date.now();
-  fetch('/api/top').then(r => r.ok ? r.json() : Promise.reject()).then(d => { topList = d.top; draw(); }).catch(() => {});
+  // Ro'yxat kelguncha oyna yopilgan yoki unda kirish oynasi ochilgan bo'lishi mumkin
+  const redraw = failed => { if (d.open && d.querySelector('.top-box')) draw(failed); };
+  fetch('/api/top').then(r => r.ok ? r.json() : Promise.reject()).then(x => { topList = x.top; topAt = Date.now(); redraw(); }).catch(() => redraw(true));
 }
+
 
 function homePage() {
   const video = VIDEOS.find(v => v.id === lastVideo);
   const lesson = LESSONS.find(l => l.id === last);
   const resume = video ? ['#video/' + video.id, video.t] : lesson ? ['#lesson/' + lesson.id, lesson.title] : null;
-  return `<section class="hero-student"><div class="hero-text"><h1>Ingliz tili sayohatiga chiqamiz!</h1><p>${VIDEOS.length} ta videodars, o‘yin-testlar va yulduzlar. Darajangizni xaritadan tanlang.</p><div class="actions"><a class="action sun" href="${resume ? resume[0] : '#general/A0'}">${icon('play')} ${resume ? 'Davom ettirish: ' + esc(resume[1]) : 'Noldan boshlash'}</a><a class="action ghost" href="#placement">${placement ? 'O‘qish rejam' : 'Darajamni aniqlash'}</a></div></div>${levelMap()}</section>${placementCard()}${doneVideos() ? '' : '<a class="help-strip" href="#help"><span>' + icon('help') + '<b>Saytda birinchi martamisiz?</b> Video ko‘rishdan testgacha hammasi 7 qadamda tushuntirilgan.</span><span class="row-go">Qo‘llanmani ochish</span></a>'}${stats()}<section class="top-box" id="topBox" aria-label="Top 5 Students" hidden></section>
+  return `<section class="hero-student"><div class="hero-text"><h1>Ingliz tili sayohatiga chiqamiz!</h1><p>${VIDEOS.length} ta videodars, o‘yin-testlar va yulduzlar. Darajangizni xaritadan tanlang.</p><div class="actions"><a class="action sun" href="${resume ? resume[0] : '#general/A0'}">${icon('play')} ${resume ? 'Davom ettirish: ' + esc(resume[1]) : 'Noldan boshlash'}</a><a class="action ghost" href="#placement">${placement ? 'O‘qish rejam' : 'Darajamni aniqlash'}</a></div></div>${levelMap()}</section><button type="button" class="top-open wide" data-top>${TOP_LABEL}</button>${placementCard()}${doneVideos() ? '' : '<a class="help-strip" href="#help"><span>' + icon('help') + '<b>Saytda birinchi martamisiz?</b> Video ko‘rishdan testgacha hammasi 7 qadamda tushuntirilgan.</span><span class="row-go">Qo‘llanmani ochish</span></a>'}${stats()}
   <h2 class="section-title">Bugun nimani o‘rganamiz?</h2>${skillGrid()}
   <h2 class="section-title">Imtihon va qo‘shimcha materiallar</h2>${tiles([
     {href: '#ielts', k: 'k-reading', pic: art('ielts'), title: 'IELTS', p: 'Olti ko‘nikma bo‘yicha imtihonga tayyorgarlik.'},
@@ -1496,7 +1506,7 @@ const HELP_ASK = [
   ['Video ochilmayapti', 'Internetni tekshirib, sahifani yangilang. Bo‘lmasa, sahifa pastidagi “YouTube’da ko‘ring” havolasini bosing.'],
   ['Natijalarim yo‘qolib qoldi', 'Kirganingizni tekshiring. Ism va familiyani avvalgidek, xuddi o‘sha harflar bilan yozing.'],
   ['Ovoz eshitilmayapti', 'Saytni Chrome yoki Edge brauzerida oching va qurilma ovozini balandlating. Mikrofon uchun so‘rov chiqsa, ruxsat bering.'],
-  ['Top 5 ga qanday kiraman?', 'Ism va familiya bilan kiring va ball yig‘ing: 70% dan yuqori ishlangan test 15, mashq 10, ko‘rilgan videodars 5 ball beradi. Ro‘yxatda ism va familiyaning bosh harfi ko‘rinadi, u bir necha daqiqada yangilanadi.'],
+  ['Top 5 ga qanday kiraman?', 'Ism va familiya bilan kiring va ball yig‘ing: 70% dan yuqori ishlangan test 15, mashq 10, ko‘rilgan videodars 5 ball beradi. Ro‘yxat tepadagi “Top 5 Students” tugmasida. Unda ism va familiyaning bosh harfi ko‘rinadi, ro‘yxat bir necha daqiqada yangilanadi.'],
   ['Imtihonga qanday tayyorlanaman?', 'IELTS yoki Multilevel bo‘limini oching. Avval ko‘nikmalarni, keyin Practice tests’ni, oxirida taymer bilan Mock testni ishlang.']
 ];
 function helpPage() {
@@ -1582,7 +1592,6 @@ function render() {
   main.className = 'k-' + (exam ? a : SKILLS[skill] ? skill : hub ? hub[1] : r);
   const back = main.querySelector('.backlink');
   if (hub && back && !['ielts', 'multilevel'].includes(r)) { back.href = '#' + hub.join('/'); back.textContent = `← ${hub[0] === 'ielts' ? 'IELTS' : 'Multilevel'} · ${SKILLS[hub[1]][0]}`; }
-  if (r === 'home') bindTop();
   if (video) bindVideo(video);
   if (lessonText) bindText(lessonText);
   if (r === 'multilevel' && a === 'speaking') bindMulti(b);
@@ -1753,6 +1762,8 @@ function accountView() {
   };
   d.showModal();
 }
+$('topOpen').innerHTML = TOP_LABEL;
+document.addEventListener('click', e => { if (e.target.closest('[data-top]')) openTop(); });
 $('account').onclick = () => user ? accountView() : askName();
 $('login').addEventListener('close', () => { try { sessionStorage.setItem('zea-login-seen', '1'); } catch {} });
 document.addEventListener('visibilitychange', () => { if (document.hidden && dirty) sync(); });
